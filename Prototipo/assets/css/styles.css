@@ -1,0 +1,372 @@
+/* =========================================================
+   PALETA DE COLORES OFICIAL CONFECCIONES MARYBET
+========================================================= */
+:root {
+    --color-crema: #FBE292;      /* Amarillo crema principal */
+    --color-cafe: #5B4A30;       /* Café tierra para respaldos y detalles */
+    --color-negro: #060407;      /* Negro profundo principal */
+    --color-blanco: #FFFFFF;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+}
+
+/* =========================================================
+   1. BARRA DE NAVEGACIÓN Y LÍNEAS SEPARADORAS GRISÁCEAS
+========================================================= */
+.bg-marybet-black {
+    background-color: var(--color-negro) !important;
+}
+
+.logo-text {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.05;
+    color: var(--color-blanco);
+    text-shadow: 0 0 4px var(--color-crema);
+}
+
+.navbar-nav .nav-item {
+    flex: 1;
+    text-align: center;
+}
+
+.navbar-nav .nav-link {
+    font-size: 0.95rem;
+    color: var(--color-blanco) !important;
+    transition: color 0.2s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--color-crema) !important;
+}
+
+/* Línea vertical grisácea entre los enlaces del menú (Solo en pantallas grandes) */
+@media (min-width: 992px) {
+    .nav-separator {
+        border-right: 1px solid rgba(255, 255, 255, 0.35);
+    }
+}
+
+/* =========================================================
+   2. PORTADA (HERO) CON SISTEMA DE 4 CAPAS (Z-INDEX)
+========================================================= */
+.hero-section {
+    height: 75vh;
+    min-height: 500px;
+    position: relative;
+    background-color: var(--color-cafe);
+}
+
+.hero-slide {
+    overflow: hidden; /* Evita que la imagen recortada se salga por los lados */
+}
+
+/* CAPA 1: Imagen de fondo detrás del texto */
+.hero-bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8); /* Oscurece levemente el fondo para que resalte el título */
+    z-index: 1;
+}
+
+/* CAPA 2: Texto "Sobre la calidad y el oficio" (Sobre el fondo, pero DEBAJO de la imagen recortada) */
+.hero-layer-text {
+    position: relative;
+    z-index: 2;
+    max-width: 980px;
+    width: 100%;
+}
+
+.hero-title {
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 5.1rem);
+    color: var(--color-crema);
+    letter-spacing: -5px;
+    line-height: 75px;
+    margin-bottom: 0px;
+    text-shadow: 0 2px 10px rgba(6, 4, 7, 0.45);
+}
+
+.hero-subtitle {
+    color: var(--color-blanco);
+    font-size: clamp(0.95rem, 1.5vw, 1.2rem);
+    line-height: 1.25;
+    text-align: right;
+    margin-right: 1.5rem;
+    text-shadow: 0 1px 6px rgba(6, 4, 7, 0.6);
+}
+
+/* CAPA 3: Imagen recortada en el centro abajo (Toca el fondo del carrusel, SOBRE el título) */
+.hero-center-bottom-img {
+    position: absolute;
+    bottom: 0; /* Toca exactamente el borde inferior del carrusel */
+    left: 50%;
+    transform: translateX(-50%);
+    height: 95%; /* Ajusta este porcentaje si quieres que los niños se vean más grandes o más chicos */
+    width: auto;
+    max-width: 95%;
+    object-fit: contain;
+    object-position: bottom center;
+    z-index: 3; /* Mayor que el texto (2), menor que los botones (4) */
+    pointer-events: none; /* Permite hacer clic sin problemas en los botones cercanos */
+}
+
+/* CAPA 4: Botones "Cotizar por Whatsapp" y "Ver trabajos" (Por encima de la imagen central) */
+.hero-layer-buttons {
+    position: relative;
+    z-index: 4;
+}
+
+.btn-cta-dark,
+.btn-cta-cream {
+    min-width: 215px;
+    padding: 0.65rem 1.8rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    box-shadow: 0 4px 12px rgba(6, 4, 7, 0.4);
+    transition: transform 0.15s ease;
+}
+
+.btn-cta-dark {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+}
+
+.btn-cta-dark:hover {
+    background-color: var(--color-cafe);
+    color: var(--color-blanco);
+    transform: translateY(-2px);
+}
+
+.btn-cta-cream {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+}
+
+.btn-cta-cream:hover {
+    background-color: #eed074;
+    color: var(--color-negro);
+    transform: translateY(-2px);
+}
+
+/* Flechas laterales de la portada */
+.custom-arrow {
+    width: 7%;
+    z-index: 5;
+}
+
+/* Botón flotante de Accesibilidad */
+.btn-accesibilidad {
+    position: absolute;
+    bottom: -32px;
+    right: 5%;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-negro);
+    border: 2px solid var(--color-crema);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(6, 4, 7, 0.4);
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* =========================================================
+   3. SECCIÓN CARRUSEL DE 6 RECUADROS VERTICALES (01 al 06)
+========================================================= */
+.section-cream {
+    background-color: var(--color-crema);
+}
+
+.vertical-card {
+    position: relative;
+    height: 460px; /* Altura alargada verticalmente */
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: var(--color-cafe); /* Color de respaldo si aún no pones la foto */
+    box-shadow: 0 8px 20px rgba(6, 4, 7, 0.18);
+}
+
+.vertical-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.vertical-card:hover .vertical-card-img {
+    transform: scale(1.05);
+}
+
+/* Sombreado interno oscuro para que el número y texto se lean con claridad */
+.vertical-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(6, 4, 7, 0.9) 0%, rgba(91, 74, 48, 0.35) 55%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start; /* Alinea todo a la izquierda */
+    text-align: left;
+    padding: 2rem 1.75rem;
+}
+
+.card-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: var(--color-crema);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.card-title-text {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+    margin-bottom: 0.4rem;
+}
+
+.card-desc-text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* Flechas circulares para mover los recuadros del 01-03 al 04-06 */
+.card-carousel-arrow {
+    width: 48px;
+    height: 48px;
+    background-color: var(--color-negro);
+    color: var(--color-crema);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.95;
+    box-shadow: 0 4px 10px rgba(6, 4, 7, 0.3);
+}
+
+.card-carousel-arrow:hover {
+    background-color: var(--color-cafe);
+    color: var(--color-blanco);
+}
+
+.prev-arrow {
+    left: -20px;
+}
+
+.next-arrow {
+    right: -20px;
+}
+
+/* =========================================================
+   4. SECCIÓN "COMO TRABAJAMOS" / "TU PEDIDO PASO A PASO"
+========================================================= */
+.section-eyebrow {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-cafe);
+    margin-bottom: 0.2rem;
+}
+
+.section-main-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--color-negro);
+    margin-bottom: 1.5rem;
+}
+
+.step-card {
+    position: relative;
+    height: 380px;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: var(--color-negro); /* Color de respaldo si aún no cargas imagen */
+    border: 2px solid var(--color-cafe);
+    box-shadow: 0 8px 20px rgba(6, 4, 7, 0.18);
+}
+
+.step-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.65;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.step-card:hover .step-card-img {
+    transform: scale(1.05);
+    opacity: 0.5;
+}
+
+.step-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(6, 4, 7, 0.92) 0%, rgba(6, 4, 7, 0.25) 65%, transparent 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start; /* Alineado a la izquierda dentro de la imagen */
+    text-align: left;
+    padding: 2rem 1.75rem;
+}
+
+.step-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-crema);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.step-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+    margin-bottom: 0.4rem;
+}
+
+.step-desc {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+/* Ajustes para pantallas de teléfonos móviles */
+@media (max-width: 768px) {
+    .hero-subtitle {
+        text-align: center;
+        margin-right: 0;
+    }
+    .hero-center-bottom-img {
+        height: 68%;
+    }
+    .prev-arrow {
+        left: 5px;
+    }
+    .next-arrow {
+        right: 5px;
+    }
+}
