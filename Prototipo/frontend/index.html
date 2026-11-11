@@ -37,10 +37,10 @@
                             <a class="nav-link text-white" href="#quienes-somos">Quienes Somos</a>
                         </li>
                         <li class="nav-item flex-fill text-center nav-separator">
-                            <a class="nav-link text-white" href="#categoria">Categoría</a>
+                            <a class="nav-link text-white" href="#seccion-carrusel-tarjetas">Categoría</a>
                         </li>
                         <li class="nav-item flex-fill text-center nav-separator">
-                            <a class="nav-link text-white" href="#guias-blog">Guías y Blog</a>
+                            <a class="nav-link text-white" href="#como-trabajamos">Guías y Blog</a>
                         </li>
                         <li class="nav-item flex-fill text-center">
                             <a class="nav-link text-white" href="#contactos">Contactos</a>
@@ -48,14 +48,14 @@
                     </ul>
 
                     <!-- 3. DERECHA: CUENTA Y CARRITO FIJOS -->
-                    <div class="d-flex justify-content-center align-items-center gap-4 flex-shrink-0">
+                    <div class="d-flex justify-content-center align-items-center flex-shrink-0" style="gap: 0.6cm;">
                         <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" viewBox="0 0 16 16">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
                         <a href="cotizacion.html" class="text-white icon-link" aria-label="Carrito de pedidos" title="Carrito">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" viewBox="0 0 16 16">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
@@ -71,17 +71,17 @@
         <!-- =====================================================
              2. PORTADA PRINCIPAL (HERO CON CAPAS SUPERPUESTAS)
         ====================================================== -->
-        <section id="heroCarousel" class="carousel slide hero-section" data-bs-ride="carousel">
+        <section id="heroCarousel" class="carousel slide hero-section" data-bs-interval="false">
             <div class="carousel-inner h-100">
                 
-                <!-- Diapositiva 1 de Portada -->
+                <!-- DIAPOSITIVA 1 DE PORTADA -->
                 <div class="carousel-item active h-100">
                     <div class="hero-slide position-relative w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
                         
-                        <!-- CAPA 1 (Z-INDEX 1): IMAGEN DE FONDO DETRÁS DEL TEXTO -->
+                        <!-- CAPA 1: IMAGEN DE FONDO DETRÁS DEL TEXTO -->
                         <img src="../assets/img/fondo-sala.png" alt="Fondo Confecciones Marybet" class="hero-bg-img">
 
-                        <!-- CAPA 2 (Z-INDEX 2): TEXTO "SOBRE LA CALIDAD Y EL OFICIO" -->
+                        <!-- CAPA 2: TEXTO "SOBRE LA CALIDAD Y EL OFICIO" -->
                         <div class="hero-layer-text mt-4 mt-md-5 pt-3">
                             <h1 class="hero-title">Sobre la calidad y el oficio</h1>
                             <p class="hero-subtitle">
@@ -89,15 +89,41 @@
                             </p>
                         </div>
 
-                        <!-- MODIFICACIÓN 2: Esta imagen va SOBRE el texto del título, pero DEBAJO de los botones, pegada al borde inferior -->
+                        <!-- CAPA 3: IMAGEN CENTRAL ABAJO -->
                         <img src="../assets/img/estudiantes.png" alt="Estudiantes uniformados" class="hero-center-bottom-img">
 
-                        <!-- CAPA 4 (Z-INDEX 4): BOTONES DE ACCIÓN (POR ENCIMA DE LA IMAGEN CENTRAL) -->
-                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-6 gap-sm-4 mb-4 pb-2">
+                        <!-- CAPA 4: BOTONES DE ACCIÓN -->
+                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
                             <a href="https://wa.me/56900000000" target="_blank" class="btn btn-cta-dark rounded-pill">
                                 Cotizar por Whatsapp
                             </a>
-                            <a href="#seccion-carrusel-tarjetas" class="btn"> <!--Espacio-->
+                            <a href="#seccion-carrusel-tarjetas" class="btn btn-cta-cream rounded-pill">
+                                Ver trabajos
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- DIAPOSITIVA 2 DE PORTADA (Necesaria para que las flechas del carrusel superior tengan hacia dónde moverse) -->
+                <div class="carousel-item h-100">
+                    <div class="hero-slide position-relative w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
+                        
+                        <!-- Puedes cambiar esta imagen de fondo o textos para la segunda vista del carrusel principal -->
+                        <img src="../assets/img/fondo-sala.png" alt="Diseños a tu medida" class="hero-bg-img">
+
+                        <div class="hero-layer-text mt-4 mt-md-5 pt-3">
+                            <h2 class="hero-title">Diseños para tu generación</h2>
+                            <p class="hero-subtitle">
+                                Chaquetas generacionales y uniformes<br>personalizados a tu medida.
+                            </p>
+                        </div>
+
+                        <img src="../assets/img/estudiantes.png" alt="Estudiantes uniformados" class="hero-center-bottom-img">
+
+                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
+                            <a href="https://wa.me/56900000000" target="_blank" class="btn btn-cta-dark rounded-pill">
+                                Cotizar por Whatsapp
                             </a>
                             <a href="#seccion-carrusel-tarjetas" class="btn btn-cta-cream rounded-pill">
                                 Ver trabajos
@@ -111,12 +137,12 @@
 
             <!-- Flechas laterales del carrusel principal -->
             <button class="carousel-control-prev custom-arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Anterior">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" viewBox="0 0 16 16">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="black" viewBox="0 0 16 16">
                     <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
                 </svg>
             </button>
             <button class="carousel-control-next custom-arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Siguiente">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="white" viewBox="0 0 16 16">
+                <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="black" viewBox="0 0 16 16">
                     <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
                 </svg>
             </button>
@@ -129,14 +155,60 @@
             </button>
         </section>
 
+        <!-- =====================================================
+             FRANJA DE 3 BENEFICIOS CON IMAGEN A LA IZQUIERDA
+        ====================================================== -->
+        <section class="features-cream-band position-relative py-4 px-3 px-lg-5">
+            <div class="container py-2">
+                <div class="row g-4 align-items-center">
+                    
+                    <!-- 1. IZQUIERDA: "Confección a tu medida" -->
+                    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="feature-icon-box">
+                                <img src="../assets/img/icono/Polera.png" alt="Confección a tu medida" class="feature-img">
+                            </div>
+                            <span class="feature-item-text">Confección a tu medida</span>
+                        </div>
+                    </div>
+
+                    <!-- 2. CENTRO: "Personalizado con tu logo" -->
+                    <div class="col-12 col-md-4 d-flex justify-content-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="feature-icon-box">
+                                <img src="../assets/img/icono/Cara.png" alt="Personalizado con tu logo" class="feature-img">
+                            </div>
+                            <span class="feature-item-text">Personalizado con tu logo</span>
+                        </div>
+                    </div>
+
+                    <!-- 3. DERECHA: "Calidad que se nota" -->
+                    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="feature-icon-box">
+                                <img src="../assets/img/icono/Like.png" alt="Calidad que se nota" class="feature-img">
+                            </div>
+                            <span class="feature-item-text">Calidad que se nota</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section> 
 
         <!-- =================================================================
              3. SECCIÓN CARRUSEL DE 6 RECUADROS ALARGADOS (01-03 y 04-06)
         ================================================================== -->
-        <section id="seccion-carrusel-tarjetas" class="py-5 px-3 px-lg-5 section-cream">
-            <div class="container py-4">
+        <section id="seccion-carrusel-tarjetas" class="py-5 px-3 px-lg-5 section-white">
+            <div class="container py-3">
                 
-                <!-- Carrusel de recuadros (data-bs-interval="false" evita que se mueva solo) -->
+                <!-- TÍTULO Y SUBTÍTULO AL CENTRO -->
+                <div class="text-center mb-5">
+                    <h2 class="trabajos-main-title">Documentación de trabajos</h2>
+                    <p class="trabajos-subtitle">Hecho a mano, cosido con cariño</p>
+                </div>
+                
+                <!-- Carrusel de recuadros -->
                 <div id="carruselSeisPasos" class="carousel slide position-relative" data-bs-interval="false">
                     <div class="carousel-inner">
 
@@ -147,11 +219,9 @@
                                 <!-- RECUADRO 01 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
-                                        <!-- CAMBIAR IMAGEN 01 AQUÍ -->
-                                        <img src="../assets/img/recuadro-01.jpg" alt="Categoría 01" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro01.jpg" alt="Categoría 01" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">01</span>
-                                            <!-- CAMBIAR TEXTO 01 AQUÍ -->
                                             <h3 class="card-title-text">Chaquetas Generacionales</h3>
                                             <p class="card-desc-text">Diseños personalizados para 3ro y 4to medio con bordados de alta durabilidad.</p>
                                         </div>
@@ -161,11 +231,9 @@
                                 <!-- RECUADRO 02 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
-                                        <!-- CAMBIAR IMAGEN 02 AQUÍ -->
-                                        <img src="../assets/img/recuadro-02.jpg" alt="Categoría 02" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro02.jpg" alt="Categoría 02" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">02</span>
-                                            <!-- CAMBIAR TEXTO 02 AQUÍ -->
                                             <h3 class="card-title-text">Uniformes Escolares</h3>
                                             <p class="card-desc-text">Buzos, poleras y prendas institucionales confeccionadas para resistir todo el año.</p>
                                         </div>
@@ -175,11 +243,9 @@
                                 <!-- RECUADRO 03 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
-                                        <!-- CAMBIAR IMAGEN 03 AQUÍ -->
-                                        <img src="../assets/img/recuadro-03.jpg" alt="Categoría 03" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro03.jpg" alt="Categoría 03" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">03</span>
-                                            <!-- CAMBIAR TEXTO 03 AQUÍ -->
                                             <h3 class="card-title-text">Ropa Clínica y Salud</h3>
                                             <p class="card-desc-text">Delantales médicos y uniformes clínicos con telas cómodas y antifluido.</p>
                                         </div>
@@ -196,11 +262,9 @@
                                 <!-- RECUADRO 04 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
-                                        <!-- CAMBIAR IMAGEN 04 AQUÍ -->
                                         <img src="../assets/img/recuadro-04.jpg" alt="Categoría 04" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">04</span>
-                                            <!-- CAMBIAR TEXTO 04 AQUÍ -->
                                             <h3 class="card-title-text">Bordados e Insignias</h3>
                                             <p class="card-desc-text">Aplicación de logos institucionales y nombres personalizados con máxima precisión.</p>
                                         </div>
@@ -210,11 +274,9 @@
                                 <!-- RECUADRO 05 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
-                                        <!-- CAMBIAR IMAGEN 05 AQUÍ -->
                                         <img src="../assets/img/recuadro-05.jpg" alt="Categoría 05" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">05</span>
-                                            <!-- CAMBIAR TEXTO 05 AQUÍ -->
                                             <h3 class="card-title-text">Atención en Terreno</h3>
                                             <p class="card-desc-text">Nos trasladamos a tu colegio o institución para tomar las tallas alumno por alumno.</p>
                                         </div>
@@ -224,11 +286,9 @@
                                 <!-- RECUADRO 06 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
-                                        <!-- CAMBIAR IMAGEN 06 AQUÍ -->
                                         <img src="../assets/img/recuadro-06.jpg" alt="Categoría 06" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">06</span>
-                                            <!-- CAMBIAR TEXTO 06 AQUÍ -->
                                             <h3 class="card-title-text">Ajustes y Composturas</h3>
                                             <p class="card-desc-text">Servicio de reparaciones, bastas y entalles a medida para clientes particulares.</p>
                                         </div>
@@ -258,9 +318,9 @@
 
 
         <!-- =================================================================
-             4. SECCIÓN "COMO TRABAJAMOS" / "TU PEDIDO PASO A PASO"
+             4. SECCIÓN "COMO TRABAJAMOS" (AHORA CON FONDO #5B4A30)
         ================================================================== -->
-        <section id="como-trabajamos" class="py-5 px-3 px-lg-5 section-cream">
+        <section id="como-trabajamos" class="py-5 px-3 px-lg-5 section-cafe">
             <div class="container pb-5">
                 
                 <!-- TÍTULOS ALINEADOS A LA IZQUIERDA -->
@@ -275,11 +335,9 @@
                     <!-- PASO 01 (IZQUIERDA) -->
                     <div class="col-12 col-md-4">
                         <div class="step-card">
-                            <!-- CAMBIAR IMAGEN PASO 01 AQUÍ -->
-                            <img src="../assets/img/paso-01.jpg" alt="Paso 01" class="step-card-img">
+                            <img src="../assets/img/paso01.jpg" alt="Paso 01" class="step-card-img">
                             <div class="step-card-overlay">
                                 <span class="step-number">01</span>
-                                <!-- CAMBIAR TEXTO PASO 01 AQUÍ -->
                                 <h3 class="step-title">Cotización y Diseño</h3>
                                 <p class="step-desc">Definimos tu prenda ideal, colores e insignias en nuestro previsualizador y registramos las tallas.</p>
                             </div>
@@ -289,11 +347,9 @@
                     <!-- PASO 02 (CENTRO) -->
                     <div class="col-12 col-md-4">
                         <div class="step-card">
-                            <!-- CAMBIAR IMAGEN PASO 02 AQUÍ -->
-                            <img src="../assets/img/paso-02.jpg" alt="Paso 02" class="step-card-img">
+                            <img src="../assets/img/paso02.jpg" alt="Paso 02" class="step-card-img">
                             <div class="step-card-overlay">
                                 <span class="step-number">02</span>
-                                <!-- CAMBIAR TEXTO PASO 02 AQUÍ -->
                                 <h3 class="step-title">Corte y Confección</h3>
                                 <p class="step-desc">Seleccionamos las mejores telas y confeccionamos cada prenda en nuestro taller con dedicación artesanal.</p>
                             </div>
@@ -303,11 +359,9 @@
                     <!-- PASO 03 (DERECHA) -->
                     <div class="col-12 col-md-4">
                         <div class="step-card">
-                            <!-- CAMBIAR IMAGEN PASO 03 AQUÍ -->
-                            <img src="../assets/img/paso-03.jpg" alt="Paso 03" class="step-card-img">
+                            <img src="../assets/img/paso03.jpg" alt="Paso 03" class="step-card-img">
                             <div class="step-card-overlay">
                                 <span class="step-number">03</span>
-                                <!-- CAMBIAR TEXTO PASO 03 AQUÍ -->
                                 <h3 class="step-title">Control y Entrega</h3>
                                 <p class="step-desc">Revisamos cada detalle de bordado y costura para entregar tu pedido listo en el taller o en tu institución.</p>
                             </div>
@@ -320,7 +374,147 @@
         </section>
     </main>
 
+    <!-- =================================================================
+         5. PIE DE PÁGINA (FOOTER)
+    ================================================================== -->
+    <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5">
+        <div class="container">
+            <div class="row gy-4 align-items-start justify-content-between">
+                
+                <!-- COLUMNA 1: LOGO Y WHATSAPP -->
+                <div class="col-12 col-md-6 col-lg-3 d-flex flex-column align-items-start">
+                    <a href="index.html" class="mb-4 d-inline-block text-decoration-none">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" class="footer-logo">
+                    </a>
+                    
+                    <a href="https://wa.me/56999999999" target="_blank" class="footer-link d-flex align-items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                        </svg>
+                        <span class="footer-phone">+569 9999 9999</span>
+                    </a>
+                </div>
+
+                <!-- COLUMNA 2: HORA DE ATENCIÓN -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h4 class="footer-heading">Hora de Atención</h4>
+                    <p class="footer-text mb-1">Lunes a Jueves</p>
+                    <ul class="footer-schedule-list mb-2">
+                        <li>08:30 a 17:30 hrs.</li>
+                    </ul>
+                    <p class="footer-text mb-1">Viernes</p>
+                    <ul class="footer-schedule-list mb-0">
+                        <li>08:30 a 14:00 hrs.</li>
+                    </ul>
+                </div>
+
+                <!-- COLUMNA 3: ZONA DE ATENCIÓN -->
+                <div class="col-12 col-sm-6 col-lg-2">
+                    <h4 class="footer-heading">Zona de atención</h4>
+                    <p class="footer-text mb-0">
+                        Las Cabritas,<br>
+                        Calle Principal 999
+                    </p>
+                </div>
+
+                <!-- COLUMNA 4: REDES SOCIALES (INSTAGRAM Y FACEBOOK SEPARADOS MENOS DE 1CM) -->
+                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-lg-end mt-lg-4 pt-lg-2">
+                    <!-- Aquí se quitó gap-3 y se puso style="gap: 0.6cm;" directo en el contenedor de los íconos -->
+                    <div class="d-flex align-items-center" style="gap: 0.6cm;">
+                        <!-- Ícono Instagram -->
+                        <a href="https://www.instagram.com/confecciones_marybet/" target="_blank" class="footer-social-icon" aria-label="Instagram Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                            </svg>
+                        </a>
+                        <!-- Ícono Facebook -->
+                        <a href="https://www.facebook.com/mariabeatriz.varas.7" target="_blank" class="footer-social-icon" aria-label="Facebook Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                            </svg>
+                        </a>
+                        <!-- Nombre de usuario -->
+                        <span class="footer-handle">@Confecciones.Marybet</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+    
     <!-- Bootstrap JS Local -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+<!-- MOTOR DE DESLIZAMIENTO FLUIDO (IZQUIERDA / DERECHA) PARA LOS CARRUSELES -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const buttons = document.querySelectorAll('[data-bs-slide]');
+
+            buttons.forEach(function (btn) {
+                // Clonamos el botón para limpiar eventos previos conflictivos
+                const newBtn = btn.cloneNode(true);
+                btn.parentNode.replaceChild(newBtn, btn);
+
+                newBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetSelector = newBtn.getAttribute('data-bs-target');
+                    const carousel = document.querySelector(targetSelector);
+                    if (!carousel || carousel.dataset.animating === 'true') return;
+
+                    const items = Array.from(carousel.querySelectorAll('.carousel-item'));
+                    if (items.length <= 1) return;
+
+                    const direction = newBtn.getAttribute('data-bs-slide'); // 'next' o 'prev'
+                    const activeIndex = items.findIndex(item => item.classList.contains('active'));
+                    const currentItem = items[activeIndex];
+
+                    let nextIndex = direction === 'next' ? activeIndex + 1 : activeIndex - 1;
+                    if (nextIndex >= items.length) nextIndex = 0;
+                    if (nextIndex < 0) nextIndex = items.length - 1;
+
+                    const nextItem = items[nextIndex];
+                    carousel.dataset.animating = 'true';
+
+                    // Si presiona flecha derecha ('next'), entra desde la derecha (100%) hacia el centro
+                    // Si presiona flecha izquierda ('prev'), entra desde la izquierda (-100%) hacia el centro
+                    const enterFrom = direction === 'next' ? '100%' : '-100%';
+                    const exitTo = direction === 'next' ? '-100%' : '100%';
+
+                    // 1. Posicionar la siguiente diapositiva fuera de pantalla sin transición
+                    nextItem.style.transition = 'none';
+                    nextItem.style.transform = `translateX(${enterFrom})`;
+                    nextItem.style.display = 'block';
+
+                    // Forzar reflujo del navegador para que reconozca la posición inicial
+                    void nextItem.offsetWidth;
+
+                    // 2. Activar transición suave en ambas diapositivas
+                    const transitionStyle = 'transform 0.6s ease-in-out';
+                    currentItem.style.transition = transitionStyle;
+                    nextItem.style.transition = transitionStyle;
+
+                    // 3. Mover ambas al mismo tiempo
+                    currentItem.style.transform = `translateX(${exitTo})`;
+                    nextItem.style.transform = 'translateX(0)';
+
+                    // 4. Limpiar estilos al terminar los 0.6 segundos
+                    setTimeout(function () {
+                        currentItem.classList.remove('active');
+                        currentItem.style.display = '';
+                        currentItem.style.transform = '';
+                        currentItem.style.transition = '';
+
+                        nextItem.classList.add('active');
+                        nextItem.style.display = '';
+                        nextItem.style.transform = '';
+                        nextItem.style.transition = '';
+
+                        carousel.dataset.animating = 'false';
+                    }, 600);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

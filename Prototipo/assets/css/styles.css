@@ -370,3 +370,165 @@ body {
         right: 5px;
     }
 }
+
+/* =========================================================
+   FRANJA DE 3 BENEFICIOS (DIVISIÓN CREMA CON ACCESIBILIDAD)
+========================================================= */
+.features-cream-band {
+    background-color: var(--color-crema); /* #FBE292 */
+    border-bottom: 1px solid rgba(91, 74, 48, 0.2); /* Línea sutil café */
+}
+
+/* Posiciona el botón de accesibilidad justo en el borde entre la portada y la franja crema */
+.features-cream-band .btn-accesibilidad {
+    position: absolute;
+    top: -32px;
+    right: 5%;
+    bottom: auto;
+}
+
+.feature-icon-box {
+    color: var(--color-negro); /* #060407 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Si decides usar etiqueta <img> en vez del SVG, esto ajusta su tamaño */
+.feature-img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+}
+
+.feature-item-text {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-negro); /* #060407 */
+    line-height: 1.2;
+}
+
+/* =========================================================
+   TÍTULOS CENTRADOS: "DOCUMENTACIÓN DE TRABAJOS"
+========================================================= */
+.trabajos-main-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--color-negro); /* #060407 */
+    margin-bottom: 0.3rem;
+}
+
+.trabajos-subtitle {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-cafe); /* #5B4A30 */
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   5. PIE DE PÁGINA (FOOTER)
+========================================================= */
+.footer-marybet {
+    background-color: var(--color-negro); /* #060407 */
+    color: var(--color-blanco);
+}
+
+.footer-logo {
+    height: 75px;
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-heading {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--color-blanco);
+    margin-bottom: 1rem;
+}
+
+.footer-text {
+    font-size: 0.9rem;
+    color: var(--color-blanco);
+    line-height: 1.45;
+}
+
+/* Lista con viñeta (punto) para los horarios */
+.footer-schedule-list {
+    list-style-type: disc;
+    padding-left: 1.3rem;
+    font-size: 0.9rem;
+    color: var(--color-blanco);
+}
+
+/* Enlace de teléfono y redes sociales */
+.footer-link,
+.footer-social-icon {
+    color: var(--color-blanco);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-link:hover,
+.footer-social-icon:hover {
+    color: var(--color-crema); /* #FBE292 */
+    transform: translateY(-2px);
+}
+
+.footer-phone,
+.footer-handle {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--color-blanco);
+}
+
+/* =========================================================
+   CAMBIO DE COLOR DE FONDO (#5B4A30) EN "COMO TRABAJAMOS"
+========================================================= */
+.section-cafe {
+    background-color: #5B4A30; /* Color café solicitado */
+}
+
+/* Ajustamos el color de los títulos en esta sección para que contrasten sobre el fondo #5B4A30 */
+.section-cafe .section-eyebrow {
+    color: var(--color-crema); /* #FBE292 */
+}
+
+.section-cafe .section-main-title {
+    color: var(--color-blanco); /* #FFFFFF */
+}
+
+.section-cafe .step-card {
+    border: 2px solid rgba(251, 226, 146, 0.35);
+}
+
+/* Asegura que las flechas de ambos carruseles siempre estén por encima de cualquier imagen */
+.custom-arrow,
+.card-carousel-arrow {
+    z-index: 20 !important;
+    cursor: pointer;
+}
+
+/* Fondo blanco para contrastar la sección Documentación de trabajos */
+.section-white {
+    background-color: #FFFFFF;
+}
+
+/* Asegura que las diapositivas se deslicen dentro de su marco sin desbordar la página */
+.carousel-inner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-item {
+    display: none;
+    width: 100%;
+    backface-visibility: hidden;
+}
+
+.carousel-item.active {
+    display: block;
+}
