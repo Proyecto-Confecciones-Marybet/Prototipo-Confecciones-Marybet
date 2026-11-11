@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confecciones Marybet - Previsualizador 2D</title>
+    <!-- Bootstrap CSS Local -->
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="bg-previsualizador">
+
+    <!-- ==========================================
+         1. BARRA DE NAVEGACIÓN (NAVBAR)
+    =========================================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
+                    <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4">
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#seccion-carrusel-tarjetas">Categoría</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#como-trabajamos">Guías y Blog</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link text-white" href="#contactos">Contactos</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex justify-content-center align-items-center flex-shrink-0" style="gap: 0.6cm;">
+                        <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
+                            </svg>
+                        </a>
+                        <a href="previsualizador.html" class="text-white icon-link" aria-label="Previsualizador" title="Previsualizador 2D">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         2. CONTENEDOR PRINCIPAL DEL PREVISUALIZADOR 2D
+    ====================================================== -->
+    <main class="py-4 px-3 px-lg-5">
+        <div class="container-fluid">
+            
+            <!-- Encabezado de la vista -->
+            <div class="mb-4">
+                <span class="section-eyebrow">Diseñador Interactivo</span>
+                <h1 class="trabajos-main-title mb-1">Previsualizador 2D de Prendas</h1>
+                <p class="text-muted mb-0">Configura tu chaqueta generacional o uniforme clínico y arrastra tus textos o insignias directamente sobre el lienzo.</p>
+            </div>
+
+            <div class="row g-4 align-items-start">
+                
+                <!-- =================================================
+                     COLUMNA IZQUIERDA: PANEL DE PERSONALIZACIÓN
+                ================================================== -->
+                <div class="col-12 col-lg-4">
+                    <div class="customizer-sidebar p-3 p-md-4 rounded-4 shadow-sm">
+                        
+                        <!-- 1. PRENDA Y DISEÑO -->
+                        <div class="customizer-block mb-4 pb-3 border-bottom">
+                            <h2 class="customizer-section-title">1. Tipo de Prenda y Diseño</h2>
+                            
+                            <label for="selectCategoria" class="form-label small fw-bold">Categoría principal</label>
+                            <select id="selectCategoria" class="form-select custom-input mb-3">
+                                <option value="chaqueta" selected>Chaqueta Generacional</option>
+                                <option value="delantal">Delantal / Ropa Clínica</option>
+                            </select>
+
+                            <label for="selectDiseno" class="form-label small fw-bold">Modelo / Diseño</label>
+                            <select id="selectDiseno" class="form-select custom-input mb-3">
+                                <option value="universitaria" selected>Chaqueta Béisbol (Bicolor con botones)</option>
+                                <option value="capucha">Polerón / Chaqueta con Capucha</option>
+                                <option value="clasica">Chaqueta Clásica Cierre Completo</option>
+                            </select>
+
+                            <label for="selectTela" class="form-label small fw-bold">Tipo de Tela</label>
+                            <select id="selectTela" class="form-select custom-input">
+                                <option value="Franela Algodón" selected>Franela de Algodón Cardado</option>
+                                <option value="Polar Térmico">Polar Térmico Antipilling</option>
+                                <option value="Taslan Impermeable">Taslan Impermeable</option>
+                                <option value="Gabardina Clínica">Gabardina Clínica</option>
+                                <option value="Antifluido Elasticado">Tela Antifluido Elasticada</option>
+                            </select>
+                        </div>
+
+                        <!-- 2. COMBINACIÓN DE COLORES -->
+                        <div class="customizer-block mb-4 pb-3 border-bottom">
+                            <h2 class="customizer-section-title">2. Colores de la Prenda</h2>
+                            
+                            <!-- Color Principal (Torso) -->
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold d-block">Color Principal (Torso)</label>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <button type="button" class="color-swatch" style="background-color: #1b2a4a;" data-target="torso" data-color="#1b2a4a" title="Azul Marino"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #060407;" data-target="torso" data-color="#060407" title="Negro"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #7a1c24;" data-target="torso" data-color="#7a1c24" title="Burdeo"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #1f4d36;" data-target="torso" data-color="#1f4d36" title="Verde Botella"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #ffffff;" data-target="torso" data-color="#ffffff" title="Blanco"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #2c7da0;" data-target="torso" data-color="#2c7da0" title="Celeste Clínico"></button>
+                                    <input type="color" id="colorTorsoPicker" value="#1b2a4a" class="form-control form-control-color ms-auto" title="Elegir otro color">
+                                </div>
+                            </div>
+
+                            <!-- Color Secundario (Mangas / Cuello / Bolsillos) -->
+                            <div class="mb-2">
+                                <label class="form-label small fw-bold d-block">Color Secundario (Mangas y Detalles)</label>
+                                <div class="d-flex align-items-center gap-2 flex-wrap">
+                                    <button type="button" class="color-swatch" style="background-color: #f5f5f5;" data-target="mangas" data-color="#f5f5f5" title="Blanco Invierno"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #FBE292;" data-target="mangas" data-color="#FBE292" title="Crema Dorado"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #060407;" data-target="mangas" data-color="#060407" title="Negro"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #9e9e9e;" data-target="mangas" data-color="#9e9e9e" title="Gris Melange"></button>
+                                    <button type="button" class="color-swatch" style="background-color: #1b2a4a;" data-target="mangas" data-color="#1b2a4a" title="Azul Marino"></button>
+                                    <input type="color" id="colorMangasPicker" value="#f5f5f5" class="form-control form-control-color ms-auto" title="Elegir otro color">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. AGREGAR TEXTO PERSONALIZADO -->
+                        <div class="customizer-block mb-4 pb-3 border-bottom">
+                            <h2 class="customizer-section-title">3. Bordado de Texto</h2>
+                            <div class="mb-2">
+                                <input type="text" id="inputTextoPrenda" class="form-control custom-input" placeholder="Ej: Gen 2026 / Nombre" maxlength="22">
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <label for="colorTextoPicker" class="small fw-bold mb-0">Color hilo:</label>
+                                <input type="color" id="colorTextoPicker" value="#FBE292" class="form-control form-control-color">
+                                <label for="tamanoTextoRange" class="small fw-bold mb-0 ms-2">Tamaño:</label>
+                                <input type="range" id="tamanoTextoRange" class="form-range" min="14" max="42" value="22">
+                            </div>
+                            <button type="button" id="btnAgregarTexto" class="btn btn-marybet-dark w-100 btn-sm">
+                                + Agregar / Actualizar Texto
+                            </button>
+                        </div>
+
+                        <!-- 4. AGREGAR EMOJIS / INSIGNIAS RÁPIDAS -->
+                        <div class="customizer-block mb-4 pb-3 border-bottom">
+                            <h2 class="customizer-section-title">4. Emojis e Insignias</h2>
+                            <p class="small text-muted mb-2">Haz clic en un ícono para estamparlo en la prenda:</p>
+                            <div class="d-flex justify-content-between gap-1 flex-wrap">
+                                <button type="button" class="btn-emoji" data-emoji="🎓">🎓</button>
+                                <button type="button" class="btn-emoji" data-emoji="⭐">⭐</button>
+                                <button type="button" class="btn-emoji" data-emoji="🏆">🏆</button>
+                                <button type="button" class="btn-emoji" data-emoji="⚕️">⚕️</button>
+                                <button type="button" class="btn-emoji" data-emoji="👑">👑</button>
+                                <button type="button" class="btn-emoji" data-emoji="❤️">❤️</button>
+                                <button type="button" class="btn-emoji" data-emoji="🛡️">🛡️</button>
+                            </div>
+                        </div>
+
+                        <!-- 5. SUBIR IMAGEN / LOGO INSTITUCIONAL -->
+                        <div class="customizer-block">
+                            <h2 class="customizer-section-title">5. Subir Logo o Imagen</h2>
+                            <label for="inputSubirLogo" class="form-label small text-muted">Formatos recomendados: PNG sin fondo o JPG</label>
+                            <input class="form-control form-control-sm custom-input mb-2" type="file" id="inputSubirLogo" accept="image/*">
+                            
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <label for="tamanoLogoRange" class="small fw-bold mb-0">Escala Logo:</label>
+                                <input type="range" id="tamanoLogoRange" class="form-range" min="30" max="160" value="75">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     COLUMNA CENTRAL / DERECHA: LIENZO (CANVAS 2D)
+                ================================================== -->
+                <div class="col-12 col-lg-8">
+                    <div class="canvas-workspace-card p-3 p-md-4 rounded-4 shadow-sm d-flex flex-column align-items-center">
+                        
+                        <!-- Barra superior informativa del Lienzo -->
+                        <div class="w-100 d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                            <span class="badge bg-marybet-cafe px-3 py-2" id="badgeInfoPrenda">
+                                Modelo: Chaqueta Béisbol | Tela: Franela Algodón
+                            </span>
+                            <span class="small text-muted">
+                                💡 <strong>Tip:</strong> Haz clic y arrastra el texto, emoji o logo dentro del lienzo para acomodarlo.
+                            </span>
+                        </div>
+
+                        <!-- RECUADRO CENTRAL TIPO LIENZO (HTML5 CANVAS) -->
+                        <div class="canvas-container-box position-relative my-2">
+                            <canvas id="lienzoPrenda" width="600" height="560"></canvas>
+                        </div>
+
+                        <!-- Controles inferiores del Lienzo -->
+                        <div class="w-100 d-flex flex-wrap justify-content-between align-items-center mt-3 pt-3 border-top gap-3">
+                            <button type="button" id="btnLimpiarElementos" class="btn btn-outline-dark rounded-pill px-4">
+                                Quitar Textos / Logos
+                            </button>
+
+                            <div class="d-flex flex-wrap gap-3">
+                                <button type="button" id="btnDescargarDiseno" class="btn btn-cta-cream rounded-pill px-4">
+                                    Descargar Diseño (PNG)
+                                </button>
+                                <button type="button" id="btnConfirmarCotizacion" class="btn btn-cta-dark rounded-pill px-4">
+                                    Guardar y Cotizar Pedido
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- =================================================================
+         3. PIE DE PÁGINA (FOOTER)
+    ================================================================== -->
+    <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
+        <div class="container">
+            <div class="row gy-4 align-items-start justify-content-between">
+                <div class="col-12 col-md-6 col-lg-3 d-flex flex-column align-items-start">
+                    <a href="index.html" class="mb-4 d-inline-block text-decoration-none">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" class="footer-logo">
+                    </a>
+                    <a href="https://wa.me/56999999999" target="_blank" class="footer-link d-flex align-items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                        </svg>
+                        <span class="footer-phone">+569 9999 9999</span>
+                    </a>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h4 class="footer-heading">Hora de Atención</h4>
+                    <p class="footer-text mb-1">Lunes a Jueves</p>
+                    <ul class="footer-schedule-list mb-2">
+                        <li>08:30 a 17:30 hrs.</li>
+                    </ul>
+                    <p class="footer-text mb-1">Viernes</p>
+                    <ul class="footer-schedule-list mb-0">
+                        <li>08:30 a 14:00 hrs.</li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-2">
+                    <h4 class="footer-heading">Zona de atención</h4>
+                    <p class="footer-text mb-0">
+                        Las Cabritas,<br>
+                        Calle Principal 999
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-lg-end mt-lg-4 pt-lg-2">
+                    <div class="d-flex align-items-center" style="gap: 0.6cm;">
+                        <a href="https://www.instagram.com/confecciones_marybet/" target="_blank" class="footer-social-icon" aria-label="Instagram Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/mariabeatriz.varas.7" target="_blank" class="footer-social-icon" aria-label="Facebook Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                            </svg>
+                        </a>
+                        <span class="footer-handle">@Confecciones.Marybet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Local -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- =====================================================
+         MOTOR GRÁFICO 2D POR CAPAS (HTML5 CANVAS + JS)
+    ====================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const canvas = document.getElementById('lienzoPrenda');
+            const ctx = canvas.getContext('2d');
+
+            // Estado central del diseño (Este objeto JSON se enviará luego al Backend PHP/MySQL)
+            const estadoDiseno = {
+                categoria: 'chaqueta',
+                modelo: 'universitaria',
+                tela: 'Franela Algodón',
+                colorTorso: '#1b2a4a',
+                colorMangas: '#f5f5f5',
+                texto: { contenido: '4° MEDIO', x: 300, y: 230, color: '#FBE292', tamano: 22 },
+                emoji: { icono: '🎓', x: 235, y: 175, tamano: 38 },
+                logo: { img: null, x: 345, y: 145, tamano: 75 }
+            };
+
+            // Opciones de modelos según la categoría seleccionada
+            const modelosPorCategoria = {
+                chaqueta: [
+                    { valor: 'universitaria', texto: 'Chaqueta Béisbol (Bicolor con botones)' },
+                    { valor: 'capucha', texto: 'Polerón / Chaqueta con Capucha' },
+                    { valor: 'clasica', texto: 'Chaqueta Clásica Cierre Completo' }
+                ],
+                delantal: [
+                    { valor: 'delantal_largo', texto: 'Delantal Médico Clásico (Con bolsillos)' },
+                    { valor: 'casaca_clinica', texto: 'Casaca Clínica Cuello en V' }
+                ]
+            };
+
+            // --- FUNCIÓN DE DIBUJO DE CAPAS EN EL LIENZO ---
+            function renderizarLienzo() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Fondo sutil cuadriculado del lienzo de diseño
+                ctx.fillStyle = '#fdfbf7';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // CAPA 1 y 2: Dibujo de la prenda base según modelo y colores
+                if (estadoDiseno.categoria === 'chaqueta') {
+                    dibujarChaqueta(estadoDiseno.modelo, estadoDiseno.colorTorso, estadoDiseno.colorMangas);
+                } else {
+                    dibujarDelantal(estadoDiseno.modelo, estadoDiseno.colorTorso, estadoDiseno.colorMangas);
+                }
+
+                // CAPA 3: Textura sutil e indicador de tela
+                aplicarTexturaTela(estadoDiseno.tela);
+
+                // CAPA 4: Logo o imagen cargada por el usuario
+                if (estadoDiseno.logo.img) {
+                    const s = estadoDiseno.logo.tamano;
+                    ctx.drawImage(estadoDiseno.logo.img, estadoDiseno.logo.x - s / 2, estadoDiseno.logo.y - s / 2, s, s);
+                }
+
+                // CAPA 5: Emoji / Insignia
+                if (estadoDiseno.emoji.icono) {
+                    ctx.font = `${estadoDiseno.emoji.tamano}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(estadoDiseno.emoji.icono, estadoDiseno.emoji.x, estadoDiseno.emoji.y);
+                }
+
+                // CAPA 6: Texto personalizado bordado
+                if (estadoDiseno.texto.contenido.trim() !== '') {
+                    ctx.font = `bold ${estadoDiseno.texto.tamano}px Georgia, serif`;
+                    ctx.fillStyle = estadoDiseno.texto.color;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.shadowColor = 'rgba(0,0,0,0.35)';
+                    ctx.shadowBlur = 4;
+                    ctx.fillText(estadoDiseno.texto.contenido, estadoDiseno.texto.x, estadoDiseno.texto.y);
+                    ctx.shadowBlur = 0;
+                }
+            }
+
+            // --- GEOMETRÍA 2D DE CHAQUETAS ---
+            function dibujarChaqueta(modelo, colorTorso, colorMangas) {
+                ctx.save();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#222';
+
+                // Mangas (Izquierda y Derecha)
+                ctx.fillStyle = colorMangas;
+                // Manga izquierda
+                ctx.beginPath();
+                ctx.moveTo(190, 110);
+                ctx.lineTo(95, 250);
+                ctx.lineTo(135, 275);
+                ctx.lineTo(195, 185);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Manga derecha
+                ctx.beginPath();
+                ctx.moveTo(410, 110);
+                ctx.lineTo(505, 250);
+                ctx.lineTo(465, 275);
+                ctx.lineTo(405, 185);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Torso central
+                ctx.fillStyle = colorTorso;
+                ctx.beginPath();
+                ctx.moveTo(190, 110);
+                ctx.lineTo(410, 110);
+                ctx.lineTo(405, 430);
+                ctx.lineTo(195, 430);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Pretina inferior y puños (Color secundario)
+                ctx.fillStyle = colorMangas;
+                ctx.fillRect(195, 430, 210, 28);
+                ctx.strokeRect(195, 430, 210, 28);
+
+                // Detalles según el diseño elegido
+                if (modelo === 'capucha') {
+                    // Dibujar capucha superior
+                    ctx.fillStyle = colorMangas;
+                    ctx.beginPath();
+                    ctx.arc(300, 95, 58, Math.PI, 0, false);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    // Bolsillo canguro frontal
+                    ctx.beginPath();
+                    ctx.moveTo(230, 330);
+                    ctx.lineTo(370, 330);
+                    ctx.lineTo(385, 410);
+                    ctx.lineTo(215, 410);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                } else {
+                    // Cuello clásico / Béisbol
+                    ctx.fillStyle = colorMangas;
+                    ctx.beginPath();
+                    ctx.arc(300, 110, 42, 0, Math.PI, false);
+                    ctx.fill();
+                    ctx.stroke();
+                }
+
+                // Línea central (Botones en Béisbol o cierre recto)
+                ctx.beginPath();
+                ctx.moveTo(300, 152);
+                ctx.lineTo(300, 458);
+                ctx.stroke();
+
+                if (modelo === 'universitaria') {
+                    ctx.fillStyle = colorMangas;
+                    for (let y = 175; y <= 415; y += 48) {
+                        ctx.beginPath();
+                        ctx.arc(300, y, 5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+
+            // --- GEOMETRÍA 2D DE DELANTALES / ROPA CLÍNICA ---
+            function dibujarDelantal(modelo, colorTorso, colorMangas) {
+                ctx.save();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#222';
+
+                const largo = modelo === 'delantal_largo' ? 485 : 410;
+
+                // Mangas
+                ctx.fillStyle = colorTorso;
+                ctx.beginPath();
+                ctx.moveTo(190, 110);
+                ctx.lineTo(115, 220);
+                ctx.lineTo(155, 245);
+                ctx.lineTo(195, 180);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(410, 110);
+                ctx.lineTo(485, 220);
+                ctx.lineTo(445, 245);
+                ctx.lineTo(405, 180);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Cuerpo del delantal / casaca
+                ctx.fillStyle = colorTorso;
+                ctx.beginPath();
+                ctx.moveTo(190, 110);
+                ctx.lineTo(410, 110);
+                ctx.lineTo(415, largo);
+                ctx.lineTo(185, largo);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Cuello en V y solapas con color secundario
+                ctx.fillStyle = colorMangas;
+                ctx.beginPath();
+                ctx.moveTo(255, 110);
+                ctx.lineTo(300, 195);
+                ctx.lineTo(345, 110);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                // Bolsillos clínicos inferiores
+                ctx.fillStyle = colorMangas;
+                ctx.fillRect(205, largo - 115, 65, 75);
+                ctx.strokeRect(205, largo - 115, 65, 75);
+                ctx.fillRect(330, largo - 115, 65, 75);
+                ctx.strokeRect(330, largo - 115, 65, 75);
+
+                ctx.restore();
+            }
+
+            function aplicarTexturaTela(nombreTela) {
+                const badge = document.getElementById('badgeInfoPrenda');
+                const selectDiseno = document.getElementById('selectDiseno');
+                const nombreModelo = selectDiseno.options[selectDiseno.selectedIndex].text;
+                badge.textContent = `Modelo: ${nombreModelo} | Tela: ${nombreTela}`;
+            }
+
+            // --- EVENTOS DEL PANEL IZQUIERDO ---
+            document.getElementById('selectCategoria').addEventListener('change', function (e) {
+                estadoDiseno.categoria = e.target.value;
+                const selectDiseno = document.getElementById('selectDiseno');
+                selectDiseno.innerHTML = '';
+
+                modelosPorCategoria[estadoDiseno.categoria].forEach(mod => {
+                    const opt = document.createElement('option');
+                    opt.value = mod.valor;
+                    opt.textContent = mod.texto;
+                    selectDiseno.appendChild(opt);
+                });
+
+                estadoDiseno.modelo = modelosPorCategoria[estadoDiseno.categoria][0].valor;
+                renderizarLienzo();
+            });
+
+            document.getElementById('selectDiseno').addEventListener('change', function (e) {
+                estadoDiseno.modelo = e.target.value;
+                renderizarLienzo();
+            });
+
+            document.getElementById('selectTela').addEventListener('change', function (e) {
+                estadoDiseno.tela = e.target.value;
+                renderizarLienzo();
+            });
+
+            // Botones rápidos de color
+            document.querySelectorAll('.color-swatch').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const destino = this.getAttribute('data-target');
+                    const color = this.getAttribute('data-color');
+                    if (destino === 'torso') {
+                        estadoDiseno.colorTorso = color;
+                        document.getElementById('colorTorsoPicker').value = color;
+                    } else {
+                        estadoDiseno.colorMangas = color;
+                        document.getElementById('colorMangasPicker').value = color;
+                    }
+                    renderizarLienzo();
+                });
+            });
+
+            document.getElementById('colorTorsoPicker').addEventListener('input', function (e) {
+                estadoDiseno.colorTorso = e.target.value;
+                renderizarLienzo();
+            });
+
+            document.getElementById('colorMangasPicker').addEventListener('input', function (e) {
+                estadoDiseno.colorMangas = e.target.value;
+                renderizarLienzo();
+            });
+
+            // Controles de Texto
+            document.getElementById('btnAgregarTexto').addEventListener('click', function () {
+                const val = document.getElementById('inputTextoPrenda').value;
+                estadoDiseno.texto.contenido = val;
+                renderizarLienzo();
+            });
+
+            document.getElementById('inputTextoPrenda').addEventListener('input', function (e) {
+                estadoDiseno.texto.contenido = e.target.value;
+                renderizarLienzo();
+            });
+
+            document.getElementById('colorTextoPicker').addEventListener('input', function (e) {
+                estadoDiseno.texto.color = e.target.value;
+                renderizarLienzo();
+            });
+
+            document.getElementById('tamanoTextoRange').addEventListener('input', function (e) {
+                estadoDiseno.texto.tamano = parseInt(e.target.value, 10);
+                renderizarLienzo();
+            });
+
+            // Controles de Emojis
+            document.querySelectorAll('.btn-emoji').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    estadoDiseno.emoji.icono = this.getAttribute('data-emoji');
+                    renderizarLienzo();
+                });
+            });
+
+            // Subida de Imagen / Logo desde el computador
+            document.getElementById('inputSubirLogo').addEventListener('change', function (e) {
+                const archivo = e.target.files[0];
+                if (!archivo) return;
+                const lector = new FileReader();
+                lector.onload = function (evento) {
+                    const img = new Image();
+                    img.onload = function () {
+                        estadoDiseno.logo.img = img;
+                        renderizarLienzo();
+                    };
+                    img.src = evento.target.result;
+                };
+                lector.readAsDataURL(archivo);
+            });
+
+            document.getElementById('tamanoLogoRange').addEventListener('input', function (e) {
+                estadoDiseno.logo.tamano = parseInt(e.target.value, 10);
+                renderizarLienzo();
+            });
+
+            // --- ARRASTRAR ELEMENTOS (DRAG & DROP) DENTRO DEL CANVAS ---
+            let elementoArrastrado = null;
+
+            canvas.addEventListener('mousedown', function (e) {
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const mouseX = (e.clientX - rect.left) * scaleX;
+                const mouseY = (e.clientY - rect.top) * scaleY;
+
+                if (estadoDiseno.logo.img && Math.hypot(mouseX - estadoDiseno.logo.x, mouseY - estadoDiseno.logo.y) < estadoDiseno.logo.tamano / 1.5) {
+                    elementoArrastrado = estadoDiseno.logo;
+                } else if (estadoDiseno.emoji.icono && Math.hypot(mouseX - estadoDiseno.emoji.x, mouseY - estadoDiseno.emoji.y) < 30) {
+                    elementoArrastrado = estadoDiseno.emoji;
+                } else if (estadoDiseno.texto.contenido && Math.hypot(mouseX - estadoDiseno.texto.x, mouseY - estadoDiseno.texto.y) < 60) {
+                    elementoArrastrado = estadoDiseno.texto;
+                }
+            });
+
+            canvas.addEventListener('mousemove', function (e) {
+                if (!elementoArrastrado) return;
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                elementoArrastrado.x = (e.clientX - rect.left) * scaleX;
+                elementoArrastrado.y = (e.clientY - rect.top) * scaleY;
+                renderizarLienzo();
+            });
+
+            window.addEventListener('mouseup', function () {
+                elementoArrastrado = null;
+            });
+
+            // Botones inferiores de acción
+            document.getElementById('btnLimpiarElementos').addEventListener('click', function () {
+                estadoDiseno.texto.contenido = '';
+                estadoDiseno.emoji.icono = '';
+                estadoDiseno.logo.img = null;
+                document.getElementById('inputTextoPrenda').value = '';
+                document.getElementById('inputSubirLogo').value = '';
+                renderizarLienzo();
+            });
+
+            document.getElementById('btnDescargarDiseno').addEventListener('click', function () {
+                const enlace = document.createElement('a');
+                enlace.download = 'diseno-marybet.png';
+                enlace.href = canvas.toDataURL('image/png');
+                enlace.click();
+            });
+
+            document.getElementById('btnConfirmarCotizacion').addEventListener('click', function () {
+                alert('Diseño guardado correctamente para cotización:\n' +
+                      '- Prenda: ' + estadoDiseno.modelo + '\n' +
+                      '- Tela: ' + estadoDiseno.tela + '\n' +
+                      '- Texto bordado: ' + (estadoDiseno.texto.contenido || 'Ninguno'));
+            });
+
+            // Renderizado inicial al abrir la página
+            renderizarLienzo();
+        });
+    </script>
+</body>
+</html>

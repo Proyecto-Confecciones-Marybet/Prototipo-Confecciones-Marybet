@@ -532,3 +532,177 @@ body {
 .carousel-item.active {
     display: block;
 }
+
+/* =========================================================
+   FLECHAS EN CÍRCULO SEMITRANSPARENTE (SIN FRANJA LATERAL)
+========================================================= */
+.custom-arrow,
+.card-carousel-arrow {
+    position: absolute;
+    top: 50% !important;
+    bottom: auto !important; /* Elimina la franja vertical de Bootstrap */
+    transform: translateY(-50%);
+    width: 52px !important;
+    height: 52px !important;
+    border-radius: 50%;
+    background-color: rgba(6, 4, 7, 0.45) !important; /* Círculo negro semitransparente */
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1 !important;
+    z-index: 20 !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.custom-arrow:hover,
+.card-carousel-arrow:hover {
+    background-color: rgba(6, 4, 7, 0.75) !important;
+    color: var(--color-crema) !important;
+    transform: translateY(-50%) scale(1.06);
+}
+
+/* Ubicación lateral de las flechas en el carrusel de inicio */
+#heroCarousel .carousel-control-prev.custom-arrow {
+    left: 25px;
+}
+
+#heroCarousel .carousel-control-next.custom-arrow {
+    right: 25px;
+}
+
+/* Ubicación lateral de las flechas en el carrusel de tarjetas (01-06) */
+.prev-arrow {
+    left: -18px;
+}
+
+.next-arrow {
+    right: -18px;
+}
+
+/* Contenedor de carruseles sin saltos de altura */
+.carousel-inner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.carousel-item {
+    display: none;
+    position: relative;
+    width: 100%;
+    backface-visibility: hidden;
+}
+
+.carousel-item.active {
+    display: block;
+}
+
+/* =========================================================
+   6. ESTILOS DEL PREVISUALIZADOR 2D (LIENZO Y CONTROLES)
+========================================================= */
+.bg-previsualizador {
+    background-color: #f8f5ec;
+}
+
+/* Panel izquierdo de controles */
+.customizer-sidebar {
+    background-color: var(--color-blanco);
+    border: 2px solid rgba(91, 74, 48, 0.2);
+}
+
+.customizer-section-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-negro);
+    margin-bottom: 0.75rem;
+}
+
+.custom-input {
+    border: 1px solid rgba(91, 74, 48, 0.35);
+    font-size: 0.92rem;
+}
+
+.custom-input:focus {
+    border-color: var(--color-cafe);
+    box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.45);
+}
+
+/* Círculos de selección rápida de color */
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.15);
+    border-color: var(--color-negro);
+}
+
+/* Botones de Emojis e Insignias */
+.btn-emoji {
+    background-color: #fdfbf7;
+    border: 1px solid rgba(91, 74, 48, 0.3);
+    border-radius: 10px;
+    font-size: 1.4rem;
+    padding: 0.3rem 0.55rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-emoji:hover {
+    background-color: var(--color-crema);
+    transform: translateY(-2px);
+}
+
+.btn-marybet-dark {
+    background-color: var(--color-negro);
+    color: var(--color-crema);
+    font-weight: 500;
+    border: none;
+}
+
+.btn-marybet-dark:hover {
+    background-color: var(--color-cafe);
+    color: var(--color-blanco);
+}
+
+/* Contenedor derecho del Lienzo (Canvas) */
+.canvas-workspace-card {
+    background-color: var(--color-blanco);
+    border: 2px solid rgba(91, 74, 48, 0.2);
+}
+
+.bg-marybet-cafe {
+    background-color: var(--color-cafe);
+    color: var(--color-crema);
+    font-weight: 500;
+    font-size: 0.88rem;
+}
+
+.canvas-container-box {
+    width: 100%;
+    max-width: 600px;
+    border: 2px dashed rgba(91, 74, 48, 0.4);
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #fdfbf7;
+}
+
+#lienzoPrenda {
+    width: 100%;
+    height: auto;
+    display: block;
+    cursor: grab;
+}
+
+#lienzoPrenda:active {
+    cursor: grabbing;
+}
