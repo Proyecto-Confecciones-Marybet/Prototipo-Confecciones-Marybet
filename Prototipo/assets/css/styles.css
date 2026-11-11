@@ -706,3 +706,207 @@ body {
 #lienzoPrenda:active {
     cursor: grabbing;
 }
+
+/* =========================================================
+   MEJORAS PREVISUALIZADOR 2D: PIEZAS Y VISTA ESPALDA
+========================================================= */
+.color-part-box {
+    background-color: #fdfbf7;
+    border: 1px solid rgba(91, 74, 48, 0.22);
+}
+
+.bg-back-feature {
+    background-color: rgba(251, 226, 146, 0.25);
+    border: 1px dashed var(--color-cafe) !important;
+}
+
+.btn-view-toggle {
+    background-color: #fdfbf7;
+    color: var(--color-negro);
+    border: 1px solid var(--color-cafe);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.45rem 1rem;
+}
+
+.btn-view-toggle.active,
+.btn-view-toggle:hover {
+    background-color: var(--color-negro);
+    color: var(--color-crema);
+    border-color: var(--color-negro);
+}
+
+/* Mantiene el lienzo visible acompañando el scroll de la página */
+@media (min-width: 992px) {
+    .sticky-canvas-col {
+        position: sticky;
+        top: 20px;
+        z-index: 10;
+    }
+}
+
+/* =========================================================
+   7. BOTÓN LUNA (MODO OSCURO), BOTONES +/- Y COLORES RÁPIDOS
+========================================================= */
+
+/* Botón de Luna dentro de un recuadro arriba a la derecha */
+.btn-theme-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    border: 2px solid var(--color-cafe);
+    background-color: var(--color-blanco);
+    color: var(--color-negro);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(6, 4, 7, 0.12);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-theme-box:hover {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+    transform: translateY(-2px);
+}
+
+/* Botones + y - para cambiar el tamaño */
+.btn-size-step {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1;
+    border-radius: 6px;
+    border: 1px solid var(--color-cafe);
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-size-step:hover {
+    background-color: var(--color-negro);
+    color: var(--color-crema);
+}
+
+/* Círculos de colores comunes dentro del desplegable */
+.swatch-mini {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #888;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.swatch-mini:hover {
+    transform: scale(1.2);
+    border-color: var(--color-negro);
+}
+
+.picker-custom {
+    width: 34px;
+    height: 28px;
+    padding: 2px;
+    cursor: pointer;
+}
+
+.subtitle-adaptive {
+    color: #5c5346;
+}
+
+.btn-outline-adaptive {
+    border: 1px solid var(--color-cafe);
+    color: var(--color-negro);
+}
+
+/* =========================================================
+   TEMA MODO OSCURO (PÁGINA NEGRA, FUENTE AGRADABLE, LIENZO INTACTO)
+========================================================= */
+body.dark-mode {
+    background-color: #060407 !important;
+    color: #f4ebd9 !important;
+}
+
+body.dark-mode .customizer-sidebar,
+body.dark-mode .canvas-workspace-card {
+    background-color: #141216;
+    border-color: rgba(251, 226, 146, 0.25);
+    color: #f4ebd9;
+}
+
+body.dark-mode .trabajos-main-title,
+body.dark-mode .customizer-section-title {
+    color: var(--color-crema) !important;
+}
+
+body.dark-mode .subtitle-adaptive,
+body.dark-mode .form-label,
+body.dark-mode .form-check-label {
+    color: #e2d7c5 !important;
+}
+
+body.dark-mode .color-part-box {
+    background-color: #1f1c22;
+    border-color: rgba(251, 226, 146, 0.2);
+}
+
+body.dark-mode .custom-input {
+    background-color: #242028;
+    color: #f4ebd9;
+    border-color: rgba(251, 226, 146, 0.35);
+}
+
+body.dark-mode .btn-emoji {
+    background-color: #242028;
+    border-color: rgba(251, 226, 146, 0.3);
+}
+
+body.dark-mode .btn-theme-box {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+    border-color: var(--color-crema);
+}
+
+body.dark-mode .btn-outline-adaptive {
+    border-color: var(--color-crema);
+    color: var(--color-crema);
+}
+
+/* El contenedor del lienzo mantiene exactamente sus colores originales */
+body.dark-mode .canvas-container-box {
+    background-color: #fdfbf7 !important;
+    border-color: var(--color-crema);
+}
+
+/* =========================================================
+   ANIMACIÓN FLUIDA PARA DESPLEGAR COLORES DE LA PRENDA
+========================================================= */
+.collapsible-colors {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-6px);
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.35s ease,
+                transform 0.35s ease;
+}
+
+.collapsible-colors.open {
+    max-height: 750px; /* Altura suficiente para mostrar todas las piezas con fluidez */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.arrow-rotate {
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+
+.arrow-rotate.rotated {
+    transform: rotate(180deg);
+}

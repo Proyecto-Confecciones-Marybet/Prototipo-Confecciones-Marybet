@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confecciones Marybet - Previsualizador 2D</title>
+    <title>Confecciones Marybet - Previsualizador 2D Avanzado</title>
     <!-- Bootstrap CSS Local -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <!-- Hoja de estilos personalizada -->
@@ -64,161 +64,315 @@
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
             
-            <!-- Encabezado de la vista -->
-            <div class="mb-4">
-                <span class="section-eyebrow">Diseñador Interactivo</span>
-                <h1 class="trabajos-main-title mb-1">Previsualizador 2D de Prendas</h1>
-                <p class="text-muted mb-0">Configura tu chaqueta generacional o uniforme clínico y arrastra tus textos o insignias directamente sobre el lienzo.</p>
+            <!-- ENCABEZADO SUPERIOR + BOTÓN DE MODO OSCURO (LUNA EN RECUADRO ARRIBA A LA DERECHA) -->
+            <div class="d-flex justify-content-between align-items-start mb-3 gap-3">
+                <div>
+                    <span class="section-eyebrow">Diseñador Interactivo Modular</span>
+                    <h1 class="trabajos-main-title mb-1">Previsualizador 2D de Prendas</h1>
+                    <p class="subtitle-adaptive mb-0">Personaliza tu prenda, cambia fuentes de letra y arrastra las esquinas del recuadro de cualquier imagen o texto para agrandarlo o achicarlo.</p>
+                </div>
+
+                <!-- Botón Recuadro con Luna para Modo Oscuro (Arriba a la derecha, bajo el Navbar) -->
+                <button type="button" id="btnModoOscuro" class="btn-theme-box flex-shrink-0" aria-label="Cambiar modo oscuro o claro" title="Activar / Desactivar Modo Oscuro">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
+                    </svg>
+                </button>
             </div>
 
             <div class="row g-4 align-items-start">
                 
                 <!-- =================================================
-                     COLUMNA IZQUIERDA: PANEL DE PERSONALIZACIÓN
+                     COLUMNA IZQUIERDA: CONTROLES DE PERSONALIZACIÓN
                 ================================================== -->
-                <div class="col-12 col-lg-4">
+                <div class="col-12 col-lg-5 col-xl-4">
                     <div class="customizer-sidebar p-3 p-md-4 rounded-4 shadow-sm">
                         
-                        <!-- 1. PRENDA Y DISEÑO -->
-                        <div class="customizer-block mb-4 pb-3 border-bottom">
-                            <h2 class="customizer-section-title">1. Tipo de Prenda y Diseño</h2>
+                        <!-- 1. TIPO DE POLERÓN Y COMPONENTES MODULARES -->
+                        <div class="customizer-block mb-3 pb-3 border-bottom">
+                            <h2 class="customizer-section-title">1. Tipo de Polerón y Estructura</h2>
                             
-                            <label for="selectCategoria" class="form-label small fw-bold">Categoría principal</label>
-                            <select id="selectCategoria" class="form-select custom-input mb-3">
-                                <option value="chaqueta" selected>Chaqueta Generacional</option>
-                                <option value="delantal">Delantal / Ropa Clínica</option>
-                            </select>
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <label for="selectCategoria" class="form-label small fw-bold mb-1">Línea de Prenda</label>
+                                    <select id="selectCategoria" class="form-select form-select-sm custom-input">
+                                        <option value="poleron" selected>Polerones / Chaquetas</option>
+                                        <option value="delantal">Delantal / Ropa Clínica</option>
+                                    </select>
+                                </div>
 
-                            <label for="selectDiseno" class="form-label small fw-bold">Modelo / Diseño</label>
-                            <select id="selectDiseno" class="form-select custom-input mb-3">
-                                <option value="universitaria" selected>Chaqueta Béisbol (Bicolor con botones)</option>
-                                <option value="capucha">Polerón / Chaqueta con Capucha</option>
-                                <option value="clasica">Chaqueta Clásica Cierre Completo</option>
-                            </select>
+                                <div class="col-12 col-sm-6">
+                                    <label for="selectTela" class="form-label small fw-bold mb-1">Material / Tela</label>
+                                    <select id="selectTela" class="form-select form-select-sm custom-input">
+                                        <option value="Franela Algodón" selected>Franela Algodón Cardado</option>
+                                        <option value="Dakota Pesado">Algodón Dakota Pesado</option>
+                                        <option value="Polar Térmico">Polar Antipilling</option>
+                                        <option value="Piqué Algodón">Piqué (Especial Polo)</option>
+                                        <option value="Taslan Impermeable">Taslan Impermeable</option>
+                                        <option value="Gabardina Clínica">Gabardina / Antifluido</option>
+                                    </select>
+                                </div>
 
-                            <label for="selectTela" class="form-label small fw-bold">Tipo de Tela</label>
-                            <select id="selectTela" class="form-select custom-input">
-                                <option value="Franela Algodón" selected>Franela de Algodón Cardado</option>
-                                <option value="Polar Térmico">Polar Térmico Antipilling</option>
-                                <option value="Taslan Impermeable">Taslan Impermeable</option>
-                                <option value="Gabardina Clínica">Gabardina Clínica</option>
-                                <option value="Antifluido Elasticado">Tela Antifluido Elasticada</option>
-                            </select>
-                        </div>
-
-                        <!-- 2. COMBINACIÓN DE COLORES -->
-                        <div class="customizer-block mb-4 pb-3 border-bottom">
-                            <h2 class="customizer-section-title">2. Colores de la Prenda</h2>
-                            
-                            <!-- Color Principal (Torso) -->
-                            <div class="mb-3">
-                                <label class="form-label small fw-bold d-block">Color Principal (Torso)</label>
-                                <div class="d-flex align-items-center gap-2 flex-wrap">
-                                    <button type="button" class="color-swatch" style="background-color: #1b2a4a;" data-target="torso" data-color="#1b2a4a" title="Azul Marino"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #060407;" data-target="torso" data-color="#060407" title="Negro"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #7a1c24;" data-target="torso" data-color="#7a1c24" title="Burdeo"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #1f4d36;" data-target="torso" data-color="#1f4d36" title="Verde Botella"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #ffffff;" data-target="torso" data-color="#ffffff" title="Blanco"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #2c7da0;" data-target="torso" data-color="#2c7da0" title="Celeste Clínico"></button>
-                                    <input type="color" id="colorTorsoPicker" value="#1b2a4a" class="form-control form-control-color ms-auto" title="Elegir otro color">
+                                <div class="col-12 mt-2">
+                                    <label for="selectTipoPoleron" class="form-label small fw-bold mb-1">Modelo Base</label>
+                                    <select id="selectTipoPoleron" class="form-select form-select-sm custom-input fw-bold">
+                                        <option value="americano" selected>1. Polerón Americano (Varsity / Béisbol)</option>
+                                        <option value="canguro">2. Polerón Canguro (Clásico con Capucha)</option>
+                                        <option value="neck">3. Polerón Neck (Cuello Redondo / Básico)</option>
+                                        <option value="polo">4. Polerón Polo (Cuello Solapa con Botones)</option>
+                                        <option value="zipper">5. Polerón Zipper (Con Cierre Frontal)</option>
+                                    </select>
                                 </div>
                             </div>
 
-                            <!-- Color Secundario (Mangas / Cuello / Bolsillos) -->
-                            <div class="mb-2">
-                                <label class="form-label small fw-bold d-block">Color Secundario (Mangas y Detalles)</label>
-                                <div class="d-flex align-items-center gap-2 flex-wrap">
-                                    <button type="button" class="color-swatch" style="background-color: #f5f5f5;" data-target="mangas" data-color="#f5f5f5" title="Blanco Invierno"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #FBE292;" data-target="mangas" data-color="#FBE292" title="Crema Dorado"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #060407;" data-target="mangas" data-color="#060407" title="Negro"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #9e9e9e;" data-target="mangas" data-color="#9e9e9e" title="Gris Melange"></button>
-                                    <button type="button" class="color-swatch" style="background-color: #1b2a4a;" data-target="mangas" data-color="#1b2a4a" title="Azul Marino"></button>
-                                    <input type="color" id="colorMangasPicker" value="#f5f5f5" class="form-control form-control-color ms-auto" title="Elegir otro color">
+                            <div id="panelPiezasPoleron" class="row g-2 mt-2 pt-2 border-top">
+                                <div class="col-6">
+                                    <label for="selectCuello" class="form-label small fw-bold mb-1">Cuello / Gorro</label>
+                                    <select id="selectCuello" class="form-select form-select-sm custom-input">
+                                        <option value="capucha" selected>Con Capucha (Gorro)</option>
+                                        <option value="neck">Básico Redondo (Neck)</option>
+                                        <option value="polo">Cuello Polo (Solapas)</option>
+                                        <option value="alto">Cuello Alto / College</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-6">
+                                    <label for="selectFrente" class="form-label small fw-bold mb-1">Abertura Frontal</label>
+                                    <select id="selectFrente" class="form-select form-select-sm custom-input">
+                                        <option value="botones_full" selected>Botones (Americano)</option>
+                                        <option value="cerrado">Cerrado (Sin abertura)</option>
+                                        <option value="cierre_full">Cierre Completo (Zipper)</option>
+                                        <option value="medio_cierre">Medio Cierre (Half-Zip)</option>
+                                        <option value="botones_polo">Botones Cortos (Polo)</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-6">
+                                    <label for="selectBolsillo" class="form-label small fw-bold mb-1">Tipo de Bolsillos</label>
+                                    <select id="selectBolsillo" class="form-select form-select-sm custom-input">
+                                        <option value="laterales" selected>Bolsillos Laterales</option>
+                                        <option value="canguro">Bolsillo Canguro</option>
+                                        <option value="cierre_pecho">Laterales + Cierre Pecho</option>
+                                        <option value="sin_bolsillo">Sin Bolsillos (Liso)</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-6">
+                                    <label for="selectPunos" class="form-label small fw-bold mb-1">Estilo de Puños</label>
+                                    <select id="selectPunos" class="form-select form-select-sm custom-input">
+                                        <option value="dos_franjas" selected>Deportivo (2 Franjas)</option>
+                                        <option value="franja_gruesa">1 Franja Central Gruesa</option>
+                                        <option value="liso">Puño Elástico Liso</option>
+                                        <option value="recto">Basta Recta (Abierto)</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 3. AGREGAR TEXTO PERSONALIZADO -->
-                        <div class="customizer-block mb-4 pb-3 border-bottom">
-                            <h2 class="customizer-section-title">3. Bordado de Texto</h2>
-                            <div class="mb-2">
-                                <input type="text" id="inputTextoPrenda" class="form-control custom-input" placeholder="Ej: Gen 2026 / Nombre" maxlength="22">
+                        <!-- 2. CORTES Y DISEÑOS EN EL PECHO / MANGAS -->
+                        <div class="customizer-block mb-3 pb-3 border-bottom">
+                            <h2 class="customizer-section-title">2. Cortes y Franjas de Diseño</h2>
+                            <div class="row g-2">
+                                <div class="col-12">
+                                    <label for="selectCortePecho" class="form-label small fw-bold mb-1">Diseño en Pecho / Torso</label>
+                                    <select id="selectCortePecho" class="form-select form-select-sm custom-input">
+                                        <option value="ninguno" selected>Liso (Sin cortes ni franjas)</option>
+                                        <option value="franja_pecho">Franja Horizontal en el Pecho</option>
+                                        <option value="doble_franja">Doble Franja Horizontal</option>
+                                        <option value="corte_superior">Corte Sobre Pecho (Canesú Superior)</option>
+                                        <option value="franjas_diagonales">Franjas Diagonales Cruzadas</option>
+                                        <option value="corte_v">Corte en V (Chevron en Pecho)</option>
+                                        <option value="corte_zigzag">Corte Zigzag Horizontal</option>
+                                        <option value="bicolor_vertical">Mitad y Mitad Vertical (Bicolor)</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check form-switch mt-1">
+                                        <input class="form-check-input" type="checkbox" id="checkFranjasMangas">
+                                        <label class="form-check-label small fw-bold" for="checkFranjasMangas">
+                                            Agregar franjas deportivas en las mangas
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <label for="colorTextoPicker" class="small fw-bold mb-0">Color hilo:</label>
-                                <input type="color" id="colorTextoPicker" value="#FBE292" class="form-control form-control-color">
-                                <label for="tamanoTextoRange" class="small fw-bold mb-0 ms-2">Tamaño:</label>
-                                <input type="range" id="tamanoTextoRange" class="form-range" min="14" max="42" value="22">
-                            </div>
-                            <button type="button" id="btnAgregarTexto" class="btn btn-marybet-dark w-100 btn-sm">
-                                + Agregar / Actualizar Texto
+                        </div>
+
+                        <!-- 3. SECCIÓN DESPLEGABLE DE COLORES (CON ANIMACIÓN FLUIDA) -->
+                        <div class="customizer-block mb-3 pb-3 border-bottom">
+                            <h2 class="customizer-section-title mb-2">3. Colores de la Prenda</h2>
+                            
+                            <!-- Botón para desplegar/ocultar colores -->
+                            <button type="button" id="btnToggleColores" class="btn btn-marybet-dark w-100 d-flex justify-content-between align-items-center py-2 px-3 rounded-3">
+                                <span>🎨 Modificar colores de la prenda</span>
+                                <span id="iconoFlechaColores" class="arrow-rotate">▾</span>
                             </button>
+
+                            <!-- Contenedor con animación fluida (usa la clase collapsible-colors en lugar de display:none) -->
+                            <div id="contenedorColoresDesplegable" class="collapsible-colors">
+                                <div class="pt-3">
+                                    <p class="small subtitle-adaptive mb-2">Elige un color común rápido o presiona el cuadro derecho para abrir la paleta personalizada:</p>
+                                    <div class="d-flex flex-column gap-2" id="listaControlesColores">
+                                        <!-- Se genera dinámicamente -->
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- 4. AGREGAR EMOJIS / INSIGNIAS RÁPIDAS -->
-                        <div class="customizer-block mb-4 pb-3 border-bottom">
-                            <h2 class="customizer-section-title">4. Emojis e Insignias</h2>
-                            <p class="small text-muted mb-2">Haz clic en un ícono para estamparlo en la prenda:</p>
-                            <div class="d-flex justify-content-between gap-1 flex-wrap">
+                        <!-- 4. BORDADO DE NOMBRES DE ALUMNOS (ESPECIAL ESPALDA) -->
+                        <div class="customizer-block mb-3 pb-3 border-bottom p-2 rounded-3 bg-back-feature">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h2 class="customizer-section-title mb-0">4. Nombres Generación (Espalda)</h2>
+                                <span class="badge bg-dark">Vista Trasera</span>
+                            </div>
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" id="checkNombresAlumnos" checked>
+                                <label class="form-check-label small fw-bold" for="checkNombresAlumnos">
+                                    Simular nombres ("---") alrededor del logo
+                                </label>
+                            </div>
+
+                            <div class="row g-2 align-items-center">
+                                <div class="col-7">
+                                    <select id="selectDisposicionNombres" class="form-select form-select-sm custom-input">
+                                        <option value="circular" selected>Anillo Circular</option>
+                                        <option value="arcos">Doble Arco (Arriba/Abajo)</option>
+                                        <option value="columnas">Columnas Laterales</option>
+                                    </select>
+                                </div>
+                                <div class="col-5">
+                                    <input type="number" id="inputCantidadAlumnos" class="form-control form-control-sm custom-input" min="10" max="48" value="28" title="Cantidad de alumnos">
+                                </div>
+                                <div class="col-12 d-flex align-items-center gap-2 mt-1">
+                                    <label for="pickerColorNombres" class="small fw-bold mb-0">Color hilo (---):</label>
+                                    <input type="color" id="pickerColorNombres" value="#FBE292" class="form-control form-control-color">
+                                    <button type="button" id="btnIrAEspalda" class="btn btn-sm btn-outline-adaptive ms-auto">
+                                        Ver Espalda ↻
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5. AGREGAR TEXTOS (CON SELECTOR DE FUENTES), EMOJIS E IMÁGENES -->
+                        <div class="customizer-block">
+                            <h2 class="customizer-section-title">5. Estampar Textos, Iconos o Logos</h2>
+
+                            <!-- Entrada de texto -->
+                            <div class="input-group input-group-sm mb-2">
+                                <input type="text" id="inputTextoPrenda" class="form-control custom-input" placeholder="Escribe texto o nombre..." maxlength="24">
+                                <input type="color" id="colorTextoPicker" value="#FBE292" class="form-control form-control-color" style="max-width: 42px;" title="Color de la letra">
+                                <button type="button" id="btnAgregarTexto" class="btn btn-marybet-dark">
+                                    + Texto
+                                </button>
+                            </div>
+
+                            <!-- Selector de Fuente de Letra -->
+                            <div class="mb-3">
+                                <label for="selectFuenteTexto" class="form-label small fw-bold mb-1">Fuente de la letra (Cambia también el texto seleccionado):</label>
+                                <select id="selectFuenteTexto" class="form-select form-select-sm custom-input">
+                                    <option value="Georgia, serif" style="font-family: Georgia, serif;" selected>Georgia (Clásica Serif)</option>
+                                    <option value="Impact, Charcoal, sans-serif" style="font-family: Impact, sans-serif;">Impact (Colegial / Varsity Gruesa)</option>
+                                    <option value="'Arial Black', Gadget, sans-serif" style="font-family: 'Arial Black', sans-serif;">Arial Black (Deportiva Ancha)</option>
+                                    <option value="'Courier New', Courier, monospace" style="font-family: 'Courier New', monospace;">Courier New (Máquina / Bordado Técnico)</option>
+                                    <option value="'Brush Script MT', cursive" style="font-family: 'Brush Script MT', cursive;">Brush Script (Cursiva Manuscrita)</option>
+                                    <option value="'Trebuchet MS', sans-serif" style="font-family: 'Trebuchet MS', sans-serif;">Trebuchet MS (Moderna)</option>
+                                    <option value="Verdana, Geneva, sans-serif" style="font-family: Verdana, sans-serif;">Verdana (Limpia y Legible)</option>
+                                    <option value="'Times New Roman', Times, serif" style="font-family: 'Times New Roman', serif;">Times New Roman (Institucional)</option>
+                                    <option value="'Palatino Linotype', 'Book Antiqua', Palatino, serif" style="font-family: 'Palatino Linotype', serif;">Palatino (Elegante)</option>
+                                    <option value="'Comic Sans MS', cursive, sans-serif" style="font-family: 'Comic Sans MS', cursive;">Comic Sans (Informal)</option>
+                                    <option value="Tahoma, Geneva, sans-serif" style="font-family: Tahoma, sans-serif;">Tahoma (Compacta)</option>
+                                    <option value="system-ui, -apple-system, sans-serif">System UI (Estándar del Sistema)</option>
+                                </select>
+                            </div>
+
+                            <label class="small fw-bold d-block mb-1">Agregar Icono / Insignia rápida:</label>
+                            <div class="d-flex justify-content-between gap-1 flex-wrap mb-3">
                                 <button type="button" class="btn-emoji" data-emoji="🎓">🎓</button>
+                                <button type="button" class="btn-emoji" data-emoji="🛡️">🛡️</button>
                                 <button type="button" class="btn-emoji" data-emoji="⭐">⭐</button>
                                 <button type="button" class="btn-emoji" data-emoji="🏆">🏆</button>
                                 <button type="button" class="btn-emoji" data-emoji="⚕️">⚕️</button>
                                 <button type="button" class="btn-emoji" data-emoji="👑">👑</button>
-                                <button type="button" class="btn-emoji" data-emoji="❤️">❤️</button>
-                                <button type="button" class="btn-emoji" data-emoji="🛡️">🛡️</button>
+                                <button type="button" class="btn-emoji" data-emoji="🦁">🦁</button>
                             </div>
-                        </div>
 
-                        <!-- 5. SUBIR IMAGEN / LOGO INSTITUCIONAL -->
-                        <div class="customizer-block">
-                            <h2 class="customizer-section-title">5. Subir Logo o Imagen</h2>
-                            <label for="inputSubirLogo" class="form-label small text-muted">Formatos recomendados: PNG sin fondo o JPG</label>
-                            <input class="form-control form-control-sm custom-input mb-2" type="file" id="inputSubirLogo" accept="image/*">
-                            
-                            <div class="d-flex align-items-center gap-2 mt-2">
-                                <label for="tamanoLogoRange" class="small fw-bold mb-0">Escala Logo:</label>
-                                <input type="range" id="tamanoLogoRange" class="form-range" min="30" max="160" value="75">
-                            </div>
+                            <label for="inputSubirLogo" class="form-label small fw-bold mb-1">Subir Insignia o Imagen (PNG/JPG):</label>
+                            <input class="form-control form-control-sm custom-input" type="file" id="inputSubirLogo" accept="image/*">
                         </div>
 
                     </div>
                 </div>
 
                 <!-- =================================================
-                     COLUMNA CENTRAL / DERECHA: LIENZO (CANVAS 2D)
+                     COLUMNA DERECHA: LIENZO INTERACTIVO (STICKY)
                 ================================================== -->
-                <div class="col-12 col-lg-8">
+                <div class="col-12 col-lg-7 col-xl-8 sticky-canvas-col">
                     <div class="canvas-workspace-card p-3 p-md-4 rounded-4 shadow-sm d-flex flex-column align-items-center">
                         
-                        <!-- Barra superior informativa del Lienzo -->
-                        <div class="w-100 d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-                            <span class="badge bg-marybet-cafe px-3 py-2" id="badgeInfoPrenda">
-                                Modelo: Chaqueta Béisbol | Tela: Franela Algodón
-                            </span>
-                            <span class="small text-muted">
-                                💡 <strong>Tip:</strong> Haz clic y arrastra el texto, emoji o logo dentro del lienzo para acomodarlo.
+                        <!-- BARRA SUPERIOR DEL LIENZO -->
+                        <div class="w-100 d-flex flex-wrap justify-content-between align-items-center mb-3 pb-2 border-bottom gap-2">
+                            
+                            <!-- Vista Delantera / Espalda -->
+                            <div class="btn-group" role="group" aria-label="Cambiar vista de prenda">
+                                <button type="button" id="btnVistaFrente" class="btn btn-view-toggle active">
+                                    👕 Vista Delantera
+                                </button>
+                                <button type="button" id="btnVistaEspalda" class="btn btn-view-toggle">
+                                    🔄 Vista Espalda (Atrás)
+                                </button>
+                            </div>
+
+                            <!-- CONTROLES DE TAMAÑO CON BOTONES (- y +) Y BOTÓN ELIMINAR -->
+                            <div class="d-flex align-items-center flex-wrap gap-2">
+                                <div id="panelEscalaSeleccion" class="d-flex align-items-center gap-1 me-1" style="opacity: 0.45; pointer-events: none;">
+                                    <span class="small fw-bold me-1">Tamaño:</span>
+                                    <button type="button" id="btnAchicarElemento" class="btn btn-size-step" title="Achicar elemento">−</button>
+                                    <span id="badgeTamanoActual" class="badge bg-secondary px-2 py-1" style="min-width: 42px;">42</span>
+                                    <button type="button" id="btnAgrandarElemento" class="btn btn-size-step" title="Agrandar elemento">+</button>
+                                </div>
+
+                                <button type="button" id="btnEliminarSeleccionado" class="btn btn-danger btn-sm rounded-pill px-3" disabled title="También puedes usar Retroceso o Suprimir">
+                                    🗑️ Eliminar seleccionado
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="w-100 d-flex flex-wrap justify-content-between align-items-center mb-2 px-1 gap-2">
+                            <span class="badge bg-marybet-cafe" id="badgeInfoPrenda">Polerón Americano | Vista Delantera</span>
+                            <span class="small subtitle-adaptive" id="estadoSeleccionTexto">
+                                💡 Haz clic en un elemento para moverlo, o <strong>arrastra sus esquinas</strong> para agrandarlo/achicarlo.
                             </span>
                         </div>
 
-                        <!-- RECUADRO CENTRAL TIPO LIENZO (HTML5 CANVAS) -->
-                        <div class="canvas-container-box position-relative my-2">
-                            <canvas id="lienzoPrenda" width="600" height="560"></canvas>
+                        <!-- LIENZO CENTRAL (MANTIENE SIEMPRE SUS COLORES REALES EN MODO OSCURO) -->
+                        <div class="canvas-container-box position-relative my-1">
+                            <canvas id="lienzoPrenda" width="650" height="600"></canvas>
                         </div>
 
-                        <!-- Controles inferiores del Lienzo -->
+                        <!-- Controles inferiores -->
                         <div class="w-100 d-flex flex-wrap justify-content-between align-items-center mt-3 pt-3 border-top gap-3">
-                            <button type="button" id="btnLimpiarElementos" class="btn btn-outline-dark rounded-pill px-4">
-                                Quitar Textos / Logos
+                            <button type="button" id="btnLimpiarVista" class="btn btn-outline-adaptive btn-sm rounded-pill px-3">
+                                Vaciar elementos de esta vista
                             </button>
 
-                            <div class="d-flex flex-wrap gap-3">
+                            <div class="d-flex flex-wrap gap-2">
                                 <button type="button" id="btnDescargarDiseno" class="btn btn-cta-cream rounded-pill px-4">
-                                    Descargar Diseño (PNG)
+                                    Descargar Vista (PNG)
                                 </button>
                                 <button type="button" id="btnConfirmarCotizacion" class="btn btn-cta-dark rounded-pill px-4">
                                     Guardar y Cotizar Pedido
                                 </button>
+                            </div>
+                        </div>
+
+                        <!-- Ficha Técnica JSON -->
+                        <div class="w-100 mt-3 collapse" id="boxJsonPreview">
+                            <div class="p-3 rounded-3 bg-dark text-warning small font-monospace">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <strong class="text-white">Ficha Técnica JSON (Lista para enviar a PHP / MySQL):</strong>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-toggle="collapse" data-bs-target="#boxJsonPreview"></button>
+                                </div>
+                                <pre id="jsonOutputText" class="mb-0" style="max-height: 150px; overflow-y: auto;"></pre>
                             </div>
                         </div>
 
@@ -290,402 +444,1292 @@
     <!-- Bootstrap JS Local -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
 
-    <!-- =====================================================
-         MOTOR GRÁFICO 2D POR CAPAS (HTML5 CANVAS + JS)
-    ====================================================== -->
+    <!-- =================================================================
+         MOTOR GRÁFICO 2D + REDIMENSIONADO EN ESQUINAS + FUENTES + MODO OSCURO
+    ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const canvas = document.getElementById('lienzoPrenda');
             const ctx = canvas.getContext('2d');
 
-            // Estado central del diseño (Este objeto JSON se enviará luego al Backend PHP/MySQL)
-            const estadoDiseno = {
-                categoria: 'chaqueta',
-                modelo: 'universitaria',
-                tela: 'Franela Algodón',
-                colorTorso: '#1b2a4a',
-                colorMangas: '#f5f5f5',
-                texto: { contenido: '4° MEDIO', x: 300, y: 230, color: '#FBE292', tamano: 22 },
-                emoji: { icono: '🎓', x: 235, y: 175, tamano: 38 },
-                logo: { img: null, x: 345, y: 145, tamano: 75 }
+            // 1. MODO OSCURO (Alterna el tema de la página sin alterar el lienzo)
+            const btnModoOscuro = document.getElementById('btnModoOscuro');
+            btnModoOscuro.addEventListener('click', function () {
+                document.body.classList.toggle('dark-mode');
+            });
+
+            // 2. DESPLEGABLE DE COLORES CON ANIMACIÓN FLUIDA
+            const btnToggleColores = document.getElementById('btnToggleColores');
+            const contenedorColores = document.getElementById('contenedorColoresDesplegable');
+            const iconoFlechaColores = document.getElementById('iconoFlechaColores');
+
+            btnToggleColores.addEventListener('click', function () {
+                const abierto = contenedorColores.classList.toggle('open');
+                iconoFlechaColores.classList.toggle('rotated', abierto);
+            });
+
+            // Preconfiguraciones de los 5 modelos de polerones
+            const presetsPolerones = {
+                americano: { cuello: 'capucha', frente: 'botones_full', bolsillo: 'laterales', punos: 'dos_franjas', cortePecho: 'ninguno', franjasMangas: false, torso: '#1b2a4a', mangas: '#f5f5f5', gorro: '#1b2a4a', punosColor: '#060407' },
+                canguro: { cuello: 'capucha', frente: 'cerrado', bolsillo: 'canguro', punos: 'liso', cortePecho: 'franja_pecho', franjasMangas: false, torso: '#1b2a4a', mangas: '#1b2a4a', gorro: '#1b2a4a', punosColor: '#1b2a4a' },
+                neck: { cuello: 'neck', frente: 'cerrado', bolsillo: 'sin_bolsillo', punos: 'dos_franjas', cortePecho: 'corte_v', franjasMangas: true, torso: '#1f4d36', mangas: '#1f4d36', gorro: '#f5f5f5', punosColor: '#1f4d36' },
+                polo: { cuello: 'polo', frente: 'botones_polo', bolsillo: 'laterales', punos: 'franja_gruesa', cortePecho: 'doble_franja', franjasMangas: false, torso: '#060407', mangas: '#060407', gorro: '#FBE292', punosColor: '#060407' },
+                zipper: { cuello: 'alto', frente: 'cierre_full', bolsillo: 'cierre_pecho', punos: 'liso', cortePecho: 'corte_superior', franjasMangas: false, torso: '#1b2a4a', mangas: '#060407', gorro: '#060407', punosColor: '#060407' }
             };
 
-            // Opciones de modelos según la categoría seleccionada
-            const modelosPorCategoria = {
-                chaqueta: [
-                    { valor: 'universitaria', texto: 'Chaqueta Béisbol (Bicolor con botones)' },
-                    { valor: 'capucha', texto: 'Polerón / Chaqueta con Capucha' },
-                    { valor: 'clasica', texto: 'Chaqueta Clásica Cierre Completo' }
-                ],
-                delantal: [
-                    { valor: 'delantal_largo', texto: 'Delantal Médico Clásico (Con bolsillos)' },
-                    { valor: 'casaca_clinica', texto: 'Casaca Clínica Cuello en V' }
+            // Estado central del previsualizador
+            const estado = {
+                vista: 'frente',
+                categoria: 'poleron',
+                tipoPoleron: 'americano',
+                tela: 'Franela Algodón',
+                piezas: {
+                    cuello: 'capucha',
+                    frente: 'botones_full',
+                    bolsillo: 'laterales',
+                    punos: 'dos_franjas',
+                    cortePecho: 'ninguno',
+                    franjasMangas: false
+                },
+                colores: {
+                    torso: '#1b2a4a',
+                    corte1: '#FBE292',
+                    corte2: '#7a1c24',
+                    mangas: '#f5f5f5',
+                    gorro: '#1b2a4a',
+                    punos: '#060407',
+                    bolsillo: '#f5f5f5',
+                    botones: '#FBE292'
+                },
+                nombresEspalda: {
+                    activo: true,
+                    disposicion: 'circular',
+                    cantidad: 28,
+                    color: '#FBE292'
+                },
+                elementos: [
+                    { id: 1, tipo: 'emoji', vista: 'frente', contenido: '🛡️', x: 382, y: 225, tamano: 42 },
+                    { id: 2, tipo: 'texto', vista: 'frente', contenido: 'GEN 2026', x: 262, y: 225, tamano: 20, color: '#FBE292', fuente: 'Georgia, serif' },
+                    { id: 3, tipo: 'emoji', vista: 'espalda', contenido: '🎓', x: 325, y: 295, tamano: 65 },
+                    { id: 4, tipo: 'texto', vista: 'espalda', contenido: '4° MEDIO', x: 325, y: 235, tamano: 22, color: '#FBE292', fuente: 'Georgia, serif' }
                 ]
             };
 
-            // --- FUNCIÓN DE DIBUJO DE CAPAS EN EL LIENZO ---
-            function renderizarLienzo() {
+            // 3. GENERAR PANEL DE COLORES CON OPCIONES COMUNES + PALETA PERSONALIZADA
+            const coloresComunes = ['#1b2a4a', '#060407', '#f5f5f5', '#7a1c24', '#1f4d36', '#FBE292', '#8c8c8c'];
+            const definicionPiezasColor = [
+                { clave: 'torso', nombre: 'Torso Base' },
+                { clave: 'mangas', nombre: 'Mangas' },
+                { clave: 'gorro', nombre: 'Gorro / Cuello' },
+                { clave: 'punos', nombre: 'Puños y Pretina' },
+                { clave: 'bolsillo', nombre: 'Bolsillos' },
+                { clave: 'botones', nombre: 'Botones / Cierre' },
+                { clave: 'corte1', nombre: 'Corte / Franja 1' },
+                { clave: 'corte2', nombre: 'Franja 2 / Vivo' }
+            ];
+
+            const listaControlesColores = document.getElementById('listaControlesColores');
+            definicionPiezasColor.forEach(pieza => {
+                const fila = document.createElement('div');
+                fila.className = 'color-part-box p-2 rounded-3 d-flex flex-column gap-1';
+                fila.innerHTML = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="small fw-bold">${pieza.nombre}</span>
+                        <span class="small subtitle-adaptive font-monospace" id="hex_${pieza.clave}">${estado.colores[pieza.clave]}</span>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-1 flex-wrap">
+                            ${coloresComunes.map(col => `
+                                <button type="button" class="swatch-mini" style="background-color: ${col};" data-pieza="${pieza.clave}" data-color="${col}" title="Color común ${col}"></button>
+                            `).join('')}
+                        </div>
+                        <div class="d-flex align-items-center gap-1 ms-auto">
+                            <span class="small subtitle-adaptive" style="font-size: 0.72rem;">Paleta:</span>
+                            <input type="color" id="picker_${pieza.clave}" value="${estado.colores[pieza.clave]}" data-pieza="${pieza.clave}" class="form-control form-control-color picker-custom" title="Personalizar color a gusto">
+                        </div>
+                    </div>
+                `;
+                listaControlesColores.appendChild(fila);
+            });
+
+            function actualizarUIValoresColor() {
+                definicionPiezasColor.forEach(p => {
+                    const picker = document.getElementById('picker_' + p.clave);
+                    const hexTxt = document.getElementById('hex_' + p.clave);
+                    if (picker) picker.value = estado.colores[p.clave];
+                    if (hexTxt) hexTxt.textContent = estado.colores[p.clave];
+                });
+            }
+
+            // Eventos de colores comunes rápidos
+            document.querySelectorAll('.swatch-mini').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const pieza = this.getAttribute('data-pieza');
+                    const color = this.getAttribute('data-color');
+                    estado.colores[pieza] = color;
+                    actualizarUIValoresColor();
+                    renderizarLienzo();
+                });
+            });
+
+            // Eventos de paleta personalizada
+            document.querySelectorAll('.picker-custom').forEach(input => {
+                input.addEventListener('input', function (e) {
+                    const pieza = this.getAttribute('data-pieza');
+                    estado.colores[pieza] = e.target.value;
+                    document.getElementById('hex_' + pieza).textContent = e.target.value;
+                    renderizarLienzo();
+                });
+            });
+
+            let elementoSeleccionado = null;
+            let arrastrando = false;
+            let redimensionando = false;
+            let distanciaInicialEsquina = 1; // Guarda la distancia exacta al agarrar la esquina
+            let tamanoInicialElemento = 20;  // Guarda el tamaño exacto antes de estirar
+            let offsetArrastre = { x: 0, y: 0 };
+
+            // =========================================================
+            // 4. RENDERIZADO PRINCIPAL DEL LIENZO
+            // =========================================================
+            function renderizarLienzo(ocultarSeleccion = false) {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                // Fondo sutil cuadriculado del lienzo de diseño
+                // El lienzo conserva siempre su color crema claro original aunque la página esté en Modo Oscuro
                 ctx.fillStyle = '#fdfbf7';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // CAPA 1 y 2: Dibujo de la prenda base según modelo y colores
-                if (estadoDiseno.categoria === 'chaqueta') {
-                    dibujarChaqueta(estadoDiseno.modelo, estadoDiseno.colorTorso, estadoDiseno.colorMangas);
+                // Sombra de piso
+                ctx.save();
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.07)';
+                ctx.beginPath();
+                ctx.ellipse(325, 555, 145, 14, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                if (estado.categoria === 'poleron') {
+                    dibujarPoleronModular();
                 } else {
-                    dibujarDelantal(estadoDiseno.modelo, estadoDiseno.colorTorso, estadoDiseno.colorMangas);
+                    dibujarDelantalClinico();
                 }
 
-                // CAPA 3: Textura sutil e indicador de tela
-                aplicarTexturaTela(estadoDiseno.tela);
-
-                // CAPA 4: Logo o imagen cargada por el usuario
-                if (estadoDiseno.logo.img) {
-                    const s = estadoDiseno.logo.tamano;
-                    ctx.drawImage(estadoDiseno.logo.img, estadoDiseno.logo.x - s / 2, estadoDiseno.logo.y - s / 2, s, s);
+                if (estado.vista === 'espalda' && estado.nombresEspalda.activo) {
+                    dibujarSimulacionNombresAlumnos();
                 }
 
-                // CAPA 5: Emoji / Insignia
-                if (estadoDiseno.emoji.icono) {
-                    ctx.font = `${estadoDiseno.emoji.tamano}px sans-serif`;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(estadoDiseno.emoji.icono, estadoDiseno.emoji.x, estadoDiseno.emoji.y);
-                }
+                // Dibujar textos (con su fuente elegida), emojis e imágenes
+                const elementosVista = estado.elementos.filter(el => el.vista === estado.vista);
+                elementosVista.forEach(el => {
+                    ctx.save();
+                    if (el.tipo === 'imagen' && el.img) {
+                        ctx.drawImage(el.img, el.x - el.tamano / 2, el.y - el.tamano / 2, el.tamano, el.tamano);
+                    } else if (el.tipo === 'emoji') {
+                        ctx.font = `${el.tamano}px sans-serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(el.contenido, el.x, el.y);
+                    } else if (el.tipo === 'texto') {
+                        const fuente = el.fuente || 'Georgia, serif';
+                        ctx.font = `bold ${el.tamano}px ${fuente}`;
+                        ctx.fillStyle = el.color || '#FBE292';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.shadowColor = 'rgba(0,0,0,0.45)';
+                        ctx.shadowBlur = 3;
+                        ctx.fillText(el.contenido, el.x, el.y);
+                    }
+                    ctx.restore();
 
-                // CAPA 6: Texto personalizado bordado
-                if (estadoDiseno.texto.contenido.trim() !== '') {
-                    ctx.font = `bold ${estadoDiseno.texto.tamano}px Georgia, serif`;
-                    ctx.fillStyle = estadoDiseno.texto.color;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.shadowColor = 'rgba(0,0,0,0.35)';
-                    ctx.shadowBlur = 4;
-                    ctx.fillText(estadoDiseno.texto.contenido, estadoDiseno.texto.x, estadoDiseno.texto.y);
-                    ctx.shadowBlur = 0;
-                }
+                    if (!ocultarSeleccion && elementoSeleccionado && elementoSeleccionado.id === el.id) {
+                        dibujarMarcoSeleccion(el);
+                    }
+                });
+
+                actualizarBarraEstado();
             }
 
-            // --- GEOMETRÍA 2D DE CHAQUETAS ---
-            function dibujarChaqueta(modelo, colorTorso, colorMangas) {
+            // =========================================================
+            // 5. MOLDE DE POLERONES (CON CORRECCIÓN DE CUELLO ALTO)
+            // =========================================================
+            function trazarRutaTorso(esFrente) {
+                ctx.beginPath();
+                ctx.moveTo(255, 125);
+                ctx.quadraticCurveTo(325, esFrente ? 152 : 135, 395, 125);
+                ctx.lineTo(435, 132);
+                ctx.bezierCurveTo(445, 175, 442, 215, 438, 235);
+                ctx.bezierCurveTo(436, 330, 432, 410, 428, 468);
+                ctx.lineTo(222, 468);
+                ctx.bezierCurveTo(218, 410, 214, 330, 212, 235);
+                ctx.bezierCurveTo(208, 215, 205, 175, 215, 132);
+                ctx.closePath();
+            }
+
+            function dibujarPoleronModular() {
+                const c = estado.colores;
+                const p = estado.piezas;
+                const esFrente = estado.vista === 'frente';
+
                 ctx.save();
-                ctx.lineWidth = 2.5;
-                ctx.strokeStyle = '#222';
+                ctx.lineJoin = 'round';
+                ctx.lineCap = 'round';
+                ctx.lineWidth = 2.2;
+                ctx.strokeStyle = '#1f1f1f';
 
-                // Mangas (Izquierda y Derecha)
-                ctx.fillStyle = colorMangas;
-                // Manga izquierda
-                ctx.beginPath();
-                ctx.moveTo(190, 110);
-                ctx.lineTo(95, 250);
-                ctx.lineTo(135, 275);
-                ctx.lineTo(195, 185);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                // Manga derecha
-                ctx.beginPath();
-                ctx.moveTo(410, 110);
-                ctx.lineTo(505, 250);
-                ctx.lineTo(465, 275);
-                ctx.lineTo(405, 185);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                // Torso central
-                ctx.fillStyle = colorTorso;
-                ctx.beginPath();
-                ctx.moveTo(190, 110);
-                ctx.lineTo(410, 110);
-                ctx.lineTo(405, 430);
-                ctx.lineTo(195, 430);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                // Pretina inferior y puños (Color secundario)
-                ctx.fillStyle = colorMangas;
-                ctx.fillRect(195, 430, 210, 28);
-                ctx.strokeRect(195, 430, 210, 28);
-
-                // Detalles según el diseño elegido
-                if (modelo === 'capucha') {
-                    // Dibujar capucha superior
-                    ctx.fillStyle = colorMangas;
+                // A. PARTE TRASERA DEL CUELLO / CAPUCHA (Sellada hasta Y=160 sin huecos)
+                if (p.cuello === 'capucha' && esFrente) {
+                    ctx.fillStyle = c.gorro;
                     ctx.beginPath();
-                    ctx.arc(300, 95, 58, Math.PI, 0, false);
+                    ctx.moveTo(235, 130);
+                    ctx.bezierCurveTo(215, 45, 435, 45, 415, 130);
+                    ctx.lineTo(400, 160);
+                    ctx.lineTo(250, 160);
                     ctx.closePath();
                     ctx.fill();
                     ctx.stroke();
 
-                    // Bolsillo canguro frontal
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
                     ctx.beginPath();
-                    ctx.moveTo(230, 330);
-                    ctx.lineTo(370, 330);
-                    ctx.lineTo(385, 410);
-                    ctx.lineTo(215, 410);
+                    ctx.moveTo(255, 128);
+                    ctx.bezierCurveTo(255, 72, 395, 72, 395, 128);
+                    ctx.quadraticCurveTo(325, 158, 255, 128);
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (p.cuello === 'alto') {
+                    ctx.fillStyle = c.gorro;
+                    ctx.beginPath();
+                    ctx.moveTo(252, 160);
+                    ctx.lineTo(260, 92);
+                    ctx.quadraticCurveTo(325, 84, 390, 92);
+                    ctx.lineTo(398, 160);
                     ctx.closePath();
                     ctx.fill();
                     ctx.stroke();
-                } else {
-                    // Cuello clásico / Béisbol
-                    ctx.fillStyle = colorMangas;
+
+                    if (esFrente) {
+                        ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+                        ctx.beginPath();
+                        ctx.moveTo(260, 92);
+                        ctx.quadraticCurveTo(325, 84, 390, 92);
+                        ctx.lineTo(395, 155);
+                        ctx.lineTo(255, 155);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                } else if (p.cuello === 'neck' || p.cuello === 'polo') {
+                    ctx.fillStyle = c.gorro;
                     ctx.beginPath();
-                    ctx.arc(300, 110, 42, 0, Math.PI, false);
+                    ctx.moveTo(250, 158);
+                    ctx.lineTo(255, 114);
+                    ctx.quadraticCurveTo(325, 106, 395, 114);
+                    ctx.lineTo(400, 158);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    if (esFrente) {
+                        ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+                        ctx.fill();
+                    }
+                }
+
+                // B. MANGAS
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(215, 132);
+                ctx.bezierCurveTo(155, 150, 118, 250, 96, 415);
+                ctx.lineTo(156, 430);
+                ctx.bezierCurveTo(175, 320, 195, 255, 212, 235);
+                ctx.closePath();
+                ctx.fillStyle = c.mangas;
+                ctx.fill();
+                if (p.franjasMangas) {
+                    ctx.clip();
+                    ctx.fillStyle = c.corte1;
+                    ctx.fillRect(80, 245, 140, 18);
+                    ctx.fillStyle = c.corte2;
+                    ctx.fillRect(80, 268, 140, 12);
+                }
+                ctx.restore();
+
+                ctx.beginPath();
+                ctx.moveTo(215, 132);
+                ctx.bezierCurveTo(155, 150, 118, 250, 96, 415);
+                ctx.lineTo(156, 430);
+                ctx.bezierCurveTo(175, 320, 195, 255, 212, 235);
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(435, 132);
+                ctx.bezierCurveTo(495, 150, 532, 250, 554, 415);
+                ctx.lineTo(494, 430);
+                ctx.bezierCurveTo(475, 320, 455, 255, 438, 235);
+                ctx.closePath();
+                ctx.fillStyle = c.mangas;
+                ctx.fill();
+                if (p.franjasMangas) {
+                    ctx.clip();
+                    ctx.fillStyle = c.corte1;
+                    ctx.fillRect(430, 245, 140, 18);
+                    ctx.fillStyle = c.corte2;
+                    ctx.fillRect(430, 268, 140, 12);
+                }
+                ctx.restore();
+
+                ctx.beginPath();
+                ctx.moveTo(435, 132);
+                ctx.bezierCurveTo(495, 150, 532, 250, 554, 415);
+                ctx.lineTo(494, 430);
+                ctx.bezierCurveTo(475, 320, 455, 255, 438, 235);
+                ctx.closePath();
+                ctx.stroke();
+
+                // C. PUÑOS
+                dibujarPunoPersonalizado(96, 415, 156, 430, 88, 452, 148, 466, c.punos, c.botones, p.punos);
+                dibujarPunoPersonalizado(554, 415, 494, 430, 562, 452, 502, 466, c.punos, c.botones, p.punos);
+
+                // D. TORSO + CORTES
+                ctx.save();
+                trazarRutaTorso(esFrente);
+                ctx.fillStyle = c.torso;
+                ctx.fill();
+                ctx.clip();
+                dibujarCorteTorso(p.cortePecho, c.corte1, c.corte2);
+
+                const gradTorso = ctx.createLinearGradient(212, 0, 438, 0);
+                gradTorso.addColorStop(0, 'rgba(0,0,0,0.13)');
+                gradTorso.addColorStop(0.15, 'rgba(0,0,0,0)');
+                gradTorso.addColorStop(0.85, 'rgba(0,0,0,0)');
+                gradTorso.addColorStop(1, 'rgba(0,0,0,0.13)');
+                ctx.fillStyle = gradTorso;
+                ctx.fillRect(200, 110, 250, 370);
+                ctx.restore();
+
+                trazarRutaTorso(esFrente);
+                ctx.stroke();
+
+                // D.2 BANDA FRONTAL DEL CUELLO (Cierra el escote perfectamente)
+                if (p.cuello === 'alto') {
+                    ctx.fillStyle = c.gorro;
+                    ctx.beginPath();
+                    ctx.moveTo(260, 92);
+                    ctx.quadraticCurveTo(325, esFrente ? 104 : 94, 390, 92);
+                    ctx.lineTo(395, 125);
+                    ctx.quadraticCurveTo(325, esFrente ? 152 : 135, 255, 125);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (p.cuello === 'neck') {
+                    ctx.fillStyle = c.gorro;
+                    ctx.beginPath();
+                    ctx.moveTo(255, 125);
+                    ctx.quadraticCurveTo(325, esFrente ? 152 : 135, 395, 125);
+                    ctx.lineTo(405, 127);
+                    ctx.quadraticCurveTo(325, esFrente ? 168 : 148, 245, 127);
+                    ctx.closePath();
                     ctx.fill();
                     ctx.stroke();
                 }
 
-                // Línea central (Botones en Béisbol o cierre recto)
+                // E. PRETINA INFERIOR
+                ctx.fillStyle = p.punos === 'recto' ? c.torso : c.punos;
                 ctx.beginPath();
-                ctx.moveTo(300, 152);
-                ctx.lineTo(300, 458);
+                ctx.moveTo(222, 468);
+                ctx.lineTo(428, 468);
+                ctx.lineTo(422, 512);
+                ctx.quadraticCurveTo(325, 518, 228, 512);
+                ctx.closePath();
+                ctx.fill();
                 ctx.stroke();
 
-                if (modelo === 'universitaria') {
-                    ctx.fillStyle = colorMangas;
-                    for (let y = 175; y <= 415; y += 48) {
+                if (p.punos === 'dos_franjas') {
+                    ctx.strokeStyle = c.botones;
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.moveTo(224, 480);
+                    ctx.lineTo(426, 480);
+                    ctx.moveTo(225, 492);
+                    ctx.lineTo(425, 492);
+                    ctx.stroke();
+                    ctx.strokeStyle = '#1f1f1f';
+                    ctx.lineWidth = 2.2;
+                } else if (p.punos === 'franja_gruesa') {
+                    ctx.fillStyle = c.botones;
+                    ctx.fillRect(225, 483, 200, 12);
+                }
+
+                // F. DETALLES FRONTALES
+                if (esFrente) {
+                    if (p.bolsillo === 'canguro') {
+                        ctx.fillStyle = c.bolsillo;
                         ctx.beginPath();
-                        ctx.arc(300, y, 5, 0, Math.PI * 2);
+                        ctx.moveTo(255, 365);
+                        ctx.lineTo(395, 365);
+                        ctx.lineTo(412, 420);
+                        ctx.lineTo(404, 466);
+                        ctx.lineTo(246, 466);
+                        ctx.lineTo(238, 420);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    } else if (p.bolsillo === 'laterales' || p.bolsillo === 'cierre_pecho') {
+                        ctx.fillStyle = c.bolsillo;
+                        ctx.beginPath();
+                        ctx.moveTo(235, 355);
+                        ctx.lineTo(250, 350);
+                        ctx.lineTo(268, 430);
+                        ctx.lineTo(253, 435);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.moveTo(415, 355);
+                        ctx.lineTo(400, 350);
+                        ctx.lineTo(382, 430);
+                        ctx.lineTo(397, 435);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+
+                        if (p.bolsillo === 'cierre_pecho') {
+                            ctx.strokeStyle = c.botones;
+                            ctx.lineWidth = 3.5;
+                            ctx.beginPath();
+                            ctx.moveTo(355, 205);
+                            ctx.lineTo(405, 205);
+                            ctx.stroke();
+                            ctx.fillStyle = c.botones;
+                            ctx.fillRect(355, 202, 6, 10);
+                            ctx.strokeStyle = '#1f1f1f';
+                            ctx.lineWidth = 2.2;
+                        }
+                    }
+
+                    if (p.frente === 'botones_full') {
+                        ctx.beginPath();
+                        ctx.moveTo(325, 148);
+                        ctx.lineTo(325, 514);
+                        ctx.stroke();
+
+                        ctx.fillStyle = c.botones;
+                        for (let y = 175; y <= 490; y += 52) {
+                            ctx.beginPath();
+                            ctx.arc(325, y, 6, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.stroke();
+                        }
+                    } else if (p.frente === 'cierre_full') {
+                        ctx.strokeStyle = c.botones;
+                        ctx.lineWidth = 4.5;
+                        const topY = p.cuello === 'alto' ? 102 : 148;
+                        ctx.beginPath();
+                        ctx.moveTo(325, topY);
+                        ctx.lineTo(325, 514);
+                        ctx.stroke();
+
+                        ctx.fillStyle = c.botones;
+                        ctx.fillRect(321, 185, 8, 14);
+                        ctx.strokeStyle = '#1f1f1f';
+                        ctx.lineWidth = 2.2;
+                    } else if (p.frente === 'medio_cierre') {
+                        const topY = p.cuello === 'alto' ? 102 : 148;
+                        ctx.strokeStyle = c.botones;
+                        ctx.lineWidth = 4.5;
+                        ctx.beginPath();
+                        ctx.moveTo(325, topY);
+                        ctx.lineTo(325, 265);
+                        ctx.stroke();
+
+                        ctx.fillStyle = c.botones;
+                        ctx.fillRect(321, 255, 8, 12);
+                        ctx.strokeStyle = '#1f1f1f';
+                        ctx.lineWidth = 2.2;
+                    } else if (p.frente === 'botones_polo') {
+                        ctx.fillStyle = c.gorro;
+                        ctx.fillRect(315, 145, 20, 95);
+                        ctx.strokeRect(315, 145, 20, 95);
+
+                        ctx.fillStyle = c.botones;
+                        [165, 192, 218].forEach(y => {
+                            ctx.beginPath();
+                            ctx.arc(325, y, 4.5, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.stroke();
+                        });
+                    }
+
+                    if (p.cuello === 'polo') {
+                        ctx.fillStyle = c.gorro;
+                        ctx.beginPath();
+                        ctx.moveTo(255, 125);
+                        ctx.lineTo(318, 148);
+                        ctx.lineTo(295, 182);
+                        ctx.lineTo(245, 142);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.beginPath();
+                        ctx.moveTo(395, 125);
+                        ctx.lineTo(332, 148);
+                        ctx.lineTo(355, 182);
+                        ctx.lineTo(405, 142);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                    }
+
+                    if (p.cuello === 'capucha') {
+                        ctx.strokeStyle = c.botones;
+                        ctx.lineWidth = 3.2;
+                        ctx.beginPath();
+                        ctx.moveTo(298, 145);
+                        ctx.quadraticCurveTo(292, 185, 296, 215);
+                        ctx.moveTo(352, 145);
+                        ctx.quadraticCurveTo(358, 185, 354, 215);
+                        ctx.stroke();
+                        ctx.lineWidth = 2.2;
+                        ctx.strokeStyle = '#1f1f1f';
+                    }
+                } else {
+                    // G. DETALLES ESPALDA
+                    if (p.cuello === 'capucha') {
+                        ctx.fillStyle = c.gorro;
+                        ctx.beginPath();
+                        ctx.moveTo(235, 128);
+                        ctx.bezierCurveTo(220, 68, 430, 68, 415, 128);
+                        ctx.bezierCurveTo(410, 185, 375, 212, 325, 218);
+                        ctx.bezierCurveTo(275, 212, 240, 185, 235, 128);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+                        ctx.beginPath();
+                        ctx.moveTo(325, 82);
+                        ctx.lineTo(325, 218);
+                        ctx.stroke();
+                        ctx.strokeStyle = '#1f1f1f';
+                    } else if (p.cuello === 'polo') {
+                        ctx.fillStyle = c.gorro;
+                        ctx.beginPath();
+                        ctx.moveTo(250, 125);
+                        ctx.quadraticCurveTo(325, 142, 400, 125);
+                        ctx.lineTo(395, 108);
+                        ctx.quadraticCurveTo(325, 120, 255, 108);
+                        ctx.closePath();
                         ctx.fill();
                         ctx.stroke();
                     }
                 }
+
                 ctx.restore();
             }
 
-            // --- GEOMETRÍA 2D DE DELANTALES / ROPA CLÍNICA ---
-            function dibujarDelantal(modelo, colorTorso, colorMangas) {
+            function dibujarCorteTorso(tipoCorte, color1, color2) {
+                if (tipoCorte === 'ninguno') return;
                 ctx.save();
-                ctx.lineWidth = 2.5;
-                ctx.strokeStyle = '#222';
+                ctx.strokeStyle = '#1f1f1f';
+                ctx.lineWidth = 1.8;
 
-                const largo = modelo === 'delantal_largo' ? 485 : 410;
+                if (tipoCorte === 'franja_pecho') {
+                    ctx.fillStyle = color1;
+                    ctx.fillRect(200, 245, 250, 52);
+                    ctx.strokeRect(200, 245, 250, 52);
+                    ctx.fillStyle = color2;
+                    ctx.fillRect(200, 237, 250, 8);
+                    ctx.fillRect(200, 297, 250, 8);
+                } else if (tipoCorte === 'doble_franja') {
+                    ctx.fillStyle = color1;
+                    ctx.fillRect(200, 235, 250, 28);
+                    ctx.strokeRect(200, 235, 250, 28);
+                    ctx.fillStyle = color2;
+                    ctx.fillRect(200, 275, 250, 28);
+                    ctx.strokeRect(200, 275, 250, 28);
+                } else if (tipoCorte === 'corte_superior') {
+                    ctx.fillStyle = color1;
+                    ctx.fillRect(200, 110, 250, 125);
+                    ctx.beginPath();
+                    ctx.moveTo(200, 235);
+                    ctx.lineTo(450, 235);
+                    ctx.stroke();
+                    ctx.fillStyle = color2;
+                    ctx.fillRect(200, 235, 250, 9);
+                } else if (tipoCorte === 'franjas_diagonales') {
+                    ctx.fillStyle = color1;
+                    ctx.beginPath();
+                    ctx.moveTo(190, 340);
+                    ctx.lineTo(460, 175);
+                    ctx.lineTo(460, 215);
+                    ctx.lineTo(190, 380);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
 
-                // Mangas
-                ctx.fillStyle = colorTorso;
-                ctx.beginPath();
-                ctx.moveTo(190, 110);
-                ctx.lineTo(115, 220);
-                ctx.lineTo(155, 245);
-                ctx.lineTo(195, 180);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                    ctx.fillStyle = color2;
+                    ctx.beginPath();
+                    ctx.moveTo(190, 388);
+                    ctx.lineTo(460, 223);
+                    ctx.lineTo(460, 245);
+                    ctx.lineTo(190, 410);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (tipoCorte === 'corte_v') {
+                    ctx.fillStyle = color1;
+                    ctx.beginPath();
+                    ctx.moveTo(200, 195);
+                    ctx.lineTo(325, 285);
+                    ctx.lineTo(450, 195);
+                    ctx.lineTo(450, 240);
+                    ctx.lineTo(325, 330);
+                    ctx.lineTo(200, 240);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
 
-                ctx.beginPath();
-                ctx.moveTo(410, 110);
-                ctx.lineTo(485, 220);
-                ctx.lineTo(445, 245);
-                ctx.lineTo(405, 180);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                // Cuerpo del delantal / casaca
-                ctx.fillStyle = colorTorso;
-                ctx.beginPath();
-                ctx.moveTo(190, 110);
-                ctx.lineTo(410, 110);
-                ctx.lineTo(415, largo);
-                ctx.lineTo(185, largo);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                // Cuello en V y solapas con color secundario
-                ctx.fillStyle = colorMangas;
-                ctx.beginPath();
-                ctx.moveTo(255, 110);
-                ctx.lineTo(300, 195);
-                ctx.lineTo(345, 110);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                // Bolsillos clínicos inferiores
-                ctx.fillStyle = colorMangas;
-                ctx.fillRect(205, largo - 115, 65, 75);
-                ctx.strokeRect(205, largo - 115, 65, 75);
-                ctx.fillRect(330, largo - 115, 65, 75);
-                ctx.strokeRect(330, largo - 115, 65, 75);
-
+                    ctx.strokeStyle = color2;
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(200, 244);
+                    ctx.lineTo(325, 334);
+                    ctx.lineTo(450, 244);
+                    ctx.stroke();
+                } else if (tipoCorte === 'corte_zigzag') {
+                    ctx.fillStyle = color1;
+                    ctx.beginPath();
+                    ctx.moveTo(205, 255);
+                    const picos = [[235, 230], [265, 265], [295, 230], [325, 265], [355, 230], [385, 265], [415, 230], [445, 255]];
+                    picos.forEach(([px, py]) => ctx.lineTo(px, py));
+                    for (let i = picos.length - 1; i >= 0; i--) {
+                        ctx.lineTo(picos[i][0], picos[i][1] + 42);
+                    }
+                    ctx.lineTo(205, 297);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                } else if (tipoCorte === 'bicolor_vertical') {
+                    ctx.fillStyle = color1;
+                    ctx.fillRect(325, 110, 130, 380);
+                }
                 ctx.restore();
             }
 
-            function aplicarTexturaTela(nombreTela) {
-                const badge = document.getElementById('badgeInfoPrenda');
-                const selectDiseno = document.getElementById('selectDiseno');
-                const nombreModelo = selectDiseno.options[selectDiseno.selectedIndex].text;
-                badge.textContent = `Modelo: ${nombreModelo} | Tela: ${nombreTela}`;
+            function dibujarPunoPersonalizado(x1, y1, x2, y2, x3, y3, x4, y4, colorPuno, colorFranja, estiloPuno) {
+                ctx.fillStyle = estiloPuno === 'recto' ? estado.colores.mangas : colorPuno;
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.lineTo(x4, y4);
+                ctx.lineTo(x3, y3);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                if (estiloPuno === 'dos_franjas') {
+                    ctx.save();
+                    ctx.strokeStyle = colorFranja;
+                    ctx.lineWidth = 2.6;
+                    ctx.beginPath();
+                    ctx.moveTo(x1 + (x3 - x1) * 0.35, y1 + (y3 - y1) * 0.35);
+                    ctx.lineTo(x2 + (x4 - x2) * 0.35, y2 + (y4 - y2) * 0.35);
+                    ctx.moveTo(x1 + (x3 - x1) * 0.68, y1 + (y3 - y1) * 0.68);
+                    ctx.lineTo(x2 + (x4 - x2) * 0.68, y2 + (y4 - y2) * 0.68);
+                    ctx.stroke();
+                    ctx.restore();
+                } else if (estiloPuno === 'franja_gruesa') {
+                    ctx.save();
+                    ctx.strokeStyle = colorFranja;
+                    ctx.lineWidth = 6;
+                    ctx.beginPath();
+                    ctx.moveTo((x1 + x3) / 2, (y1 + y3) / 2);
+                    ctx.lineTo((x2 + x4) / 2, (y2 + y4) / 2);
+                    ctx.stroke();
+                    ctx.restore();
+                }
             }
 
-            // --- EVENTOS DEL PANEL IZQUIERDO ---
-            document.getElementById('selectCategoria').addEventListener('change', function (e) {
-                estadoDiseno.categoria = e.target.value;
-                const selectDiseno = document.getElementById('selectDiseno');
-                selectDiseno.innerHTML = '';
+            function dibujarDelantalClinico() {
+                const c = estado.colores;
+                const esFrente = estado.vista === 'frente';
+                const largo = 510;
 
-                modelosPorCategoria[estadoDiseno.categoria].forEach(mod => {
-                    const opt = document.createElement('option');
-                    opt.value = mod.valor;
-                    opt.textContent = mod.texto;
-                    selectDiseno.appendChild(opt);
-                });
+                ctx.save();
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = 2.2;
+                ctx.strokeStyle = '#1f1f1f';
 
-                estadoDiseno.modelo = modelosPorCategoria[estadoDiseno.categoria][0].valor;
-                renderizarLienzo();
-            });
+                ctx.fillStyle = c.mangas;
+                ctx.beginPath();
+                ctx.moveTo(215, 132);
+                ctx.bezierCurveTo(165, 155, 130, 240, 110, 365);
+                ctx.lineTo(168, 380);
+                ctx.lineTo(212, 235);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
 
-            document.getElementById('selectDiseno').addEventListener('change', function (e) {
-                estadoDiseno.modelo = e.target.value;
-                renderizarLienzo();
-            });
+                ctx.beginPath();
+                ctx.moveTo(435, 132);
+                ctx.bezierCurveTo(485, 155, 520, 240, 540, 365);
+                ctx.lineTo(482, 380);
+                ctx.lineTo(438, 235);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
 
-            document.getElementById('selectTela').addEventListener('change', function (e) {
-                estadoDiseno.tela = e.target.value;
-                renderizarLienzo();
-            });
+                ctx.fillStyle = c.torso;
+                ctx.beginPath();
+                ctx.moveTo(255, 125);
+                ctx.lineTo(395, 125);
+                ctx.lineTo(435, 132);
+                ctx.lineTo(438, 235);
+                ctx.lineTo(442, largo);
+                ctx.lineTo(208, largo);
+                ctx.lineTo(212, 235);
+                ctx.lineTo(215, 132);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
 
-            // Botones rápidos de color
-            document.querySelectorAll('.color-swatch').forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const destino = this.getAttribute('data-target');
-                    const color = this.getAttribute('data-color');
-                    if (destino === 'torso') {
-                        estadoDiseno.colorTorso = color;
-                        document.getElementById('colorTorsoPicker').value = color;
-                    } else {
-                        estadoDiseno.colorMangas = color;
-                        document.getElementById('colorMangasPicker').value = color;
+                if (esFrente) {
+                    ctx.fillStyle = c.gorro;
+                    ctx.beginPath();
+                    ctx.moveTo(255, 125);
+                    ctx.lineTo(325, 225);
+                    ctx.lineTo(395, 125);
+                    ctx.lineTo(370, 125);
+                    ctx.lineTo(325, 195);
+                    ctx.lineTo(280, 125);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = c.bolsillo;
+                    ctx.fillRect(228, largo - 125, 72, 82);
+                    ctx.strokeRect(228, largo - 125, 72, 82);
+                    ctx.fillRect(350, largo - 125, 72, 82);
+                    ctx.strokeRect(350, largo - 125, 72, 82);
+
+                    ctx.beginPath();
+                    ctx.moveTo(325, 225);
+                    ctx.lineTo(325, largo);
+                    ctx.stroke();
+
+                    ctx.fillStyle = c.botones;
+                    for (let y = 255; y <= largo - 45; y += 52) {
+                        ctx.beginPath();
+                        ctx.arc(325, y, 5.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.stroke();
                     }
-                    renderizarLienzo();
+                } else {
+                    ctx.fillStyle = c.punos;
+                    ctx.fillRect(265, 340, 120, 22);
+                    ctx.strokeRect(265, 340, 120, 22);
+                }
+                ctx.restore();
+            }
+
+            function dibujarSimulacionNombresAlumnos() {
+                const cfg = estado.nombresEspalda;
+                const cantidad = Math.max(6, Math.min(48, parseInt(cfg.cantidad, 10) || 28));
+                const elementosEspalda = estado.elementos.filter(el => el.vista === 'espalda' && (el.tipo === 'imagen' || el.tipo === 'emoji'));
+                const centroX = elementosEspalda.length > 0 ? elementosEspalda[0].x : 325;
+                const centroY = elementosEspalda.length > 0 ? elementosEspalda[0].y : 315;
+
+                ctx.save();
+                ctx.fillStyle = cfg.color;
+                ctx.font = 'bold 13px monospace';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+
+                if (cfg.disposicion === 'circular') {
+                    const radioInterior = 72;
+                    const maxPorAnillo = 18;
+                    const anillos = Math.ceil(cantidad / maxPorAnillo);
+                    let restantes = cantidad;
+                    for (let a = 0; a < anillos; a++) {
+                        const enEsteAnillo = Math.min(restantes, maxPorAnillo + a * 6);
+                        const radio = radioInterior + a * 26;
+                        for (let i = 0; i < enEsteAnillo; i++) {
+                            const angulo = (i / enEsteAnillo) * Math.PI * 2 - Math.PI / 2;
+                            const nx = centroX + Math.cos(angulo) * (radio * 1.12);
+                            const ny = centroY + Math.sin(angulo) * radio;
+                            if (nx > 228 && nx < 422 && ny > 195 && ny < 458) {
+                                ctx.fillText('---', nx, ny);
+                            }
+                        }
+                        restantes -= enEsteAnillo;
+                    }
+                } else if (cfg.disposicion === 'arcos') {
+                    const mitad = Math.ceil(cantidad / 2);
+                    for (let i = 0; i < mitad; i++) {
+                        const t = mitad > 1 ? i / (mitad - 1) : 0.5;
+                        const anguloArr = Math.PI * 1.15 + t * Math.PI * 0.7;
+                        ctx.fillText('---', centroX + Math.cos(anguloArr) * 92, centroY + Math.sin(anguloArr) * 68);
+                    }
+                    const abajo = cantidad - mitad;
+                    for (let i = 0; i < abajo; i++) {
+                        const t = abajo > 1 ? i / (abajo - 1) : 0.5;
+                        const anguloAbj = Math.PI * 0.15 + t * Math.PI * 0.7;
+                        ctx.fillText('---', centroX + Math.cos(anguloAbj) * 92, centroY + Math.sin(anguloAbj) * 72);
+                    }
+                } else {
+                    const porColumna = Math.ceil(cantidad / 2);
+                    const espaciadoY = Math.min(18, 190 / porColumna);
+                    const inicioY = centroY - ((porColumna - 1) * espaciadoY) / 2;
+                    for (let i = 0; i < cantidad; i++) {
+                        const esIzq = i < porColumna;
+                        const fila = esIzq ? i : i - porColumna;
+                        const colX = esIzq ? centroX - 74 : centroX + 74;
+                        const colY = inicioY + fila * espaciadoY;
+                        if (colY > 195 && colY < 458) {
+                            ctx.fillText('----', colX, colY);
+                        }
+                    }
+                }
+                ctx.restore();
+            }
+
+            // =========================================================
+            // 6. RECUADRO DE SELECCIÓN SIN SALTOS Y BOTONES DE 1 EN 1 (-1 / +1)
+            // =========================================================
+            function obtenerDimensionesElemento(el) {
+                if (el.tipo === 'texto') {
+                    ctx.save();
+                    const fuente = el.fuente || 'Georgia, serif';
+                    ctx.font = `bold ${el.tamano}px ${fuente}`;
+                    const ancho = Math.max(24, ctx.measureText(el.contenido).width + 18);
+                    ctx.restore();
+                    return { ancho: ancho, alto: el.tamano + 16 };
+                }
+                return { ancho: el.tamano + 14, alto: el.tamano + 14 };
+            }
+
+            function obtenerEsquinasElemento(el) {
+                const dim = obtenerDimensionesElemento(el);
+                const x = el.x - dim.ancho / 2;
+                const y = el.y - dim.alto / 2;
+                return [
+                    { x: x, y: y },
+                    { x: x + dim.ancho, y: y },
+                    { x: x, y: y + dim.alto },
+                    { x: x + dim.ancho, y: y + dim.alto }
+                ];
+            }
+
+            function dibujarMarcoSeleccion(el) {
+                const dim = obtenerDimensionesElemento(el);
+                const x = el.x - dim.ancho / 2;
+                const y = el.y - dim.alto / 2;
+
+                ctx.save();
+                ctx.strokeStyle = '#060407';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 4]);
+                ctx.strokeRect(x, y, dim.ancho, dim.alto);
+
+                // 4 tiradores en las esquinas
+                ctx.setLineDash([]);
+                ctx.fillStyle = '#FBE292';
+                const esquinas = obtenerEsquinasElemento(el);
+                esquinas.forEach(esq => {
+                    ctx.fillRect(esq.x - 6, esq.y - 6, 12, 12);
+                    ctx.strokeRect(esq.x - 6, esq.y - 6, 12, 12);
                 });
-            });
+                ctx.restore();
+            }
 
-            document.getElementById('colorTorsoPicker').addEventListener('input', function (e) {
-                estadoDiseno.colorTorso = e.target.value;
+            function detectarClicEnEsquina(el, mouseX, mouseY) {
+                if (!el) return false;
+                const esquinas = obtenerEsquinasElemento(el);
+                return esquinas.some(esq => Math.abs(mouseX - esq.x) <= 10 && Math.abs(mouseY - esq.y) <= 10);
+            }
+
+            function actualizarControlesSeleccion() {
+                const btnEliminar = document.getElementById('btnEliminarSeleccionado');
+                const panelEscala = document.getElementById('panelEscalaSeleccion');
+                const badgeTamano = document.getElementById('badgeTamanoActual');
+                const textoEstado = document.getElementById('estadoSeleccionTexto');
+                const selectFuente = document.getElementById('selectFuenteTexto');
+
+                if (elementoSeleccionado) {
+                    btnEliminar.disabled = false;
+                    panelEscala.style.opacity = '1';
+                    panelEscala.style.pointerEvents = 'auto';
+                    badgeTamano.textContent = Math.round(elementoSeleccionado.tamano);
+                    if (elementoSeleccionado.tipo === 'texto' && elementoSeleccionado.fuente) {
+                        selectFuente.value = elementoSeleccionado.fuente;
+                    }
+                    textoEstado.innerHTML = `✅ <strong>Seleccionado</strong>: Arrastra las <strong>esquinas</strong> o usa <strong>− / +</strong> (de 1 en 1) para ajustar su tamaño.`;
+                } else {
+                    btnEliminar.disabled = true;
+                    panelEscala.style.opacity = '0.45';
+                    panelEscala.style.pointerEvents = 'none';
+                    textoEstado.innerHTML = '💡 Haz clic en un elemento para moverlo, o <strong>arrastra sus esquinas</strong> para agrandarlo/achicarlo.';
+                }
+            }
+
+            // Aumenta o disminuye exactamente de 1 en 1 (ej: 8..7..6..5 y 5..6..7..8)
+            function cambiarTamanoConBoton(delta) {
+                if (!elementoSeleccionado) return;
+                elementoSeleccionado.tamano = Math.max(1, Math.min(220, Math.round(elementoSeleccionado.tamano + delta)));
+                actualizarControlesSeleccion();
                 renderizarLienzo();
-            });
+            }
 
-            document.getElementById('colorMangasPicker').addEventListener('input', function (e) {
-                estadoDiseno.colorMangas = e.target.value;
+            document.getElementById('btnAchicarElemento').addEventListener('click', () => cambiarTamanoConBoton(-1));
+            document.getElementById('btnAgrandarElemento').addEventListener('click', () => cambiarTamanoConBoton(1));
+
+            function eliminarElementoSeleccionado() {
+                if (!elementoSeleccionado) return;
+                estado.elementos = estado.elementos.filter(el => el.id !== elementoSeleccionado.id);
+                elementoSeleccionado = null;
+                actualizarControlesSeleccion();
                 renderizarLienzo();
-            });
+            }
 
-            // Controles de Texto
-            document.getElementById('btnAgregarTexto').addEventListener('click', function () {
-                const val = document.getElementById('inputTextoPrenda').value;
-                estadoDiseno.texto.contenido = val;
-                renderizarLienzo();
-            });
-
-            document.getElementById('inputTextoPrenda').addEventListener('input', function (e) {
-                estadoDiseno.texto.contenido = e.target.value;
-                renderizarLienzo();
-            });
-
-            document.getElementById('colorTextoPicker').addEventListener('input', function (e) {
-                estadoDiseno.texto.color = e.target.value;
-                renderizarLienzo();
-            });
-
-            document.getElementById('tamanoTextoRange').addEventListener('input', function (e) {
-                estadoDiseno.texto.tamano = parseInt(e.target.value, 10);
-                renderizarLienzo();
-            });
-
-            // Controles de Emojis
-            document.querySelectorAll('.btn-emoji').forEach(btn => {
-                btn.addEventListener('click', function () {
-                    estadoDiseno.emoji.icono = this.getAttribute('data-emoji');
-                    renderizarLienzo();
-                });
-            });
-
-            // Subida de Imagen / Logo desde el computador
-            document.getElementById('inputSubirLogo').addEventListener('change', function (e) {
-                const archivo = e.target.files[0];
-                if (!archivo) return;
-                const lector = new FileReader();
-                lector.onload = function (evento) {
-                    const img = new Image();
-                    img.onload = function () {
-                        estadoDiseno.logo.img = img;
-                        renderizarLienzo();
-                    };
-                    img.src = evento.target.result;
-                };
-                lector.readAsDataURL(archivo);
-            });
-
-            document.getElementById('tamanoLogoRange').addEventListener('input', function (e) {
-                estadoDiseno.logo.tamano = parseInt(e.target.value, 10);
-                renderizarLienzo();
-            });
-
-            // --- ARRASTRAR ELEMENTOS (DRAG & DROP) DENTRO DEL CANVAS ---
-            let elementoArrastrado = null;
-
+            // Mousedown: Guarda el tamaño y la distancia inicial exacta para que NO pegue ningún salto
             canvas.addEventListener('mousedown', function (e) {
+                if (e.button !== 0) return;
                 const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / rect.width;
-                const scaleY = canvas.height / rect.height;
-                const mouseX = (e.clientX - rect.left) * scaleX;
-                const mouseY = (e.clientY - rect.top) * scaleY;
+                const mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
+                const mouseY = (e.clientY - rect.top) * (canvas.height / rect.height);
 
-                if (estadoDiseno.logo.img && Math.hypot(mouseX - estadoDiseno.logo.x, mouseY - estadoDiseno.logo.y) < estadoDiseno.logo.tamano / 1.5) {
-                    elementoArrastrado = estadoDiseno.logo;
-                } else if (estadoDiseno.emoji.icono && Math.hypot(mouseX - estadoDiseno.emoji.x, mouseY - estadoDiseno.emoji.y) < 30) {
-                    elementoArrastrado = estadoDiseno.emoji;
-                } else if (estadoDiseno.texto.contenido && Math.hypot(mouseX - estadoDiseno.texto.x, mouseY - estadoDiseno.texto.y) < 60) {
-                    elementoArrastrado = estadoDiseno.texto;
+                // 1. Si ya está seleccionado y hace clic en una de sus 4 esquinas
+                if (elementoSeleccionado && detectarClicEnEsquina(elementoSeleccionado, mouseX, mouseY)) {
+                    redimensionando = true;
+                    arrastrando = false;
+                    distanciaInicialEsquina = Math.max(5, Math.hypot(mouseX - elementoSeleccionado.x, mouseY - elementoSeleccionado.y));
+                    tamanoInicialElemento = elementoSeleccionado.tamano;
+                    return;
+                }
+
+                // 2. Buscar si hizo clic sobre un elemento del lienzo
+                const elementosVista = estado.elementos.filter(el => el.vista === estado.vista);
+                let encontrado = null;
+                for (let i = elementosVista.length - 1; i >= 0; i--) {
+                    const el = elementosVista[i];
+                    const dim = obtenerDimensionesElemento(el);
+                    if (
+                        mouseX >= el.x - dim.ancho / 2 &&
+                        mouseX <= el.x + dim.ancho / 2 &&
+                        mouseY >= el.y - dim.alto / 2 &&
+                        mouseY <= el.y + dim.alto / 2
+                    ) {
+                        encontrado = el;
+                        break;
+                    }
+                }
+
+                elementoSeleccionado = encontrado;
+                if (encontrado) {
+                    if (detectarClicEnEsquina(encontrado, mouseX, mouseY)) {
+                        redimensionando = true;
+                        distanciaInicialEsquina = Math.max(5, Math.hypot(mouseX - encontrado.x, mouseY - encontrado.y));
+                        tamanoInicialElemento = encontrado.tamano;
+                    } else {
+                        arrastrando = true;
+                        offsetArrastre.x = mouseX - encontrado.x;
+                        offsetArrastre.y = mouseY - encontrado.y;
+                    }
+                }
+                actualizarControlesSeleccion();
+                renderizarLienzo();
+            });
+
+            // Mousemove: Escala proporcionalmente respecto al punto donde agarró la esquina (Cero saltos)
+            canvas.addEventListener('mousemove', function (e) {
+                const rect = canvas.getBoundingClientRect();
+                const mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
+                const mouseY = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+                if (elementoSeleccionado && detectarClicEnEsquina(elementoSeleccionado, mouseX, mouseY)) {
+                    canvas.style.cursor = 'nwse-resize';
+                } else {
+                    canvas.style.cursor = arrastrando ? 'grabbing' : 'grab';
+                }
+
+                if (redimensionando && elementoSeleccionado) {
+                    const distanciaActual = Math.hypot(mouseX - elementoSeleccionado.x, mouseY - elementoSeleccionado.y);
+                    const escalaProporcional = distanciaActual / distanciaInicialEsquina;
+                    elementoSeleccionado.tamano = Math.max(1, Math.min(220, Math.round(tamanoInicialElemento * escalaProporcional)));
+                    document.getElementById('badgeTamanoActual').textContent = elementoSeleccionado.tamano;
+                    renderizarLienzo();
+                    return;
+                }
+
+                if (arrastrando && elementoSeleccionado) {
+                    elementoSeleccionado.x = mouseX - offsetArrastre.x;
+                    elementoSeleccionado.y = mouseY - offsetArrastre.y;
+                    renderizarLienzo();
                 }
             });
 
             canvas.addEventListener('mousemove', function (e) {
-                if (!elementoArrastrado) return;
                 const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / rect.width;
-                const scaleY = canvas.height / rect.height;
-                elementoArrastrado.x = (e.clientX - rect.left) * scaleX;
-                elementoArrastrado.y = (e.clientY - rect.top) * scaleY;
+                const mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
+                const mouseY = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+                // Cambiar el cursor a flecha diagonal cuando pasa sobre una esquina del recuadro
+                if (elementoSeleccionado && detectarClicEnEsquina(elementoSeleccionado, mouseX, mouseY)) {
+                    canvas.style.cursor = 'nwse-resize';
+                } else {
+                    canvas.style.cursor = arrastrando ? 'grabbing' : 'grab';
+                }
+
+                // Si está arrastrando una esquina del recuadro: Agrandar / Achicar a gusto
+                if (redimensionando && elementoSeleccionado) {
+                    const dist = Math.hypot(mouseX - elementoSeleccionado.x, mouseY - elementoSeleccionado.y);
+                    const factor = elementoSeleccionado.tipo === 'texto' ? 0.85 : 1.35;
+                    elementoSeleccionado.tamano = Math.max(12, Math.min(220, Math.round(dist * factor)));
+                    document.getElementById('badgeTamanoActual').textContent = elementoSeleccionado.tamano;
+                    renderizarLienzo();
+                    return;
+                }
+
+                // Si está moviendo el elemento de posición
+                if (arrastrando && elementoSeleccionado) {
+                    elementoSeleccionado.x = mouseX - offsetArrastre.x;
+                    elementoSeleccionado.y = mouseY - offsetArrastre.y;
+                    renderizarLienzo();
+                }
+            });
+
+            window.addEventListener('mouseup', () => {
+                arrastrando = false;
+                redimensionando = false;
+            });
+
+            window.addEventListener('keydown', function (e) {
+                const tag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                if ((e.key === 'Backspace' || e.key === 'Delete') && elementoSeleccionado) {
+                    e.preventDefault();
+                    eliminarElementoSeleccionado();
+                }
+            });
+
+            document.getElementById('btnEliminarSeleccionado').addEventListener('click', eliminarElementoSeleccionado);
+
+            // Cambiar la fuente en vivo si hay un texto seleccionado
+            document.getElementById('selectFuenteTexto').addEventListener('change', function (e) {
+                if (elementoSeleccionado && elementoSeleccionado.tipo === 'texto') {
+                    elementoSeleccionado.fuente = e.target.value;
+                    renderizarLienzo();
+                }
+            });
+
+            // =========================================================
+            // 7. EVENTOS DE VISTA Y SELECTORES MODULARES
+            // =========================================================
+            function cambiarVista(nuevaVista) {
+                estado.vista = nuevaVista;
+                elementoSeleccionado = null;
+                document.getElementById('btnVistaFrente').classList.toggle('active', nuevaVista === 'frente');
+                document.getElementById('btnVistaEspalda').classList.toggle('active', nuevaVista === 'espalda');
+                actualizarControlesSeleccion();
+                renderizarLienzo();
+            }
+
+            document.getElementById('btnVistaFrente').addEventListener('click', () => cambiarVista('frente'));
+            document.getElementById('btnVistaEspalda').addEventListener('click', () => cambiarVista('espalda'));
+            document.getElementById('btnIrAEspalda').addEventListener('click', () => cambiarVista('espalda'));
+
+            document.getElementById('selectCategoria').addEventListener('change', function (e) {
+                estado.categoria = e.target.value;
+                document.getElementById('panelPiezasPoleron').style.display = estado.categoria === 'poleron' ? 'flex' : 'none';
                 renderizarLienzo();
             });
 
-            window.addEventListener('mouseup', function () {
-                elementoArrastrado = null;
+            document.getElementById('selectTipoPoleron').addEventListener('change', function (e) {
+                estado.tipoPoleron = e.target.value;
+                const preset = presetsPolerones[estado.tipoPoleron];
+                if (preset) {
+                    estado.piezas.cuello = preset.cuello;
+                    estado.piezas.frente = preset.frente;
+                    estado.piezas.bolsillo = preset.bolsillo;
+                    estado.piezas.punos = preset.punos;
+                    estado.piezas.cortePecho = preset.cortePecho;
+                    estado.piezas.franjasMangas = preset.franjasMangas;
+
+                    document.getElementById('selectCuello').value = preset.cuello;
+                    document.getElementById('selectFrente').value = preset.frente;
+                    document.getElementById('selectBolsillo').value = preset.bolsillo;
+                    document.getElementById('selectPunos').value = preset.punos;
+                    document.getElementById('selectCortePecho').value = preset.cortePecho;
+                    document.getElementById('checkFranjasMangas').checked = preset.franjasMangas;
+
+                    estado.colores.torso = preset.torso;
+                    estado.colores.mangas = preset.mangas;
+                    estado.colores.gorro = preset.gorro;
+                    estado.colores.punos = preset.punosColor;
+                    actualizarUIValoresColor();
+                }
+                renderizarLienzo();
             });
 
-            // Botones inferiores de acción
-            document.getElementById('btnLimpiarElementos').addEventListener('click', function () {
-                estadoDiseno.texto.contenido = '';
-                estadoDiseno.emoji.icono = '';
-                estadoDiseno.logo.img = null;
-                document.getElementById('inputTextoPrenda').value = '';
-                document.getElementById('inputSubirLogo').value = '';
+            ['Cuello', 'Frente', 'Bolsillo', 'Punos', 'CortePecho'].forEach(parte => {
+                const clave = parte.charAt(0).toLowerCase() + parte.slice(1);
+                document.getElementById('select' + parte).addEventListener('change', function (e) {
+                    estado.piezas[clave] = e.target.value;
+                    renderizarLienzo();
+                });
+            });
+
+            document.getElementById('checkFranjasMangas').addEventListener('change', function (e) {
+                estado.piezas.franjasMangas = e.target.checked;
+                renderizarLienzo();
+            });
+
+            document.getElementById('selectTela').addEventListener('change', function (e) {
+                estado.tela = e.target.value;
+                renderizarLienzo();
+            });
+
+            document.getElementById('checkNombresAlumnos').addEventListener('change', function (e) {
+                estado.nombresEspalda.activo = e.target.checked;
+                cambiarVista('espalda');
+            });
+
+            document.getElementById('selectDisposicionNombres').addEventListener('change', function (e) {
+                estado.nombresEspalda.disposicion = e.target.value;
+                cambiarVista('espalda');
+            });
+
+            document.getElementById('inputCantidadAlumnos').addEventListener('input', function (e) {
+                estado.nombresEspalda.cantidad = parseInt(e.target.value, 10) || 28;
+                if (estado.vista !== 'espalda') cambiarVista('espalda');
+                else renderizarLienzo();
+            });
+
+            document.getElementById('pickerColorNombres').addEventListener('input', function (e) {
+                estado.nombresEspalda.color = e.target.value;
+                if (estado.vista !== 'espalda') cambiarVista('espalda');
+                else renderizarLienzo();
+            });
+
+            // Agregar Texto con la fuente seleccionada
+            document.getElementById('btnAgregarTexto').addEventListener('click', function () {
+                const input = document.getElementById('inputTextoPrenda');
+                const texto = input.value.trim();
+                if (!texto) return;
+
+                const nuevo = {
+                    id: Date.now(),
+                    tipo: 'texto',
+                    vista: estado.vista,
+                    contenido: texto,
+                    x: 325,
+                    y: 265,
+                    tamano: 24,
+                    color: document.getElementById('colorTextoPicker').value,
+                    fuente: document.getElementById('selectFuenteTexto').value
+                };
+                estado.elementos.push(nuevo);
+                elementoSeleccionado = nuevo;
+                input.value = '';
+                actualizarControlesSeleccion();
+                renderizarLienzo();
+            });
+
+            document.querySelectorAll('.btn-emoji').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const nuevo = {
+                        id: Date.now(),
+                        tipo: 'emoji',
+                        vista: estado.vista,
+                        contenido: this.getAttribute('data-emoji'),
+                        x: 325,
+                        y: 280,
+                        tamano: 50
+                    };
+                    estado.elementos.push(nuevo);
+                    elementoSeleccionado = nuevo;
+                    actualizarControlesSeleccion();
+                    renderizarLienzo();
+                });
+            });
+
+            document.getElementById('inputSubirLogo').addEventListener('change', function (e) {
+                const archivo = e.target.files[0];
+                if (!archivo) return;
+                const lector = new FileReader();
+                lector.onload = function (ev) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const nuevo = {
+                            id: Date.now(),
+                            tipo: 'imagen',
+                            vista: estado.vista,
+                            img: img,
+                            nombreArchivo: archivo.name,
+                            x: 325,
+                            y: 285,
+                            tamano: 85
+                        };
+                        estado.elementos.push(nuevo);
+                        elementoSeleccionado = nuevo;
+                        actualizarControlesSeleccion();
+                        renderizarLienzo();
+                    };
+                    img.src = ev.target.result;
+                };
+                lector.readAsDataURL(archivo);
+                e.target.value = '';
+            });
+
+            document.getElementById('btnLimpiarVista').addEventListener('click', function () {
+                estado.elementos = estado.elementos.filter(el => el.vista !== estado.vista);
+                elementoSeleccionado = null;
+                actualizarControlesSeleccion();
                 renderizarLienzo();
             });
 
             document.getElementById('btnDescargarDiseno').addEventListener('click', function () {
+                renderizarLienzo(true);
                 const enlace = document.createElement('a');
-                enlace.download = 'diseno-marybet.png';
+                enlace.download = `marybet-${estado.tipoPoleron}-${estado.vista}.png`;
                 enlace.href = canvas.toDataURL('image/png');
                 enlace.click();
+                renderizarLienzo(false);
             });
 
             document.getElementById('btnConfirmarCotizacion').addEventListener('click', function () {
-                alert('Diseño guardado correctamente para cotización:\n' +
-                      '- Prenda: ' + estadoDiseno.modelo + '\n' +
-                      '- Tela: ' + estadoDiseno.tela + '\n' +
-                      '- Texto bordado: ' + (estadoDiseno.texto.contenido || 'Ninguno'));
+                const fichaJson = {
+                    categoria: estado.categoria,
+                    modeloBase: estado.tipoPoleron,
+                    tela: estado.tela,
+                    configuracionModular: estado.piezas,
+                    colores: estado.colores,
+                    nombresEspalda: estado.nombresEspalda,
+                    elementosPersonalizados: estado.elementos.map(el => ({
+                        tipo: el.tipo,
+                        vista: el.vista,
+                        contenido: el.contenido || el.nombreArchivo || 'Imagen subida',
+                        fuente: el.fuente || 'N/A',
+                        x: Math.round(el.x),
+                        y: Math.round(el.y),
+                        tamano: el.tamano
+                    }))
+                };
+                document.getElementById('jsonOutputText').textContent = JSON.stringify(fichaJson, null, 2);
+                document.getElementById('boxJsonPreview').classList.add('show');
             });
 
-            // Renderizado inicial al abrir la página
+            function actualizarBarraEstado() {
+                const badge = document.getElementById('badgeInfoPrenda');
+                const selectPol = document.getElementById('selectTipoPoleron');
+                const nombreModelo = estado.categoria === 'poleron'
+                    ? selectPol.options[selectPol.selectedIndex].text.replace(/^\d+\.\s*/, '')
+                    : 'Delantal / Ropa Clínica';
+                const nombreVista = estado.vista === 'frente' ? 'Vista Delantera' : 'Vista Espalda';
+                badge.textContent = `${nombreModelo} | ${nombreVista} | Tela: ${estado.tela}`;
+            }
+
             renderizarLienzo();
         });
     </script>
