@@ -18,8 +18,8 @@
         <nav class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal">
             <div class="container-fluid">
                 
-                <!-- LOGO: Si tienes la imagen del logo, descomenta <img> y borra <span> -->
-                <a class="navbar-brand d-flex align-items-center me-lg-4" href="index.html">
+                <!-- 1. IZQUIERDA: LOGO FIJO -->
+                <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
                     <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
                 </a>
 
@@ -28,36 +28,39 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- ENLACES CENTRALES: Separados equitativamente y con línea grisácea -->
+                <!-- CONTENEDOR COLAPSABLE -->
                 <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav flex-grow-1 justify-content-evenly align-items-center my-3 my-lg-0 px-lg-4">
-                        <li class="nav-item nav-separator">
+                    
+                    <!-- 2. CENTRO: ENLACES DISTRIBUIDOS DE IZQUIERDA A DERECHA -->
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4">
+                        <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="#quienes-somos">Quienes Somos</a>
                         </li>
-                        <li class="nav-item nav-separator">
+                        <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="#categoria">Categoría</a>
                         </li>
-                        <li class="nav-item nav-separator">
+                        <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="#guias-blog">Guías y Blog</a>
                         </li>
-                        <li class="nav-item">
+                        <li class="nav-item flex-fill text-center">
                             <a class="nav-link text-white" href="#contactos">Contactos</a>
                         </li>
                     </ul>
 
-                    <!-- ÍCONOS DERECHA: Usuario (Login ERP) y Carrito -->
-                    <div class="d-flex justify-content-center align-items-center gap-4 ms-lg-4">
-                        <a href="login.html" class="text-white icon-link" aria-label="Iniciar Sesión" title="Iniciar Sesión">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                    <!-- 3. DERECHA: CUENTA Y CARRITO FIJOS -->
+                    <div class="d-flex justify-content-center align-items-center gap-4 flex-shrink-0">
+                        <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
-                        <a href="cotizacion.html" class="text-white icon-link" aria-label="Carrito de pedidos" title="Ver Pedidos">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+                        <a href="cotizacion.html" class="text-white icon-link" aria-label="Carrito de pedidos" title="Carrito">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
                     </div>
+
                 </div>
 
             </div>
@@ -86,14 +89,15 @@
                             </p>
                         </div>
 
-                        <!-- CAPA 3 (Z-INDEX 3): IMAGEN CENTRAL ABAJO (PNG SIN FONDO) -->
                         <!-- MODIFICACIÓN 2: Esta imagen va SOBRE el texto del título, pero DEBAJO de los botones, pegada al borde inferior -->
                         <img src="../assets/img/estudiantes.png" alt="Estudiantes uniformados" class="hero-center-bottom-img">
 
                         <!-- CAPA 4 (Z-INDEX 4): BOTONES DE ACCIÓN (POR ENCIMA DE LA IMAGEN CENTRAL) -->
-                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
+                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-6 gap-sm-4 mb-4 pb-2">
                             <a href="https://wa.me/56900000000" target="_blank" class="btn btn-cta-dark rounded-pill">
                                 Cotizar por Whatsapp
+                            </a>
+                            <a href="#seccion-carrusel-tarjetas" class="btn"> <!--Espacio-->
                             </a>
                             <a href="#seccion-carrusel-tarjetas" class="btn btn-cta-cream rounded-pill">
                                 Ver trabajos
@@ -144,7 +148,7 @@
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <!-- CAMBIAR IMAGEN 01 AQUÍ -->
-                                        <img src="./assets/img/recuadro-01.jpg" alt="Categoría 01" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro-01.jpg" alt="Categoría 01" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">01</span>
                                             <!-- CAMBIAR TEXTO 01 AQUÍ -->
@@ -158,7 +162,7 @@
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <!-- CAMBIAR IMAGEN 02 AQUÍ -->
-                                        <img src="./assets/img/recuadro-02.jpg" alt="Categoría 02" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro-02.jpg" alt="Categoría 02" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">02</span>
                                             <!-- CAMBIAR TEXTO 02 AQUÍ -->
@@ -172,7 +176,7 @@
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <!-- CAMBIAR IMAGEN 03 AQUÍ -->
-                                        <img src="./assets/img/recuadro-03.jpg" alt="Categoría 03" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro-03.jpg" alt="Categoría 03" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">03</span>
                                             <!-- CAMBIAR TEXTO 03 AQUÍ -->
@@ -193,7 +197,7 @@
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <!-- CAMBIAR IMAGEN 04 AQUÍ -->
-                                        <img src="./assets/img/recuadro-04.jpg" alt="Categoría 04" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro-04.jpg" alt="Categoría 04" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">04</span>
                                             <!-- CAMBIAR TEXTO 04 AQUÍ -->
@@ -207,7 +211,7 @@
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <!-- CAMBIAR IMAGEN 05 AQUÍ -->
-                                        <img src="./assets/img/recuadro-05.jpg" alt="Categoría 05" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro-05.jpg" alt="Categoría 05" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">05</span>
                                             <!-- CAMBIAR TEXTO 05 AQUÍ -->
@@ -221,7 +225,7 @@
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <!-- CAMBIAR IMAGEN 06 AQUÍ -->
-                                        <img src="./assets/img/recuadro-06.jpg" alt="Categoría 06" class="vertical-card-img">
+                                        <img src="../assets/img/recuadro-06.jpg" alt="Categoría 06" class="vertical-card-img">
                                         <div class="vertical-card-overlay">
                                             <span class="card-number">06</span>
                                             <!-- CAMBIAR TEXTO 06 AQUÍ -->
@@ -272,7 +276,7 @@
                     <div class="col-12 col-md-4">
                         <div class="step-card">
                             <!-- CAMBIAR IMAGEN PASO 01 AQUÍ -->
-                            <img src="./assets/img/paso-01.jpg" alt="Paso 01" class="step-card-img">
+                            <img src="../assets/img/paso-01.jpg" alt="Paso 01" class="step-card-img">
                             <div class="step-card-overlay">
                                 <span class="step-number">01</span>
                                 <!-- CAMBIAR TEXTO PASO 01 AQUÍ -->
@@ -286,7 +290,7 @@
                     <div class="col-12 col-md-4">
                         <div class="step-card">
                             <!-- CAMBIAR IMAGEN PASO 02 AQUÍ -->
-                            <img src="./assets/img/paso-02.jpg" alt="Paso 02" class="step-card-img">
+                            <img src="../assets/img/paso-02.jpg" alt="Paso 02" class="step-card-img">
                             <div class="step-card-overlay">
                                 <span class="step-number">02</span>
                                 <!-- CAMBIAR TEXTO PASO 02 AQUÍ -->
@@ -300,7 +304,7 @@
                     <div class="col-12 col-md-4">
                         <div class="step-card">
                             <!-- CAMBIAR IMAGEN PASO 03 AQUÍ -->
-                            <img src="./assets/img/paso-03.jpg" alt="Paso 03" class="step-card-img">
+                            <img src="../assets/img/paso-03.jpg" alt="Paso 03" class="step-card-img">
                             <div class="step-card-overlay">
                                 <span class="step-number">03</span>
                                 <!-- CAMBIAR TEXTO PASO 03 AQUÍ -->
@@ -317,6 +321,6 @@
     </main>
 
     <!-- Bootstrap JS Local -->
-    <script src="./assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
