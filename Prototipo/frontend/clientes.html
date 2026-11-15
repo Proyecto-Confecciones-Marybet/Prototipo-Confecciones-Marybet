@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confecciones Marybet - Gestión de Clientes y Trabajos</title>
+    <!-- Bootstrap CSS Local (Funciona sin internet) -->
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="bg-previsualizador">
+
+    <!-- ==========================================
+         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
+    =========================================== -->
+    <header>
+        <!-- A. NAVBAR VISTA CLIENTE (Por defecto para público general o cuando el Admin activa "Vista Cliente") -->
+        <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
+            <div class="container-fluid">
+                
+                <!-- 1. IZQUIERDA: LOGO FIJO -->
+                <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
+                    <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
+                </a>
+
+                <!-- Botón menú hamburguesa para celulares -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- CONTENEDOR COLAPSABLE CLIENTE -->
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    
+                    <!-- 2. CENTRO: ENLACES DEL CLIENTE -->
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4">
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="previsualizador.html">¡Personaliza tu prenda!</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#como-trabajamos">Guías y Blog</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link text-white" href="#contactos">Contactos</a>
+                        </li>
+                    </ul>
+
+                    <!-- 3. DERECHA: BOTÓN VOLVER A ADMIN (Oculto para clientes reales) + CUENTA Y CARRITO -->
+                    <div class="d-flex justify-content-center align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        
+                        <!-- Este botón SOLO aparece si el Administrador activó la "Vista Cliente" -->
+                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-2 d-none" title="Regresar a la barra de administración del taller">
+                            🔒 Volver a Vista Admin
+                        </button>
+
+                        <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
+                            </svg>
+                        </a>
+                        <a href="previsualizador.html" class="text-white icon-link" aria-label="Previsualizador 2D" title="Previsualizador 2D">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- B. NAVBAR VISTA ADMINISTRADOR (Con botón para cambiar a "Vista Cliente") -->
+        <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
+            <div class="container-fluid">
+                
+                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER -->
+                <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                    <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
+                    </a>
+                    <span class="badge badge-admin-role d-none d-sm-inline-block">
+                        🔒 Modo Taller / Admin
+                    </span>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú administrativo">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- CONTENEDOR COLAPSABLE ADMIN -->
+                <div class="collapse navbar-collapse" id="menuAdmin">
+                    
+                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR -->
+                    <ul class="navbar-nav w-100 justify-content-center align-items-center my-3 my-lg-0 gap-2 gap-xl-3">
+                        <li class="nav-item">
+                            <a class="nav-link admin-nav-pill" href="inventario.html">
+                                📦 Inventario (ERP)
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link admin-nav-pill" href="dashboard.html">
+                                📊 Dashboard Ventas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link admin-nav-pill" href="clientes.html">
+                                👥 Gestión de Clientes
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link admin-nav-pill" href="previsualizador.html">
+                                👕 Previsualizador 2D
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- 3. DERECHA: BOTÓN "VISTA CLIENTE" + USUARIO + SALIR -->
+                    <div class="d-flex flex-wrap justify-content-center align-items-center flex-shrink-0 gap-2">
+                        
+                        <!-- Botón para cambiar el Navbar a "Vista Cliente" -->
+                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1" title="Ver la barra de navegación tal como la ve el cliente">
+                            👁️ Vista Cliente
+                        </button>
+
+                        <div class="text-end d-none d-xxl-block text-white lh-sm ms-1">
+                            <small class="d-block text-warning fw-bold">María / Humberto</small>
+                            <small class="text-white-50" style="font-size: 0.72rem;">Admin Taller</small>
+                        </div>
+
+                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                            Salir
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         2. CONTENIDO PRINCIPAL: GESTIÓN DE CLIENTES PARTICULARES
+    ====================================================== -->
+    <main class="py-4 px-3 px-lg-5">
+        <div class="container-fluid">
+
+            <!-- CABECERA SUPERIOR + CONTADORES RÁPIDOS + MODO OSCURO -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                <div>
+                    <span class="section-eyebrow">Atención en Mostrador y Registro Digital de Trabajos</span>
+                    <h1 class="trabajos-main-title mb-1">Gestión de Clientes y Encargos Particulares</h1>
+                    <p class="subtitle-adaptive mb-0">Registra los datos del cliente, sus medidas físicas y el trabajo a realizar (composturas, bastas, arreglos o confección a medida).</p>
+                </div>
+
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                    <div class="shadcn-card px-3 py-2 d-flex align-items-center gap-3">
+                        <span class="small">Clientes registrados: <strong id="contadorTotalClientes">0</strong></span>
+                        <span class="text-muted">|</span>
+                        <span class="small text-warning-emphasis">En taller: <strong id="contadorTrabajosPendientes">0</strong></span>
+                        <span class="text-muted">|</span>
+                        <span class="small text-success">Listos para retiro: <strong id="contadorTrabajosListos">0</strong></span>
+                    </div>
+
+                    <!-- Botón Luna Modo Oscuro -->
+                    <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="row g-4 align-items-start">
+                
+                <!-- =================================================
+                     COLUMNA IZQUIERDA: FORMULARIO PARA REGISTRAR CLIENTE Y TRABAJO
+                ================================================== -->
+                <div class="col-12 col-lg-5 col-xl-4 sticky-canvas-col">
+                    <div class="shadcn-card p-3 p-md-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                            <div>
+                                <h2 class="shadcn-section-title mb-0" id="tituloFormularioCliente">➕ Registrar Nuevo Cliente / Encargo</h2>
+                                <small class="subtitle-adaptive">Completa los datos para guardar la ficha en el sistema</small>
+                            </div>
+                            <button type="button" id="btnCancelarEdicion" class="btn btn-sm btn-outline-secondary rounded-pill d-none">
+                                Cancelar edición
+                            </button>
+                        </div>
+
+                        <form id="formRegistroCliente">
+                            <input type="hidden" id="clienteIdEdicion" value="">
+
+                            <!-- 1. DATOS PERSONALES DEL CLIENTE -->
+                            <span class="small fw-bold text-uppercase d-block mb-2" style="color: var(--color-cafe);">1. Datos de Contacto</span>
+                            <div class="row g-2 mb-3">
+                                <div class="col-12 col-sm-6">
+                                    <label for="inputNombreCliente" class="form-label small fw-bold mb-1">Nombre *</label>
+                                    <input type="text" id="inputNombreCliente" class="form-control form-control-sm custom-input" placeholder="Ej: Rosa" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label for="inputApellidoCliente" class="form-label small fw-bold mb-1">Apellido *</label>
+                                    <input type="text" id="inputApellidoCliente" class="form-control form-control-sm custom-input" placeholder="Ej: González" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label for="inputTelefonoCliente" class="form-label small fw-bold mb-1">Número / WhatsApp *</label>
+                                    <input type="tel" id="inputTelefonoCliente" class="form-control form-control-sm custom-input" placeholder="56999999999" value="569" required>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <label for="inputCorreoCliente" class="form-label small fw-bold mb-1">Correo Electrónico</label>
+                                    <input type="email" id="inputCorreoCliente" class="form-control form-control-sm custom-input" placeholder="cliente@correo.cl">
+                                </div>
+                                <div class="col-12">
+                                    <label for="selectTipoCliente" class="form-label small fw-bold mb-1">Perfil de Cliente</label>
+                                    <select id="selectTipoCliente" class="form-select form-select-sm custom-input">
+                                        <option value="Particular" selected>👤 Cliente Particular (Mostrador La Calera)</option>
+                                        <option value="Salud / Clínico">⚕️ Profesional de la Salud (Delantal / Clínico)</option>
+                                        <option value="Escolar Individual">🎓 Apoderado / Alumno Individual</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- 2. LO QUE HAY QUE HACER (ESPECIFICACIÓN DEL TRABAJO) -->
+                            <span class="small fw-bold text-uppercase d-block mb-2 pt-2 border-top" style="color: var(--color-cafe);">2. ¿Qué hay que hacer? (Detalle del Trabajo)</span>
+                            <div class="row g-2 mb-3">
+                                <div class="col-12 col-sm-7">
+                                    <label for="selectTipoTrabajo" class="form-label small fw-bold mb-1">Categoría del Trabajo *</label>
+                                    <select id="selectTipoTrabajo" class="form-select form-select-sm custom-input">
+                                        <option value="Basta / Ruedo" selected>✂️ Basta / Ajuste de Largo</option>
+                                        <option value="Entalle / Ajuste de Talla">📏 Entalle / Achicar o Agrandar Prenda</option>
+                                        <option value="Cambio de Cierre / Botones">🧥 Cambio de Cierre o Botones</option>
+                                        <option value="Confección a Medida">🧵 Confección de Prenda a Medida</option>
+                                        <option value="Bordado Personalizado">✨ Bordado de Nombre o Insignia</option>
+                                        <option value="Reparación General">🪡 Compostura / Reparación de Costura</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-5">
+                                    <label for="selectInsumoAsociado" class="form-label small fw-bold mb-1">Insumo / Hilo Principal</label>
+                                    <select id="selectInsumoAsociado" class="form-select form-select-sm custom-input">
+                                        <option value="Hilo Costura Negro">Hilo Costura Negro</option>
+                                        <option value="Hilo Costura Azul Marino">Hilo Azul Marino</option>
+                                        <option value="Hilo Costura Blanco">Hilo Blanco</option>
+                                        <option value="Hilo Bordado Dorado">Hilo Bordado Dorado</option>
+                                        <option value="Tela Franela / Algodón">Tela Franela / Algodón</option>
+                                        <option value="Tela Clínica / Gabardina">Tela Clínica / Gabardina</option>
+                                        <option value="Aportado por Cliente">Traído por el cliente</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="textareaLoQueHayQueHacer" class="form-label small fw-bold mb-1">Descripción detallada de lo que hay que hacer *</label>
+                                    <textarea id="textareaLoQueHayQueHacer" class="form-control form-control-sm custom-input" rows="3" placeholder="Ej: Subir 4 cm de basta en pantalón escolar azul marino y cambiar cierre metálico de chaqueta..." required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- 3. MEDIDAS FÍSICAS DEL CLIENTE (DESPLEGABLE OPCIONAL) -->
+                            <div class="mb-3">
+                                <button type="button" id="btnToggleMedidas" class="btn btn-sm btn-outline-adaptive w-100 d-flex justify-content-between align-items-center py-1 px-3 rounded-3">
+                                    <span>📐 Anotar medidas físicas o talla (Opcional)</span>
+                                    <span id="flechaMedidas">▾</span>
+                                </button>
+                                <div id="panelMedidasFisicas" class="collapsible-colors mt-2">
+                                    <div class="p-2 rounded-3 border bg-light-adaptive row g-2 m-0">
+                                        <div class="col-6 col-sm-3">
+                                            <label class="small fw-bold">Talla Ref.</label>
+                                            <input type="text" id="inputMedidaTalla" class="form-control form-control-sm custom-input" placeholder="Ej: M / 42">
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <label class="small fw-bold">Pecho (cm)</label>
+                                            <input type="text" id="inputMedidaPecho" class="form-control form-control-sm custom-input" placeholder="Ej: 98">
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <label class="small fw-bold">Cintura (cm)</label>
+                                            <input type="text" id="inputMedidaCintura" class="form-control form-control-sm custom-input" placeholder="Ej: 84">
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <label class="small fw-bold">Largo (cm)</label>
+                                            <input type="text" id="inputMedidaLargo" class="form-control form-control-sm custom-input" placeholder="Ej: 65">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 4. ENTREGA Y VALORES -->
+                            <span class="small fw-bold text-uppercase d-block mb-2 pt-2 border-top" style="color: var(--color-cafe);">3. Fecha de Entrega y Pago</span>
+                            <div class="row g-2 mb-3">
+                                <div class="col-12 col-sm-4">
+                                    <label for="inputFechaEntrega" class="form-label small fw-bold mb-1">Fecha Entrega *</label>
+                                    <input type="date" id="inputFechaEntrega" class="form-control form-control-sm custom-input" required>
+                                </div>
+                                <div class="col-6 col-sm-4">
+                                    <label for="inputPrecioTotal" class="form-label small fw-bold mb-1">Valor Total ($)</label>
+                                    <input type="number" id="inputPrecioTotal" class="form-control form-control-sm custom-input fw-bold" min="0" step="500" value="5000" required>
+                                </div>
+                                <div class="col-6 col-sm-4">
+                                    <label for="inputAbonoCliente" class="form-label small fw-bold mb-1">Abono / Pagado ($)</label>
+                                    <input type="number" id="inputAbonoCliente" class="form-control form-control-sm custom-input" min="0" step="500" value="2500" required>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="btnGuardarCliente" class="btn btn-cta-dark w-100 rounded-pill py-2 fw-bold">
+                                💾 Guardar Ficha de Cliente y Trabajo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     COLUMNA DERECHA: DIRECTORIO DE CLIENTES Y TRABAJOS ENCARGADOS
+                ================================================== -->
+                <div class="col-12 col-lg-7 col-xl-8">
+                    
+                    <!-- BARRA DE BÚSQUEDA Y FILTROS RÁPIDOS -->
+                    <div class="shadcn-card p-3 mb-3">
+                        <div class="row g-2 align-items-center">
+                            <div class="col-12 col-md-6">
+                                <div class="search-pill-box d-flex align-items-center px-3 py-1">
+                                    <span class="me-2">🔍</span>
+                                    <input type="text" id="inputBuscarCliente" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Buscar por nombre, apellido, teléfono o qué hay que hacer...">
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <select id="filtroEstadoTrabajo" class="form-select form-select-sm custom-input rounded-pill">
+                                    <option value="todos" selected>Todos los estados</option>
+                                    <option value="Pendiente">⏳ Pendientes</option>
+                                    <option value="En Costura">🧵 En Costura</option>
+                                    <option value="Listo para Entrega">✅ Listos para Entrega</option>
+                                    <option value="Entregado">📦 Entregados</option>
+                                </select>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <select id="filtroCategoriaTrabajo" class="form-select form-select-sm custom-input rounded-pill">
+                                    <option value="todos" selected>Todos los trabajos</option>
+                                    <option value="Basta / Ruedo">Bastas / Ruedos</option>
+                                    <option value="Entalle / Ajuste de Talla">Entalles / Ajustes</option>
+                                    <option value="Cambio de Cierre / Botones">Cierres / Botones</option>
+                                    <option value="Confección a Medida">Confección a Medida</option>
+                                    <option value="Bordado Personalizado">Bordados</option>
+                                    <option value="Reparación General">Reparaciones</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TARJETAS INTERACTIVAS DE CLIENTES REGISTRADOS -->
+                    <div class="row g-3" id="contenedorTarjetasClientes">
+                        <!-- Se llena dinámicamente con JS -->
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- =================================================================
+         3. PIE DE PÁGINA (FOOTER)
+    ================================================================== -->
+    <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
+        <div class="container">
+            <div class="row gy-4 align-items-start justify-content-between">
+                <div class="col-12 col-md-6 col-lg-3 d-flex flex-column align-items-start">
+                    <a href="index.html" class="mb-4 d-inline-block text-decoration-none">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" class="footer-logo">
+                    </a>
+                    <a href="https://wa.me/56999999999" target="_blank" class="footer-link d-flex align-items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                        </svg>
+                        <span class="footer-phone">+569 9999 9999</span>
+                    </a>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h4 class="footer-heading">Hora de Atención</h4>
+                    <p class="footer-text mb-1">Lunes a Jueves</p>
+                    <ul class="footer-schedule-list mb-2">
+                        <li>08:30 a 17:30 hrs.</li>
+                    </ul>
+                    <p class="footer-text mb-1">Viernes</p>
+                    <ul class="footer-schedule-list mb-0">
+                        <li>08:30 a 14:00 hrs.</li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-2">
+                    <h4 class="footer-heading">Zona de atención</h4>
+                    <p class="footer-text mb-0">
+                        Las Cabritas,<br>
+                        Calle Principal 999
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-lg-end mt-lg-4 pt-lg-2">
+                    <div class="d-flex align-items-center" style="gap: 0.6cm;">
+                        <a href="https://www.instagram.com/confecciones_marybet/" target="_blank" class="footer-social-icon" aria-label="Instagram Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/mariabeatriz.varas.7" target="_blank" class="footer-social-icon" aria-label="Facebook Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                            </svg>
+                        </a>
+                        <span class="footer-handle">@Confecciones.Marybet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Local -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- =================================================================
+         LÓGICA INTERACTIVA DE GESTIÓN DE CLIENTES PARTICULARES (CRUD + WHATSAPP)
+    ================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // 1. MODO OSCURO
+            document.getElementById('btnModoOscuro').addEventListener('click', function () {
+                document.body.classList.toggle('dark-mode');
+            });
+
+            // 2. DESPLEGABLE DE MEDIDAS FÍSICAS
+            const btnToggleMedidas = document.getElementById('btnToggleMedidas');
+            const panelMedidas = document.getElementById('panelMedidasFisicas');
+            const flechaMedidas = document.getElementById('flechaMedidas');
+
+            btnToggleMedidas.addEventListener('click', function () {
+                const abierto = panelMedidas.classList.toggle('open');
+                flechaMedidas.textContent = abierto ? '▴' : '▾';
+            });
+
+            // Fecha por defecto (3 días a partir de hoy)
+            const inputFecha = document.getElementById('inputFechaEntrega');
+            const fechaSugerida = new Date();
+            fechaSugerida.setDate(fechaSugerida.getDate() + 3);
+            inputFecha.value = fechaSugerida.toISOString().split('T')[0];
+
+            // 3. BASE DE DATOS LOCAL DE CLIENTES PARTICULARES Y ENCARGOS
+            let listaClientes = [
+                {
+                    id: 1,
+                    ficha: 'CLI-001',
+                    nombre: 'Rosa',
+                    apellido: 'González',
+                    telefono: '56987654321',
+                    correo: 'rosa.gonzalez@gmail.com',
+                    perfil: 'Particular',
+                    tipoTrabajo: 'Basta / Ruedo',
+                    insumo: 'Hilo Costura Azul Marino',
+                    descripcion: 'Subir 4 cm de basta en 2 pantalones escolares azul marino (mantener el dobladillo original por si el niño crece).',
+                    medidas: { talla: '14', pecho: '-', cintura: '72', largo: '88' },
+                    fechaEntrega: '2026-11-13',
+                    total: 6000,
+                    abono: 3000,
+                    estado: 'En Costura'
+                },
+                {
+                    id: 2,
+                    ficha: 'CLI-002',
+                    nombre: 'Claudio',
+                    apellido: 'Aravena',
+                    telefono: '56976543210',
+                    correo: 'claudio.aravena@saludcalera.cl',
+                    perfil: 'Salud / Clínico',
+                    tipoTrabajo: 'Confección a Medida',
+                    insumo: 'Tela Clínica / Gabardina',
+                    descripcion: 'Confeccionar 2 casacas clínicas cuello V color celeste con bolsillo lateral para fonendoscopio y bordado "Dr. Claudio Aravena".',
+                    medidas: { talla: 'L', pecho: '106', cintura: '96', largo: '74' },
+                    fechaEntrega: '2026-11-15',
+                    total: 39000,
+                    abono: 20000,
+                    estado: 'Listo para Entrega'
+                },
+                {
+                    id: 3,
+                    ficha: 'CLI-003',
+                    nombre: 'Marcela',
+                    apellido: 'Tapia',
+                    telefono: '56965432109',
+                    correo: 'marcela.tapia@hotmail.com',
+                    perfil: 'Escolar Individual',
+                    tipoTrabajo: 'Cambio de Cierre / Botones',
+                    insumo: 'Hilo Costura Negro',
+                    descripcion: 'Cambiar cierre principal de parka escolar negra (cierre reforzado de 65 cm) y coser insignia en manga izquierda.',
+                    medidas: { talla: 'M', pecho: '-', cintura: '-', largo: '65' },
+                    fechaEntrega: '2026-11-12',
+                    total: 7500,
+                    abono: 7500,
+                    estado: 'Listo para Entrega'
+                },
+                {
+                    id: 4,
+                    ficha: 'CLI-004',
+                    nombre: 'Patricio',
+                    apellido: 'Olivares',
+                    telefono: '56954321098',
+                    correo: 'p.olivares@gmail.com',
+                    perfil: 'Particular',
+                    tipoTrabajo: 'Entalle / Ajuste de Talla',
+                    insumo: 'Hilo Costura Negro',
+                    descripcion: 'Entallar chaqueta de terno por los costados (-2 cm por lado) y acortar mangas 1.5 cm.',
+                    medidas: { talla: '48', pecho: '102', cintura: '90', largo: '76' },
+                    fechaEntrega: '2026-11-16',
+                    total: 12000,
+                    abono: 5000,
+                    estado: 'Pendiente'
+                }
+            ];
+
+            function formatearCLP(monto) {
+                return '$' + Number(monto).toLocaleString('es-CL');
+            }
+
+            // =========================================================
+            // 4. RENDERIZAR DIRECTORIO Y FICHAS DE CLIENTES
+            // =========================================================
+            function actualizarContadores() {
+                document.getElementById('contadorTotalClientes').textContent = listaClientes.length;
+                const enTaller = listaClientes.filter(c => c.estado === 'Pendiente' || c.estado === 'En Costura').length;
+                const listos = listaClientes.filter(c => c.estado === 'Listo para Entrega').length;
+                document.getElementById('contadorTrabajosPendientes').textContent = enTaller;
+                document.getElementById('contadorTrabajosListos').textContent = listos;
+            }
+
+            function renderizarClientes() {
+                actualizarContadores();
+                const contenedor = document.getElementById('contenedorTarjetasClientes');
+                const busqueda = document.getElementById('inputBuscarCliente').value.trim().toLowerCase();
+                const filtroEstado = document.getElementById('filtroEstadoTrabajo').value;
+                const filtroCategoria = document.getElementById('filtroCategoriaTrabajo').value;
+
+                const filtrados = listaClientes.filter(c => {
+                    const nombreCompleto = `${c.nombre} ${c.apellido}`.toLowerCase();
+                    const coincideTexto =
+                        nombreCompleto.includes(busqueda) ||
+                        c.ficha.toLowerCase().includes(busqueda) ||
+                        c.telefono.toLowerCase().includes(busqueda) ||
+                        c.correo.toLowerCase().includes(busqueda) ||
+                        c.descripcion.toLowerCase().includes(busqueda) ||
+                        c.tipoTrabajo.toLowerCase().includes(busqueda);
+
+                    const coincideEstado = filtroEstado === 'todos' || c.estado === filtroEstado;
+                    const coincideCat = filtroCategoria === 'todos' || c.tipoTrabajo === filtroCategoria;
+                    return coincideTexto && coincideEstado && coincideCat;
+                });
+
+                contenedor.innerHTML = '';
+
+                if (filtrados.length === 0) {
+                    contenedor.innerHTML = `
+                        <div class="col-12">
+                            <div class="shadcn-card p-5 text-center">
+                                <p class="fs-5 fw-bold mb-1">No se encontraron fichas de clientes</p>
+                                <p class="small subtitle-adaptive mb-0">Prueba buscar otro nombre o registra un nuevo cliente en el formulario de la izquierda.</p>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filtrados.forEach(c => {
+                    const saldo = Math.max(0, c.total - c.abono);
+                    const estaListo = c.estado === 'Listo para Entrega';
+
+                    // Mensaje directo a WhatsApp para la Sra. María
+                    const msgWa = encodeURIComponent(
+                        `Hola ${c.nombre} ${c.apellido}, le habla la Sra. María de Confecciones Marybet 🧵. Le escribo para avisarle que su encargo (${c.tipoTrabajo}) ya está LISTO para retirar en nuestro taller. Saldo pendiente: ${formatearCLP(saldo)}. ¡Le esperamos!`
+                    );
+                    const linkWa = `https://wa.me/${c.telefono.replace(/\D/g, '')}?text=${msgWa}`;
+
+                    const tieneMedidas = c.medidas && (c.medidas.talla || c.medidas.pecho || c.medidas.cintura || c.medidas.largo);
+
+                    const col = document.createElement('div');
+                    col.className = 'col-12';
+                    col.innerHTML = `
+                        <div class="shadcn-card client-ticket-card p-3 p-md-4 ${estaListo ? 'border-success' : ''}">
+                            
+                            <!-- Encabezado de la Ficha del Cliente -->
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-2 mb-3 border-bottom">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="client-avatar-circle flex-shrink-0">
+                                        ${c.nombre.charAt(0).toUpperCase()}${c.apellido.charAt(0).toUpperCase()}
+                                    </div>
+                                    <div>
+                                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif;">${c.nombre} ${c.apellido}</h3>
+                                            <span class="badge bg-marybet-cafe">${c.ficha}</span>
+                                            <span class="badge bg-secondary">${c.perfil}</span>
+                                        </div>
+                                        <div class="small subtitle-adaptive mt-1">
+                                            📞 <strong>+${c.telefono}</strong> 
+                                            ${c.correo ? ` • ✉️ ${c.correo}` : ''}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Selector rápido de Estado del Trabajo -->
+                                <div class="d-flex align-items-center gap-2">
+                                    <select class="form-select form-select-sm status-select-pill select-estado-cliente" data-id="${c.id}">
+                                        <option value="Pendiente" ${c.estado === 'Pendiente' ? 'selected' : ''}>⏳ Pendiente</option>
+                                        <option value="En Costura" ${c.estado === 'En Costura' ? 'selected' : ''}>🧵 En Costura</option>
+                                        <option value="Listo para Entrega" ${c.estado === 'Listo para Entrega' ? 'selected' : ''}>✅ Listo para Entrega</option>
+                                        <option value="Entregado" ${c.estado === 'Entregado' ? 'selected' : ''}>📦 Entregado</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Cuerpo: Lo que hay que hacer + Medidas físicas -->
+                            <div class="row g-3 align-items-center">
+                                <div class="col-12 col-md-8">
+                                    <div class="p-3 rounded-3 sirve-para-box">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <strong class="small text-uppercase">✂️ Trabajo a realizar: ${c.tipoTrabajo}</strong>
+                                            <span class="badge bg-dark">${c.insumo}</span>
+                                        </div>
+                                        <p class="mb-0 small">${c.descripcion}</p>
+                                    </div>
+
+                                    ${tieneMedidas ? `
+                                        <div class="d-flex flex-wrap gap-3 mt-2 small subtitle-adaptive px-1">
+                                            <span>📏 <strong>Medidas registradas:</strong></span>
+                                            <span>Talla: <strong>${c.medidas.talla || '-'}</strong></span>
+                                            <span>Pecho: <strong>${c.medidas.pecho || '-'} cm</strong></span>
+                                            <span>Cintura: <strong>${c.medidas.cintura || '-'} cm</strong></span>
+                                            <span>Largo: <strong>${c.medidas.largo || '-'} cm</strong></span>
+                                        </div>
+                                    ` : ''}
+                                </div>
+
+                                <!-- Resumen de Fecha y Valores -->
+                                <div class="col-12 col-md-4">
+                                    <div class="p-3 rounded-3 border bg-light-adaptive text-md-end">
+                                        <small class="d-block subtitle-adaptive">📅 Entrega comprometida: <strong>${c.fechaEntrega}</strong></small>
+                                        <div class="fs-5 fw-bold mt-1">Total: ${formatearCLP(c.total)}</div>
+                                        <small class="d-block text-success">Abonado: ${formatearCLP(c.abono)}</small>
+                                        <small class="d-block ${saldo > 0 ? 'text-danger fw-bold' : 'text-muted'}">
+                                            Saldo al retirar: ${formatearCLP(saldo)}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pie de tarjeta: Botones de Acción (WhatsApp, Editar, Eliminar) -->
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 pt-2 border-top gap-2">
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-adaptive rounded-pill px-3 btn-editar-cliente" data-id="${c.id}">
+                                        ✏️ Editar Ficha
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 btn-eliminar-cliente" data-id="${c.id}">
+                                        🗑️ Eliminar
+                                    </button>
+                                </div>
+
+                                <div>
+                                    ${estaListo ? `
+                                        <a href="${linkWa}" target="_blank" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 fw-bold">
+                                            📲 Avisar a ${c.nombre} por WhatsApp ("Listo")
+                                        </a>
+                                    ` : `
+                                        <a href="${linkWa}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                            💬 Contactar por WhatsApp
+                                        </a>
+                                    `}
+                                </div>
+                            </div>
+
+                        </div>
+                    `;
+
+                    // Cambiar estado del trabajo
+                    col.querySelector('.select-estado-cliente').addEventListener('change', function (e) {
+                        c.estado = e.target.value;
+                        renderizarClientes();
+                    });
+
+                    // Cargar datos en el formulario izquierdo para Editar (PUT)
+                    col.querySelector('.btn-editar-cliente').addEventListener('click', function () {
+                        cargarClienteEnFormulario(c);
+                    });
+
+                    // Eliminar registro (DELETE)
+                    col.querySelector('.btn-eliminar-cliente').addEventListener('click', function () {
+                        if (confirm(`¿Eliminar la ficha de ${c.nombre} ${c.apellido}?`)) {
+                            listaClientes = listaClientes.filter(item => item.id !== c.id);
+                            renderizarClientes();
+                        }
+                    });
+
+                    contenedor.appendChild(col);
+                });
+            }
+
+            // =========================================================
+            // 5. CREAR O EDITAR UN CLIENTE DESDE EL FORMULARIO (POST / PUT)
+            // =========================================================
+            const formCliente = document.getElementById('formRegistroCliente');
+            const btnCancelarEdicion = document.getElementById('btnCancelarEdicion');
+
+            function cargarClienteEnFormulario(c) {
+                document.getElementById('tituloFormularioCliente').textContent = `✏️ Editando a ${c.nombre} ${c.apellido}`;
+                document.getElementById('btnGuardarCliente').textContent = '💾 Actualizar Ficha del Cliente';
+                btnCancelarEdicion.classList.remove('d-none');
+
+                document.getElementById('clienteIdEdicion').value = c.id;
+                document.getElementById('inputNombreCliente').value = c.nombre;
+                document.getElementById('inputApellidoCliente').value = c.apellido;
+                document.getElementById('inputTelefonoCliente').value = c.telefono;
+                document.getElementById('inputCorreoCliente').value = c.correo || '';
+                document.getElementById('selectTipoCliente').value = c.perfil;
+                document.getElementById('selectTipoTrabajo').value = c.tipoTrabajo;
+                document.getElementById('selectInsumoAsociado').value = c.insumo;
+                document.getElementById('textareaLoQueHayQueHacer').value = c.descripcion;
+
+                document.getElementById('inputMedidaTalla').value = c.medidas?.talla || '';
+                document.getElementById('inputMedidaPecho').value = c.medidas?.pecho || '';
+                document.getElementById('inputMedidaCintura').value = c.medidas?.cintura || '';
+                document.getElementById('inputMedidaLargo').value = c.medidas?.largo || '';
+
+                document.getElementById('inputFechaEntrega').value = c.fechaEntrega;
+                document.getElementById('inputPrecioTotal').value = c.total;
+                document.getElementById('inputAbonoCliente').value = c.abono;
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function limpiarFormulario() {
+                formCliente.reset();
+                document.getElementById('clienteIdEdicion').value = '';
+                document.getElementById('inputTelefonoCliente').value = '569';
+                inputFecha.value = fechaSugerida.toISOString().split('T')[0];
+                document.getElementById('tituloFormularioCliente').textContent = '➕ Registrar Nuevo Cliente / Encargo';
+                document.getElementById('btnGuardarCliente').textContent = '💾 Guardar Ficha de Cliente y Trabajo';
+                btnCancelarEdicion.classList.add('d-none');
+            }
+
+            btnCancelarEdicion.addEventListener('click', limpiarFormulario);
+
+            formCliente.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const idEdicion = document.getElementById('clienteIdEdicion').value;
+
+                const datosCliente = {
+                    nombre: document.getElementById('inputNombreCliente').value.trim(),
+                    apellido: document.getElementById('inputApellidoCliente').value.trim(),
+                    telefono: document.getElementById('inputTelefonoCliente').value.trim(),
+                    correo: document.getElementById('inputCorreoCliente').value.trim(),
+                    perfil: document.getElementById('selectTipoCliente').value,
+                    tipoTrabajo: document.getElementById('selectTipoTrabajo').value,
+                    insumo: document.getElementById('selectInsumoAsociado').value,
+                    descripcion: document.getElementById('textareaLoQueHayQueHacer').value.trim(),
+                    medidas: {
+                        talla: document.getElementById('inputMedidaTalla').value.trim(),
+                        pecho: document.getElementById('inputMedidaPecho').value.trim(),
+                        cintura: document.getElementById('inputMedidaCintura').value.trim(),
+                        largo: document.getElementById('inputMedidaLargo').value.trim()
+                    },
+                    fechaEntrega: document.getElementById('inputFechaEntrega').value,
+                    total: parseInt(document.getElementById('inputPrecioTotal').value, 10) || 0,
+                    abono: parseInt(document.getElementById('inputAbonoCliente').value, 10) || 0
+                };
+
+                if (idEdicion) {
+                    const idx = listaClientes.findIndex(item => item.id === parseInt(idEdicion, 10));
+                    if (idx !== -1) {
+                        listaClientes[idx] = { ...listaClientes[idx], ...datosCliente };
+                    }
+                } else {
+                    const numFicha = String(listaClientes.length + 1).padStart(3, '0');
+                    listaClientes.unshift({
+                        id: Date.now(),
+                        ficha: `CLI-${numFicha}`,
+                        estado: 'Pendiente',
+                        ...datosCliente
+                    });
+                }
+
+                limpiarFormulario();
+                renderizarClientes();
+            });
+
+            // Eventos de búsqueda y filtros
+            document.getElementById('inputBuscarCliente').addEventListener('input', renderizarClientes);
+            document.getElementById('filtroEstadoTrabajo').addEventListener('change', renderizarClientes);
+            document.getElementById('filtroCategoriaTrabajo').addEventListener('change', renderizarClientes);
+
+            renderizarClientes();
+        });
+    </script>
+    <script src="../assets/js/navbar-rol.js"></script>
+</body>
+</html>

@@ -1435,3 +1435,265 @@ body.dark-mode .notifications-dropdown-panel {
 body.dark-mode .notification-item-btn:hover {
     background-color: #242028;
 }
+
+/* =========================================================
+   11. ESTILOS SHADCN/UI PARA EL DASHBOARD DE VENTAS (dashboard.html)
+========================================================= */
+
+/* Tarjetas minimalistas estilo Shadcn/ui */
+.shadcn-card {
+    background-color: #ffffff;
+    border: 1.5px solid rgba(91, 74, 48, 0.22);
+    border-radius: 16px;
+    box-shadow: 0 2px 6px rgba(6, 4, 7, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shadcn-card:hover {
+    border-color: rgba(91, 74, 48, 0.45);
+    box-shadow: 0 6px 16px rgba(6, 4, 7, 0.07);
+}
+
+.shadcn-card-alert {
+    border-left: 4px solid #dc3545;
+}
+
+.shadcn-card-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #5c5346;
+}
+
+.shadcn-metric-value {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--color-negro);
+    line-height: 1.15;
+}
+
+.shadcn-icon-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: rgba(251, 226, 146, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.shadcn-badge-positive {
+    background-color: rgba(25, 135, 84, 0.12);
+    color: #146c43;
+    border: 1px solid rgba(25, 135, 84, 0.25);
+    font-weight: 600;
+}
+
+.shadcn-section-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-negro);
+}
+
+/* Control segmentado de tiempo estilo Shadcn Tabs */
+.shadcn-tabs-group {
+    background-color: #ece6d5;
+    border: 1px solid rgba(91, 74, 48, 0.25);
+}
+
+.shadcn-tab-btn {
+    border: none;
+    background: transparent;
+    color: #5c5346;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.shadcn-tab-btn.active {
+    background-color: var(--color-negro);
+    color: var(--color-crema);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.shadcn-btn-outline {
+    background-color: #ffffff;
+    border: 1.5px solid var(--color-cafe);
+    color: var(--color-negro);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.shadcn-btn-outline:hover {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+}
+
+/* Contenedores de gráficos y leyendas */
+.chart-canvas-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#canvasGraficoBarras {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.legend-box {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+/* Tabla de órdenes estilo Shadcn Data Table */
+.shadcn-table thead th {
+    background-color: #f8f5ec;
+    color: var(--color-cafe);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid rgba(91, 74, 48, 0.2);
+    padding: 0.75rem;
+}
+
+.shadcn-table tbody td {
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid rgba(91, 74, 48, 0.12);
+    font-size: 0.9rem;
+}
+
+.status-select-pill {
+    border-radius: 50rem;
+    font-weight: 600;
+    font-size: 0.82rem;
+    border: 1.5px solid var(--color-cafe);
+    background-color: #fdfbf7;
+    cursor: pointer;
+}
+
+/* Botón verde de redirección a WhatsApp cuando la orden está Terminada */
+.btn-whatsapp-ready {
+    background-color: #198754;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 3px 8px rgba(25, 135, 84, 0.3);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-whatsapp-ready:hover {
+    background-color: #146c43;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Adaptación Modo Oscuro para el Dashboard Shadcn */
+body.dark-mode .shadcn-card {
+    background-color: #141216;
+    border-color: rgba(251, 226, 146, 0.25);
+    color: #f4ebd9;
+}
+
+body.dark-mode .shadcn-metric-value,
+body.dark-mode .shadcn-section-title,
+body.dark-mode .text-dark-adaptive {
+    color: var(--color-crema) !important;
+}
+
+body.dark-mode .shadcn-card-label {
+    color: #d8ccb8;
+}
+
+body.dark-mode .shadcn-tabs-group {
+    background-color: #1f1c22;
+}
+
+body.dark-mode .shadcn-tab-btn {
+    color: #e2d7c5;
+}
+
+body.dark-mode .shadcn-tab-btn.active {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+}
+
+body.dark-mode .shadcn-table {
+    color: #f4ebd9;
+}
+
+body.dark-mode .shadcn-table thead th {
+    background-color: #1f1c22;
+    color: var(--color-crema);
+}
+
+body.dark-mode .status-select-pill {
+    background-color: #242028;
+    color: #f4ebd9;
+    border-color: var(--color-crema);
+}
+
+/* =========================================================
+   12. ESTILOS DE LA GESTIÓN DE CLIENTES (clientes.html)
+========================================================= */
+.client-avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--color-negro);
+    color: var(--color-crema);
+    border: 2px solid var(--color-cafe);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.client-ticket-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.client-ticket-card:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   13. BOTONES DE CAMBIO ENTRE VISTA ADMIN Y VISTA CLIENTE
+========================================================= */
+.btn-switch-view-outline {
+    border: 1.5px solid var(--color-crema);
+    color: var(--color-crema);
+    background-color: rgba(251, 226, 146, 0.1);
+    font-weight: 600;
+    font-size: 0.82rem;
+    transition: all 0.2s ease;
+}
+
+.btn-switch-view-outline:hover {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+}
+
+.btn-switch-view-gold {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+    border: 2px solid #ffffff;
+    font-weight: 700;
+    font-size: 0.82rem;
+    box-shadow: 0 2px 8px rgba(251, 226, 146, 0.4);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-switch-view-gold:hover {
+    background-color: #ffffff;
+    color: var(--color-negro);
+    transform: translateY(-1px);
+}
