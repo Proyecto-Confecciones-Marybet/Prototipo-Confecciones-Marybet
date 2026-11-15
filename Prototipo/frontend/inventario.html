@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Confecciones Marybet - Inventario de Taller (ERP)</title>
+    <title>Confecciones Marybet - Inventario de Taller y Prendas (ERP)</title>
     <!-- Bootstrap CSS Local -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <!-- Hoja de estilos personalizada -->
@@ -15,25 +15,19 @@
          1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
     =========================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE (Por defecto para público general o cuando el Admin activa "Vista Cliente") -->
+        <!-- A. NAVBAR VISTA CLIENTE -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
-                
-                <!-- 1. IZQUIERDA: LOGO FIJO -->
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
                     <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
                 </a>
 
-                <!-- Botón menú hamburguesa para celulares -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE CLIENTE -->
-                <div class="collapse navbar-collapse" id="menuPrincipal">
-                    
-                    <!-- 2. CENTRO: ENLACES DEL CLIENTE -->
-                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
                         </li>
@@ -48,35 +42,34 @@
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN VOLVER A ADMIN (Oculto para clientes reales) + CUENTA Y CARRITO -->
-                    <div class="d-flex justify-content-center align-items-center flex-shrink-0" style="gap: 0.5cm;">
-                        
-                        <!-- Este botón SOLO aparece si el Administrador activó la "Vista Cliente" -->
-                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-2 d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Vista Admin
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
+                            🔒 Volver a Admin
                         </button>
 
-                        <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
+                        <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
-                        <a href="previsualizador.html" class="text-white icon-link" aria-label="Previsualizador 2D" title="Previsualizador 2D">
+
+                        <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
-                    </div>
 
+                        <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
+                            Cerrar cuenta
+                        </button>
+                    </div>
                 </div>
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR (Con botón para cambiar a "Vista Cliente") -->
+        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
-                
-                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER -->
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
                     <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
@@ -90,51 +83,49 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE ADMIN -->
-                <div class="collapse navbar-collapse" id="menuAdmin">
-                    
-                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR -->
-                    <ul class="navbar-nav w-100 justify-content-center align-items-center my-3 my-lg-0 gap-2 gap-xl-3">
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="inventario.html">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
+                    <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap active" href="inventario.html">
                                 📦 Inventario (ERP)
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="dashboard.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
                                 📊 Dashboard Ventas
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="clientes.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
                                 👥 Gestión de Clientes
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="previsualizador.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
                                 👕 Previsualizador 2D
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
+                                👤 Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN "VISTA CLIENTE" + USUARIO + SALIR -->
-                    <div class="d-flex flex-wrap justify-content-center align-items-center flex-shrink-0 gap-2">
-                        
-                        <!-- Botón para cambiar el Navbar a "Vista Cliente" -->
-                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1" title="Ver la barra de navegación tal como la ve el cliente">
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
                             👁️ Vista Cliente
                         </button>
 
-                        <div class="text-end d-none d-xxl-block text-white lh-sm ms-1">
+                        <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
                             <small class="d-block text-warning fw-bold">María / Humberto</small>
                             <small class="text-white-50" style="font-size: 0.72rem;">Admin Taller</small>
                         </div>
 
-                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap">
                             Salir
                         </a>
                     </div>
-
                 </div>
             </div>
         </nav>
@@ -146,337 +137,376 @@
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
 
-            <!-- ENCABEZADO + MODIFICAR ALERTAS + NOTIFICACIONES DESPLEGABLES + MODO OSCURO -->
+            <!-- TÍTULO SUPERIOR -->
+            <div class="mb-3">
+                <span class="section-eyebrow">Gestión de Bodega en Tiempo Real (Caso de Uso 6)</span>
+                <h1 class="trabajos-main-title mb-1" id="tituloPrincipalInventario">Inventario de Telas e Insumos</h1>
+                <p class="subtitle-adaptive mb-0" id="subtituloPrincipalInventario">
+                    Presiona <strong>"Ver o ajustar"</strong> en cualquier tarjeta para modificar existencias, o revisa el <strong>Historial de Movimientos</strong>.
+                </p>
+            </div>
+
+            <!-- =========================================================================
+                 BARRA DE ACCIONES CON LAS MEDIDAS EXACTAS SOLICITADAS:
+                 - Izquierda: [Telas e Hilos | Stock de Prendas] -> (2cm separación) -> [Modificar Alertas] (1cm) [+ Ingresar Insumo] (1cm) [Historial de Movimientos]
+                 - Derecha: [Stock Crítico] -> (0.2cm separación) -> [Campanita] + [Modo Oscuro]
+            ========================================================================== -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-                <div>
-                    <span class="section-eyebrow">Gestión de Bodega en Tiempo Real (Caso de Uso 6)</span>
-                    <h1 class="trabajos-main-title mb-1">Inventario de Telas e Insumos</h1>
-                    <p class="subtitle-adaptive mb-0">Haz clic sobre cualquier tela o hilo para ver sus detalles, o revisa tus alertas en la campana superior derecha.</p>
+                
+                <!-- BLOQUE IZQUIERDO -->
+                <div class="d-flex flex-wrap align-items-center">
+                    
+                    <!-- 1. Botones juntos: Telas e Hilos / Stock de Prendas (Sin modificar) -->
+                    <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex flex-shrink-0">
+                        <button type="button" id="btnTabInsumos" class="shadcn-tab-btn rounded-pill active px-3 py-2">
+                            🧵 Telas e Hilos
+                        </button>
+                        <button type="button" id="btnTabPrendas" class="shadcn-tab-btn rounded-pill px-3 py-2">
+                            👕 Stock de Prendas
+                        </button>
+                    </div>
+
+                    <!-- 2. Botones de acción a la izquierda, separados por al menos 2 cm del selector y 1 cm entre ellos, en color negro -->
+                    <div class="d-flex flex-wrap align-items-center mt-2 mt-xl-0" style="margin-left: 2cm; gap: 1cm;">
+                        
+                        <!-- Controles cuando está en Telas e Hilos (Negros, separados por 1cm) -->
+                        <div id="controlesHeaderInsumos" class="d-flex flex-wrap align-items-center" style="gap: 1cm;">
+                            <button type="button" id="btnAbrirModalAlertas" class="btn btn-cta-dark rounded-pill px-4 py-2 fw-bold" style="min-width: auto;">
+                                ⚙️ Modificar Alertas
+                            </button>
+
+                            <button type="button" id="btnAbrirModalNuevaTela" class="btn btn-cta-dark rounded-pill px-4 py-2 fw-bold" style="min-width: auto;">
+                                + Ingresar Insumo
+                            </button>
+                        </div>
+
+                        <!-- Control cuando está en Stock de Prendas (Negro) -->
+                        <div id="controlesHeaderPrendas" class="d-none">
+                            <button type="button" id="btnAbrirModalNuevaPrenda" class="btn btn-cta-dark rounded-pill px-4 py-2 fw-bold" style="min-width: auto;">
+                                + Agregar Nueva Prenda
+                            </button>
+                        </div>
+
+                        <!-- Nuevo Botón: Historial de Movimientos (Ingresos, Ajustes y Mermas) -->
+                        <button type="button" id="btnAbrirModalHistorial" class="btn btn-cta-dark rounded-pill px-4 py-2 fw-bold" style="min-width: auto;">
+                            📋 Historial de Movimientos
+                        </button>
+
+                    </div>
                 </div>
 
-                <div class="d-flex align-items-center flex-wrap gap-2">
-                    <!-- Botón rápido para filtrar solo Stock Crítico -->
-                    <button type="button" id="btnFiltroCriticoRapido" class="btn btn-alert-stock rounded-pill px-3 py-2">
-                        ⚠️ Stock Crítico: <strong id="contadorStockCritico">0</strong>
+                <!-- BLOQUE DERECHO: STOCK CRÍTICO A LA IZQUIERDA DE LA CAMPANA CON 0,2 CM DE SEPARACIÓN -->
+                <div class="d-flex align-items-center ms-auto" style="gap: 0.2cm;">
+                    
+                    <!-- Botón Stock Crítico con ícono vectorial por coordenadas -->
+                    <button type="button" id="btnFiltroCriticoRapido" class="btn btn-alert-stock rounded-pill px-3 py-2 d-flex align-items-center gap-2">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#dc3545" stroke="#060407" stroke-width="2"/>
+                            <polyline points="3,7 12,12 21,7" stroke="#ffffff" stroke-width="1.5"/>
+                            <line x1="12" y1="12" x2="12" y2="22" stroke="#ffffff" stroke-width="1.5"/>
+                        </svg>
+                        <span>Stock Crítico: <strong id="contadorStockCritico">0</strong></span>
                     </button>
 
-                    <!-- NUEVO BOTÓN: Modificar Alertas de Stock -->
-                    <button type="button" id="btnAbrirModalAlertas" class="btn btn-cta-cream rounded-pill px-3 py-2 fw-bold">
-                        ⚙️ Modificar Alertas
-                    </button>
-
-                    <!-- Botón para ingresar un nuevo insumo -->
-                    <button type="button" id="btnAbrirModalNuevaTela" class="btn btn-cta-dark rounded-pill px-4 py-2">
-                        + Ingresar Insumo
-                    </button>
-
-                    <!-- NUEVO PANEL DE NOTIFICACIONES DESPLEGABLE (ARRIBA A LA DERECHA) -->
+                    <!-- Campanita de Notificaciones (a 0,2 cm del Stock Crítico) -->
                     <div class="position-relative" id="contenedorCampanaNotificaciones">
                         <button type="button" id="btnCampanaNotificaciones" class="btn-theme-box position-relative" aria-label="Ver notificaciones de stock" title="Problemas de stock en el taller">
-                            <!-- Ícono de Campana SVG -->
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901"/>
                             </svg>
-                            <!-- Contador rojo de alertas activas -->
                             <span id="badgeNumeroNotificaciones" class="notification-counter-badge">0</span>
                         </button>
 
-                        <!-- Menú desplegable de notificaciones -->
                         <div id="dropdownNotificaciones" class="notifications-dropdown-panel rounded-4 shadow-lg d-none">
                             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                                 <div>
                                     <h3 class="h6 fw-bold mb-0">🔔 Alertas del Taller</h3>
-                                    <small class="subtitle-adaptive" style="font-size: 0.75rem;">Haz clic en una alerta para ir directo al insumo</small>
+                                    <small class="subtitle-adaptive" style="font-size: 0.75rem;">Haz clic en una alerta para ir directo al ítem</small>
                                 </div>
-                                <span class="badge bg-danger" id=" etiquetaResumenAlertas">0 problemas</span>
+                                <span class="badge bg-danger" id="etiquetaResumenAlertas">0 problemas</span>
                             </div>
-
-                            <!-- Lista dinámica de problemas de stock -->
-                            <div id="listaNotificacionesStock" class="notifications-list-scroll">
-                                <!-- Se llena dinámicamente con JS -->
-                            </div>
+                            <div id="listaNotificacionesStock" class="notifications-list-scroll"></div>
                         </div>
                     </div>
 
                     <!-- Botón Luna Modo Oscuro -->
-                    <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro">
+                    <button type="button" id="btnModoOscuro" class="btn-theme-box ms-1" title="Activar / Desactivar Modo Oscuro">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                             <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
                         </svg>
                     </button>
-                </div>
-            </div>
-
-            <!-- =================================================
-                 BARRA DE BÚSQUEDA CON LUPA (BORDES REDONDEADOS)
-            ================================================== -->
-            <div class="inventory-search-wrapper mb-3">
-                <div class="search-pill-box d-flex align-items-center px-4 py-2 shadow-sm">
-                    <!-- Ícono de Lupa -->
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="search-icon me-3 flex-shrink-0" viewBox="0 0 16 16">
-                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
-                    </svg>
-                    <input type="text" id="inputBuscarTela" class="form-control border-0 bg-transparent search-input-field" placeholder="Buscar tela por nombre, código, color o uso (ej: Franela, Antifluido, Azul Marino, Chaquetas 4° Medio)...">
-                    <button type="button" id="btnLimpiarBusqueda" class="btn btn-sm text-muted d-none" title="Borrar búsqueda">✕</button>
-                </div>
-            </div>
-
-            <!-- =================================================
-                 SECCIÓN DE FILTROS, ORDENAMIENTO Y SELECTOR DE VISTA (2 EN 2, 4 EN 4)
-            ================================================== -->
-            <div class="inventory-toolbar-card p-3 rounded-4 shadow-sm mb-4">
-                <div class="row g-3 align-items-end justify-content-between">
-                    
-                    <!-- Indicador izquierdo de resultados -->
-                    <div class="col-12 col-xl-2">
-                        <span class="small fw-bold text-uppercase d-block" style="color: var(--color-cafe);">Catálogo de Bodega</span>
-                        <span class="fw-bold fs-6" id="textoTotalResultados">Mostrando 12 telas</span>
-                    </div>
-
-                    <!-- BLOQUE DERECHO: FILTROS + ORDENAMIENTO + VISTA DE FILAS (2 EN 2, 4 EN 4) -->
-                    <div class="col-12 col-xl-10">
-                        <div class="row g-2 align-items-end justify-content-xl-end">
-                            
-                            <!-- Filtro 1: Tipo de Insumo (Telas e Hilos) -->
-                            <div class="col-6 col-sm-4 col-md-2">
-                                <label for="filtroTipoTela" class="form-label small fw-bold mb-1">Insumo / Categoría</label>
-                                <select id="filtroTipoTela" class="form-select form-select-sm custom-input rounded-pill">
-                                    <option value="todos" selected>Telas e Hilos (Todos)</option>
-                                    <option value="solo_telas">📦 Solo Telas (Metros)</option>
-                                    <option value="solo_hilos">🧵 Solo Hilos (Unidades)</option>
-                                    <option value="Algodón / Franela">Tela: Algodón / Franela</option>
-                                    <option value="Clínica / Antifluido">Tela: Clínica / Antifluido</option>
-                                    <option value="Térmica / Polar">Tela: Térmica / Polar</option>
-                                    <option value="Impermeable / Taslan">Tela: Impermeable / Taslan</option>
-                                    <option value="Puños / Rib Elástico">Tela: Puños / Rib Elástico</option>
-                                    <option value="Hilo de Bordado">Hilo: Bordado Institucional</option>
-                                    <option value="Hilo Costura / Overlock">Hilo: Costura y Overlock</option>
-                                </select>
-                            </div>
-
-                            <!-- Filtro 2: Nivel de Stock (Aplica a Metros de tela o Cantidad de hilos) -->
-                            <div class="col-6 col-sm-4 col-md-2">
-                                <label for="filtroMetros" class="form-label small fw-bold mb-1">Nivel de Stock</label>
-                                <select id="filtroMetros" class="form-select form-select-sm custom-input rounded-pill">
-                                    <option value="todos" selected>Cualquier cantidad</option>
-                                    <option value="critico">🔴 Stock Crítico (Urgente)</option>
-                                    <option value="medio">🟡 Stock Medio</option>
-                                    <option value="alto">🟢 Stock Alto / Óptimo</option>
-                                </select>
-                            </div>
-
-                            <!-- Filtro 3: Color de Tela o Hilo -->
-                            <div class="col-6 col-sm-4 col-md-2">
-                                <label for="filtroColor" class="form-label small fw-bold mb-1">Color (Tela / Hilo)</label>
-                                <select id="filtroColor" class="form-select form-select-sm custom-input rounded-pill">
-                                    <option value="todos" selected>Todos los colores</option>
-                                    <option value="Azul Marino">Azul Marino</option>
-                                    <option value="Negro">Negro</option>
-                                    <option value="Blanco">Blanco</option>
-                                    <option value="Burdeo">Burdeo</option>
-                                    <option value="Verde Botella">Verde Botella</option>
-                                    <option value="Celeste Clínico">Celeste Clínico</option>
-                                    <option value="Amarillo Crema">Amarillo Crema / Dorado</option>
-                                    <option value="Gris Melange">Gris Melange / Plata</option>
-                                    <option value="Rojo Institucional">Rojo Institucional</option>
-                                </select>
-                            </div>
-
-                            <!-- Ordenar por: Letra/Nombre, Color o Metros -->
-                            <div class="col-6 col-sm-6 col-md-3">
-                                <label for="selectOrdenar" class="form-label small fw-bold mb-1">Ordenar por</label>
-                                <select id="selectOrdenar" class="form-select form-select-sm custom-input rounded-pill">
-                                    <option value="nombre_asc" selected>Letra / Nombre (A - Z)</option>
-                                    <option value="nombre_desc">Letra / Nombre (Z - A)</option>
-                                    <option value="color_asc">Color (A - Z)</option>
-                                    <option value="metros_asc">Stock: Menor a Mayor (Urgentes primero)</option>
-                                    <option value="metros_desc">Stock: Mayor a Menor</option>
-                                </select>
-                            </div>
-
-                            <!-- Selector de Vista: De 2 en 2, 3 en 3, o 4 en 4 -->
-                            <div class="col-12 col-sm-6 col-md-3 d-flex flex-column align-items-md-end">
-                                <label class="form-label small fw-bold mb-1">Vista de Filas (Columnas)</label>
-                                <div class="btn-group w-100" role="group" aria-label="Cambiar cantidad de telas por fila">
-                                    <button type="button" class="btn btn-sm btn-view-grid" data-cols="2" title="Ver de 2 en 2 (Tarjetas grandes para Tablet)">
-                                        2 en 2
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-view-grid" data-cols="3" title="Ver de 3 en 3">
-                                        3 en 3
-                                    </button>
-                                    <button type="button" class="btn btn-sm btn-view-grid active" data-cols="4" title="Ver de 4 en 4 (Vista compacta)">
-                                        4 en 4
-                                    </button>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
 
                 </div>
             </div>
 
-            <!-- =================================================
-                 CUERPO PRINCIPAL: GRILLA DE TELAS + PANEL LATERAL DE DETALLE
-            ================================================== -->
-            <div class="row g-4 align-items-start">
+            <!-- =========================================================================
+                 SECCIÓN A: INVENTARIO DE TELAS E HILOS (MATERIAS PRIMAS)
+            ========================================================================== -->
+            <div id="seccionInsumosTaller">
                 
-                <!-- COLUMNA DE LA GRILLA DE TELAS -->
-                <div class="col-12" id="columnaGrillaInventario">
-                    <div class="row g-3" id="contenedorTarjetasTelas">
-                        <!-- Las tarjetas de telas se renderizan dinámicamente aquí -->
+                <!-- BARRA DE BÚSQUEDA CON LUPA -->
+                <div class="inventory-search-wrapper mb-3">
+                    <div class="search-pill-box d-flex align-items-center px-4 py-2 shadow-sm">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="search-icon me-3 flex-shrink-0" viewBox="0 0 16 16">
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                        </svg>
+                        <input type="text" id="inputBuscarTela" class="form-control border-0 bg-transparent search-input-field" placeholder="Buscar tela o hilo por nombre, código, color o uso (ej: Franela, Antifluido, Azul Marino)...">
+                        <button type="button" id="btnLimpiarBusqueda" class="btn btn-sm text-muted d-none" title="Borrar búsqueda">✕</button>
                     </div>
-
-                    <!-- CONTROLES DE PAGINACIÓN -->
-                    <nav aria-label="Paginación de inventario" class="mt-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
-                        <span class="small subtitle-adaptive" id="infoPaginacion">Página 1 de 2</span>
-                        <ul class="pagination mb-0" id="contenedorPaginacion">
-                            <!-- Botones de página generados dinámicamente -->
-                        </ul>
-                    </nav>
                 </div>
 
-                <!-- =================================================
-                     PANEL INTERACTIVO DE DETALLE DE LA TELA (SE ABRE AL PRESIONAR UNA TELA)
-                ================================================== -->
-                <div class="col-12 col-lg-5 col-xl-4 d-none sticky-canvas-col" id="columnaDetalleTela">
-                    <div class="fabric-detail-panel p-4 rounded-4 shadow">
-                        
-                        <!-- Cabecera del panel -->
-                        <div class="d-flex justify-content-between align-items-start mb-3 pb-2 border-bottom">
-                            <div>
-                                <span class="badge bg-marybet-cafe mb-1" id="detalleCategoria">Algodón / Franela</span>
-                                <h2 class="h4 fw-bold mb-0" id="detalleNombre" style="font-family: Georgia, serif;">Franela Algodón Cardado</h2>
-                                <small class="subtitle-adaptive font-monospace" id="detalleCodigo">CÓD: TEL-001</small>
-                            </div>
-                            <button type="button" id="btnCerrarDetalle" class="btn-close" aria-label="Cerrar panel"></button>
+                <!-- FILTROS Y SELECTOR DE VISTA -->
+                <div class="inventory-toolbar-card p-3 rounded-4 shadow-sm mb-4">
+                    <div class="row g-3 align-items-end justify-content-between">
+                        <div class="col-12 col-xl-2">
+                            <span class="small fw-bold text-uppercase d-block" style="color: var(--color-cafe);">Catálogo de Bodega</span>
+                            <span class="fw-bold fs-6" id="textoTotalResultados">Mostrando 12 insumos</span>
                         </div>
 
-                        <!-- Muestra visual del color y estado de stock -->
-                        <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-3 fabric-sample-banner">
-                            <div id="detalleMuestraColor" class="fabric-color-circle flex-shrink-0"></div>
-                            <div class="flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small fw-bold">Stock Disponible:</span>
-                                    <span id="detalleBadgeEstado" class="badge bg-success">Óptimo</span>
+                        <div class="col-12 col-xl-10">
+                            <div class="row g-2 align-items-end justify-content-xl-end">
+                                <div class="col-6 col-sm-4 col-md-2">
+                                    <label for="filtroTipoTela" class="form-label small fw-bold mb-1">Insumo / Categoría</label>
+                                    <select id="filtroTipoTela" class="form-select form-select-sm custom-input rounded-pill">
+                                        <option value="todos" selected>Telas e Hilos (Todos)</option>
+                                        <option value="solo_telas">📦 Solo Telas (Metros)</option>
+                                        <option value="solo_hilos">🧵 Solo Hilos (Unidades)</option>
+                                        <option value="Algodón / Franela">Tela: Algodón / Franela</option>
+                                        <option value="Clínica / Antifluido">Tela: Clínica / Antifluido</option>
+                                        <option value="Térmica / Polar">Tela: Térmica / Polar</option>
+                                        <option value="Impermeable / Taslan">Tela: Impermeable / Taslan</option>
+                                        <option value="Puños / Rib Elástico">Tela: Puños / Rib Elástico</option>
+                                        <option value="Hilo de Bordado">Hilo: Bordado Institucional</option>
+                                        <option value="Hilo Costura / Overlock">Hilo: Costura y Overlock</option>
+                                    </select>
                                 </div>
-                                <div class="fs-3 fw-bold lh-1 my-1" id="detalleMetrosTexto">64 Metros</div>
-                                <small class="d-block text-muted" id="detalleRollosInfo">Equivalente a ~3 rollos | Mínimo seguro: 20m</small>
-                            </div>
-                        </div>
 
-                        <!-- Descripción técnica y "Esta tela sirve para..." -->
-                        <div class="mb-3">
-                            <h3 class="h6 fw-bold mb-1">📖 Descripción del Material</h3>
-                            <p class="small subtitle-adaptive mb-2" id="detalleDescripcion">
-                                Tela de punto grueso con interior afelpado suave, alta retención térmica y excelente resistencia al lavado continuo sin formar motas.
-                            </p>
+                                <div class="col-6 col-sm-4 col-md-2">
+                                    <label for="filtroMetros" class="form-label small fw-bold mb-1">Nivel de Stock</label>
+                                    <select id="filtroMetros" class="form-select form-select-sm custom-input rounded-pill">
+                                        <option value="todos" selected>Cualquier cantidad</option>
+                                        <option value="critico">Stock Crítico (Rojo)</option>
+                                        <option value="medio">Stock Medio (Amarillo)</option>
+                                        <option value="alto">Stock Óptimo (Verde)</option>
+                                    </select>
+                                </div>
 
-                            <div class="p-3 rounded-3 sirve-para-box">
-                                <strong class="d-block small mb-1">✂️ Esta tela sirve para:</strong>
-                                <ul class="small mb-0 ps-3" id="detalleSirveParaLista">
-                                    <!-- Lista dinámica de usos -->
-                                </ul>
-                            </div>
-                        </div>
+                                <div class="col-6 col-sm-4 col-md-2">
+                                    <label for="filtroColor" class="form-label small fw-bold mb-1">Color (Tela / Hilo)</label>
+                                    <select id="filtroColor" class="form-select form-select-sm custom-input rounded-pill">
+                                        <option value="todos" selected>Todos los colores</option>
+                                        <option value="Azul Marino">Azul Marino</option>
+                                        <option value="Negro">Negro</option>
+                                        <option value="Blanco">Blanco</option>
+                                        <option value="Burdeo">Burdeo</option>
+                                        <option value="Verde Botella">Verde Botella</option>
+                                        <option value="Celeste Clínico">Celeste Clínico</option>
+                                        <option value="Amarillo Crema">Amarillo Crema / Dorado</option>
+                                        <option value="Gris Melange">Gris Melange / Plata</option>
+                                        <option value="Rojo Institucional">Rojo Institucional</option>
+                                    </select>
+                                </div>
 
-                        <!-- Datos de Abastecimiento (Proveedores Santiago / Costo) -->
-                        <div class="row g-2 mb-3 text-center">
-                            <div class="col-6">
-                                <div class="p-2 rounded-3 border bg-light-adaptive">
-                                    <small class="d-block subtitle-adaptive" style="font-size: 0.75rem;">Proveedor Habitual</small>
-                                    <strong class="small" id="detalleProveedor">Textil Independencia (Stgo)</strong>
+                                <div class="col-6 col-sm-6 col-md-3">
+                                    <label for="selectOrdenar" class="form-label small fw-bold mb-1">Ordenar por</label>
+                                    <select id="selectOrdenar" class="form-select form-select-sm custom-input rounded-pill">
+                                        <option value="nombre_asc" selected>Letra / Nombre (A - Z)</option>
+                                        <option value="nombre_desc">Letra / Nombre (Z - A)</option>
+                                        <option value="color_asc">Color (A - Z)</option>
+                                        <option value="metros_asc">Stock: Menor a Mayor</option>
+                                        <option value="metros_desc">Stock: Mayor a Menor</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-12 col-sm-6 col-md-3 d-flex flex-column align-items-md-end">
+                                    <label class="form-label small fw-bold mb-1">Vista de Filas</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <button type="button" class="btn btn-sm btn-view-grid" data-cols="2">2 en 2</button>
+                                        <button type="button" class="btn btn-sm btn-view-grid" data-cols="3">3 en 3</button>
+                                        <button type="button" class="btn btn-sm btn-view-grid active" data-cols="4">4 en 4</button>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="col-6">
-                                <div class="p-2 rounded-3 border bg-light-adaptive">
-                                    <small class="d-block subtitle-adaptive" style="font-size: 0.75rem;">Rendimiento Estimado</small>
-                                    <strong class="small" id="detalleRendimiento">~1.6m por Chaqueta</strong>
-                                </div>
-                            </div>
                         </div>
+                    </div>
+                </div>
 
-                        <!-- =================================================
-                             ACCIÓN OPERATIVA: DESCUENTO MANUAL CON CASILLA DE VERIFICACIÓN
-                        ================================================== -->
-                        <div class="p-3 rounded-3 manual-adjust-box">
-                            <h3 class="h6 fw-bold mb-1">⚡ Ajuste Rápido de Stock (Taller)</h3>
-                            <p class="small subtitle-adaptive mb-2" style="font-size: 0.8rem;" id="textoAyudaAjuste">
-                                Verifica la cantidad disponible en la casilla y presiona un botón para descontar o reponer:
-                            </p>
+                <!-- GRILLA DE TELAS/HILOS + PANEL LATERAL DE DETALLE -->
+                <div class="row g-4 align-items-start">
+                    <div class="col-12" id="columnaGrillaInventario">
+                        <div class="row g-3" id="contenedorTarjetasTelas"></div>
 
-                            <!-- NUEVA CASILLA VISIBLE DE STOCK ACTUAL (METROS O CANTIDAD DE HILOS) -->
-                            <div class="stock-verification-box p-2 px-3 rounded-3 mb-3 d-flex justify-content-between align-items-center">
+                        <nav aria-label="Paginación de inventario" class="mt-4 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span class="small subtitle-adaptive" id="infoPaginacion">Página 1 de 2</span>
+                            <ul class="pagination mb-0" id="contenedorPaginacion"></ul>
+                        </nav>
+                    </div>
+
+                    <!-- PANEL INTERACTIVO DE DETALLE DE LA TELA/HILO -->
+                    <div class="col-12 col-lg-5 col-xl-4 d-none sticky-canvas-col" id="columnaDetalleTela">
+                        <div class="fabric-detail-panel p-4 rounded-4 shadow">
+                            <div class="d-flex justify-content-between align-items-start mb-3 pb-2 border-bottom">
                                 <div>
-                                    <span class="small fw-bold d-block text-uppercase" id="labelCasillaStock">Quedan en inventario:</span>
-                                    <small class="subtitle-adaptive" id="subtextoCasillaStock">Mínimo requerido: 15 m</small>
+                                    <span class="badge bg-marybet-cafe mb-1" id="detalleCategoria">Algodón / Franela</span>
+                                    <h2 class="h4 fw-bold mb-0" id="detalleNombre" style="font-family: Georgia, serif;">Franela Algodón Cardado</h2>
+                                    <small class="subtitle-adaptive font-monospace" id="detalleCodigo">CÓD: TEL-001</small>
                                 </div>
-                                <div class="text-end">
-                                    <span class="fs-4 fw-bold font-monospace px-2 py-1 rounded-2 stock-number-highlight" id="casillaCantidadActual">
-                                        68 Metros
-                                    </span>
+                                <button type="button" id="btnCerrarDetalle" class="btn-close" aria-label="Cerrar panel"></button>
+                            </div>
+
+                            <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-3 fabric-sample-banner">
+                                <div id="detalleMuestraColor" class="fabric-color-circle flex-shrink-0"></div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="small fw-bold">Stock Disponible:</span>
+                                        <span id="detalleBadgeEstado" class="badge bg-success d-inline-flex align-items-center gap-1">Óptimo</span>
+                                    </div>
+                                    <div class="fs-3 fw-bold lh-1 my-1" id="detalleMetrosTexto">64 Metros</div>
+                                    <small class="d-block text-muted" id="detalleRollosInfo">Equivalente a ~3 rollos | Mínimo seguro: 20m</small>
                                 </div>
                             </div>
 
-                            <!-- Botones grandes Mobile-First (Cambian entre Metros e Hilos automáticamente) -->
-                            <div class="d-flex gap-2 mb-2" id="contenedorBotonesRapidos">
-                                <button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapido1" data-delta="-1">
-                                    − 1 m
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapido2" data-delta="-2">
-                                    − 2 m
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapido3" data-delta="-5">
-                                    − 5 m
-                                </button>
-                                <button type="button" class="btn btn-sm btn-outline-success flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapidoSuma" data-delta="25">
-                                    + 25m (Rollo)
-                                </button>
+                            <div class="mb-3">
+                                <h3 class="h6 fw-bold mb-1">📖 Descripción del Material</h3>
+                                <p class="small subtitle-adaptive mb-2" id="detalleDescripcion"></p>
+                                <div class="p-3 rounded-3 sirve-para-box">
+                                    <strong class="d-block small mb-1">✂️ Esta tela sirve para:</strong>
+                                    <ul class="small mb-0 ps-3" id="detalleSirveParaLista"></ul>
+                                </div>
                             </div>
 
-                            <!-- Ajuste exacto con motivo -->
-                            <div class="input-group input-group-sm mb-2">
-                                <input type="number" id="inputMetrosAjuste" class="form-control custom-input" placeholder="Cantidad" min="1" max="500" value="1">
-                                <select id="selectMotivoAjuste" class="form-select custom-input">
-                                    <option value="Uso en máquina / Confección" selected>Uso en máquina / Confección</option>
-                                    <option value="Retiro por Compostura / Arreglo">Retiro por Compostura / Arreglo</option>
-                                    <option value="Merma / Error">Merma / Desperdicio</option>
-                                    <option value="Reposición de Proveedor">Reposición de Proveedor (+)</option>
-                                </select>
+                            <div class="row g-2 mb-3 text-center">
+                                <div class="col-6">
+                                    <div class="p-2 rounded-3 border bg-light-adaptive">
+                                        <small class="d-block subtitle-adaptive" style="font-size: 0.75rem;">Proveedor Habitual</small>
+                                        <strong class="small" id="detalleProveedor">Textil Independencia</strong>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-2 rounded-3 border bg-light-adaptive">
+                                        <small class="d-block subtitle-adaptive" style="font-size: 0.75rem;">Rendimiento Estimado</small>
+                                        <strong class="small" id="detalleRendimiento">~1.6m por Chaqueta</strong>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div class="d-flex gap-2">
-                                <button type="button" id="btnRestarManual" class="btn btn-danger btn-sm flex-fill rounded-pill fw-bold">
-                                    Descontar Metros
-                                </button>
-                                <button type="button" id="btnSumarManual" class="btn btn-success btn-sm flex-fill rounded-pill fw-bold">
-                                    Sumar al Stock
-                                </button>
+                            <div class="p-3 rounded-3 manual-adjust-box">
+                                <h3 class="h6 fw-bold mb-1">⚡ Ajuste Rápido de Stock (Taller)</h3>
+                                <p class="small subtitle-adaptive mb-2" style="font-size: 0.8rem;">
+                                    Verifica la cantidad disponible en la casilla y presiona un botón para descontar o reponer:
+                                </p>
+
+                                <div class="stock-verification-box p-2 px-3 rounded-3 mb-3 d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <span class="small fw-bold d-block text-uppercase" id="labelCasillaStock">Quedan en inventario:</span>
+                                        <small class="subtitle-adaptive" id="subtextoCasillaStock">Mínimo requerido: 15 m</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="fs-4 fw-bold font-monospace px-2 py-1 rounded-2 stock-number-highlight" id="casillaCantidadActual">
+                                            68 Metros
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex gap-2 mb-2">
+                                    <button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapido1" data-delta="-1">− 1 m</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapido2" data-delta="-2">− 2 m</button>
+                                    <button type="button" class="btn btn-sm btn-outline-danger flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapido3" data-delta="-5">− 5 m</button>
+                                    <button type="button" class="btn btn-sm btn-outline-success flex-fill fw-bold py-2 btn-quick-adjust" id="btnRapidoSuma" data-delta="25">+ 25m (Rollo)</button>
+                                </div>
+
+                                <div class="input-group input-group-sm mb-2">
+                                    <input type="number" id="inputMetrosAjuste" class="form-control custom-input" placeholder="Cantidad" min="1" max="500" value="1">
+                                    <select id="selectMotivoAjuste" class="form-select custom-input">
+                                        <option value="Uso en máquina / Confección" selected>Uso en máquina / Confección</option>
+                                        <option value="Retiro por Compostura / Arreglo">Retiro por Compostura / Arreglo</option>
+                                        <option value="Merma / Error de Corte">Merma / Desperdicio</option>
+                                        <option value="Reposición de Proveedor">Reposición de Proveedor (+)</option>
+                                    </select>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button type="button" id="btnRestarManual" class="btn btn-danger btn-sm flex-fill rounded-pill fw-bold">Descontar Metros</button>
+                                    <button type="button" id="btnSumarManual" class="btn btn-success btn-sm flex-fill rounded-pill fw-bold">Sumar al Stock</button>
+                                </div>
+
+                                <div class="mt-3 pt-2 border-top">
+                                    <small class="fw-bold d-block mb-1">Último movimiento registrado:</small>
+                                    <small class="subtitle-adaptive d-block" id="detalleUltimoMovimiento">Sin movimientos recientes.</small>
+                                </div>
                             </div>
 
-                            <!-- Historial reciente del insumo -->
-                            <div class="mt-3 pt-2 border-top">
-                                <small class="fw-bold d-block mb-1">Último movimiento registrado:</small>
-                                <small class="subtitle-adaptive d-block" id="detalleUltimoMovimiento">
-                                    Sin movimientos manuales recientes en esta sesión.
-                                </small>
+                            <div class="text-end mt-3">
+                                <button type="button" id="btnEliminarTelaCatalogo" class="btn btn-link btn-sm text-danger text-decoration-none p-0">
+                                    🗑️ Dar de baja este insumo del catálogo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================================
+                 SECCIÓN B: STOCK DE PRENDAS DE COLEGIOS Y LICEOS (STOCK POR CADA TALLA)
+            ========================================================================== -->
+            <div id="seccionPrendasEscolares" class="d-none">
+                
+                <!-- BARRA DE BÚSQUEDA Y FILTROS DE PRENDAS TERMINADAS -->
+                <div class="inventory-toolbar-card p-3 rounded-4 shadow-sm mb-4">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-12 col-lg-3">
+                            <label for="inputBuscarPrenda" class="form-label small fw-bold mb-1">Buscar Prenda o Institución</label>
+                            <div class="search-pill-box d-flex align-items-center px-3 py-1">
+                                <span class="me-2">🔍</span>
+                                <input type="text" id="inputBuscarPrenda" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Ej: Polera, Pantalón, San Nicolás...">
                             </div>
                         </div>
 
-                        <!-- Botón para dar de baja la tela (CRUD - Delete) -->
-                        <div class="text-end mt-3">
-                            <button type="button" id="btnEliminarTelaCatalogo" class="btn btn-link btn-sm text-danger text-decoration-none p-0">
-                                🗑️ Dar de baja esta tela del catálogo
-                            </button>
+                        <div class="col-6 col-sm-4 col-lg-3">
+                            <label for="filtroInstitucionPrenda" class="form-label small fw-bold mb-1">Colegio / Liceo / Institución</label>
+                            <select id="filtroInstitucionPrenda" class="form-select form-select-sm custom-input rounded-pill">
+                                <option value="todos" selected>Todas las instituciones</option>
+                            </select>
                         </div>
 
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <label for="filtroEstiloPrenda" class="form-label small fw-bold mb-1">Tipo de Prenda</label>
+                            <select id="filtroEstiloPrenda" class="form-select form-select-sm custom-input rounded-pill">
+                                <option value="todos" selected>Deportivas y Formales</option>
+                                <option value="Deportiva">🏃 Deportiva</option>
+                                <option value="Formal">👔 Formal</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-lg-2">
+                            <label for="filtroTallaPrenda" class="form-label small fw-bold mb-1">Stock en Talla</label>
+                            <select id="filtroTallaPrenda" class="form-select form-select-sm custom-input rounded-pill fw-bold">
+                                <option value="todas" selected>Todas (S a XXL)</option>
+                                <option value="S">Con stock en Talla S</option>
+                                <option value="M">Con stock en Talla M</option>
+                                <option value="L">Con stock en Talla L</option>
+                                <option value="XL">Con stock en Talla XL</option>
+                                <option value="XXL">Con stock en Talla XXL</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 col-sm-12 col-lg-2">
+                            <label for="filtroVisibilidadPrenda" class="form-label small fw-bold mb-1">Estado Catálogo Cliente</label>
+                            <select id="filtroVisibilidadPrenda" class="form-select form-select-sm custom-input rounded-pill">
+                                <option value="todos" selected>Activas e Inactivas</option>
+                                <option value="activas">👁️ Solo Activas (Visibles)</option>
+                                <option value="inactivas">🚫 Solo Inactivas (Ocultas)</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
+                <!-- GRILLA DE TARJETAS DE PRENDAS ESCOLARES -->
+                <div class="row g-4" id="contenedorTarjetasPrendas"></div>
             </div>
 
             <!-- =================================================
-                 MODAL CRUD: INGRESAR NUEVA TELA O HILO AL CATÁLOGO
+                 MODAL 1: INGRESAR NUEVA TELA O HILO AL CATÁLOGO
             ================================================== -->
             <div id="modalNuevaTela" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card p-4 rounded-4 shadow-lg">
@@ -534,7 +564,7 @@
                             </div>
                             <div class="col-12">
                                 <label class="form-label small fw-bold mb-1">Descripción</label>
-                                <textarea id="nuevoDescripcion" class="form-control form-control-sm custom-input" rows="2" placeholder="Características de la tela o grosor/resistencia del hilo..." required></textarea>
+                                <textarea id="nuevoDescripcion" class="form-control form-control-sm custom-input" rows="2" placeholder="Características de la tela o resistencia del hilo..." required></textarea>
                             </div>
                             <div class="col-12">
                                 <label class="form-label small fw-bold mb-1">¿Para qué prendas o costuras sirve? (Separar por comas)</label>
@@ -550,14 +580,155 @@
                 </div>
             </div>
 
-        </div>
+            <!-- =================================================
+                 MODAL 2: VER O AJUSTAR PRENDA ESCOLAR (STOCK POR TALLA, MERMA E INACTIVACIÓN)
+            ================================================== -->
+            <div id="modalGestionPrenda" class="custom-modal-backdrop d-none">
+                <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg" style="max-height: 92vh; overflow-y: auto;">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <div>
+                            <span class="section-eyebrow" style="font-size: 0.75rem;" id="eyebrowModalPrenda">Stock de Uniformes Terminados</span>
+                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif;" id="tituloModalPrenda">👕 Ver o ajustar Prenda Escolar</h3>
+                        </div>
+                        <button type="button" id="btnCerrarModalPrenda" class="btn-close"></button>
+                    </div>
 
-        <!-- =================================================
-                 NUEVO PANEL / MODAL: CONFIGURAR Y MODIFICAR ALERTAS DE STOCK
+                    <form id="formGestionPrenda">
+                        <input type="hidden" id="prendaIdEdicion" value="">
+
+                        <div class="row g-2">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label small fw-bold mb-1">Nombre de la Institución (Colegio / Liceo) *</label>
+                                <input type="text" id="prendaInstitucion" class="form-control form-control-sm custom-input" placeholder="Ej: Liceo San Nicolás" required>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label small fw-bold mb-1">Título / Nombre de la Prenda *</label>
+                                <input type="text" id="prendaNombre" class="form-control form-control-sm custom-input" placeholder="Ej: Polera Piqué Escolar / Pantalón Buzo" required>
+                            </div>
+
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label small fw-bold mb-1">Categoría (Deportiva / Formal)</label>
+                                <select id="prendaEstilo" class="form-select form-select-sm custom-input fw-bold">
+                                    <option value="Deportiva" selected>🏃 Deportiva</option>
+                                    <option value="Formal">👔 Formal</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label small fw-bold mb-1">Ruta de Imagen (`assets/img/`)</label>
+                                <input type="text" id="prendaRutaImagen" class="form-control form-control-sm custom-input" value="../assets/img/prenda-colegio.jpg">
+                            </div>
+
+                            <div class="col-12 col-sm-4">
+                                <label class="form-label small fw-bold mb-1">O cambiar imagen desde tu PC</label>
+                                <input type="file" id="prendaArchivoImagen" class="form-control form-control-sm custom-input" accept="image/*">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label small fw-bold mb-1">Descripción de la Prenda *</label>
+                                <textarea id="prendaDescripcion" class="form-control form-control-sm custom-input" rows="2" placeholder="Detalles de tela, cuello, bordado o costuras..." required></textarea>
+                            </div>
+
+                            <div class="col-12 mt-2">
+                                <div class="p-3 rounded-3 border bg-light-adaptive">
+                                    <label class="form-label small fw-bold d-block mb-2">
+                                        📏 Cantidad de Stock Individual por cada Talla (Unidades disponibles):
+                                    </label>
+                                    <div class="row g-2 text-center">
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1">Talla S</label>
+                                            <input type="number" id="stockTalla_S" class="form-control form-control-sm text-center fw-bold custom-input" min="0" max="500" value="5" required>
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1">Talla M</label>
+                                            <input type="number" id="stockTalla_M" class="form-control form-control-sm text-center fw-bold custom-input" min="0" max="500" value="10" required>
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1">Talla L</label>
+                                            <input type="number" id="stockTalla_L" class="form-control form-control-sm text-center fw-bold custom-input" min="0" max="500" value="10" required>
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1">Talla XL</label>
+                                            <input type="number" id="stockTalla_XL" class="form-control form-control-sm text-center fw-bold custom-input" min="0" max="500" value="5" required>
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1">Talla XXL</label>
+                                            <input type="number" id="stockTalla_XXL" class="form-control form-control-sm text-center fw-bold custom-input" min="0" max="500" value="2" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 mt-2">
+                                <div class="form-check form-switch p-2 px-3 rounded-3 sirve-para-box d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <label class="form-check-label small fw-bold d-block" for="checkPrendaActiva">
+                                            👁️ Prenda Activa (Mostrar a los clientes en el catálogo público)
+                                        </label>
+                                        <small class="subtitle-adaptive" style="font-size: 0.76rem;">
+                                            Si desactivas esta opción, la prenda quedará oculta para los clientes pero seguirá guardada en tu inventario.
+                                        </small>
+                                    </div>
+                                    <input class="form-check-input ms-2" type="checkbox" id="checkPrendaActiva" style="width: 2.6em; height: 1.35em; cursor: pointer;" checked>
+                                </div>
+                            </div>
+
+                            <div id="bloqueMermaYEliminarPrenda" class="col-12 mt-2 d-none">
+                                <div class="p-3 rounded-3 manual-adjust-box">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <strong class="small text-danger">📉 Registrar Merma / Prenda Dañada por Talla</strong>
+                                        <small class="subtitle-adaptive" id="textoHistorialMermaPrenda">Sin mermas registradas</small>
+                                    </div>
+
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-4 col-sm-3">
+                                            <select id="mermaTallaSelect" class="form-select form-select-sm custom-input fw-bold">
+                                                <option value="S">Talla S</option>
+                                                <option value="M" selected>Talla M</option>
+                                                <option value="L">Talla L</option>
+                                                <option value="XL">Talla XL</option>
+                                                <option value="XXL">Talla XXL</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-4 col-sm-2">
+                                            <input type="number" id="mermaCantidadInput" class="form-control form-control-sm custom-input text-center fw-bold" min="1" max="50" value="1">
+                                        </div>
+                                        <div class="col-12 col-sm-4">
+                                            <input type="text" id="mermaMotivoInput" class="form-control form-control-sm custom-input" placeholder="Motivo (ej: Falla de bordado)">
+                                        </div>
+                                        <div class="col-12 col-sm-3">
+                                            <button type="button" id="btnAplicarMermaPrenda" class="btn btn-sm btn-warning w-100 fw-bold rounded-pill">
+                                                − Descontar Merma
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                        <span class="small subtitle-adaptive">¿Deseas borrar esta prenda definitivamente del inventario?</span>
+                                        <button type="button" id="btnEliminarPrendaDesdeModal" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">
+                                            🗑️ Eliminar Prenda del Stock
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
+                            <button type="button" id="btnCancelarModalPrenda" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Cancelar</button>
+                            <button type="submit" id="btnGuardarModalPrenda" class="btn btn-sm btn-cta-dark rounded-pill px-4 fw-bold">
+                                💾 Guardar Cambios
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- =================================================
+                 MODAL 3: CONFIGURAR Y MODIFICAR ALERTAS DE STOCK
             ================================================== -->
             <div id="modalConfigurarAlertas" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg">
-                    
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <div>
                             <span class="section-eyebrow" style="font-size: 0.75rem;">Prevención de Quiebres de Stock</span>
@@ -566,20 +737,18 @@
                         <button type="button" id="btnCerrarModalAlertas" class="btn-close"></button>
                     </div>
 
-                    <!-- Breve descripción explicativa de qué ocurre al modificar cada número -->
                     <div class="p-3 rounded-3 mb-3 sirve-para-box">
                         <strong class="d-block small mb-1">ℹ️ ¿Qué sucede al modificar estos números?</strong>
                         <p class="small mb-1">
                             El número que configures corresponde al <strong>Umbral de Stock Crítico</strong> de cada tela (en metros) o hilo (en unidades):
                         </p>
                         <ul class="small mb-0 ps-3">
-                            <li>🔴 <strong>Alerta Roja (Stock Crítico):</strong> Se activará cuando la cantidad disponible sea <strong>igual o menor</strong> al número que indiques, enviando un aviso inmediato a la campana de notificaciones.</li>
-                            <li>🟡 <strong>Alerta Amarilla (Stock Medio):</strong> Se activará preventivamente cuando el stock esté entre el mínimo y el <strong>doble</strong> de ese número.</li>
-                            <li>🟢 <strong>Estado Óptimo (Verde):</strong> Cuando el stock supere el doble del mínimo configurado.</li>
+                            <li><strong>Alerta Roja (Stock Crítico):</strong> Se activará cuando la cantidad disponible sea <strong>igual o menor</strong> al número que indiques.</li>
+                            <li><strong>Alerta Amarilla (Stock Medio):</strong> Se activará preventivamente cuando el stock esté entre el mínimo y el <strong>doble</strong> de ese número.</li>
+                            <li><strong>Estado Óptimo (Verde):</strong> Cuando el stock supere el doble del mínimo configurado.</li>
                         </ul>
                     </div>
 
-                    <!-- Ajuste masivo opcional + Lista individual con flechitas y escritura directa -->
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                         <span class="small fw-bold">Usa las flechas (▲/▼) o escribe el mínimo para cada insumo:</span>
                         <div class="d-flex align-items-center gap-2">
@@ -589,23 +758,66 @@
                         </div>
                     </div>
 
-                    <!-- Tabla/Lista desplazable de insumos para editar su umbral mínimo -->
-                    <div id="listaInputsUmbrales" class="alert-thresholds-scroll pe-1">
-                        <!-- Se genera dinámicamente desde el catálogo -->
-                    </div>
+                    <div id="listaInputsUmbrales" class="alert-thresholds-scroll pe-1"></div>
 
                     <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
-                        <button type="button" id="btnCancelarAlertas" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
-                            Cancelar
-                        </button>
-                        <button type="button" id="btnGuardarAlertas" class="btn btn-sm btn-cta-dark rounded-pill px-4">
-                            💾 Guardar Cambios de Alertas
-                        </button>
+                        <button type="button" id="btnCancelarAlertas" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Cancelar</button>
+                        <button type="button" id="btnGuardarAlertas" class="btn btn-sm btn-cta-dark rounded-pill px-4">💾 Guardar Cambios de Alertas</button>
                     </div>
-
                 </div>
             </div>
 
+            <!-- =================================================
+                 MODAL 4 (NUEVO): HISTORIAL DE MOVIMIENTOS DE INVENTARIO (TABLA movimientos_inventario)
+            ================================================== -->
+            <div id="modalHistorialMovimientos" class="custom-modal-backdrop d-none">
+                <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 860px; width: 100%; max-height: 90vh; overflow-y: auto;">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <div>
+                            <span class="section-eyebrow" style="font-size: 0.75rem;">Trazabilidad y Kardex de Bodega (Tabla `movimientos_inventario`)</span>
+                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif;">📋 Historial de Movimientos, Ingresos y Mermas</h3>
+                        </div>
+                        <button type="button" id="btnCerrarModalHistorial" class="btn-close"></button>
+                    </div>
+
+                    <!-- Filtros rápidos del historial -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex">
+                            <button type="button" class="shadcn-tab-btn rounded-pill active btn-filtro-historial" data-tipo="todos">Todos</button>
+                            <button type="button" class="shadcn-tab-btn rounded-pill btn-filtro-historial" data-tipo="entrada">Ingresos (+)</button>
+                            <button type="button" class="shadcn-tab-btn rounded-pill btn-filtro-historial" data-tipo="ajuste_manual">Retiros / Ajustes (−)</button>
+                            <button type="button" class="shadcn-tab-btn rounded-pill btn-filtro-historial" data-tipo="merma">Mermas</button>
+                        </div>
+
+                        <span class="small subtitle-adaptive" id="contadorRegistrosHistorial">Mostrando movimientos recientes</span>
+                    </div>
+
+                    <!-- Tabla del Historial -->
+                    <div class="table-responsive" style="max-height: 420px; overflow-y: auto;">
+                        <table class="table shadcn-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Fecha / Hora</th>
+                                    <th>Código e Insumo</th>
+                                    <th>Tipo de Movimiento</th>
+                                    <th>Variación</th>
+                                    <th>Stock Final</th>
+                                    <th>Motivo / Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaHistorialMovimientosBody">
+                                <!-- Se llena dinámicamente con JS y MySQL -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-3 pt-2 border-top">
+                        <button type="button" id="btnCerrarHistorialInferior" class="btn btn-sm btn-cta-dark rounded-pill px-4">Cerrar Historial</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </main>
 
     <!-- =================================================================
@@ -670,212 +882,702 @@
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
 
     <!-- =================================================================
-         LÓGICA DEL INVENTARIO (TELAS EN METROS + HILOS EN UNIDADES + CASILLA DE STOCK)
+         LÓGICA DEL INVENTARIO: ICONOS POR COORDENADAS, PRENDAS E HISTORIAL
     ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             
-            // 1. MODO OSCURO
+            const TALLAS_OFICIALES = ['S', 'M', 'L', 'XL', 'XXL'];
+
+            // 1. FUNCIÓN DE LOGO REALIZADO POR COORDENADAS SVG (REEMPLAZA EMOJIS ROJO, AMARILLO Y VERDE)
+            function iconoStockSVG(nivel) {
+                let colorRelleno = '#2ecc71'; // Verde óptimo
+                let colorBorde = '#0f5132';
+                if (nivel === 'critico') {
+                    colorRelleno = '#ff4d4f'; // Rojo crítico
+                    colorBorde = '#842029';
+                } else if (nivel === 'medio') {
+                    colorRelleno = '#ffc107'; // Amarillo medio
+                    colorBorde = '#664d03';
+                }
+
+                // Cubo / Insignia isométrica trazada por coordenadas (x,y)
+                return `
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-1 flex-shrink-0" style="vertical-align: -2px;">
+                        <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="${colorRelleno}" stroke="${colorBorde}" stroke-width="2" stroke-linejoin="round"/>
+                        <polyline points="3,7 12,12 21,7" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="12" y1="12" x2="12" y2="22" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+                    </svg>
+                `;
+            }
+
+            // 2. MODO OSCURO
             document.getElementById('btnModoOscuro').addEventListener('click', function () {
                 document.body.classList.toggle('dark-mode');
             });
 
-            // 2. CATÁLOGO DE BODEGA: TELAS (EN METROS) E HILOS (POR CANTIDAD DE HILOS)
+            // 3. ALTERNAR ENTRE "TELAS E HILOS" Y "STOCK DE PRENDAS"
+            const btnTabInsumos = document.getElementById('btnTabInsumos');
+            const btnTabPrendas = document.getElementById('btnTabPrendas');
+            const seccionInsumos = document.getElementById('seccionInsumosTaller');
+            const seccionPrendas = document.getElementById('seccionPrendasEscolares');
+            const controlesHeaderInsumos = document.getElementById('controlesHeaderInsumos');
+            const controlesHeaderPrendas = document.getElementById('controlesHeaderPrendas');
+            const tituloPrincipal = document.getElementById('tituloPrincipalInventario');
+
+            function cambiarSeccionInventario(modo) {
+                if (modo === 'prendas') {
+                    btnTabPrendas.classList.add('active');
+                    btnTabInsumos.classList.remove('active');
+                    seccionInsumos.classList.add('d-none');
+                    seccionPrendas.classList.remove('d-none');
+                    controlesHeaderInsumos.classList.add('d-none');
+                    controlesHeaderPrendas.classList.remove('d-none');
+                    tituloPrincipal.textContent = 'Stock de Prendas Escolares por Talla';
+                    renderizarPrendasEscolares();
+                } else {
+                    btnTabInsumos.classList.add('active');
+                    btnTabPrendas.classList.remove('active');
+                    seccionPrendas.classList.add('d-none');
+                    seccionInsumos.classList.remove('d-none');
+                    controlesHeaderPrendas.classList.add('d-none');
+                    controlesHeaderInsumos.classList.remove('d-none');
+                    tituloPrincipal.textContent = 'Inventario de Telas e Insumos';
+                    renderizarInventario();
+                }
+            }
+
+            btnTabInsumos.addEventListener('click', () => cambiarSeccionInventario('insumos'));
+            btnTabPrendas.addEventListener('click', () => cambiarSeccionInventario('prendas'));
+
+            // =========================================================
+            // 4. CATÁLOGO DE TELAS E HILOS + HISTORIAL DE MOVIMIENTOS
+            // =========================================================
             let catalogoTelas = [
                 {
-                    id: 1,
-                    clase: 'tela', // Se mide en Metros
-                    codigo: 'TEL-001',
-                    nombre: 'Franela Algodón Cardado',
-                    tipo: 'Algodón / Franela',
-                    color: 'Azul Marino',
-                    hex: '#1b2a4a',
-                    cantidad: 68,
-                    minimo: 20,
-                    proveedor: 'Textil Independencia (Santiago)',
-                    rendimiento: '1.6m por Chaqueta',
-                    descripcion: 'Tela de punto grueso con interior afelpado suave. No destiñe ni genera motas, ideal para uso escolar diario.',
+                    id: 1, clase: 'tela', codigo: 'TEL-001', nombre: 'Franela Algodón Cardado', tipo: 'Algodón / Franela',
+                    color: 'Azul Marino', hex: '#1b2a4a', cantidad: 68, minimo: 20, proveedor: 'Textil Independencia (Santiago)',
+                    rendimiento: '1.6m por Chaqueta', descripcion: 'Tela de punto grueso con interior afelpado suave. No destiñe ni genera motas, ideal para uso escolar diario.',
                     sirvePara: ['Chaquetas Generacionales 3° y 4° Medio', 'Polerones Canguro y Americanos', 'Buzos Escolares Institucionales'],
                     ultimoMovimiento: 'Ingreso de 2 rollos traídos desde Santiago.'
                 },
                 {
-                    id: 2,
-                    clase: 'hilo', // Se mide en Cantidad de Hilos (Unidades)
-                    codigo: 'HIL-001',
-                    nombre: 'Hilo Bordado Poliéster Brillante',
-                    tipo: 'Hilo de Bordado',
-                    color: 'Amarillo Crema',
-                    hex: '#FBE292',
-                    cantidad: 18,
-                    minimo: 6,
-                    proveedor: 'Hilos Cadena / Independencia (Stgo)',
-                    rendimiento: '~45 bordados por hilo',
-                    descripcion: 'Hilo de alta resistencia a la tracción y brillo permanente para máquinas bordadoras, no se corta a altas revoluciones.',
+                    id: 2, clase: 'hilo', codigo: 'HIL-001', nombre: 'Hilo Bordado Poliéster Brillante', tipo: 'Hilo de Bordado',
+                    color: 'Amarillo Crema', hex: '#FBE292', cantidad: 18, minimo: 6, proveedor: 'Hilos Cadena / Independencia (Stgo)',
+                    rendimiento: '~45 bordados por hilo', descripcion: 'Hilo de alta resistencia a la tracción y brillo permanente para máquinas bordadoras.',
                     sirvePara: ['Bordado de nombres de alumnos en espalda', 'Insignias y escudos dorados de colegios', 'Letras de generación en pecho'],
                     ultimoMovimiento: 'Uso en taller: Bordado generación 4° Medio A (-2 hilos).'
                 },
                 {
-                    id: 3,
-                    clase: 'tela',
-                    codigo: 'TEL-002',
-                    nombre: 'Franela Algodón Cardado',
-                    tipo: 'Algodón / Franela',
-                    color: 'Blanco',
-                    hex: '#f5f5f5',
-                    cantidad: 12, // Stock crítico
-                    minimo: 20,
-                    proveedor: 'Textil Independencia (Santiago)',
-                    rendimiento: '0.7m por par de mangas',
-                    descripcion: 'Franela de alto gramaje utilizada principalmente para mangas combinadas y cortes en pecho de polerones universitarios.',
+                    id: 3, clase: 'tela', codigo: 'TEL-002', nombre: 'Franela Algodón Cardado', tipo: 'Algodón / Franela',
+                    color: 'Blanco', hex: '#f5f5f5', cantidad: 12, minimo: 20, proveedor: 'Textil Independencia (Santiago)',
+                    rendimiento: '0.7m por par de mangas', descripcion: 'Franela de alto gramaje utilizada principalmente para mangas combinadas y cortes de polerones.',
                     sirvePara: ['Mangas de Polerón Americano (Varsity)', 'Cortes en V y Franjas de Pecho', 'Capuchas Bicolor'],
                     ultimoMovimiento: 'Descuento automático: Orden Liceo La Calera (-18m).'
                 },
                 {
-                    id: 4,
-                    clase: 'hilo',
-                    codigo: 'HIL-002',
-                    nombre: 'Hilo Costura Industrial 40/2',
-                    tipo: 'Hilo Costura / Overlock',
-                    color: 'Azul Marino',
-                    hex: '#1b2a4a',
-                    cantidad: 4, // Stock crítico de hilos (<= 5 hilos)
-                    minimo: 6,
-                    proveedor: 'Distribuidora Patronato (Santiago)',
-                    rendimiento: 'Unión de ~30 prendas por hilo',
-                    descripcion: 'Hilo de poliéster hilado de alta tenacidad para costura recta y remalladora (overlock) en tonos oscuros institucionales.',
+                    id: 4, clase: 'hilo', codigo: 'HIL-002', nombre: 'Hilo Costura Industrial 40/2', tipo: 'Hilo Costura / Overlock',
+                    color: 'Azul Marino', hex: '#1b2a4a', cantidad: 4, minimo: 6, proveedor: 'Distribuidora Patronato (Santiago)',
+                    rendimiento: 'Unión de ~30 prendas por hilo', descripcion: 'Hilo de poliéster hilado de alta tenacidad para costura recta y remalladora (overlock).',
                     sirvePara: ['Costura estructural de polerones azul marino', 'Unión de hombros, cierres y bolsillos', 'Bastas y composturas escolares'],
                     ultimoMovimiento: 'Alerta: Quedan pocos hilos azul marino en máquinas de costura.'
                 },
                 {
-                    id: 5,
-                    clase: 'tela',
-                    codigo: 'TEL-003',
-                    nombre: 'Tela Antifluido Elasticada',
-                    tipo: 'Clínica / Antifluido',
-                    color: 'Celeste Clínico',
-                    hex: '#2c7da0',
-                    cantidad: 45,
-                    minimo: 15,
-                    proveedor: 'Importadora Textil Bellavista (Stgo)',
-                    rendimiento: '1.8m por Uniforme Clínico',
-                    descripcion: 'Tejido repelente a líquidos y salpicaduras con caída ligera y secado rápido para profesionales de la salud.',
+                    id: 5, clase: 'tela', codigo: 'TEL-003', nombre: 'Tela Antifluido Elasticada', tipo: 'Clínica / Antifluido',
+                    color: 'Celeste Clínico', hex: '#2c7da0', cantidad: 45, minimo: 15, proveedor: 'Importadora Textil Bellavista (Stgo)',
+                    rendimiento: '1.8m por Uniforme Clínico', descripcion: 'Tejido repelente a líquidos y salpicaduras con caída ligera y secado rápido.',
                     sirvePara: ['Casacas Clínicas Cuello V', 'Pantalones Clínicos', 'Uniformes de Enfermería y Tens'],
                     ultimoMovimiento: 'Stock verificado sin diferencias.'
                 },
                 {
-                    id: 6,
-                    clase: 'hilo',
-                    codigo: 'HIL-003',
-                    nombre: 'Hilo Costura Recta y Overlock',
-                    tipo: 'Hilo Costura / Overlock',
-                    color: 'Blanco',
-                    hex: '#ffffff',
-                    cantidad: 22,
-                    minimo: 8,
-                    proveedor: 'Hilos Cadena / Independencia (Stgo)',
-                    rendimiento: 'Unión de ~35 delantales por hilo',
-                    descripcion: 'Hilo blanco óptico resistente al lavado industrial y hipoclorito, indispensable para confección médica y mangas blancas.',
+                    id: 6, clase: 'hilo', codigo: 'HIL-003', nombre: 'Hilo Costura Recta y Overlock', tipo: 'Hilo Costura / Overlock',
+                    color: 'Blanco', hex: '#ffffff', cantidad: 22, minimo: 8, proveedor: 'Hilos Cadena / Independencia (Stgo)',
+                    rendimiento: 'Unión de ~35 delantales por hilo', descripcion: 'Hilo blanco óptico resistente al lavado industrial, indispensable para confección médica.',
                     sirvePara: ['Confección de Delantales Médicos Blancos', 'Costura de mangas blancas en polerones', 'Remallado interior limpio'],
                     ultimoMovimiento: 'Ingreso de caja nueva (+12 hilos).'
                 },
                 {
-                    id: 7,
-                    clase: 'tela',
-                    codigo: 'TEL-004',
-                    nombre: 'Gabardina Clínica Premium',
-                    tipo: 'Clínica / Antifluido',
-                    color: 'Blanco',
-                    hex: '#ffffff',
-                    cantidad: 9, // Stock crítico
-                    minimo: 15,
-                    proveedor: 'Importadora Textil Bellavista (Stgo)',
-                    rendimiento: '2.1m por Delantal Largo',
-                    descripcion: 'Tela estructurada de alta resistencia al cloro y planchado frecuente para batas y delantales clínicos.',
+                    id: 7, clase: 'tela', codigo: 'TEL-004', nombre: 'Gabardina Clínica Premium', tipo: 'Clínica / Antifluido',
+                    color: 'Blanco', hex: '#ffffff', cantidad: 9, minimo: 15, proveedor: 'Importadora Textil Bellavista (Stgo)',
+                    rendimiento: '2.1m por Delantal Largo', descripcion: 'Tela estructurada de alta resistencia al cloro y planchado frecuente.',
                     sirvePara: ['Delantales Médicos Largos con Solapa', 'Delantales de Laboratorio para Colegios', 'Batas Clínicas'],
                     ultimoMovimiento: 'Retiro manual (-2m): Compostura cliente particular.'
                 },
                 {
-                    id: 8,
-                    clase: 'hilo',
-                    codigo: 'HIL-004',
-                    nombre: 'Hilo Bordado Institucional',
-                    tipo: 'Hilo de Bordado',
-                    color: 'Burdeo',
-                    hex: '#7a1c24',
-                    cantidad: 3, // Stock crítico
-                    minimo: 5,
-                    proveedor: 'Hilos Cadena / Independencia (Stgo)',
-                    rendimiento: '~40 insignias por hilo',
-                    descripcion: 'Hilo bordador color burdeo colegial de acabado satinado para escudos y cordones decorativos.',
+                    id: 8, clase: 'hilo', codigo: 'HIL-004', nombre: 'Hilo Bordado Institucional', tipo: 'Hilo de Bordado',
+                    color: 'Burdeo', hex: '#7a1c24', cantidad: 3, minimo: 5, proveedor: 'Hilos Cadena / Independencia (Stgo)',
+                    rendimiento: '~40 insignias por hilo', descripcion: 'Hilo bordador color burdeo colegial de acabado satinado para escudos.',
                     sirvePara: ['Bordado de insignias liceos color burdeo', 'Nombres personalizados en delantales', 'Detalles de puños y cuellos'],
                     ultimoMovimiento: 'Retiro en taller (-1 hilo) para orden atrasada.'
-                },
-                {
-                    id: 9,
-                    clase: 'tela',
-                    codigo: 'TEL-005',
-                    nombre: 'Algodón Dakota Pesado',
-                    tipo: 'Algodón / Franela',
-                    color: 'Negro',
-                    hex: '#060407',
-                    cantidad: 54,
-                    minimo: 20,
-                    proveedor: 'Textil Independencia (Santiago)',
-                    rendimiento: '1.5m por Polerón',
-                    descripcion: 'Algodón premium de alto gramaje (340 grs) que otorga estructura firme y excelente soporte para bordados densos.',
-                    sirvePara: ['Polerones Generacionales con Bordado de Nombres', 'Chaquetas Zipper con Cierre', 'Polerones Neck'],
-                    ultimoMovimiento: 'Ingreso de stock inicial de temporada.'
-                },
-                {
-                    id: 10,
-                    clase: 'hilo',
-                    codigo: 'HIL-005',
-                    nombre: 'Hilo Costura Alta Tenacidad',
-                    tipo: 'Hilo Costura / Overlock',
-                    color: 'Negro',
-                    hex: '#060407',
-                    cantidad: 15,
-                    minimo: 6,
-                    proveedor: 'Distribuidora Patronato (Santiago)',
-                    rendimiento: 'Unión de ~30 prendas por hilo',
-                    descripcion: 'Hilo negro profundo reforzado para fijación de cierres, pretinas elásticas y costuras de alto roce.',
-                    sirvePara: ['Fijación de cierres en Polerón Zipper', 'Costura de puños y pretinas negras', 'Arreglos y bastas de pantalones'],
-                    ultimoMovimiento: 'Stock al día.'
-                },
-                {
-                    id: 11,
-                    clase: 'tela',
-                    codigo: 'TEL-006',
-                    nombre: 'Polar Térmico Antipilling',
-                    tipo: 'Térmica / Polar',
-                    color: 'Burdeo',
-                    hex: '#7a1c24',
-                    cantidad: 32,
-                    minimo: 15,
-                    proveedor: 'Distribuidora Patronato (Santiago)',
-                    rendimiento: '1.5m por Polerón Polar',
-                    descripcion: 'Fibra polar térmica liviana de tacto suave por ambas caras, diseñada para retener el calor en invierno.',
-                    sirvePara: ['Polerones Escolares de Invierno', 'Chaquetas con Cuello Alto y Medio Cierre', 'Forro interior térmico'],
-                    ultimoMovimiento: 'Descuento manual (-3m): Muestras de tallaje colegio.'
-                },
-                {
-                    id: 12,
-                    clase: 'hilo',
-                    codigo: 'HIL-006',
-                    nombre: 'Hilo Bordado Escudos Colegios',
-                    tipo: 'Hilo de Bordado',
-                    color: 'Rojo Institucional',
-                    hex: '#c1121f',
-                    cantidad: 11,
-                    minimo: 5,
-                    proveedor: 'Hilos Cadena / Independencia (Stgo)',
-                    rendimiento: '~45 escudos por hilo',
-                    descripcion: 'Hilo rojo intenso para bordado de insignias escolares, estrellas y detalles de generación.',
-                    sirvePara: ['Insignias de colegios de La Calera y Quillota', 'Bordado de nombres en contraste', 'Detalles sobre tela azul marino o blanca'],
-                    ultimoMovimiento: 'Sin movimientos recientes.'
                 }
             ];
 
+            // Historial de Movimientos (Sincronizado con la tabla movimientos_inventario de MySQL)
+            let historialMovimientos = [
+                {
+                    id: 1, fecha: 'Hoy 09:15', codigo: 'TEL-001', insumo: 'Franela Algodón Cardado (Azul Marino)',
+                    clase: 'tela', tipo: 'entrada', delta: 50, stockResultante: 68, motivo: 'Ingreso de 2 rollos comprados en Santiago'
+                },
+                {
+                    id: 2, fecha: 'Hoy 10:40', codigo: 'HIL-001', insumo: 'Hilo Bordado Poliéster Brillante (Amarillo Crema)',
+                    clase: 'hilo', tipo: 'ajuste_manual', delta: -2, stockResultante: 18, motivo: 'Uso en máquina bordadora 4° Medio A'
+                },
+                {
+                    id: 3, fecha: 'Hoy 11:20', codigo: 'TEL-002', insumo: 'Franela Algodón Cardado (Blanco)',
+                    clase: 'tela', tipo: 'merma', delta: -3, stockResultante: 12, motivo: 'Merma por falla en corte de mangas'
+                },
+                {
+                    id: 4, fecha: 'Hoy 12:05', codigo: 'TEL-004', insumo: 'Gabardina Clínica Premium (Blanco)',
+                    clase: 'tela', tipo: 'ajuste_manual', delta: -2, stockResultante: 9, motivo: 'Retiro por Compostura / Arreglo particular'
+                }
+            ];
+
+            function registrarMovimientoEnHistorialLocal(codigo, nombreInsumo, clase, tipo, delta, stockFinal, motivo) {
+                const ahora = new Date();
+                const hora = ahora.toTimeString().slice(0, 5);
+                historialMovimientos.unshift({
+                    id: Date.now(),
+                    fecha: `Hoy ${hora}`,
+                    codigo: codigo,
+                    insumo: nombreInsumo,
+                    clase: clase,
+                    tipo: tipo,
+                    delta: delta,
+                    stockResultante: stockFinal,
+                    motivo: motivo
+                });
+            }
+
+            // =========================================================
+            // 5. CATÁLOGO DE PRENDAS ESCOLARES POR TALLA
+            // =========================================================
+            const prendasPorDefecto = [
+                {
+                    id: 501,
+                    institucion: 'Liceo San Nicolás (La Calera)',
+                    nombre: 'Polera Deportiva Educación Física',
+                    estilo: 'Deportiva',
+                    tallaSeleccionada: 'M',
+                    stockPorTalla: { S: 6, M: 14, L: 9, XL: 4, XXL: 2 },
+                    activa: true,
+                    ultimaMerma: 'Sin mermas registradas',
+                    imagen: '../assets/img/polera-deportiva-01.jpg',
+                    descripcion: 'Polera deportiva cuello redondo en tela Dry-Fit respirable azul marino con vivos amarillos e insignia bordada en pecho.'
+                },
+                {
+                    id: 502,
+                    institucion: 'Colegio Teresa Brown',
+                    nombre: 'Pantalón Escolar Formal Corte Recto',
+                    estilo: 'Formal',
+                    tallaSeleccionada: 'L',
+                    stockPorTalla: { S: 3, M: 7, L: 8, XL: 5, XXL: 1 },
+                    activa: true,
+                    ultimaMerma: 'Sin mermas registradas',
+                    imagen: '../assets/img/pantalon-formal-01.jpg',
+                    descripcion: 'Pantalón escolar formal de tela gabardina gris marengo de alta resistencia en rodillas y costuras reforzadas.'
+                },
+                {
+                    id: 503,
+                    institucion: 'Liceo Industrial La Calera',
+                    nombre: 'Polera Piqué Cuello Polo Institucional',
+                    estilo: 'Formal',
+                    tallaSeleccionada: 'S',
+                    stockPorTalla: { S: 3, M: 10, L: 6, XL: 2, XXL: 0 },
+                    activa: true,
+                    ultimaMerma: 'Sin mermas registradas',
+                    imagen: '../assets/img/polera-pique-01.jpg',
+                    descripcion: 'Polera formal de piqué algodón blanco con cuello tejido burdeo, tres botones frontales e insignia institucional bordada.'
+                },
+                {
+                    id: 504,
+                    institucion: 'Colegio Bicentenario Quillota',
+                    nombre: 'Pantalón de Buzo Deportivo Institucional',
+                    estilo: 'Deportiva',
+                    tallaSeleccionada: 'XL',
+                    stockPorTalla: { S: 5, M: 12, L: 10, XL: 11, XXL: 4 },
+                    activa: true,
+                    ultimaMerma: 'Sin mermas registradas',
+                    imagen: '../assets/img/pantalon-buzo-01.jpg',
+                    descripcion: 'Pantalón de buzo escolar en franela algodón cardado verde botella con bolsillos laterales con cierre y pretina elástica.'
+                },
+                {
+                    id: 505,
+                    institucion: 'Liceo San Nicolás (La Calera)',
+                    nombre: 'Chaqueta de Buzo Deportiva Institucional',
+                    estilo: 'Deportiva',
+                    tallaSeleccionada: 'XXL',
+                    stockPorTalla: { S: 4, M: 8, L: 7, XL: 6, XXL: 5 },
+                    activa: false,
+                    ultimaMerma: 'Sin mermas registradas',
+                    imagen: '../assets/img/chaqueta-buzo-01.jpg',
+                    descripcion: 'Chaqueta deportiva con cierre frontal completo, cuello alto y franjas laterales institucionales.'
+                }
+            ];
+
+            let catalogoPrendasEscolares = prendasPorDefecto;
+            try {
+                const guardadas = JSON.parse(localStorage.getItem('marybet_prendas_escolares'));
+                if (Array.isArray(guardadas) && guardadas.length > 0 && guardadas[0].stockPorTalla) {
+                    catalogoPrendasEscolares = guardadas;
+                }
+            } catch (e) {}
+
+            function guardarPrendasEnStorage() {
+                localStorage.setItem('marybet_prendas_escolares', JSON.stringify(catalogoPrendasEscolares));
+            }
+
+            function calcularTotalPrenda(prenda) {
+                return TALLAS_OFICIALES.reduce((acc, t) => acc + (parseInt(prenda.stockPorTalla[t], 10) || 0), 0);
+            }
+
+            function poblarSelectorInstituciones() {
+                const selectInst = document.getElementById('filtroInstitucionPrenda');
+                const valorPrevio = selectInst.value;
+                const institucionesUnicas = [...new Set(catalogoPrendasEscolares.map(p => p.institucion))];
+
+                selectInst.innerHTML = '<option value="todos">Todas las instituciones</option>';
+                institucionesUnicas.forEach(inst => {
+                    const opt = document.createElement('option');
+                    opt.value = inst;
+                    opt.textContent = inst;
+                    selectInst.appendChild(opt);
+                });
+
+                if (institucionesUnicas.includes(valorPrevio)) {
+                    selectInst.value = valorPrevio;
+                }
+            }
+
+            function renderizarPrendasEscolares() {
+                guardarPrendasEnStorage();
+                poblarSelectorInstituciones();
+
+                const contenedor = document.getElementById('contenedorTarjetasPrendas');
+                const busqueda = document.getElementById('inputBuscarPrenda').value.trim().toLowerCase();
+                const instFiltro = document.getElementById('filtroInstitucionPrenda').value;
+                const estiloFiltro = document.getElementById('filtroEstiloPrenda').value;
+                const tallaFiltro = document.getElementById('filtroTallaPrenda').value;
+                const visibilidadFiltro = document.getElementById('filtroVisibilidadPrenda').value;
+
+                const filtradas = catalogoPrendasEscolares.filter(p => {
+                    const coincideTexto =
+                        p.nombre.toLowerCase().includes(busqueda) ||
+                        p.institucion.toLowerCase().includes(busqueda) ||
+                        p.descripcion.toLowerCase().includes(busqueda);
+                    const coincideInst = instFiltro === 'todos' || p.institucion === instFiltro;
+                    const coincideEstilo = estiloFiltro === 'todos' || p.estilo === estiloFiltro;
+                    const coincideTalla = tallaFiltro === 'todas' || (p.stockPorTalla[tallaFiltro] > 0);
+
+                    let coincideVisibilidad = true;
+                    if (visibilidadFiltro === 'activas') coincideVisibilidad = p.activa === true;
+                    else if (visibilidadFiltro === 'inactivas') coincideVisibilidad = p.activa === false;
+
+                    return coincideTexto && coincideInst && coincideEstilo && coincideTalla && coincideVisibilidad;
+                });
+
+                contenedor.innerHTML = '';
+
+                if (filtradas.length === 0) {
+                    contenedor.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <p class="fs-5 fw-bold mb-1">No se encontraron prendas con esos criterios</p>
+                            <p class="small subtitle-adaptive">Prueba cambiar el filtro de talla o estado, o agrega una nueva prenda con el botón superior.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                filtradas.forEach(prenda => {
+                    if (tallaFiltro !== 'todas') {
+                        prenda.tallaSeleccionada = tallaFiltro;
+                    }
+                    const tallaActiva = prenda.tallaSeleccionada || 'M';
+                    const stockDeEstaTalla = prenda.stockPorTalla[tallaActiva] ?? 0;
+                    const stockTotalPrenda = calcularTotalPrenda(prenda);
+                    const esDeportiva = prenda.estilo === 'Deportiva';
+                    const nivelTalla = stockDeEstaTalla <= 3 ? 'critico' : (stockDeEstaTalla <= 6 ? 'medio' : 'alto');
+
+                    const col = document.createElement('div');
+                    col.className = 'col-12 col-md-6 col-xl-4';
+                    col.innerHTML = `
+                        <div class="shadcn-card garment-stock-card h-100 d-flex flex-column justify-content-between overflow-hidden ${!prenda.activa ? 'garment-card-inactive' : ''}">
+                            
+                            <div>
+                                <div class="garment-img-container position-relative">
+                                    <img src="${prenda.imagen}" alt="${prenda.nombre}" class="garment-stock-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="garment-img-placeholder" style="display: none;">
+                                        <span class="fs-1 mb-1">${esDeportiva ? '🏃' : '👔'}</span>
+                                        <span class="small fw-bold">Plantilla de Imagen:</span>
+                                        <code class="small text-warning">${prenda.imagen}</code>
+                                    </div>
+
+                                    <span class="badge ${esDeportiva ? 'bg-primary' : 'bg-dark'} position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill shadow-sm">
+                                        ${esDeportiva ? '🏃 Deportiva' : '👔 Formal'}
+                                    </span>
+
+                                    <button type="button" class="btn btn-sm ${prenda.activa ? 'btn-success' : 'btn-secondary'} position-absolute top-0 end-0 m-3 px-3 py-1 rounded-pill shadow-sm fw-bold btn-toggle-visibilidad" title="Haz clic para mostrar u ocultar esta prenda a los clientes">
+                                        ${prenda.activa ? '👁️ Visible a Clientes' : '🚫 Inactiva (Oculta)'}
+                                    </button>
+                                </div>
+
+                                <div class="p-3 p-md-4 pb-2">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="small fw-bold text-uppercase" style="color: var(--color-cafe);">
+                                            🏫 ${prenda.institucion}
+                                        </span>
+                                        <span class="badge bg-marybet-cafe">Total: ${stockTotalPrenda} uds.</span>
+                                    </div>
+
+                                    <h3 class="h5 fw-bold mb-1" style="font-family: Georgia, serif;">${prenda.nombre}</h3>
+                                    <p class="small subtitle-adaptive mb-3">${prenda.descripcion}</p>
+
+                                    <div class="p-2 rounded-3 bg-light-adaptive border mb-2">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <span class="small fw-bold">Selecciona una talla para ver su stock:</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between gap-1">
+                                            ${TALLAS_OFICIALES.map(t => {
+                                                const cantTalla = prenda.stockPorTalla[t] ?? 0;
+                                                const agotada = cantTalla === 0 ? 'talla-agotada' : '';
+                                                return `
+                                                    <button type="button" class="btn btn-sm btn-talla-chip flex-fill ${tallaActiva === t ? 'active' : ''} ${agotada}" data-talla="${t}">
+                                                        <span class="d-block fw-bold">${t}</span>
+                                                        <small style="font-size: 0.7rem;">(${cantTalla})</small>
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+
+                                    <small class="d-block subtitle-adaptive" style="font-size: 0.74rem;">
+                                        📋 ${prenda.ultimaMerma || 'Sin mermas registradas'}
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Pie de tarjeta con icono por coordenadas y botón unificado "Ver o ajustar" en negro -->
+                            <div class="p-3 p-md-4 pt-2 border-top bg-light-adaptive">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div>
+                                        <span class="small fw-bold d-block text-uppercase" style="color: var(--color-cafe);">
+                                            Stock en Talla ${tallaActiva}:
+                                        </span>
+                                        <span class="fs-5 fw-bold d-inline-flex align-items-center ${nivelTalla === 'critico' ? 'text-danger' : ''}">
+                                            ${iconoStockSVG(nivelTalla)} ${stockDeEstaTalla} unidades
+                                        </span>
+                                    </div>
+
+                                    <div class="d-flex align-items-center gap-1">
+                                        <button type="button" class="btn btn-sm btn-outline-danger fw-bold px-3 py-1 rounded-pill btn-restar-talla" title="Restar 1 unidad a la Talla ${tallaActiva}">
+                                            − 1 (${tallaActiva})
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-outline-success fw-bold px-3 py-1 rounded-pill btn-sumar-talla" title="Sumar 1 unidad a la Talla ${tallaActiva}">
+                                            + 1 (${tallaActiva})
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Botón unificado "Ver o ajustar" en color negro -->
+                                <button type="button" class="btn btn-sm btn-marybet-dark w-100 rounded-pill py-2 fw-bold btn-modificar-prenda">
+                                    Ver o ajustar ▸
+                                </button>
+                            </div>
+
+                        </div>
+                    `;
+
+                    col.querySelectorAll('.btn-talla-chip').forEach(btnTalla => {
+                        btnTalla.addEventListener('click', function () {
+                            prenda.tallaSeleccionada = this.getAttribute('data-talla');
+                            renderizarPrendasEscolares();
+                        });
+                    });
+
+                    col.querySelector('.btn-restar-talla').addEventListener('click', function () {
+                        const t = prenda.tallaSeleccionada || 'M';
+                        prenda.stockPorTalla[t] = Math.max(0, (prenda.stockPorTalla[t] || 0) - 1);
+                        registrarMovimientoEnHistorialLocal(
+                            `PRE-${prenda.id}`,
+                            `${prenda.nombre} - ${prenda.institucion} (Talla ${t})`,
+                            'prenda',
+                            'ajuste_manual',
+                            -1,
+                            prenda.stockPorTalla[t],
+                            `Venta / Retiro en Talla ${t}`
+                        );
+                        renderizarPrendasEscolares();
+                    });
+
+                    col.querySelector('.btn-sumar-talla').addEventListener('click', function () {
+                        const t = prenda.tallaSeleccionada || 'M';
+                        prenda.stockPorTalla[t] = (prenda.stockPorTalla[t] || 0) + 1;
+                        registrarMovimientoEnHistorialLocal(
+                            `PRE-${prenda.id}`,
+                            `${prenda.nombre} - ${prenda.institucion} (Talla ${t})`,
+                            'prenda',
+                            'entrada',
+                            1,
+                            prenda.stockPorTalla[t],
+                            `Ingreso de stock en Talla ${t}`
+                        );
+                        renderizarPrendasEscolares();
+                    });
+
+                    col.querySelector('.btn-toggle-visibilidad').addEventListener('click', function () {
+                        prenda.activa = !prenda.activa;
+                        renderizarPrendasEscolares();
+                    });
+
+                    col.querySelector('.btn-modificar-prenda').addEventListener('click', function () {
+                        abrirModalEditarPrenda(prenda.id);
+                    });
+
+                    contenedor.appendChild(col);
+                });
+            }
+
+            ['inputBuscarPrenda', 'filtroInstitucionPrenda', 'filtroEstiloPrenda', 'filtroTallaPrenda', 'filtroVisibilidadPrenda'].forEach(id => {
+                const el = document.getElementById(id);
+                el.addEventListener('input', renderizarPrendasEscolares);
+                el.addEventListener('change', renderizarPrendasEscolares);
+            });
+
+            // =========================================================
+            // 6. MODAL PRENDAS ESCOLARES
+            // =========================================================
+            const modalPrenda = document.getElementById('modalGestionPrenda');
+            const formGestionPrenda = document.getElementById('formGestionPrenda');
+            const bloqueMermaYEliminar = document.getElementById('bloqueMermaYEliminarPrenda');
+            let imagenSubidaDataURL = null;
+
+            document.getElementById('btnAbrirModalNuevaPrenda').addEventListener('click', function () {
+                formGestionPrenda.reset();
+                imagenSubidaDataURL = null;
+                document.getElementById('prendaIdEdicion').value = '';
+                document.getElementById('eyebrowModalPrenda').textContent = 'Nuevo Registro de Uniforme Escolar';
+                document.getElementById('tituloModalPrenda').textContent = '👕 Agregar Nueva Prenda al Stock';
+                document.getElementById('prendaRutaImagen').value = '../assets/img/prenda-colegio.jpg';
+                document.getElementById('checkPrendaActiva').checked = true;
+
+                document.getElementById('stockTalla_S').value = 5;
+                document.getElementById('stockTalla_M').value = 10;
+                document.getElementById('stockTalla_L').value = 10;
+                document.getElementById('stockTalla_XL').value = 5;
+                document.getElementById('stockTalla_XXL').value = 2;
+
+                bloqueMermaYEliminar.classList.add('d-none');
+                modalPrenda.classList.remove('d-none');
+            });
+
+            function abrirModalEditarPrenda(idPrenda) {
+                const prenda = catalogoPrendasEscolares.find(p => p.id === idPrenda);
+                if (!prenda) return;
+
+                formGestionPrenda.reset();
+                imagenSubidaDataURL = null;
+
+                document.getElementById('prendaIdEdicion').value = prenda.id;
+                document.getElementById('eyebrowModalPrenda').textContent = `Prenda Escolar ID #${prenda.id}`;
+                document.getElementById('tituloModalPrenda').textContent = `Ver o ajustar: ${prenda.nombre}`;
+
+                document.getElementById('prendaInstitucion').value = prenda.institucion;
+                document.getElementById('prendaNombre').value = prenda.nombre;
+                document.getElementById('prendaEstilo').value = prenda.estilo;
+                document.getElementById('prendaRutaImagen').value = prenda.imagen.startsWith('data:') ? '../assets/img/prenda-personalizada.jpg' : prenda.imagen;
+                document.getElementById('prendaDescripcion').value = prenda.descripcion;
+                document.getElementById('checkPrendaActiva').checked = prenda.activa !== false;
+
+                TALLAS_OFICIALES.forEach(t => {
+                    document.getElementById(`stockTalla_${t}`).value = prenda.stockPorTalla[t] ?? 0;
+                });
+
+                document.getElementById('mermaTallaSelect').value = prenda.tallaSeleccionada || 'M';
+                document.getElementById('mermaCantidadInput').value = 1;
+                document.getElementById('mermaMotivoInput').value = '';
+                document.getElementById('textoHistorialMermaPrenda').textContent = prenda.ultimaMerma || 'Sin mermas registradas';
+
+                bloqueMermaYEliminar.classList.remove('d-none');
+                modalPrenda.classList.remove('d-none');
+            }
+
+            document.getElementById('btnCerrarModalPrenda').addEventListener('click', () => modalPrenda.classList.add('d-none'));
+            document.getElementById('btnCancelarModalPrenda').addEventListener('click', () => modalPrenda.classList.add('d-none'));
+
+            document.getElementById('prendaArchivoImagen').addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (ev) {
+                    imagenSubidaDataURL = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('btnAplicarMermaPrenda').addEventListener('click', function () {
+                const idEdicion = parseInt(document.getElementById('prendaIdEdicion').value, 10);
+                const prenda = catalogoPrendasEscolares.find(p => p.id === idEdicion);
+                if (!prenda) return;
+
+                const tallaMerma = document.getElementById('mermaTallaSelect').value;
+                const cantMerma = Math.max(1, parseInt(document.getElementById('mermaCantidadInput').value, 10) || 1);
+                const motivo = document.getElementById('mermaMotivoInput').value.trim() || 'Falla o prenda dañada en taller';
+
+                const stockActualInput = parseInt(document.getElementById(`stockTalla_${tallaMerma}`).value, 10) || 0;
+                const nuevoStockTalla = Math.max(0, stockActualInput - cantMerma);
+
+                document.getElementById(`stockTalla_${tallaMerma}`).value = nuevoStockTalla;
+                prenda.stockPorTalla[tallaMerma] = nuevoStockTalla;
+                prenda.tallaSeleccionada = tallaMerma;
+                prenda.ultimaMerma = `Merma (−${cantMerma} ud. en Talla ${tallaMerma}): ${motivo}`;
+
+                registrarMovimientoEnHistorialLocal(
+                    `PRE-${prenda.id}`,
+                    `${prenda.nombre} - ${prenda.institucion} (Talla ${tallaMerma})`,
+                    'prenda',
+                    'merma',
+                    -cantMerma,
+                    nuevoStockTalla,
+                    motivo
+                );
+
+                document.getElementById('textoHistorialMermaPrenda').textContent = prenda.ultimaMerma;
+                renderizarPrendasEscolares();
+            });
+
+            document.getElementById('btnEliminarPrendaDesdeModal').addEventListener('click', function () {
+                const idEdicion = parseInt(document.getElementById('prendaIdEdicion').value, 10);
+                const prenda = catalogoPrendasEscolares.find(p => p.id === idEdicion);
+                if (!prenda) return;
+
+                if (confirm(`¿Estás seguro de eliminar definitivamente "${prenda.nombre} (${prenda.institucion})" del inventario?`)) {
+                    catalogoPrendasEscolares = catalogoPrendasEscolares.filter(p => p.id !== idEdicion);
+                    modalPrenda.classList.add('d-none');
+                    renderizarPrendasEscolares();
+                }
+            });
+
+            formGestionPrenda.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const idEdicion = document.getElementById('prendaIdEdicion').value;
+                const rutaTexto = document.getElementById('prendaRutaImagen').value.trim() || '../assets/img/prenda-colegio.jpg';
+
+                const nuevoStockPorTalla = {};
+                TALLAS_OFICIALES.forEach(t => {
+                    nuevoStockPorTalla[t] = Math.max(0, parseInt(document.getElementById(`stockTalla_${t}`).value, 10) || 0);
+                });
+
+                if (idEdicion) {
+                    const idx = catalogoPrendasEscolares.findIndex(p => p.id === parseInt(idEdicion, 10));
+                    if (idx !== -1) {
+                        const actual = catalogoPrendasEscolares[idx];
+                        catalogoPrendasEscolares[idx] = {
+                            ...actual,
+                            institucion: document.getElementById('prendaInstitucion').value.trim(),
+                            nombre: document.getElementById('prendaNombre').value.trim(),
+                            estilo: document.getElementById('prendaEstilo').value,
+                            descripcion: document.getElementById('prendaDescripcion').value.trim(),
+                            stockPorTalla: nuevoStockPorTalla,
+                            activa: document.getElementById('checkPrendaActiva').checked,
+                            imagen: imagenSubidaDataURL || (rutaTexto !== '../assets/img/prenda-personalizada.jpg' ? rutaTexto : actual.imagen)
+                        };
+                    }
+                } else {
+                    catalogoPrendasEscolares.unshift({
+                        id: Date.now(),
+                        institucion: document.getElementById('prendaInstitucion').value.trim(),
+                        nombre: document.getElementById('prendaNombre').value.trim(),
+                        estilo: document.getElementById('prendaEstilo').value,
+                        tallaSeleccionada: 'M',
+                        stockPorTalla: nuevoStockPorTalla,
+                        activa: document.getElementById('checkPrendaActiva').checked,
+                        ultimaMerma: 'Sin mermas registradas',
+                        imagen: imagenSubidaDataURL || rutaTexto,
+                        descripcion: document.getElementById('prendaDescripcion').value.trim()
+                    });
+                }
+
+                modalPrenda.classList.add('d-none');
+                renderizarPrendasEscolares();
+            });
+
+            // =========================================================
+            // 7. MODAL DE HISTORIAL DE MOVIMIENTOS (INGRESOS, AJUSTES Y MERMAS)
+            // =========================================================
+            const modalHistorial = document.getElementById('modalHistorialMovimientos');
+            let filtroTipoHistorial = 'todos';
+
+            function renderizarTablaHistorial() {
+                const tbody = document.getElementById('tablaHistorialMovimientosBody');
+                const filtrados = historialMovimientos.filter(m => {
+                    if (filtroTipoHistorial === 'todos') return true;
+                    return m.tipo === filtroTipoHistorial;
+                });
+
+                document.getElementById('contadorRegistrosHistorial').textContent = `Mostrando ${filtrados.length} movimiento(s)`;
+                tbody.innerHTML = '';
+
+                if (filtrados.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" class="text-center py-4 subtitle-adaptive">
+                                No hay movimientos registrados para este filtro.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                filtrados.forEach(m => {
+                    const esEntrada = m.delta > 0;
+                    const esMerma = m.tipo === 'merma';
+                    const nivelIcono = esEntrada ? 'alto' : (esMerma ? 'critico' : 'medio');
+                    const etiquetaTipo = esEntrada
+                        ? 'Ingreso de Stock'
+                        : (esMerma ? 'Merma / Pérdida' : 'Retiro / Ajuste');
+                    const unidad = m.clase === 'hilo' ? 'hilos' : (m.clase === 'prenda' ? 'uds.' : 'm');
+                    const signoDelta = m.delta > 0 ? `+${m.delta} ${unidad}` : `${m.delta} ${unidad}`;
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td class="small text-nowrap">${m.fecha}</td>
+                        <td>
+                            <strong class="font-monospace small d-block">${m.codigo}</strong>
+                            <span class="small subtitle-adaptive">${m.insumo}</span>
+                        </td>
+                        <td>
+                            <span class="badge ${esEntrada ? 'bg-success' : (esMerma ? 'bg-danger' : 'bg-warning text-dark')} d-inline-flex align-items-center">
+                                ${iconoStockSVG(nivelIcono)} ${etiquetaTipo}
+                            </span>
+                        </td>
+                        <td class="fw-bold ${esEntrada ? 'text-success' : 'text-danger'}">
+                            ${signoDelta}
+                        </td>
+                        <td class="fw-bold">${m.stockResultante} ${unidad}</td>
+                        <td class="small">${m.motivo}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('btnAbrirModalHistorial').addEventListener('click', function () {
+                renderizarTablaHistorial();
+                modalHistorial.classList.remove('d-none');
+            });
+            document.getElementById('btnCerrarModalHistorial').addEventListener('click', () => modalHistorial.classList.add('d-none'));
+            document.getElementById('btnCerrarHistorialInferior').addEventListener('click', () => modalHistorial.classList.add('d-none'));
+
+            document.querySelectorAll('.btn-filtro-historial').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.btn-filtro-historial').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filtroTipoHistorial = this.getAttribute('data-tipo');
+                    renderizarTablaHistorial();
+                });
+            });
+
+            // =========================================================
+            // 8. LÓGICA DE TELAS E HILOS, PAGINACIÓN Y NOTIFICACIONES
+            // =========================================================
             let columnasVista = 4;
             let paginaActual = 1;
             const itemsPorPagina = 8;
@@ -889,14 +1591,12 @@
             const columnaGrilla = document.getElementById('columnaGrillaInventario');
             const columnaDetalle = document.getElementById('columnaDetalleTela');
 
-            // Función auxiliar para saber si un insumo está en estado crítico o medio según su propia unidad
             function obtenerEstadoStock(item) {
                 if (item.cantidad <= item.minimo) return 'critico';
                 if (item.cantidad <= item.minimo * 2) return 'medio';
                 return 'alto';
             }
 
-            // Formatear texto de cantidad según sea Tela (Metros) o Hilo (Hilos)
             function formatearCantidad(item, corto = false) {
                 if (item.clase === 'hilo') {
                     return corto ? `${item.cantidad} hilos` : `${item.cantidad} Hilos`;
@@ -904,9 +1604,6 @@
                 return corto ? `${item.cantidad} m` : `${item.cantidad} Metros`;
             }
 
-            // =========================================================
-            // 3. FILTRADO Y ORDENAMIENTO
-            // =========================================================
             function obtenerTelasFiltradasYOrdenadas() {
                 const textoBusqueda = document.getElementById('inputBuscarTela').value.trim().toLowerCase();
                 const tipoFiltro = document.getElementById('filtroTipoTela').value;
@@ -930,7 +1627,6 @@
                     else if (tipoFiltro !== 'todos') coincideTipo = t.tipo === tipoFiltro;
 
                     const coincideColor = colorFiltro === 'todos' || t.color === colorFiltro;
-
                     const nivel = obtenerEstadoStock(t);
                     const coincideStock = stockFiltro === 'todos' || nivel === stockFiltro;
 
@@ -949,21 +1645,16 @@
                 return resultado;
             }
 
-            // =========================================================
-            // 8. CENTRO DE NOTIFICACIONES Y REDIRECCIÓN AUTOMÁTICA A LA TELA/HILO
-            // =========================================================
             const btnCampana = document.getElementById('btnCampanaNotificaciones');
             const dropdownNotificaciones = document.getElementById('dropdownNotificaciones');
             const badgeNumeroNotificaciones = document.getElementById('badgeNumeroNotificaciones');
             const listaNotificacionesStock = document.getElementById('listaNotificacionesStock');
 
-            // Abrir / cerrar el panel de notificaciones al presionar la campana
             btnCampana.addEventListener('click', function (e) {
                 e.stopPropagation();
                 dropdownNotificaciones.classList.toggle('d-none');
             });
 
-            // Cerrar el panel si se hace clic fuera de él
             document.addEventListener('click', function (e) {
                 const contenedorCampana = document.getElementById('contenedorCampanaNotificaciones');
                 if (contenedorCampana && !contenedorCampana.contains(e.target)) {
@@ -971,7 +1662,6 @@
                 }
             });
 
-            // Actualiza tanto el botón superior como el panel desplegable de notificaciones
             function actualizarContadorCritico() {
                 const criticos = catalogoTelas.filter(t => obtenerEstadoStock(t) === 'critico');
                 const medios = catalogoTelas.filter(t => obtenerEstadoStock(t) === 'medio');
@@ -986,26 +1676,26 @@
                     etiquetaResumen.textContent = `${criticos.length} críticos • ${medios.length} medios`;
                 }
 
-                // Poblar el listado desplegable de notificaciones
                 listaNotificacionesStock.innerHTML = '';
 
                 if (problemasTotales.length === 0) {
                     listaNotificacionesStock.innerHTML = `
                         <div class="p-4 text-center">
-                            <span class="fs-4 d-block mb-1">✅</span>
+                            <div class="mb-2">${iconoStockSVG('alto')}</div>
                             <strong class="small d-block">Todo el stock está en nivel óptimo</strong>
-                            <small class="subtitle-adaptive">No hay alertas de telas ni hilos pendientes.</small>
+                            <small class="subtitle-adaptive">No hay alertas pendientes.</small>
                         </div>
                     `;
                     return;
                 }
 
                 problemasTotales.forEach(item => {
-                    const esCritico = obtenerEstadoStock(item) === 'critico';
+                    const nivel = obtenerEstadoStock(item);
+                    const esCritico = nivel === 'critico';
                     const tipoPalabra = item.clase === 'hilo' ? 'hilo' : 'tela';
                     const tituloAlerta = esCritico
-                        ? `🔴 Stock crítico en ${tipoPalabra}: ${item.nombre}`
-                        : `🟡 Stock bajo en ${tipoPalabra}: ${item.nombre}`;
+                        ? `Stock crítico en ${tipoPalabra}: ${item.nombre}`
+                        : `Stock bajo en ${tipoPalabra}: ${item.nombre}`;
 
                     const notifItem = document.createElement('button');
                     notifItem.type = 'button';
@@ -1013,19 +1703,19 @@
                     notifItem.innerHTML = `
                         <div class="notif-color-dot flex-shrink-0 mt-1" style="background-color: ${item.hex};"></div>
                         <div class="flex-grow-1">
-                            <strong class="d-block small mb-1">${tituloAlerta}</strong>
+                            <strong class="d-block small mb-1">${iconoStockSVG(nivel)} ${tituloAlerta}</strong>
                             <span class="small d-block subtitle-adaptive">
                                 Color: <strong>${item.color}</strong> | Quedan: <strong class="${esCritico ? 'text-danger' : 'text-dark'}">${formatearCantidad(item, true)}</strong> (Mínimo: ${item.minimo})
                             </span>
                             <small class="text-primary fw-bold d-inline-block mt-1" style="font-size: 0.75rem;">
-                                Ir al insumo y ajustar stock ➔
+                                Ver o ajustar stock ➔
                             </small>
                         </div>
                     `;
 
-                    // Al hacer clic en la notificación, redirige automáticamente a la tela/hilo
                     notifItem.addEventListener('click', function () {
                         dropdownNotificaciones.classList.add('d-none');
+                        cambiarSeccionInventario('insumos');
                         redirigirAInsumoConProblema(item.id);
                     });
 
@@ -1033,25 +1723,20 @@
                 });
             }
 
-            // Función que limpia filtros si ocultan el insumo, calcula su página, abre su panel y hace scroll hacia él
             function redirigirAInsumoConProblema(idInsumo) {
-                // 1. Restablecer búsqueda y filtros para garantizar que la tela sea visible
                 document.getElementById('inputBuscarTela').value = '';
                 document.getElementById('filtroTipoTela').value = 'todos';
                 document.getElementById('filtroMetros').value = 'todos';
                 document.getElementById('filtroColor').value = 'todos';
 
-                // 2. Encontrar en qué página de la paginación quedó ubicado el insumo
                 const listaOrdenada = obtenerTelasFiltradasYOrdenadas();
                 const indice = listaOrdenada.findIndex(t => t.id === idInsumo);
                 if (indice !== -1) {
                     paginaActual = Math.floor(indice / itemsPorPagina) + 1;
                 }
 
-                // 3. Abrir el panel lateral de la tela/hilo y renderizar la grilla
                 abrirPanelDetalle(idInsumo);
 
-                // 4. Desplazar la pantalla suavemente hasta la tarjeta de la tela y destacarla
                 setTimeout(function () {
                     const tarjetaDOM = document.querySelector(`.fabric-item-card[data-id="${idInsumo}"]`);
                     if (tarjetaDOM) {
@@ -1062,9 +1747,6 @@
                 }, 100);
             }
 
-            // =========================================================
-            // 9. LÓGICA DEL PANEL PARA MODIFICAR ALERTAS DE STOCK
-            // =========================================================
             const modalAlertas = document.getElementById('modalConfigurarAlertas');
             const listaInputsUmbrales = document.getElementById('listaInputsUmbrales');
 
@@ -1076,8 +1758,10 @@
                     const unidad = esHilo ? 'hilos' : 'metros';
                     const nivelActual = obtenerEstadoStock(item);
                     const badgeEstado = nivelActual === 'critico'
-                        ? '<span class="badge bg-danger">Crítico</span>'
-                        : (nivelActual === 'medio' ? '<span class="badge bg-warning text-dark">Medio</span>' : '<span class="badge bg-success">Óptimo</span>');
+                        ? `<span class="badge bg-danger d-inline-flex align-items-center">${iconoStockSVG('critico')} Crítico</span>`
+                        : (nivelActual === 'medio'
+                            ? `<span class="badge bg-warning text-dark d-inline-flex align-items-center">${iconoStockSVG('medio')} Medio</span>`
+                            : `<span class="badge bg-success d-inline-flex align-items-center">${iconoStockSVG('alto')} Óptimo</span>`);
 
                     const fila = document.createElement('div');
                     fila.className = 'p-2 px-3 mb-2 rounded-3 border d-flex flex-wrap justify-content-between align-items-center gap-2 bg-light-adaptive';
@@ -1086,12 +1770,9 @@
                             <span class="notif-color-dot" style="background-color: ${item.hex};"></span>
                             <div>
                                 <strong class="small d-block">${item.nombre} (${item.color})</strong>
-                                <small class="subtitle-adaptive">
-                                    Stock actual: <strong>${formatearCantidad(item, true)}</strong> ${badgeEstado}
-                                </small>
+                                <small class="subtitle-adaptive">Stock actual: <strong>${formatearCantidad(item, true)}</strong> ${badgeEstado}</small>
                             </div>
                         </div>
-
                         <div class="d-flex align-items-center gap-2 ms-auto">
                             <label class="small fw-bold mb-0">Mínimo (${unidad}):</label>
                             <div class="input-group input-group-sm" style="width: 125px;">
@@ -1104,16 +1785,12 @@
                     listaInputsUmbrales.appendChild(fila);
                 });
 
-                // Eventos para las flechitas ▲ / ▼ táctiles adicionales al input numérico
                 listaInputsUmbrales.querySelectorAll('.btn-step-threshold').forEach(btn => {
                     btn.addEventListener('click', function () {
                         const id = this.getAttribute('data-id');
                         const step = parseInt(this.getAttribute('data-step'), 10);
                         const input = listaInputsUmbrales.querySelector(`.input-umbral-item[data-id="${id}"]`);
-                        if (input) {
-                            const nuevoVal = Math.max(1, (parseInt(input.value, 10) || 1) + step);
-                            input.value = nuevoVal;
-                        }
+                        if (input) input.value = Math.max(1, (parseInt(input.value, 10) || 1) + step);
                     });
                 });
 
@@ -1124,31 +1801,23 @@
             document.getElementById('btnCerrarModalAlertas').addEventListener('click', () => modalAlertas.classList.add('d-none'));
             document.getElementById('btnCancelarAlertas').addEventListener('click', () => modalAlertas.classList.add('d-none'));
 
-            // Botón para aplicar un umbral rápido a todas las telas
             document.getElementById('btnAplicarGlobalTelas').addEventListener('click', function () {
                 const valGlobal = parseInt(document.getElementById('inputUmbralGlobalTelas').value, 10);
                 if (!valGlobal || valGlobal < 1) return;
-                listaInputsUmbrales.querySelectorAll('.input-umbral-item[data-clase="tela"]').forEach(inp => {
-                    inp.value = valGlobal;
-                });
+                listaInputsUmbrales.querySelectorAll('.input-umbral-item[data-clase="tela"]').forEach(inp => { inp.value = valGlobal; });
             });
 
-            // Guardar todos los umbrales modificados y actualizar inventario + notificaciones
             document.getElementById('btnGuardarAlertas').addEventListener('click', function () {
                 listaInputsUmbrales.querySelectorAll('.input-umbral-item').forEach(inp => {
                     const id = parseInt(inp.getAttribute('data-id'), 10);
                     const nuevoMinimo = Math.max(1, parseInt(inp.value, 10) || 1);
                     const item = catalogoTelas.find(t => t.id === id);
-                    if (item) {
-                        item.minimo = nuevoMinimo;
-                    }
+                    if (item) item.minimo = nuevoMinimo;
                 });
 
                 modalAlertas.classList.add('d-none');
                 renderizarInventario();
-                if (telaSeleccionadaId) {
-                    abrirPanelDetalle(telaSeleccionadaId);
-                }
+                if (telaSeleccionadaId) abrirPanelDetalle(telaSeleccionadaId);
             });
 
             function obtenerClaseColumnaBootstrap() {
@@ -1182,7 +1851,7 @@
                     itemsPagina.forEach(item => {
                         const nivel = obtenerEstadoStock(item);
                         const badgeColor = nivel === 'critico' ? 'bg-danger' : (nivel === 'medio' ? 'bg-warning text-dark' : 'bg-success');
-                        const textoEstado = nivel === 'critico' ? '🔴 Stock Crítico' : (nivel === 'medio' ? '🟡 Stock Medio' : '🟢 Disponible');
+                        const textoEstado = nivel === 'critico' ? 'Stock Crítico' : (nivel === 'medio' ? 'Stock Medio' : 'Disponible');
                         const activa = telaSeleccionadaId === item.id ? 'fabric-card-selected' : '';
                         const esHilo = item.clase === 'hilo';
                         const etiquetaClase = esHilo ? '🧵 Hilo' : '📦 Tela';
@@ -1194,9 +1863,10 @@
                                 <div>
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <span class="small font-monospace subtitle-adaptive">${etiquetaClase} • ${item.codigo}</span>
-                                        <span class="badge ${badgeColor}">${textoEstado}</span>
+                                        <span class="badge ${badgeColor} d-inline-flex align-items-center">
+                                            ${iconoStockSVG(nivel)} ${textoEstado}
+                                        </span>
                                     </div>
-
                                     <div class="d-flex align-items-center gap-3 my-2">
                                         <div class="${esHilo ? 'thread-spool-thumb' : 'fabric-swatch-thumb'} flex-shrink-0" style="background-color: ${item.hex};" title="Color ${item.color}"></div>
                                         <div>
@@ -1204,20 +1874,17 @@
                                             <span class="small subtitle-adaptive d-block">Color: <strong>${item.color}</strong></span>
                                         </div>
                                     </div>
-
                                     <p class="small subtitle-adaptive mt-2 mb-2" style="font-size: 0.8rem;">
                                         <strong>Sirve para:</strong> ${item.sirvePara.slice(0, 2).join(', ')}...
                                     </p>
                                 </div>
-
                                 <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2">
                                     <div>
                                         <span class="fs-5 fw-bold">${formatearCantidad(item, true)}</span>
                                         <small class="d-block subtitle-adaptive" style="font-size: 0.72rem;">${esHilo ? 'unidades en taller' : 'metros en bodega'}</small>
                                     </div>
-                                    <span class="btn btn-sm btn-marybet-dark rounded-pill px-3">
-                                        Ver / Ajustar ▸
-                                    </span>
+                                    <!-- Botón unificado "Ver o ajustar" -->
+                                    <span class="btn btn-sm btn-marybet-dark rounded-pill px-3 fw-bold">Ver o ajustar ▸</span>
                                 </div>
                             </div>
                         `;
@@ -1225,7 +1892,6 @@
                         colDiv.querySelector('.fabric-item-card').addEventListener('click', function () {
                             abrirPanelDetalle(item.id);
                         });
-
                         contenedorTarjetas.appendChild(colDiv);
                     });
                 }
@@ -1233,9 +1899,6 @@
                 renderizarPaginacion(totalPaginas);
             }
 
-            // =========================================================
-            // 4. PAGINACIÓN
-            // =========================================================
             function renderizarPaginacion(totalPaginas) {
                 infoPaginacion.textContent = `Página ${paginaActual} de ${totalPaginas}`;
                 contenedorPaginacion.innerHTML = '';
@@ -1243,40 +1906,24 @@
                 const liPrev = document.createElement('li');
                 liPrev.className = `page-item ${paginaActual === 1 ? 'disabled' : ''}`;
                 liPrev.innerHTML = `<button class="page-link rounded-start-pill" type="button">« Anterior</button>`;
-                liPrev.addEventListener('click', () => {
-                    if (paginaActual > 1) {
-                        paginaActual--;
-                        renderizarInventario();
-                    }
-                });
+                liPrev.addEventListener('click', () => { if (paginaActual > 1) { paginaActual--; renderizarInventario(); } });
                 contenedorPaginacion.appendChild(liPrev);
 
                 for (let p = 1; p <= totalPaginas; p++) {
                     const li = document.createElement('li');
                     li.className = `page-item ${p === paginaActual ? 'active' : ''}`;
                     li.innerHTML = `<button class="page-link" type="button">${p}</button>`;
-                    li.addEventListener('click', () => {
-                        paginaActual = p;
-                        renderizarInventario();
-                    });
+                    li.addEventListener('click', () => { paginaActual = p; renderizarInventario(); });
                     contenedorPaginacion.appendChild(li);
                 }
 
                 const liNext = document.createElement('li');
                 liNext.className = `page-item ${paginaActual === totalPaginas ? 'disabled' : ''}`;
                 liNext.innerHTML = `<button class="page-link rounded-end-pill" type="button">Siguiente »</button>`;
-                liNext.addEventListener('click', () => {
-                    if (paginaActual < totalPaginas) {
-                        paginaActual++;
-                        renderizarInventario();
-                    }
-                });
+                liNext.addEventListener('click', () => { if (paginaActual < totalPaginas) { paginaActual++; renderizarInventario(); } });
                 contenedorPaginacion.appendChild(liNext);
             }
 
-            // =========================================================
-            // 5. PANEL DE DETALLE + CASILLA DE STOCK EN "AJUSTE RÁPIDO"
-            // =========================================================
             function abrirPanelDetalle(idItem) {
                 const item = catalogoTelas.find(t => t.id === idItem);
                 if (!item) return;
@@ -1288,7 +1935,6 @@
                 columnaGrilla.className = 'col-12 col-lg-7 col-xl-8';
                 columnaDetalle.classList.remove('d-none');
 
-                // Cabecera y resumen superior
                 document.getElementById('detalleCategoria').textContent = `${esHilo ? '🧵 Hilo' : '📦 Tela'} • ${item.color}`;
                 document.getElementById('detalleNombre').textContent = item.nombre;
                 document.getElementById('detalleCodigo').textContent = `CÓD: ${item.codigo}`;
@@ -1304,14 +1950,14 @@
 
                 const badgeEstado = document.getElementById('detalleBadgeEstado');
                 if (nivel === 'critico') {
-                    badgeEstado.className = 'badge bg-danger';
-                    badgeEstado.textContent = '🔴 Stock Crítico (Reponer)';
+                    badgeEstado.className = 'badge bg-danger d-inline-flex align-items-center';
+                    badgeEstado.innerHTML = `${iconoStockSVG('critico')} Stock Crítico (Reponer)`;
                 } else if (nivel === 'medio') {
-                    badgeEstado.className = 'badge bg-warning text-dark';
-                    badgeEstado.textContent = '🟡 Stock Medio';
+                    badgeEstado.className = 'badge bg-warning text-dark d-inline-flex align-items-center';
+                    badgeEstado.innerHTML = `${iconoStockSVG('medio')} Stock Medio`;
                 } else {
-                    badgeEstado.className = 'badge bg-success';
-                    badgeEstado.textContent = '🟢 Stock Óptimo';
+                    badgeEstado.className = 'badge bg-success d-inline-flex align-items-center';
+                    badgeEstado.innerHTML = `${iconoStockSVG('alto')} Stock Óptimo`;
                 }
 
                 document.getElementById('detalleDescripcion').textContent = item.descripcion;
@@ -1327,7 +1973,6 @@
                     ulUsos.appendChild(li);
                 });
 
-                // ACTUALIZAR LA CASILLA DE STOCK DENTRO DE "AJUSTE RÁPIDO"
                 const casillaCantidad = document.getElementById('casillaCantidadActual');
                 const labelCasilla = document.getElementById('labelCasillaStock');
                 const subtextoCasilla = document.getElementById('subtextoCasillaStock');
@@ -1336,17 +1981,11 @@
                 subtextoCasilla.textContent = esHilo ? `Alerta crítica bajo ${item.minimo} hilos` : `Alerta crítica bajo ${item.minimo} metros`;
                 casillaCantidad.textContent = formatearCantidad(item, false);
 
-                // Cambiar color de la casilla según el nivel de stock para que sea imposible equivocarse
                 casillaCantidad.className = 'fs-4 fw-bold font-monospace px-3 py-1 rounded-3 ';
-                if (nivel === 'critico') {
-                    casillaCantidad.classList.add('bg-danger', 'text-white');
-                } else if (nivel === 'medio') {
-                    casillaCantidad.classList.add('bg-warning', 'text-dark');
-                } else {
-                    casillaCantidad.classList.add('stock-number-highlight');
-                }
+                if (nivel === 'critico') casillaCantidad.classList.add('bg-danger', 'text-white');
+                else if (nivel === 'medio') casillaCantidad.classList.add('bg-warning', 'text-dark');
+                else casillaCantidad.classList.add('stock-number-highlight');
 
-                // Adaptar etiquetas de los botones de Ajuste Rápido (Metros vs Hilos)
                 const btn1 = document.getElementById('btnRapido1');
                 const btn2 = document.getElementById('btnRapido2');
                 const btn3 = document.getElementById('btnRapido3');
@@ -1354,24 +1993,16 @@
                 const btnRestarManual = document.getElementById('btnRestarManual');
 
                 if (esHilo) {
-                    btn1.textContent = '− 1 hilo';
-                    btn1.setAttribute('data-delta', '-1');
-                    btn2.textContent = '− 2 hilos';
-                    btn2.setAttribute('data-delta', '-2');
-                    btn3.textContent = '− 5 hilos';
-                    btn3.setAttribute('data-delta', '-5');
-                    btnSuma.textContent = '+ 12 hilos (Caja)';
-                    btnSuma.setAttribute('data-delta', '12');
+                    btn1.textContent = '− 1 hilo'; btn1.setAttribute('data-delta', '-1');
+                    btn2.textContent = '− 2 hilos'; btn2.setAttribute('data-delta', '-2');
+                    btn3.textContent = '− 5 hilos'; btn3.setAttribute('data-delta', '-5');
+                    btnSuma.textContent = '+ 12 hilos (Caja)'; btnSuma.setAttribute('data-delta', '12');
                     btnRestarManual.textContent = 'Descontar Hilos';
                 } else {
-                    btn1.textContent = '− 1 m';
-                    btn1.setAttribute('data-delta', '-1');
-                    btn2.textContent = '− 2 m';
-                    btn2.setAttribute('data-delta', '-2');
-                    btn3.textContent = '− 5 m';
-                    btn3.setAttribute('data-delta', '-5');
-                    btnSuma.textContent = '+ 25m (Rollo)';
-                    btnSuma.setAttribute('data-delta', '25');
+                    btn1.textContent = '− 1 m'; btn1.setAttribute('data-delta', '-1');
+                    btn2.textContent = '− 2 m'; btn2.setAttribute('data-delta', '-2');
+                    btn3.textContent = '− 5 m'; btn3.setAttribute('data-delta', '-5');
+                    btnSuma.textContent = '+ 25m (Rollo)'; btnSuma.setAttribute('data-delta', '25');
                     btnRestarManual.textContent = 'Descontar Metros';
                 }
 
@@ -1385,7 +2016,6 @@
                 renderizarInventario();
             });
 
-            // Ejecutar descuento o suma y actualizar la casilla inmediatamente
             function aplicarAjusteStock(delta, motivoTexto) {
                 if (!telaSeleccionadaId) return;
                 const item = catalogoTelas.find(t => t.id === telaSeleccionadaId);
@@ -1395,6 +2025,20 @@
                 const unidadTxt = item.clase === 'hilo' ? 'hilo(s)' : 'm';
                 const signo = delta > 0 ? `+${delta} ${unidadTxt}` : `${delta} ${unidadTxt}`;
                 item.ultimoMovimiento = `Ajuste rápido (${signo}) — ${motivoTexto}.`;
+
+                let tipoMov = 'ajuste_manual';
+                if (delta > 0) tipoMov = 'entrada';
+                else if (motivoTexto.toLowerCase().includes('merma') || motivoTexto.toLowerCase().includes('error')) tipoMov = 'merma';
+
+                registrarMovimientoEnHistorialLocal(
+                    item.codigo,
+                    `${item.nombre} (${item.color})`,
+                    item.clase,
+                    tipoMov,
+                    delta,
+                    item.cantidad,
+                    motivoTexto
+                );
 
                 abrirPanelDetalle(item.id);
             }
@@ -1430,7 +2074,6 @@
                 }
             });
 
-            // Eventos de filtros y vistas
             document.getElementById('inputBuscarTela').addEventListener('input', () => { paginaActual = 1; renderizarInventario(); });
             document.getElementById('btnLimpiarBusqueda').addEventListener('click', () => {
                 document.getElementById('inputBuscarTela').value = '';
@@ -1443,6 +2086,7 @@
             });
 
             document.getElementById('btnFiltroCriticoRapido').addEventListener('click', function () {
+                cambiarSeccionInventario('insumos');
                 const selectMetros = document.getElementById('filtroMetros');
                 selectMetros.value = selectMetros.value === 'critico' ? 'todos' : 'critico';
                 paginaActual = 1;
@@ -1458,7 +2102,6 @@
                 });
             });
 
-            // Modal: Cambiar etiqueta entre "Metros Iniciales" y "Cantidad de Hilos"
             const modalNueva = document.getElementById('modalNuevaTela');
             const selectClaseInsumo = document.getElementById('nuevoClaseInsumo');
             const labelCantidadModal = document.getElementById('labelCantidadModal');
@@ -1480,10 +2123,11 @@
             document.getElementById('formNuevaTela').addEventListener('submit', function (e) {
                 e.preventDefault();
                 const nuevoId = Date.now();
-                const clase = selectClaseInsumo.value; // 'tela' o 'hilo'
+                const clase = selectClaseInsumo.value;
                 const prefijo = clase === 'hilo' ? 'HIL' : 'TEL';
                 const numCodigo = String(catalogoTelas.length + 1).padStart(3, '0');
                 const usosRaw = document.getElementById('nuevoSirvePara').value.split(',').map(s => s.trim()).filter(Boolean);
+                const cantInicial = parseInt(document.getElementById('nuevoMetros').value, 10) || 10;
 
                 const nuevoItem = {
                     id: nuevoId,
@@ -1493,25 +2137,188 @@
                     tipo: document.getElementById('nuevoTipoTela').value,
                     color: document.getElementById('nuevoNombreColor').value,
                     hex: document.getElementById('nuevoHexColor').value,
-                    cantidad: parseInt(document.getElementById('nuevoMetros').value, 10) || 10,
+                    cantidad: cantInicial,
                     minimo: clase === 'hilo' ? 5 : 15,
                     proveedor: 'Distribuidora Mayorista (Santiago)',
                     rendimiento: clase === 'hilo' ? '~35 prendas por hilo' : '1.5m aprox. por prenda',
                     descripcion: document.getElementById('nuevoDescripcion').value.trim(),
                     sirvePara: usosRaw.length > 0 ? usosRaw : ['Confección general en taller'],
-                    ultimoMovimiento: 'Registrado recientemente por Administración.'
+                    ultimoMovimiento: 'Ingreso inicial registrado por Administración.'
                 };
 
                 catalogoTelas.unshift(nuevoItem);
+                registrarMovimientoEnHistorialLocal(
+                    nuevoItem.codigo,
+                    `${nuevoItem.nombre} (${nuevoItem.color})`,
+                    nuevoItem.clase,
+                    'entrada',
+                    cantInicial,
+                    cantInicial,
+                    'Ingreso inicial al registrar insumo'
+                );
+
                 this.reset();
                 modalNueva.classList.add('d-none');
                 renderizarInventario();
                 abrirPanelDetalle(nuevoId);
             });
 
+            // =========================================================
+            // 9. CONEXIÓN EN TIEMPO REAL CON ../backend/api/inventario.php
+            // =========================================================
+            const URL_API_INVENTARIO = '../backend/api/inventario.php';
 
+            function obtenerCabecerasAuth() {
+                const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) headers['Authorization'] = 'Bearer ' + token;
+                return headers;
+            }
+
+            async function enviarPeticionInventario(payload) {
+                try {
+                    const resp = await fetch(URL_API_INVENTARIO, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify(payload)
+                    });
+                    return await resp.json();
+                } catch (err) {
+                    return null;
+                }
+            }
+
+            async function cargarInventarioDesdeMySQL() {
+                try {
+                    const resp = await fetch(URL_API_INVENTARIO, {
+                        method: 'GET',
+                        headers: obtenerCabecerasAuth()
+                    });
+                    const data = await resp.json();
+                    if (data && data.exito) {
+                        if (Array.isArray(data.insumos) && data.insumos.length > 0) {
+                            catalogoTelas = data.insumos;
+                        }
+                        if (Array.isArray(data.prendas) && data.prendas.length > 0) {
+                            catalogoPrendasEscolares = data.prendas;
+                            guardarPrendasEnStorage();
+                        }
+                        if (Array.isArray(data.movimientos) && data.movimientos.length > 0) {
+                            historialMovimientos = data.movimientos;
+                        }
+                        renderizarInventario();
+                        renderizarPrendasEscolares();
+                    }
+                } catch (err) {}
+            }
+
+            const aplicarAjusteStockOriginal = aplicarAjusteStock;
+            aplicarAjusteStock = async function (delta, motivoTexto) {
+                const idActual = telaSeleccionadaId;
+                aplicarAjusteStockOriginal(delta, motivoTexto);
+                if (idActual) {
+                    await enviarPeticionInventario({
+                        accion: 'ajustar_stock_insumo',
+                        id: idActual,
+                        delta: delta,
+                        motivo: motivoTexto
+                    });
+                    await cargarInventarioDesdeMySQL();
+                }
+            };
+
+            document.getElementById('btnGuardarAlertas').addEventListener('click', async function () {
+                const umbrales = catalogoTelas.map(item => ({ id: item.id, minimo: item.minimo }));
+                await enviarPeticionInventario({ accion: 'actualizar_umbrales', umbrales: umbrales });
+            });
+
+            document.getElementById('formNuevaTela').addEventListener('submit', async function () {
+                const recienCreado = catalogoTelas[0];
+                if (recienCreado) {
+                    const res = await enviarPeticionInventario({
+                        accion: 'crear_insumo',
+                        clase: recienCreado.clase,
+                        nombre: recienCreado.nombre,
+                        tipo: recienCreado.tipo,
+                        color: recienCreado.color,
+                        hex: recienCreado.hex,
+                        cantidad: recienCreado.cantidad,
+                        descripcion: recienCreado.descripcion,
+                        sirvePara: recienCreado.sirvePara
+                    });
+                    if (res && res.exito) {
+                        await cargarInventarioDesdeMySQL();
+                    }
+                }
+            });
+
+            document.getElementById('formGestionPrenda').addEventListener('submit', async function () {
+                const idEdicion = document.getElementById('prendaIdEdicion').value;
+                const prendaObj = idEdicion
+                    ? catalogoPrendasEscolares.find(p => p.id === parseInt(idEdicion, 10))
+                    : catalogoPrendasEscolares[0];
+
+                if (prendaObj) {
+                    const res = await enviarPeticionInventario({
+                        accion: 'guardar_prenda',
+                        id: idEdicion ? prendaObj.id : 0,
+                        institucion: prendaObj.institucion,
+                        nombre: prendaObj.nombre,
+                        estilo: prendaObj.estilo,
+                        descripcion: prendaObj.descripcion,
+                        imagen: prendaObj.imagen,
+                        activa: prendaObj.activa,
+                        stockPorTalla: prendaObj.stockPorTalla
+                    });
+                    if (res && res.exito && !idEdicion) {
+                        prendaObj.id = res.id;
+                        guardarPrendasEnStorage();
+                        renderizarPrendasEscolares();
+                    }
+                }
+            });
+
+            document.getElementById('btnAplicarMermaPrenda').addEventListener('click', async function () {
+                const idEdicion = parseInt(document.getElementById('prendaIdEdicion').value, 10);
+                const tallaMerma = document.getElementById('mermaTallaSelect').value;
+                const cantMerma = Math.max(1, parseInt(document.getElementById('mermaCantidadInput').value, 10) || 1);
+                const motivo = document.getElementById('mermaMotivoInput').value.trim() || 'Falla o prenda dañada en taller';
+
+                if (idEdicion) {
+                    await enviarPeticionInventario({
+                        accion: 'ajustar_talla_prenda',
+                        id: idEdicion,
+                        talla: tallaMerma,
+                        delta: -cantMerma,
+                        esMerma: true,
+                        motivo: motivo
+                    });
+                }
+            });
+
+            document.getElementById('contenedorTarjetasPrendas').addEventListener('click', async function (e) {
+                const btnRestar = e.target.closest('.btn-restar-talla');
+                const btnSumar = e.target.closest('.btn-sumar-talla');
+                const btnVisibilidad = e.target.closest('.btn-toggle-visibilidad');
+                if (!btnRestar && !btnSumar && !btnVisibilidad) return;
+
+                for (const p of catalogoPrendasEscolares) {
+                    await enviarPeticionInventario({
+                        accion: 'guardar_prenda',
+                        id: p.id,
+                        institucion: p.institucion,
+                        nombre: p.nombre,
+                        estilo: p.estilo,
+                        descripcion: p.descripcion,
+                        imagen: p.imagen,
+                        activa: p.activa,
+                        stockPorTalla: p.stockPorTalla
+                    });
+                }
+            });
 
             renderizarInventario();
+            cargarInventarioDesdeMySQL();
         });
     </script>
     <script src="../assets/js/navbar-rol.js"></script>

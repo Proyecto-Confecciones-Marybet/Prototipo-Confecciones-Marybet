@@ -15,7 +15,7 @@
          1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
     =========================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE (Por defecto para público general o cuando el Admin activa "Vista Cliente") -->
+        <!-- A. NAVBAR VISTA CLIENTE -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 
@@ -30,10 +30,10 @@
                 </button>
 
                 <!-- CONTENEDOR COLAPSABLE CLIENTE -->
-                <div class="collapse navbar-collapse" id="menuPrincipal">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
                     
-                    <!-- 2. CENTRO: ENLACES DEL CLIENTE -->
-                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4">
+                    <!-- 2. CENTRO: ENLACES DISTRIBUIDOS EQUITATIVAMENTE ENTRE EL LOGO Y LA DERECHA -->
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
                         </li>
@@ -48,35 +48,43 @@
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN VOLVER A ADMIN (Oculto para clientes reales) + CUENTA Y CARRITO -->
-                    <div class="d-flex justify-content-center align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                    <!-- 3. DERECHA: ÍCONOS DE PERFIL, CARRITO Y CERRAR CUENTA FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         
-                        <!-- Este botón SOLO aparece si el Administrador activó la "Vista Cliente" -->
-                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-2 d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Vista Admin
+                        <!-- Solo visible si el Administrador activó "Vista Cliente" -->
+                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
+                            🔒 Volver a Admin
                         </button>
 
-                        <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
+                        <!-- Ícono Cuenta / Perfil -->
+                        <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
-                        <a href="previsualizador.html" class="text-white icon-link" aria-label="Previsualizador 2D" title="Previsualizador 2D">
+
+                        <!-- Ícono Carrito / Previsualizador 2D -->
+                        <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
+
+                        <!-- Botón Cerrar Cuenta a la derecha -->
+                        <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
+                            Cerrar cuenta
+                        </button>
                     </div>
 
                 </div>
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR (Con botón para cambiar a "Vista Cliente") -->
+        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 
-                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER -->
+                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER FIJOS A LA IZQUIERDA -->
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
                     <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
@@ -86,51 +94,55 @@
                     </span>
                 </div>
 
+                <!-- Botón menú hamburguesa para celulares/tablets -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú administrativo">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <!-- CONTENEDOR COLAPSABLE ADMIN -->
-                <div class="collapse navbar-collapse" id="menuAdmin">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
                     
-                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR -->
-                    <ul class="navbar-nav w-100 justify-content-center align-items-center my-3 my-lg-0 gap-2 gap-xl-3">
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="inventario.html">
+                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR CENTRADOS Y DISTRIBUIDOS ENTRE EL LOGO Y LA DERECHA -->
+                    <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
                                 📦 Inventario (ERP)
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="dashboard.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
                                 📊 Dashboard Ventas
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="clientes.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
                                 👥 Gestión de Clientes
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="previsualizador.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
                                 👕 Previsualizador 2D
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
+                                👤 Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN "VISTA CLIENTE" + USUARIO + SALIR -->
-                    <div class="d-flex flex-wrap justify-content-center align-items-center flex-shrink-0 gap-2">
-                        
-                        <!-- Botón para cambiar el Navbar a "Vista Cliente" -->
-                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1" title="Ver la barra de navegación tal como la ve el cliente">
+                    <!-- 3. DERECHA: CONTROLES DE ADMIN FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
                             👁️ Vista Cliente
                         </button>
 
-                        <div class="text-end d-none d-xxl-block text-white lh-sm ms-1">
+                        <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
                             <small class="d-block text-warning fw-bold">María / Humberto</small>
                             <small class="text-white-50" style="font-size: 0.72rem;">Admin Taller</small>
                         </div>
 
-                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap">
                             Salir
                         </a>
                     </div>
@@ -193,6 +205,9 @@
                         </button>
                     </div>
 
+                            <!-- Banner general para avisos de éxito (ej. Cuenta creada o correo enviado) -->
+                            <div id="bannerAvisoAuth" class="auth-status-banner" role="alert"></div>
+
                             <!-- ==========================================
                                  FORMULARIO 1: IDENTIFICARSE (LOGIN)
                             =========================================== -->
@@ -203,25 +218,29 @@
                                 </div>
 
                                 <!-- Campo Usuario / Correo -->
-                                <div class="mb-3">
+                                <div class="mb-3 position-relative">
                                     <label for="inputUsuarioLogin" class="form-label fw-bold small">Usuario o Correo Electrónico</label>
                                     <input type="text" id="inputUsuarioLogin" class="form-control login-input" placeholder="Ej: maria@marybet.cl" required>
+                                    <!-- Mensaje de error emergente desde la casilla de Usuario -->
+                                    <div id="errorUsuarioLogin" class="field-error-msg"></div>
                                 </div>
 
-                                <!-- Campo Contraseña con Ojo a la derecha (Mantener presionado para ver) -->
-                                <div class="mb-3">
+                                <!-- Campo Contraseña con Ojo a la derecha -->
+                                <div class="mb-3 position-relative">
                                     <label for="inputPasswordLogin" class="form-label fw-bold small">Contraseña</label>
                                     <div class="input-group">
                                         <input type="password" id="inputPasswordLogin" class="form-control login-input border-end-0" placeholder="Ingresa tu contraseña" required>
                                         <button type="button" class="btn btn-eye-hold" data-target="inputPasswordLogin" aria-label="Mantener presionado para ver contraseña" title="Mantén presionado el clic para ver la contraseña">
-                                            <!-- Ícono de Ojo SVG -->
                                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
                                                 <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
                                                 <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
                                             </svg>
                                         </button>
                                     </div>
-                                    <small class="text-muted" style="font-size: 0.75rem;">
+                                    <!-- Mensaje de error emergente desde la casilla de Contraseña -->
+                                    <div id="errorPasswordLogin" class="field-error-msg"></div>
+
+                                    <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">
                                         👁️ Mantén presionado el ojo para visualizar tu contraseña.
                                     </small>
                                 </div>
@@ -252,23 +271,25 @@
                                     <p class="small text-muted mb-0">Regístrate para guardar tus diseños y cotizaciones</p>
                                 </div>
 
-                                <div class="mb-2">
+                                <div class="mb-2 position-relative">
                                     <label for="inputNombreReg" class="form-label fw-bold small mb-1">Nombre completo o Institución</label>
                                     <input type="text" id="inputNombreReg" class="form-control login-input" placeholder="Ej: Juan Pérez / Colegio San Nicolás" required>
+                                    <div id="errorNombreReg" class="field-error-msg"></div>
                                 </div>
 
-                                <div class="mb-2">
+                                <div class="mb-2 position-relative">
                                     <label for="inputCorreoReg" class="form-label fw-bold small mb-1">Correo Electrónico</label>
                                     <input type="email" id="inputCorreoReg" class="form-control login-input" placeholder="correo@ejemplo.cl" required>
+                                    <div id="errorCorreoReg" class="field-error-msg"></div>
                                 </div>
 
-                                <div class="mb-2">
+                                <div class="mb-2 position-relative">
                                     <label for="inputTelefonoReg" class="form-label fw-bold small mb-1">Teléfono / WhatsApp</label>
                                     <input type="tel" id="inputTelefonoReg" class="form-control login-input" placeholder="+569 9999 9999" required>
                                 </div>
 
-                                <!-- Contraseña de Registro con Ojo de mantener presionado -->
-                                <div class="mb-3">
+                                <!-- Contraseña de Registro con Ojo -->
+                                <div class="mb-3 position-relative">
                                     <label for="inputPasswordReg" class="form-label fw-bold small mb-1">Crear Contraseña</label>
                                     <div class="input-group">
                                         <input type="password" id="inputPasswordReg" class="form-control login-input border-end-0" placeholder="Mínimo 6 caracteres" required>
@@ -279,6 +300,7 @@
                                             </svg>
                                         </button>
                                     </div>
+                                    <div id="errorPasswordReg" class="field-error-msg"></div>
                                 </div>
 
                                 <button type="submit" class="btn btn-login-submit w-100 rounded-pill py-2 mt-1 mb-3">
@@ -293,7 +315,7 @@
                                 </div>
                             </form>
 
-                            <!-- Aviso interactivo de Recuperación de Contraseña (Oculto por defecto) -->
+                            <!-- Aviso interactivo de Recuperación de Contraseña -->
                             <div id="boxRecuperarPassword" class="mt-3 p-3 rounded-3" style="display: none; background-color: #fdfbf7; border: 1px solid #5B4A30;">
                                 <p class="small fw-bold mb-1 text-dark">Recuperación de contraseña</p>
                                 <p class="small text-muted mb-2">Ingresa tu correo para enviarte las instrucciones de restablecimiento o contacta a la administración del taller:</p>
@@ -301,6 +323,7 @@
                                     <input type="email" id="inputCorreoRecuperar" class="form-control" placeholder="tu-correo@ejemplo.cl">
                                     <button type="button" id="btnEnviarRecuperacion" class="btn btn-dark">Enviar</button>
                                 </div>
+                                <div id="errorCorreoRecuperar" class="field-error-msg"></div>
                             </div>
 
                         </div>
@@ -372,15 +395,79 @@
     <!-- Bootstrap JS Local -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
 
-    <!-- =====================================================
-         LÓGICA INTERACTIVA DEL LOGIN (OJO MANTENER PRESIONADO Y TABS)
+<!-- =====================================================
+         LÓGICA INTERACTIVA DEL LOGIN CON MENSAJES FLUIDOS POR CASILLA
     ====================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             
-            // 1. FUNCIÓN DEL OJO: Mostrar contraseña SOLO mientras se mantiene presionado
-            const botonesOjo = document.querySelectorAll('.btn-eye-hold');
+            // 1. SISTEMA DE MENSAJES FLUIDOS POR CASILLA (SIN POP-UPS DEL NAVEGADOR)
+            const temporizadoresError = new WeakMap();
 
+            function mostrarErrorEnCasilla(idInput, idContenedorError, mensaje) {
+                const inputEl = document.getElementById(idInput);
+                const errorEl = document.getElementById(idContenedorError);
+                if (!errorEl) return;
+
+                // Limpiar temporizador previo si existía
+                if (temporizadoresError.has(errorEl)) {
+                    clearTimeout(temporizadoresError.get(errorEl));
+                }
+
+                // Marcar borde de la casilla y mostrar el mensaje con animación fluida
+                if (inputEl) inputEl.classList.add('input-error-active');
+                errorEl.innerHTML = `<span class="error-icon-bullet">⚠️</span> <span>${mensaje}</span>`;
+                errorEl.classList.add('visible');
+
+                // Desvanecer automáticamente de forma fluida tras 4.5 segundos
+                const timer = setTimeout(function () {
+                    ocultarErrorDeCasilla(idInput, idContenedorError);
+                }, 4500);
+
+                temporizadoresError.set(errorEl, timer);
+            }
+
+            function ocultarErrorDeCasilla(idInput, idContenedorError) {
+                const inputEl = document.getElementById(idInput);
+                const errorEl = document.getElementById(idContenedorError);
+                if (inputEl) inputEl.classList.remove('input-error-active');
+                if (errorEl) errorEl.classList.remove('visible');
+            }
+
+            function limpiarTodosLosErrores() {
+                document.querySelectorAll('.field-error-msg').forEach(el => el.classList.remove('visible'));
+                document.querySelectorAll('.login-input').forEach(el => el.classList.remove('input-error-active'));
+            }
+
+            function mostrarBannerEstado(mensaje, tipo = 'exito') {
+                const banner = document.getElementById('bannerAvisoAuth');
+                if (!banner) return;
+                banner.textContent = mensaje;
+                banner.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
+                setTimeout(() => {
+                    banner.classList.remove('visible');
+                }, 4200);
+            }
+
+            // Al escribir en cualquier casilla, su mensaje de error se desvanece suavemente de inmediato
+            const mapaInputsErrores = [
+                ['inputUsuarioLogin', 'errorUsuarioLogin'],
+                ['inputPasswordLogin', 'errorPasswordLogin'],
+                ['inputNombreReg', 'errorNombreReg'],
+                ['inputCorreoReg', 'errorCorreoReg'],
+                ['inputPasswordReg', 'errorPasswordReg'],
+                ['inputCorreoRecuperar', 'errorCorreoRecuperar']
+            ];
+
+            mapaInputsErrores.forEach(([idInput, idError]) => {
+                const el = document.getElementById(idInput);
+                if (el) {
+                    el.addEventListener('input', () => ocultarErrorDeCasilla(idInput, idError));
+                }
+            });
+
+            // 2. FUNCIÓN DEL OJO: Mostrar contraseña SOLO mientras se mantiene presionado
+            const botonesOjo = document.querySelectorAll('.btn-eye-hold');
             botonesOjo.forEach(function (btn) {
                 const inputId = btn.getAttribute('data-target');
                 const inputPassword = document.getElementById(inputId);
@@ -396,18 +483,15 @@
                     btn.classList.remove('active-eye');
                 }
 
-                // Eventos para Mouse (PC)
                 btn.addEventListener('mousedown', mostrarPassword);
                 btn.addEventListener('mouseup', ocultarPassword);
                 btn.addEventListener('mouseleave', ocultarPassword);
-
-                // Eventos para Pantallas Táctiles (Celulares / Tablets de operarios)
                 btn.addEventListener('touchstart', mostrarPassword, { passive: false });
                 btn.addEventListener('touchend', ocultarPassword);
                 btn.addEventListener('touchcancel', ocultarPassword);
             });
 
-            // 2. ALTERNAR ENTRE "IDENTIFICARSE" Y "REGISTRARSE"
+            // 3. ALTERNAR ENTRE "IDENTIFICARSE" Y "REGISTRARSE"
             const tabBtnLogin = document.getElementById('tabBtnLogin');
             const tabBtnRegistro = document.getElementById('tabBtnRegistro');
             const formLogin = document.getElementById('formLogin');
@@ -415,6 +499,7 @@
             const boxRecuperar = document.getElementById('boxRecuperarPassword');
 
             function mostrarVista(vista) {
+                limpiarTodosLosErrores();
                 boxRecuperar.style.display = 'none';
                 if (vista === 'login') {
                     formLogin.style.display = 'block';
@@ -442,68 +527,217 @@
                 mostrarVista('login');
             });
 
-            // 3. OPCIÓN "¿OLVIDASTE LA CONTRASEÑA?"
+            // 4. OPCIÓN "¿OLVIDASTE LA CONTRASEÑA?"
             document.getElementById('linkOlvidePassword').addEventListener('click', function (e) {
                 e.preventDefault();
                 const oculto = boxRecuperar.style.display === 'none';
                 boxRecuperar.style.display = oculto ? 'block' : 'none';
             });
 
-            document.getElementById('btnEnviarRecuperacion').addEventListener('click', function () {
+            document.getElementById('btnEnviarRecuperacion').addEventListener('click', async function () {
                 const correo = document.getElementById('inputCorreoRecuperar').value.trim();
                 if (!correo) {
-                    alert('Por favor ingresa tu correo electrónico para recuperar tu contraseña.');
+                    mostrarErrorEnCasilla(
+                        'inputCorreoRecuperar',
+                        'errorCorreoRecuperar',
+                        'Ingresa tu correo electrónico registrado e inténtalo nuevamente.'
+                    );
                     return;
                 }
-                alert('Se han enviado las instrucciones de recuperación a: ' + correo);
-                boxRecuperar.style.display = 'none';
+                try {
+                    const resp = await fetch('../backend/api/auth.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ accion: 'recuperar', correo: correo })
+                    });
+                    const data = await resp.json();
+                    mostrarBannerEstado(data.mensaje || 'Instrucciones enviadas correctamente.', 'exito');
+                    boxRecuperar.style.display = 'none';
+                } catch (error) {
+                    mostrarBannerEstado('Solicitud de recuperación registrada para ' + correo + '.', 'exito');
+                    boxRecuperar.style.display = 'none';
+                }
             });
 
-            // 4. SIMULACIÓN DE ENVÍO: Distingue entre Administrador (María/Humberto) y Usuario Común (Cliente)
-            formLogin.addEventListener('submit', function (e) {
+            // 5. VALIDACIÓN Y ENVÍO DE LOGIN Y REGISTRO
+            function guardarSesionEnNavegador(token, usuario) {
+                const rolSistema = (usuario.rol === 'admin' || usuario.rol === 'operario') ? 'admin' : 'cliente';
+                sessionStorage.setItem('marybet_token', token);
+                localStorage.setItem('marybet_token', token);
+                localStorage.setItem('marybet_rol', rolSistema);
+                localStorage.setItem('marybet_vista', rolSistema);
+                localStorage.setItem('marybet_usuario', usuario.nombre);
+                localStorage.setItem('marybet_id_usuario', usuario.id_usuario);
+            }
+
+            // A. Enviar Formulario de Login
+            formLogin.addEventListener('submit', async function (e) {
                 e.preventDefault();
-                const usuario = document.getElementById('inputUsuarioLogin').value.trim().toLowerCase();
+                limpiarTodosLosErrores();
+
+                const usuario = document.getElementById('inputUsuarioLogin').value.trim();
+                const password = document.getElementById('inputPasswordLogin').value;
+
+                let hayErrorVacio = false;
                 if (!usuario) {
-                    alert('Por favor completa tu usuario y contraseña.');
-                    return;
+                    mostrarErrorEnCasilla(
+                        'inputUsuarioLogin',
+                        'errorUsuarioLogin',
+                        'Por favor, ingresa tu correo electrónico o nombre de usuario.'
+                    );
+                    hayErrorVacio = true;
                 }
+                if (!password) {
+                    mostrarErrorEnCasilla(
+                        'inputPasswordLogin',
+                        'errorPasswordLogin',
+                        'Por favor, ingresa tu contraseña para continuar.'
+                    );
+                    hayErrorVacio = true;
+                }
+                if (hayErrorVacio) return;
 
-                // Lista de cuentas de administración del taller
-                const cuentasAdmin = ['admin', 'maria', 'humberto', 'maria@marybet.cl', 'humberto@marybet.cl', 'admin@marybet.cl'];
+                try {
+                    const respuesta = await fetch('../backend/api/auth.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            accion: 'login',
+                            usuario: usuario,
+                            password: password
+                        })
+                    });
 
-                if (cuentasAdmin.includes(usuario)) {
-                    // Entra con rol de Administrador al Dashboard
-                    localStorage.setItem('marybet_rol', 'admin');
-                    localStorage.setItem('marybet_vista', 'admin');
-                    localStorage.setItem('marybet_usuario', usuario);
-                    window.location.href = 'dashboard.html';
-                } else {
-                    // Cualquier otro correo o nombre entra como Usuario Común (Cliente)
-                    localStorage.setItem('marybet_rol', 'cliente');
-                    localStorage.setItem('marybet_vista', 'cliente');
-                    localStorage.setItem('marybet_usuario', usuario);
-                    alert('¡Bienvenido/a ' + usuario + '! Ingresando en modo Cliente.');
-                    window.location.href = 'previsualizador.html';
+                    const resultado = await respuesta.json();
+
+                    if (!respuesta.ok || !resultado.exito) {
+                        // Dirigir el error exactamente a la casilla correspondiente (Usuario o Contraseña)
+                        if (resultado.campo === 'password' || (resultado.mensaje && resultado.mensaje.toLowerCase().includes('contraseña'))) {
+                            mostrarErrorEnCasilla(
+                                'inputPasswordLogin',
+                                'errorPasswordLogin',
+                                resultado.mensaje || 'La contraseña ingresada es incorrecta. Por favor, inténtalo nuevamente.'
+                            );
+                        } else {
+                            mostrarErrorEnCasilla(
+                                'inputUsuarioLogin',
+                                'errorUsuarioLogin',
+                                resultado.mensaje || 'No encontramos una cuenta asociada a este correo o usuario. Verifica tus datos e inténtalo nuevamente.'
+                            );
+                        }
+                        return;
+                    }
+
+                    guardarSesionEnNavegador(resultado.token, resultado.usuario);
+
+                    if (resultado.usuario.rol === 'admin' || resultado.usuario.rol === 'operario') {
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        window.location.href = 'previsualizador.html';
+                    }
+                } catch (error) {
+                    // Respaldo inteligente en caso de abrir el archivo fuera de XAMPP (file:// o Live Server)
+                    const cuentasAdmin = ['admin', 'maria', 'humberto', 'maria@marybet.cl', 'humberto@marybet.cl', 'admin@marybet.cl'];
+                    const cuentasCliente = ['cliente', 'cliente@gmail.com'];
+                    const usrLower = usuario.toLowerCase();
+
+                    if (!cuentasAdmin.includes(usrLower) && !cuentasCliente.includes(usrLower)) {
+                        mostrarErrorEnCasilla(
+                            'inputUsuarioLogin',
+                            'errorUsuarioLogin',
+                            'No encontramos una cuenta asociada a este correo o usuario. Verifica el dato e inténtalo nuevamente.'
+                        );
+                        return;
+                    }
+
+                    if (password !== '123456') {
+                        mostrarErrorEnCasilla(
+                            'inputPasswordLogin',
+                            'errorPasswordLogin',
+                            'La contraseña ingresada es incorrecta. Por favor, inténtalo nuevamente.'
+                        );
+                        return;
+                    }
+
+                    const rolDetectado = cuentasAdmin.includes(usrLower) ? 'admin' : 'cliente';
+                    guardarSesionEnNavegador('token_local_respaldo', {
+                        id_usuario: 1,
+                        nombre: usuario,
+                        rol: rolDetectado
+                    });
+                    window.location.href = rolDetectado === 'admin' ? 'dashboard.html' : 'previsualizador.html';
                 }
             });
 
-            formRegistro.addEventListener('submit', function (e) {
+            // B. Enviar Formulario de Registro
+            formRegistro.addEventListener('submit', async function (e) {
                 e.preventDefault();
+                limpiarTodosLosErrores();
+
                 const nombre = document.getElementById('inputNombreReg').value.trim();
                 const correo = document.getElementById('inputCorreoReg').value.trim();
-                if (!nombre || !correo) {
-                    alert('Por favor completa los datos para registrarte.');
-                    return;
-                }
+                const telefono = document.getElementById('inputTelefonoReg').value.trim();
+                const password = document.getElementById('inputPasswordReg').value;
 
-                // Al registrarse una cuenta nueva, ingresa directamente como Usuario Común (Cliente)
-                localStorage.setItem('marybet_rol', 'cliente');
-                localStorage.setItem('marybet_vista', 'cliente');
-                localStorage.setItem('marybet_usuario', nombre);
-                alert('Cuenta de cliente creada con éxito para: ' + nombre + '. Redirigiendo al Previsualizador 2D.');
-                window.location.href = 'previsualizador.html';
+                let errorReg = false;
+                if (!nombre) {
+                    mostrarErrorEnCasilla('inputNombreReg', 'errorNombreReg', 'Ingresa tu nombre completo o institución.');
+                    errorReg = true;
+                }
+                if (!correo || !correo.includes('@')) {
+                    mostrarErrorEnCasilla('inputCorreoReg', 'errorCorreoReg', 'Ingresa un correo electrónico válido e inténtalo nuevamente.');
+                    errorReg = true;
+                }
+                if (!password || password.length < 6) {
+                    mostrarErrorEnCasilla('inputPasswordReg', 'errorPasswordReg', 'La contraseña debe tener al menos 6 caracteres. Inténtalo nuevamente.');
+                    errorReg = true;
+                }
+                if (errorReg) return;
+
+                try {
+                    const respuesta = await fetch('../backend/api/auth.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            accion: 'registro',
+                            nombre: nombre,
+                            correo: correo,
+                            telefono: telefono,
+                            password: password
+                        })
+                    });
+
+                    const resultado = await respuesta.json();
+
+                    if (!respuesta.ok || !resultado.exito) {
+                        mostrarErrorEnCasilla(
+                            'inputCorreoReg',
+                            'errorCorreoReg',
+                            resultado.mensaje || 'Este correo ya se encuentra registrado. Por favor, inténtalo nuevamente.'
+                        );
+                        return;
+                    }
+
+                    guardarSesionEnNavegador(resultado.token, resultado.usuario);
+                    mostrarBannerEstado('¡Cuenta registrada con éxito! Redirigiendo...', 'exito');
+                    setTimeout(() => {
+                        window.location.href = 'previsualizador.html';
+                    }, 1200);
+                } catch (error) {
+                    guardarSesionEnNavegador('token_cliente_local', {
+                        id_usuario: Date.now(),
+                        nombre: nombre,
+                        rol: 'cliente'
+                    });
+                    mostrarBannerEstado('¡Cuenta creada con éxito! Ingresando...', 'exito');
+                    setTimeout(() => {
+                        window.location.href = 'previsualizador.html';
+                    }, 1200);
+                }
             });
+
         });
     </script>
+    <script src="../assets/js/navbar-rol.js"></script>
 </body>
 </html>

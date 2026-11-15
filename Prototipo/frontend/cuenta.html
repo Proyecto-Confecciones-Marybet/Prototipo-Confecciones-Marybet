@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confecciones Marybet - Mi Cuenta</title>
+    <!-- Bootstrap CSS Local -->
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="bg-previsualizador">
+
+    <!-- ==========================================
+         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
+    =========================================== -->
+    <header>
+        <!-- A. NAVBAR VISTA CLIENTE -->
+        <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
+            <div class="container-fluid">
+                
+                <!-- 1. IZQUIERDA: LOGO FIJO -->
+                <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
+                    <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
+                </a>
+
+                <!-- Botón menú hamburguesa para celulares -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- CONTENEDOR COLAPSABLE CLIENTE -->
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
+                    
+                    <!-- 2. CENTRO: ENLACES DISTRIBUIDOS EQUITATIVAMENTE ENTRE EL LOGO Y LA DERECHA -->
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="previsualizador.html">¡Personaliza tu prenda!</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#como-trabajamos">Guías y Blog</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link text-white" href="#contactos">Contactos</a>
+                        </li>
+                    </ul>
+
+                    <!-- 3. DERECHA: ÍCONOS DE PERFIL, CARRITO Y CERRAR CUENTA FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        
+                        <!-- Solo visible si el Administrador activó "Vista Cliente" -->
+                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
+                            🔒 Volver a Admin
+                        </button>
+
+                        <!-- Ícono Cuenta / Perfil -->
+                        <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
+                            </svg>
+                        </a>
+
+                        <!-- Ícono Carrito / Previsualizador 2D -->
+                        <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                            </svg>
+                        </a>
+
+                        <!-- Botón Cerrar Cuenta a la derecha -->
+                        <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
+                            Cerrar cuenta
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
+            <div class="container-fluid">
+                
+                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER FIJOS A LA IZQUIERDA -->
+                <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                    <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
+                    </a>
+                    <span class="badge badge-admin-role d-none d-sm-inline-block">
+                        🔒 Modo Taller / Admin
+                    </span>
+                </div>
+
+                <!-- Botón menú hamburguesa para celulares/tablets -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú administrativo">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- CONTENEDOR COLAPSABLE ADMIN -->
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
+                    
+                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR CENTRADOS Y DISTRIBUIDOS ENTRE EL LOGO Y LA DERECHA -->
+                    <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
+                                📦 Inventario (ERP)
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
+                                📊 Dashboard Ventas
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
+                                👥 Gestión de Clientes
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
+                                👕 Previsualizador 2D
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
+                                👤 Mi Cuenta
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- 3. DERECHA: CONTROLES DE ADMIN FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
+                            👁️ Vista Cliente
+                        </button>
+
+                        <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
+                            <small class="d-block text-warning fw-bold">María / Humberto</small>
+                            <small class="text-white-50" style="font-size: 0.72rem;">Admin Taller</small>
+                        </div>
+
+                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap">
+                            Salir
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         2. CONTENIDO PRINCIPAL: GESTIÓN DE CUENTA (VER, MODIFICAR, ELIMINAR)
+    ====================================================== -->
+    <main class="py-5 px-3 px-lg-5">
+        <div class="container" style="max-width: 980px;">
+
+            <!-- Encabezado + Modo Oscuro -->
+            <div class="d-flex justify-content-between align-items-start mb-4 gap-3">
+                <div>
+                    <span class="section-eyebrow">Configuración de Perfil y Seguridad</span>
+                    <h1 class="trabajos-main-title mb-1">Mi Cuenta</h1>
+                    <p class="subtitle-adaptive mb-0">Revisa, actualiza o administra la información personal y credenciales de acceso de tu cuenta.</p>
+                </div>
+
+                <button type="button" id="btnModoOscuro" class="btn-theme-box flex-shrink-0" title="Activar / Desactivar Modo Oscuro">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                        <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="row g-4 align-items-start">
+                
+                <!-- =================================================
+                     COLUMNA IZQUIERDA: TARJETA RESUMEN DE IDENTIDAD Y CIERRE DE SESIÓN
+                ================================================== -->
+                <div class="col-12 col-md-4">
+                    <div class="shadcn-card p-4 text-center">
+                        <!-- Avatar con iniciales -->
+                        <div id="avatarInicialesCuenta" class="client-avatar-circle mx-auto mb-3" style="width: 78px; height: 78px; font-size: 1.75rem;">
+                            CM
+                        </div>
+
+                        <h2 class="h5 fw-bold mb-1" id="resumenNombreCuenta" style="font-family: Georgia, serif;">Usuario</h2>
+                        <span class="badge bg-marybet-cafe mb-3" id="resumenRolCuenta">Cliente Registrado</span>
+
+                        <div class="text-start small border-top pt-3 mb-4">
+                            <div class="mb-2">
+                                <span class="subtitle-adaptive d-block">Correo electrónico:</span>
+                                <strong id="resumenCorreoCuenta">usuario@correo.cl</strong>
+                            </div>
+                            <div>
+                                <span class="subtitle-adaptive d-block">Teléfono / WhatsApp:</span>
+                                <strong id="resumenTelefonoCuenta">+569 0000 0000</strong>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btnCerrarSesionTarjeta" class="btn btn-outline-dark w-100 rounded-pill fw-bold py-2">
+                            🚪 Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- =================================================
+                     COLUMNA DERECHA: FORMULARIO DE EDICIÓN + ZONA DE ELIMINAR CUENTA
+                ================================================== -->
+                <div class="col-12 col-md-8">
+                    
+                    <!-- Banner de notificaciones fluidas -->
+                    <div id="bannerPerfil" class="auth-status-banner" role="alert"></div>
+
+                    <!-- TARJETA 1: MODIFICAR DATOS PERSONALES Y CONTRASEÑA -->
+                    <div class="shadcn-card p-4 mb-4">
+                        <h3 class="shadcn-section-title mb-1">✏️ Datos de la Cuenta</h3>
+                        <p class="small subtitle-adaptive mb-3 pb-2 border-bottom">Modifica los campos que desees actualizar y presiona guardar.</p>
+
+                        <form id="formActualizarPerfil" novalidate>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6">
+                                    <label for="perfilNombre" class="form-label small fw-bold mb-1">Nombre completo / Institución</label>
+                                    <input type="text" id="perfilNombre" class="form-control login-input" required>
+                                    <div id="errPerfilNombre" class="field-error-msg"></div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <label for="perfilTelefono" class="form-label small fw-bold mb-1">Número de Teléfono / WhatsApp</label>
+                                    <input type="tel" id="perfilTelefono" class="form-control login-input" placeholder="+569 9999 9999">
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="perfilCorreo" class="form-label small fw-bold mb-1">Correo Electrónico</label>
+                                    <input type="email" id="perfilCorreo" class="form-control login-input" required>
+                                    <div id="errPerfilCorreo" class="field-error-msg"></div>
+                                </div>
+
+                                <!-- Sección opcional de cambio de contraseña -->
+                                <div class="col-12 pt-2 border-top">
+                                    <span class="small fw-bold text-uppercase d-block mb-2" style="color: var(--color-cafe);">
+                                        🔒 Cambiar Contraseña (Dejar en blanco si no deseas cambiarla)
+                                    </span>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <label for="perfilPassActual" class="form-label small fw-bold mb-1">Contraseña Actual</label>
+                                    <div class="input-group">
+                                        <input type="password" id="perfilPassActual" class="form-control login-input border-end-0" placeholder="Tu clave actual">
+                                        <button type="button" class="btn btn-eye-hold" data-target="perfilPassActual" title="Mantén presionado para ver">
+                                            👁️
+                                        </button>
+                                    </div>
+                                    <div id="errPerfilPassActual" class="field-error-msg"></div>
+                                </div>
+
+                                <div class="col-12 col-sm-6">
+                                    <label for="perfilPassNueva" class="form-label small fw-bold mb-1">Nueva Contraseña</label>
+                                    <div class="input-group">
+                                        <input type="password" id="perfilPassNueva" class="form-control login-input border-end-0" placeholder="Mínimo 6 caracteres">
+                                        <button type="button" class="btn btn-eye-hold" data-target="perfilPassNueva" title="Mantén presionado para ver">
+                                            👁️
+                                        </button>
+                                    </div>
+                                    <div id="errPerfilPassNueva" class="field-error-msg"></div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-end mt-4 pt-3 border-top">
+                                <button type="submit" class="btn btn-cta-dark rounded-pill px-4 py-2 fw-bold">
+                                    💾 Guardar Cambios de la Cuenta
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- TARJETA 2: ELIMINAR CUENTA -->
+                    <div class="shadcn-card shadcn-card-alert p-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                            <div>
+                                <h3 class="h6 fw-bold text-danger mb-1">⚠️ Eliminar Cuenta Permanentemente</h3>
+                                <p class="small subtitle-adaptive mb-0">
+                                    Al eliminar tu cuenta se borrarán tus datos personales de acceso del sistema. Esta acción no se puede deshacer.
+                                </p>
+                            </div>
+                            <button type="button" id="btnAbrirModalEliminarCuenta" class="btn btn-outline-danger rounded-pill px-4 fw-bold">
+                                🗑️ Eliminar mi Cuenta
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- =================================================
+                 MODAL DE CONFIRMACIÓN PARA ELIMINAR LA CUENTA
+            ================================================== -->
+            <div id="modalConfirmarEliminarCuenta" class="custom-modal-backdrop d-none">
+                <div class="custom-modal-card p-4 rounded-4 shadow-lg">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <h3 class="h5 fw-bold text-danger mb-0" style="font-family: Georgia, serif;">Confirmar Eliminación de Cuenta</h3>
+                        <button type="button" id="btnCerrarModalEliminar" class="btn-close"></button>
+                    </div>
+
+                    <p class="small mb-3">
+                        Por seguridad, ingresa tu contraseña actual para confirmar que deseas eliminar definitivamente tu cuenta de <strong>Confecciones Marybet</strong>:
+                    </p>
+
+                    <div class="mb-3">
+                        <label for="inputPassConfirmarEliminar" class="form-label small fw-bold">Contraseña de confirmación</label>
+                        <input type="password" id="inputPassConfirmarEliminar" class="form-control login-input" placeholder="Ingresa tu contraseña">
+                        <div id="errEliminarCuenta" class="field-error-msg"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                        <button type="button" id="btnCancelarEliminar" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Cancelar</button>
+                        <button type="button" id="btnConfirmarEliminarDefinitivo" class="btn btn-sm btn-danger rounded-pill px-4 fw-bold">
+                            Sí, Eliminar Cuenta
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- =================================================================
+         3. PIE DE PÁGINA (FOOTER)
+    ================================================================== -->
+    <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
+        <div class="container">
+            <div class="row gy-4 align-items-start justify-content-between">
+                <div class="col-12 col-md-6 col-lg-3 d-flex flex-column align-items-start">
+                    <a href="index.html" class="mb-4 d-inline-block text-decoration-none">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" class="footer-logo">
+                    </a>
+                    <a href="https://wa.me/56999999999" target="_blank" class="footer-link d-flex align-items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                        </svg>
+                        <span class="footer-phone">+569 9999 9999</span>
+                    </a>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h4 class="footer-heading">Hora de Atención</h4>
+                    <p class="footer-text mb-1">Lunes a Jueves</p>
+                    <ul class="footer-schedule-list mb-2">
+                        <li>08:30 a 17:30 hrs.</li>
+                    </ul>
+                    <p class="footer-text mb-1">Viernes</p>
+                    <ul class="footer-schedule-list mb-0">
+                        <li>08:30 a 14:00 hrs.</li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-2">
+                    <h4 class="footer-heading">Zona de atención</h4>
+                    <p class="footer-text mb-0">
+                        Las Cabritas,<br>
+                        Calle Principal 999
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-lg-end mt-lg-4 pt-lg-2">
+                    <div class="d-flex align-items-center" style="gap: 0.6cm;">
+                        <a href="https://www.instagram.com/confecciones_marybet/" target="_blank" class="footer-social-icon" aria-label="Instagram Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/mariabeatriz.varas.7" target="_blank" class="footer-social-icon" aria-label="Facebook Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                            </svg>
+                        </a>
+                        <span class="footer-handle">@Confecciones.Marybet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Local -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar-rol.js"></script>
+
+    <!-- =====================================================
+         LÓGICA INTERACTIVA DE GESTIÓN DE CUENTA (VER, EDITAR, ELIMINAR)
+    ====================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async function () {
+            
+            // Verificar que exista una sesión iniciada; si no, redirigir a login.html
+            const rolActual = localStorage.getItem('marybet_rol');
+            if (!rolActual) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Modo Oscuro
+            document.getElementById('btnModoOscuro').addEventListener('click', function () {
+                document.body.classList.toggle('dark-mode');
+            });
+
+            // Ojo de contraseña (mantener presionado para ver)
+            document.querySelectorAll('.btn-eye-hold').forEach(btn => {
+                const input = document.getElementById(btn.getAttribute('data-target'));
+                btn.addEventListener('mousedown', (e) => { e.preventDefault(); input.type = 'text'; });
+                btn.addEventListener('mouseup', () => { input.type = 'password'; });
+                btn.addEventListener('mouseleave', () => { input.type = 'password'; });
+            });
+
+            // Utilidad para mostrar errores debajo de casillas con desvanecimiento fluido
+            function mostrarErrorCasilla(idInput, idError, msg) {
+                const inp = document.getElementById(idInput);
+                const err = document.getElementById(idError);
+                if (inp) inp.classList.add('input-error-active');
+                if (err) {
+                    err.innerHTML = `<span class="error-icon-bullet">⚠️</span> <span>${msg}</span>`;
+                    err.classList.add('visible');
+                    setTimeout(() => {
+                        err.classList.remove('visible');
+                        if (inp) inp.classList.remove('input-error-active');
+                    }, 4500);
+                }
+            }
+
+            function mostrarBannerPerfil(msg, tipo = 'exito') {
+                const b = document.getElementById('bannerPerfil');
+                b.textContent = msg;
+                b.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
+                setTimeout(() => b.classList.remove('visible'), 4200);
+            }
+
+            // Cargar datos actuales del usuario en la vista
+            const idUsuario = localStorage.getItem('marybet_id_usuario') || 1;
+            let datosUsuario = {
+                id_usuario: idUsuario,
+                nombre: localStorage.getItem('marybet_usuario') || 'Usuario Marybet',
+                correo: localStorage.getItem('marybet_correo') || (rolActual === 'admin' ? 'maria@marybet.cl' : 'cliente@gmail.com'),
+                telefono: localStorage.getItem('marybet_telefono') || '+569 9999 9999',
+                rol: rolActual
+            };
+
+            function pintarDatosEnPantalla(u) {
+                const iniciales = u.nombre.split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase();
+                document.getElementById('avatarInicialesCuenta').textContent = iniciales || 'CM';
+                document.getElementById('resumenNombreCuenta').textContent = u.nombre;
+                document.getElementById('resumenRolCuenta').textContent = u.rol === 'admin' ? '🔒 Administrador Taller' : '👤 Cliente Registrado';
+                document.getElementById('resumenCorreoCuenta').textContent = u.correo;
+                document.getElementById('resumenTelefonoCuenta').textContent = u.telefono || 'No registrado';
+
+                document.getElementById('perfilNombre').value = u.nombre;
+                document.getElementById('perfilCorreo').value = u.correo;
+                document.getElementById('perfilTelefono').value = u.telefono || '';
+            }
+
+            // Intentar traer datos frescos desde MySQL (si está corriendo en XAMPP)
+            try {
+                const resp = await fetch('../backend/api/auth.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ accion: 'obtener_perfil', id_usuario: idUsuario })
+                });
+                const res = await resp.json();
+                if (res.exito && res.usuario) {
+                    datosUsuario = res.usuario;
+                }
+            } catch (e) { /* Usa datos locales si no está en XAMPP */ }
+
+            pintarDatosEnPantalla(datosUsuario);
+
+            // Guardar modificaciones de cuenta
+            document.getElementById('formActualizarPerfil').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const nombre = document.getElementById('perfilNombre').value.trim();
+                const correo = document.getElementById('perfilCorreo').value.trim();
+                const telefono = document.getElementById('perfilTelefono').value.trim();
+                const passActual = document.getElementById('perfilPassActual').value;
+                const passNueva = document.getElementById('perfilPassNueva').value;
+
+                if (!nombre) {
+                    mostrarErrorCasilla('perfilNombre', 'errPerfilNombre', 'El nombre no puede quedar vacío.');
+                    return;
+                }
+                if (!correo || !correo.includes('@')) {
+                    mostrarErrorCasilla('perfilCorreo', 'errPerfilCorreo', 'Ingresa un correo electrónico válido.');
+                    return;
+                }
+                if (passNueva && passNueva.length < 6) {
+                    mostrarErrorCasilla('perfilPassNueva', 'errPerfilPassNueva', 'La nueva contraseña debe tener al menos 6 caracteres.');
+                    return;
+                }
+                if (passNueva && !passActual) {
+                    mostrarErrorCasilla('perfilPassActual', 'errPerfilPassActual', 'Ingresa tu contraseña actual para confirmar el cambio de clave.');
+                    return;
+                }
+
+                try {
+                    const resp = await fetch('../backend/api/auth.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            accion: 'actualizar_perfil',
+                            id_usuario: idUsuario,
+                            nombre: nombre,
+                            correo: correo,
+                            telefono: telefono,
+                            password_actual: passActual,
+                            password_nueva: passNueva
+                        })
+                    });
+                    const res = await resp.json();
+                    if (!resp.ok || !res.exito) {
+                        mostrarErrorCasilla('perfilPassActual', 'errPerfilPassActual', res.mensaje || 'No se pudieron actualizar los datos.');
+                        return;
+                    }
+                    datosUsuario = res.usuario;
+                } catch (err) {
+                    datosUsuario = { ...datosUsuario, nombre, correo, telefono };
+                }
+
+                localStorage.setItem('marybet_usuario', datosUsuario.nombre);
+                localStorage.setItem('marybet_correo', datosUsuario.correo);
+                localStorage.setItem('marybet_telefono', datosUsuario.telefono);
+                document.getElementById('perfilPassActual').value = '';
+                document.getElementById('perfilPassNueva').value = '';
+
+                pintarDatosEnPantalla(datosUsuario);
+                mostrarBannerPerfil('✅ Los datos de tu cuenta han sido actualizados correctamente.', 'exito');
+            });
+
+            // Botón Cerrar Sesión de la tarjeta izquierda
+            document.getElementById('btnCerrarSesionTarjeta').addEventListener('click', function () {
+                localStorage.removeItem('marybet_token');
+                localStorage.removeItem('marybet_rol');
+                localStorage.removeItem('marybet_vista');
+                localStorage.removeItem('marybet_usuario');
+                localStorage.removeItem('marybet_correo');
+                localStorage.removeItem('marybet_telefono');
+                localStorage.removeItem('marybet_id_usuario');
+                window.location.href = 'login.html';
+            });
+
+            // Modal Eliminar Cuenta
+            const modalEliminar = document.getElementById('modalConfirmarEliminarCuenta');
+            document.getElementById('btnAbrirModalEliminarCuenta').addEventListener('click', () => modalEliminar.classList.remove('d-none'));
+            document.getElementById('btnCerrarModalEliminar').addEventListener('click', () => modalEliminar.classList.add('d-none'));
+            document.getElementById('btnCancelarEliminar').addEventListener('click', () => modalEliminar.classList.add('d-none'));
+
+            document.getElementById('btnConfirmarEliminarDefinitivo').addEventListener('click', async function () {
+                const passConfirm = document.getElementById('inputPassConfirmarEliminar').value;
+                if (!passConfirm) {
+                    mostrarErrorCasilla('inputPassConfirmarEliminar', 'errEliminarCuenta', 'Debes ingresar tu contraseña para eliminar la cuenta.');
+                    return;
+                }
+
+                try {
+                    const resp = await fetch('../backend/api/auth.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            accion: 'eliminar_cuenta',
+                            id_usuario: idUsuario,
+                            password: passConfirm
+                        })
+                    });
+                    const res = await resp.json();
+                    if (!resp.ok || !res.exito) {
+                        mostrarErrorCasilla('inputPassConfirmarEliminar', 'errEliminarCuenta', res.mensaje || 'Contraseña incorrecta. Inténtalo nuevamente.');
+                        return;
+                    }
+                } catch (err) { /* Respaldo local */ }
+
+                localStorage.clear();
+                sessionStorage.clear();
+                window.location.href = 'index.html';
+            });
+        });
+    </script>
+</body>
+</html>

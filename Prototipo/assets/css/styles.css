@@ -1697,3 +1697,182 @@ body.dark-mode .status-select-pill {
     color: var(--color-negro);
     transform: translateY(-1px);
 }
+
+/* =========================================================
+   14. MENSAJES DE ERROR CONTEXTUALES CON DESVANECIMIENTO FLUIDO
+========================================================= */
+
+/* Borde resaltado en la casilla que presenta el error */
+.login-input.input-error-active {
+    border-color: #dc3545 !important;
+    background-color: #fff8f8;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.18) !important;
+}
+
+/* Burbuja de mensaje proveniente de la casilla (Oculta por defecto con opacidad 0) */
+.field-error-msg {
+    position: relative;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-6px);
+    margin-top: 0;
+    padding: 0 0.75rem;
+    border-radius: 10px;
+    background-color: #fdf2f2;
+    border-left: 3.5px solid #dc3545;
+    color: #842029;
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    pointer-events: none;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+                margin-top 0.3s ease,
+                padding 0.3s ease;
+}
+
+/* Estado visible: Se despliega suavemente desde la casilla y luego se desvanece */
+.field-error-msg.visible {
+    max-height: 90px;
+    opacity: 1;
+    transform: translateY(0);
+    margin-top: 0.45rem;
+    padding: 0.5rem 0.75rem;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.12);
+}
+
+.error-icon-bullet {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* Banner superior para avisos generales (éxito al crear cuenta o recuperar clave) */
+.auth-status-banner {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-6px);
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0 1rem;
+    margin-bottom: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-status-banner.visible {
+    max-height: 80px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 0.65rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.banner-success {
+    background-color: #e8f5e9;
+    color: #146c43;
+    border: 1px solid rgba(25, 135, 84, 0.35);
+}
+
+.banner-error {
+    background-color: #fdf2f2;
+    color: #842029;
+    border: 1px solid rgba(220, 53, 69, 0.35);
+}
+
+/* =========================================================
+   15. SECCIÓN DE STOCK DE PRENDAS ESCOLARES (S, M, L, XL, XXL)
+========================================================= */
+.garment-stock-card {
+    border: 2px solid rgba(91, 74, 48, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.garment-stock-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(6, 4, 7, 0.12);
+}
+
+.garment-img-container {
+    width: 100%;
+    height: 220px;
+    background-color: #2b2318;
+    overflow: hidden;
+    border-bottom: 2px solid rgba(91, 74, 48, 0.2);
+}
+
+.garment-stock-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.garment-stock-card:hover .garment-stock-img {
+    transform: scale(1.04);
+}
+
+.garment-img-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #060407 0%, #5B4A30 100%);
+    color: var(--color-crema);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+}
+
+.btn-talla-chip {
+    min-width: 36px;
+    padding: 0.2rem 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 6px;
+    border: 1px solid var(--color-cafe);
+    background-color: #ffffff;
+    color: var(--color-negro);
+    transition: all 0.15s ease;
+}
+
+.btn-talla-chip.active,
+.btn-talla-chip:hover {
+    background-color: var(--color-negro);
+    color: var(--color-crema);
+    border-color: var(--color-negro);
+}
+
+body.dark-mode .btn-talla-chip {
+    background-color: #242028;
+    color: #f4ebd9;
+    border-color: rgba(251, 226, 146, 0.35);
+}
+
+body.dark-mode .btn-talla-chip.active {
+    background-color: var(--color-crema);
+    color: var(--color-negro);
+}
+
+/* Estilo visual para prendas Inactivas (Ocultas a los clientes) y tallas agotadas */
+.garment-card-inactive {
+    opacity: 0.78;
+    border-style: dashed !important;
+    border-color: #6c757d !important;
+}
+
+.garment-card-inactive .garment-stock-img {
+    filter: grayscale(45%);
+}
+
+.btn-talla-chip.talla-agotada {
+    border-style: dashed;
+    color: #dc3545;
+}

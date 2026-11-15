@@ -15,25 +15,19 @@
          1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
     =========================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE (Por defecto para público general o cuando el Admin activa "Vista Cliente") -->
+        <!-- A. NAVBAR VISTA CLIENTE -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
-                
-                <!-- 1. IZQUIERDA: LOGO FIJO -->
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
                     <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
                 </a>
 
-                <!-- Botón menú hamburguesa para celulares -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE CLIENTE -->
-                <div class="collapse navbar-collapse" id="menuPrincipal">
-                    
-                    <!-- 2. CENTRO: ENLACES DEL CLIENTE -->
-                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
                         </li>
@@ -48,35 +42,34 @@
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN VOLVER A ADMIN (Oculto para clientes reales) + CUENTA Y CARRITO -->
-                    <div class="d-flex justify-content-center align-items-center flex-shrink-0" style="gap: 0.5cm;">
-                        
-                        <!-- Este botón SOLO aparece si el Administrador activó la "Vista Cliente" -->
-                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-2 d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Vista Admin
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
+                            🔒 Volver a Admin
                         </button>
 
-                        <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
+                        <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
-                        <a href="previsualizador.html" class="text-white icon-link" aria-label="Previsualizador 2D" title="Previsualizador 2D">
+
+                        <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
-                    </div>
 
+                        <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
+                            Cerrar cuenta
+                        </button>
+                    </div>
                 </div>
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR (Con botón para cambiar a "Vista Cliente") -->
+        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
-                
-                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER -->
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
                     <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
@@ -90,51 +83,49 @@
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE ADMIN -->
-                <div class="collapse navbar-collapse" id="menuAdmin">
-                    
-                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR -->
-                    <ul class="navbar-nav w-100 justify-content-center align-items-center my-3 my-lg-0 gap-2 gap-xl-3">
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="inventario.html">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
+                    <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
                                 📦 Inventario (ERP)
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="dashboard.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap active" href="dashboard.html">
                                 📊 Dashboard Ventas
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="clientes.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
                                 👥 Gestión de Clientes
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="previsualizador.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
                                 👕 Previsualizador 2D
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
+                                👤 Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN "VISTA CLIENTE" + USUARIO + SALIR -->
-                    <div class="d-flex flex-wrap justify-content-center align-items-center flex-shrink-0 gap-2">
-                        
-                        <!-- Botón para cambiar el Navbar a "Vista Cliente" -->
-                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1" title="Ver la barra de navegación tal como la ve el cliente">
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
                             👁️ Vista Cliente
                         </button>
 
-                        <div class="text-end d-none d-xxl-block text-white lh-sm ms-1">
+                        <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
                             <small class="d-block text-warning fw-bold">María / Humberto</small>
                             <small class="text-white-50" style="font-size: 0.72rem;">Admin Taller</small>
                         </div>
 
-                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap">
                             Salir
                         </a>
                     </div>
-
                 </div>
             </div>
         </nav>
@@ -146,6 +137,9 @@
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
 
+            <!-- Banner fluido de confirmación de operaciones transaccionales -->
+            <div id="bannerNotificacionDashboard" class="auth-status-banner" role="alert"></div>
+
             <!-- CABECERA DEL DASHBOARD + CONTROLES DE TIEMPO SHADCN + ACCIONES -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
                 <div>
@@ -154,27 +148,21 @@
                     <p class="subtitle-adaptive mb-0">Monitorea ingresos, anticipos, avance de prendas en taller y alertas de abastecimiento en tiempo real.</p>
                 </div>
 
-                <!-- Barra de herramientas estilo Shadcn/ui -->
                 <div class="d-flex align-items-center flex-wrap gap-2">
-                    
-                    <!-- Tabs segmentados estilo Shadcn para filtrar el período -->
                     <div class="shadcn-tabs-group p-1 rounded-3 d-inline-flex" role="group" aria-label="Filtro de periodo">
                         <button type="button" class="shadcn-tab-btn" data-periodo="7dias">Últimos 7 días</button>
                         <button type="button" class="shadcn-tab-btn active" data-periodo="mes">Este Mes</button>
                         <button type="button" class="shadcn-tab-btn" data-periodo="temporada">Temporada Escolar Alta</button>
                     </div>
 
-                    <!-- Botón Exportar Reporte (Extensión Caso de Uso 5) -->
                     <button type="button" id="btnExportarReporte" class="btn shadcn-btn-outline rounded-3 px-3 py-2">
                         📄 Exportar Reporte
                     </button>
 
-                    <!-- Botón Registrar Nueva Orden y Anticipo (Caso de Uso 2) -->
                     <button type="button" id="btnAbrirModalOrden" class="btn btn-cta-dark rounded-3 px-3 py-2">
                         + Registrar Orden y Anticipo
                     </button>
 
-                    <!-- Botón Luna Modo Oscuro -->
                     <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                             <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
@@ -256,8 +244,8 @@
                                 <span class="shadcn-card-label">Alertas de Stock y Mermas</span>
                                 <span class="shadcn-icon-badge">⚠️</span>
                             </div>
-                            <div class="shadcn-metric-value text-danger" id="kpiAlertasCriticas">4 Insumos</div>
-                            <span class="small subtitle-adaptive d-block mt-1">2 telas y 2 hilos bajo el mínimo seguro</span>
+                            <div class="shadcn-metric-value text-danger" id="kpiAlertasCriticas">3 Insumos</div>
+                            <span class="small subtitle-adaptive d-block mt-1">Insumos bajo el mínimo seguro en bodega</span>
                         </div>
                         <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
                             <span class="small subtitle-adaptive">Merma textil: <strong>-41%</strong></span>
@@ -283,7 +271,6 @@
                                 <h2 class="shadcn-section-title mb-0">Evolución de Ventas vs. Anticipos Recibidos</h2>
                                 <p class="small subtitle-adaptive mb-0" id="subtituloGraficoBarras">Comparativa de montos facturados y abonos pagados en pesos chilenos ($ CLP)</p>
                             </div>
-                            <!-- Leyenda clara del gráfico -->
                             <div class="d-flex align-items-center gap-3 small">
                                 <span class="d-flex align-items-center gap-1">
                                     <span class="legend-box" style="background-color: #5B4A30;"></span> Venta Total
@@ -313,9 +300,7 @@
                                 <canvas id="canvasGraficoDona" width="230" height="230"></canvas>
                             </div>
                             <div class="col-12 col-sm-6">
-                                <div class="d-flex flex-column gap-2" id="leyendaDonaCategorias">
-                                    <!-- Se llena dinámicamente con los porcentajes -->
-                                </div>
+                                <div class="d-flex flex-column gap-2" id="leyendaDonaCategorias"></div>
                             </div>
                         </div>
 
@@ -340,7 +325,6 @@
                         </p>
                     </div>
 
-                    <!-- Buscador y Filtro de Estado de la Tabla -->
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <input type="text" id="inputBuscarOrden" class="form-control form-control-sm custom-input rounded-pill px-3" style="min-width: 230px;" placeholder="🔍 Buscar colegio, cliente o código...">
                         <select id="filtroEstadoOrden" class="form-select form-select-sm custom-input rounded-pill" style="width: auto;">
@@ -354,7 +338,6 @@
                     </div>
                 </div>
 
-                <!-- Tabla estilo Shadcn Data Table -->
                 <div class="table-responsive">
                     <table class="table shadcn-table align-middle mb-0">
                         <thead>
@@ -368,9 +351,7 @@
                                 <th class="text-end">Acción / Notificación</th>
                             </tr>
                         </thead>
-                        <tbody id="tablaOrdenesBody">
-                            <!-- Se renderiza dinámicamente con JS -->
-                        </tbody>
+                        <tbody id="tablaOrdenesBody"></tbody>
                     </table>
                 </div>
             </div>
@@ -526,19 +507,36 @@
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
 
     <!-- =================================================================
-         MOTOR DEL DASHBOARD: GRÁFICOS INTUITIVOS, FILTROS Y AVISO WHATSAPP
+         MOTOR DEL DASHBOARD CONECTADO A ../backend/api/ordenes.php
     ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             
-            // 1. MODO OSCURO (Redibuja también las etiquetas de los gráficos para lectura perfecta)
+            const URL_API_ORDENES = '../backend/api/ordenes.php';
             let periodoActual = 'mes';
+
+            function obtenerCabecerasAuth() {
+                const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) headers['Authorization'] = 'Bearer ' + token;
+                return headers;
+            }
+
+            function mostrarBannerDashboard(mensaje, tipo = 'exito') {
+                const banner = document.getElementById('bannerNotificacionDashboard');
+                if (!banner) return;
+                banner.textContent = mensaje;
+                banner.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
+                setTimeout(() => banner.classList.remove('visible'), 5000);
+            }
+
+            // 1. MODO OSCURO
             document.getElementById('btnModoOscuro').addEventListener('click', function () {
                 document.body.classList.toggle('dark-mode');
                 dibujarGraficos(periodoActual);
             });
 
-            // 2. DATOS DINÁMICOS POR PERÍODO (Últimos 7 días, Este Mes, Temporada Escolar Alta)
+            // 2. DATOS DINÁMICOS POR PERÍODO
             const datosPorPeriodo = {
                 '7dias': {
                     ventas: '$920.000',
@@ -546,8 +544,8 @@
                     anticipos: '$580.000',
                     porcentajeAnticipo: 63,
                     etiquetasBarras: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
-                    valoresVenta: [140, 180, 95, 220, 190, 95],     // En miles de $
-                    valoresAnticipo: [90, 110, 60, 150, 115, 55],   // En miles de $
+                    valoresVenta: [140, 180, 95, 220, 190, 95],
+                    valoresAnticipo: [90, 110, 60, 150, 115, 55],
                     categorias: [
                         { nombre: 'Chaquetas 3° y 4° Medio', porcentaje: 52, color: '#060407' },
                         { nombre: 'Uniformes Escolares', porcentaje: 24, color: '#5B4A30' },
@@ -587,7 +585,7 @@
                 }
             };
 
-            // 3. BASE DE DATOS LOCAL DE ÓRDENES DE CONFECCIÓN
+            // 3. BASE DE DATOS LOCAL DE RESPALDO
             let listaOrdenes = [
                 {
                     id: 101,
@@ -613,7 +611,7 @@
                     total: 273000,
                     anticipo: 150000,
                     medioPago: 'Transferencia',
-                    estado: 'Terminada' // Muestra el botón de WhatsApp activo de inmediato
+                    estado: 'Terminada'
                 },
                 {
                     id: 103,
@@ -627,45 +625,6 @@
                     anticipo: 300000,
                     medioPago: 'Efectivo',
                     estado: 'En Corte'
-                },
-                {
-                    id: 104,
-                    codigo: 'ORD-2026-04',
-                    fecha: '10/11/2026',
-                    cliente: 'Dra. Carolina Muñoz (Particular)',
-                    telefono: '56955443322',
-                    prenda: 'Delantal Médico Largo Gabardina (Blanco)',
-                    cantidad: 3,
-                    total: 63000,
-                    anticipo: 63000,
-                    medioPago: 'Terminal POS',
-                    estado: 'Terminada'
-                },
-                {
-                    id: 105,
-                    codigo: 'ORD-2026-05',
-                    fecha: '11/11/2026',
-                    cliente: '4° Medio Técnico - Liceo Industrial',
-                    telefono: '56944332211',
-                    prenda: 'Chaqueta Zipper Cuello Alto (Burdeo / Franja Pecho)',
-                    cantidad: 35,
-                    total: 770000,
-                    anticipo: 385000,
-                    medioPago: 'Transferencia',
-                    estado: 'Terminaciones'
-                },
-                {
-                    id: 106,
-                    codigo: 'ORD-2026-06',
-                    fecha: '11/11/2026',
-                    cliente: 'Colegio Bicentenario Quillota',
-                    telefono: '56933221100',
-                    prenda: 'Polerón Polo Piqué (Verde Botella / Insignia Bordada)',
-                    cantidad: 30,
-                    total: 554000,
-                    anticipo: 280000,
-                    medioPago: 'Transferencia',
-                    estado: 'Pendiente'
                 }
             ];
 
@@ -674,7 +633,7 @@
             }
 
             // =========================================================
-            // 4. DIBUJAR GRÁFICOS INTUITIVOS EN CANVAS (BARRAS + DONA)
+            // 4. DIBUJAR GRÁFICOS INTUITIVOS EN CANVAS
             // =========================================================
             function dibujarGraficos(clavePeriodo) {
                 const datos = datosPorPeriodo[clavePeriodo];
@@ -682,29 +641,20 @@
                 const colorTexto = esOscuro ? '#f4ebd9' : '#1f1f1f';
                 const colorGrilla = esOscuro ? 'rgba(251, 226, 146, 0.14)' : 'rgba(91, 74, 48, 0.14)';
 
-                // Actualizar tarjetas KPI superiores
                 document.getElementById('kpiVentasTotales').textContent = datos.ventas;
                 document.getElementById('kpiVentasVariacion').textContent = datos.variacion;
                 document.getElementById('kpiAnticiposRecibidos').textContent = datos.anticipos;
                 document.getElementById('barraProgresoAnticipos').style.width = datos.porcentajeAnticipo + '%';
 
-                // -----------------------------------------------------
-                // A. GRÁFICO DE BARRAS COMPARATIVO (VENTAS VS ANTICIPOS)
-                // -----------------------------------------------------
                 const canvasBarras = document.getElementById('canvasGraficoBarras');
                 const ctxB = canvasBarras.getContext('2d');
                 ctxB.clearRect(0, 0, canvasBarras.width, canvasBarras.height);
 
-                const padLeft = 65;
-                const padRight = 25;
-                const padTop = 30;
-                const padBottom = 42;
+                const padLeft = 65, padRight = 25, padTop = 30, padBottom = 42;
                 const anchoUtil = canvasBarras.width - padLeft - padRight;
                 const altoUtil = canvasBarras.height - padTop - padBottom;
-
                 const maxVal = Math.max(...datos.valoresVenta) * 1.15;
 
-                // Líneas horizontales de guía (Eje Y)
                 ctxB.font = '12px system-ui, sans-serif';
                 ctxB.textAlign = 'right';
                 ctxB.textBaseline = 'middle';
@@ -724,7 +674,6 @@
                     ctxB.fillText(`$${valorEje}k`, padLeft - 10, y);
                 }
 
-                // Dibujar grupos de barras (Venta Total en #5B4A30 y Anticipo en #FBE292)
                 const numGrupos = datos.etiquetasBarras.length;
                 const pasoGrupo = anchoUtil / numGrupos;
                 const anchoBarra = Math.min(36, pasoGrupo * 0.32);
@@ -732,7 +681,6 @@
                 datos.etiquetasBarras.forEach((etiqueta, idx) => {
                     const centroGrupoX = padLeft + idx * pasoGrupo + pasoGrupo / 2;
 
-                    // Barra 1: Venta Total (#5B4A30)
                     const vVenta = datos.valoresVenta[idx];
                     const hVenta = (vVenta / maxVal) * altoUtil;
                     const xVenta = centroGrupoX - anchoBarra - 3;
@@ -742,13 +690,11 @@
                     dibujarRectanguloRedondeado(ctxB, xVenta, yVenta, anchoBarra, hVenta, 6);
                     ctxB.fill();
 
-                    // Etiqueta de valor sobre la barra de Venta
                     ctxB.fillStyle = colorTexto;
                     ctxB.font = 'bold 11px system-ui, sans-serif';
                     ctxB.textAlign = 'center';
                     ctxB.fillText(`$${vVenta}k`, xVenta + anchoBarra / 2, yVenta - 10);
 
-                    // Barra 2: Anticipo Pagado (#FBE292)
                     const vAnticipo = datos.valoresAnticipo[idx];
                     const hAnticipo = (vAnticipo / maxVal) * altoUtil;
                     const xAnticipo = centroGrupoX + 3;
@@ -761,28 +707,21 @@
                     ctxB.lineWidth = 1.2;
                     ctxB.stroke();
 
-                    // Etiqueta de valor sobre la barra de Anticipo
                     ctxB.fillStyle = colorTexto;
                     ctxB.font = '11px system-ui, sans-serif';
                     ctxB.fillText(`$${vAnticipo}k`, xAnticipo + anchoBarra / 2, yAnticipo - 10);
 
-                    // Etiqueta del eje X (Mes o Semana)
                     ctxB.fillStyle = colorTexto;
                     ctxB.font = 'bold 12px system-ui, sans-serif';
                     ctxB.fillText(etiqueta, centroGrupoX, canvasBarras.height - 16);
                 });
 
-                // -----------------------------------------------------
-                // B. GRÁFICO DE ANILLO / DONA (DEMANDA POR CATEGORÍA)
-                // -----------------------------------------------------
                 const canvasDona = document.getElementById('canvasGraficoDona');
                 const ctxD = canvasDona.getContext('2d');
                 ctxD.clearRect(0, 0, canvasDona.width, canvasDona.height);
 
-                const cx = canvasDona.width / 2;
-                const cy = canvasDona.height / 2;
-                const radioExt = 95;
-                const radioInt = 58;
+                const cx = canvasDona.width / 2, cy = canvasDona.height / 2;
+                const radioExt = 95, radioInt = 58;
                 let anguloActual = -Math.PI / 2;
 
                 const contenedorLeyenda = document.getElementById('leyendaDonaCategorias');
@@ -790,7 +729,6 @@
 
                 datos.categorias.forEach(cat => {
                     const anguloPorcion = (cat.porcentaje / 100) * Math.PI * 2;
-
                     ctxD.beginPath();
                     ctxD.arc(cx, cy, radioExt, anguloActual, anguloActual + anguloPorcion);
                     ctxD.arc(cx, cy, radioInt, anguloActual + anguloPorcion, anguloActual, true);
@@ -804,7 +742,6 @@
 
                     anguloActual += anguloPorcion;
 
-                    // Agregar ítem a la leyenda lateral
                     const itemLeyenda = document.createElement('div');
                     itemLeyenda.className = 'd-flex justify-content-between align-items-center p-2 rounded-3 border bg-light-adaptive';
                     itemLeyenda.innerHTML = `
@@ -817,7 +754,6 @@
                     contenedorLeyenda.appendChild(itemLeyenda);
                 });
 
-                // Texto central del anillo
                 ctxD.fillStyle = colorTexto;
                 ctxD.font = 'bold 18px Georgia, serif';
                 ctxD.textAlign = 'center';
@@ -840,7 +776,6 @@
                 ctx.closePath();
             }
 
-            // Eventos para los Tabs de Período estilo Shadcn
             document.querySelectorAll('.shadcn-tab-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
                     document.querySelectorAll('.shadcn-tab-btn').forEach(b => b.classList.remove('active'));
@@ -851,13 +786,10 @@
             });
 
             // =========================================================
-            // 5. RENDERIZADO DE LA TABLA DE ÓRDENES + BOTÓN WHATSAPP AUTOMÁTICO
+            // 5. TABLA DE ÓRDENES + CAMBIO DE ESTADO EN MYSQL + WHATSAPP
             // =========================================================
-            function actualizarMetricasTaller() {
-                let totalPrendas = 0;
-                let enCorte = 0;
-                let enCostura = 0;
-                let listas = 0;
+            function actualizarMetricasTaller(kpisServidor = null) {
+                let totalPrendas = 0, enCorte = 0, enCostura = 0, listas = 0;
 
                 listaOrdenes.forEach(o => {
                     totalPrendas += o.cantidad;
@@ -871,10 +803,14 @@
                 document.getElementById('kpiEnCorte').textContent = enCorte;
                 document.getElementById('kpiEnCostura').textContent = enCostura;
                 document.getElementById('kpiListasRetiro').textContent = listas;
+
+                if (kpisServidor && typeof kpisServidor.insumosCriticos === 'number') {
+                    document.getElementById('kpiAlertasCriticas').textContent = `${kpisServidor.insumosCriticos} Insumos`;
+                }
             }
 
-            function renderizarTablaOrdenes() {
-                actualizarMetricasTaller();
+            function renderizarTablaOrdenes(kpisServidor = null) {
+                actualizarMetricasTaller(kpisServidor);
                 const tbody = document.getElementById('tablaOrdenesBody');
                 const textoBusqueda = document.getElementById('inputBuscarOrden').value.trim().toLowerCase();
                 const estadoFiltro = document.getElementById('filtroEstadoOrden').value;
@@ -905,7 +841,6 @@
                     const saldoPendiente = Math.max(0, ord.total - ord.anticipo);
                     const estaTerminada = ord.estado === 'Terminada';
 
-                    // Construir el enlace automático a WhatsApp (wa.me) documentado en el Caso de Uso
                     const mensajeWa = encodeURIComponent(
                         `Hola ${ord.cliente}, le escribimos de Confecciones Marybet para avisarle que su orden (${ord.codigo} - ${ord.cantidad} prendas) ya está LISTA para retiro en nuestro taller. Saldo pendiente: ${formatearCLP(saldoPendiente)}. ¡Los esperamos!`
                     );
@@ -946,32 +881,64 @@
                             </select>
                         </td>
                         <td class="text-end">
-                            ${estaTerminada ? `
-                                <a href="${urlWhatsapp}" target="_blank" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 fw-bold">
-                                    📲 Enviar "Listo" a Cliente
-                                </a>
-                            ` : `
-                                <span class="badge bg-light text-secondary border">En proceso de taller</span>
-                            `}
+                            <div class="d-inline-flex align-items-center gap-2">
+                                ${estaTerminada ? `
+                                    <a href="${urlWhatsapp}" target="_blank" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 fw-bold">
+                                        📲 Enviar "Listo" a Cliente
+                                    </a>
+                                ` : `
+                                    <span class="badge bg-light text-secondary border">En proceso de taller</span>
+                                `}
+                                <button type="button" class="btn btn-sm btn-link text-danger text-decoration-none p-0 ms-1 btn-anular-orden" title="Anular orden errónea">
+                                    🗑️
+                                </button>
+                            </div>
                         </td>
                     `;
 
-                    // Evento al cambiar el estado de la orden (Habilita el botón de WhatsApp si pasa a "Terminada")
-                    tr.querySelector('.status-select-pill').addEventListener('change', function (e) {
+                    // Actualizar estado en vivo y sincronizar con ../backend/api/ordenes.php
+                    tr.querySelector('.status-select-pill').addEventListener('change', async function (e) {
                         const nuevoEstado = e.target.value;
                         ord.estado = nuevoEstado;
                         renderizarTablaOrdenes();
+
+                        try {
+                            await fetch(URL_API_ORDENES, {
+                                method: 'POST',
+                                headers: obtenerCabecerasAuth(),
+                                body: JSON.stringify({
+                                    accion: 'actualizar_estado',
+                                    id: ord.id,
+                                    estado: nuevoEstado
+                                })
+                            });
+                        } catch (err) {}
+                    });
+
+                    // Anular / Eliminar orden errónea (DELETE)
+                    tr.querySelector('.btn-anular-orden').addEventListener('click', async function () {
+                        if (!confirm(`¿Anular la orden ${ord.codigo} de ${ord.cliente}?`)) return;
+                        listaOrdenes = listaOrdenes.filter(item => item.id !== ord.id);
+                        renderizarTablaOrdenes();
+
+                        try {
+                            await fetch(URL_API_ORDENES, {
+                                method: 'POST',
+                                headers: obtenerCabecerasAuth(),
+                                body: JSON.stringify({ accion: 'eliminar_orden', id: ord.id })
+                            });
+                        } catch (err) {}
                     });
 
                     tbody.appendChild(tr);
                 });
             }
 
-            document.getElementById('inputBuscarOrden').addEventListener('input', renderizarTablaOrdenes);
-            document.getElementById('filtroEstadoOrden').addEventListener('change', renderizarTablaOrdenes);
+            document.getElementById('inputBuscarOrden').addEventListener('input', () => renderizarTablaOrdenes());
+            document.getElementById('filtroEstadoOrden').addEventListener('change', () => renderizarTablaOrdenes());
 
             // =========================================================
-            // 6. MODAL NUEVA ORDEN + CÁLCULO DE TARIFA VOLUMEN Y DESCUENTO TELA
+            // 6. MODAL NUEVA ORDEN CONECTADO A ../backend/api/ordenes.php
             // =========================================================
             const modalOrden = document.getElementById('modalNuevaOrden');
             const selectPrenda = document.getElementById('ordenPrenda');
@@ -989,12 +956,12 @@
 
                 let subtotal = precioUnitario * cantidad;
                 if (checkTarifa.checked && cantidad >= 15) {
-                    subtotal = Math.round(subtotal * 0.88); // 12% descuento por volumen institucional
+                    subtotal = Math.round(subtotal * 0.88);
                 }
 
                 const metrosTotales = (telaPorPrenda * cantidad).toFixed(1);
                 textoTotalModal.textContent = formatearCLP(subtotal);
-                inputAnticipo.value = Math.round(subtotal * 0.5); // Sugiere el 50% de anticipo
+                inputAnticipo.value = Math.round(subtotal * 0.5);
                 textoTelaModal.textContent = `Se descontarán: ${metrosTotales} m de tela`;
             }
 
@@ -1010,45 +977,100 @@
             document.getElementById('btnCerrarModalOrden').addEventListener('click', () => modalOrden.classList.add('d-none'));
             document.getElementById('btnCancelarOrden').addEventListener('click', () => modalOrden.classList.add('d-none'));
 
-            document.getElementById('formNuevaOrden').addEventListener('submit', function (e) {
+            document.getElementById('formNuevaOrden').addEventListener('submit', async function (e) {
                 e.preventDefault();
                 const opt = selectPrenda.options[selectPrenda.selectedIndex];
                 const cantidad = parseInt(inputCantidad.value, 10) || 1;
                 const precioUnitario = parseInt(opt.getAttribute('data-precio'), 10) || 25000;
-                const telaUsada = (parseFloat(opt.getAttribute('data-tela')) * cantidad).toFixed(1);
+                const telaPorPrenda = parseFloat(opt.getAttribute('data-tela')) || 1.5;
+                const telaUsada = (telaPorPrenda * cantidad).toFixed(1);
 
                 let total = precioUnitario * cantidad;
                 if (checkTarifa.checked && cantidad >= 15) total = Math.round(total * 0.88);
 
-                const nuevaOrden = {
-                    id: Date.now(),
-                    codigo: `ORD-2026-0${listaOrdenes.length + 1}`,
-                    fecha: 'Hoy',
+                const payloadOrden = {
+                    accion: 'crear_orden',
                     cliente: document.getElementById('ordenCliente').value.trim(),
                     telefono: document.getElementById('ordenTelefono').value.trim(),
                     prenda: selectPrenda.value,
                     cantidad: cantidad,
+                    tarifaVolumen: checkTarifa.checked,
                     total: total,
                     anticipo: parseInt(inputAnticipo.value, 10) || 0,
                     medioPago: document.getElementById('ordenMedioPago').value,
+                    telaPorPrenda: telaPorPrenda
+                };
+
+                try {
+                    const resp = await fetch(URL_API_ORDENES, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify(payloadOrden)
+                    });
+                    const res = await resp.json();
+
+                    if (res && res.exito) {
+                        modalOrden.classList.add('d-none');
+                        this.reset();
+                        await cargarOrdenesDesdeMySQL();
+
+                        const msgAlerta = res.alertaStockCritico
+                            ? ` ⚠️ ¡Atención! El stock de ${res.telaUtilizada} entró en nivel crítico.`
+                            : '';
+                        mostrarBannerDashboard(
+                            `✅ Orden ${res.codigo} guardada en MySQL. Se descontaron automáticamente ${res.metrosDescontados}m de ${res.telaUtilizada}.${msgAlerta}`,
+                            res.alertaStockCritico ? 'error' : 'exito'
+                        );
+                        return;
+                    }
+                } catch (err) {
+                    // Respaldo si se ejecuta sin XAMPP activo
+                }
+
+                const nuevaOrdenLocal = {
+                    id: Date.now(),
+                    codigo: `ORD-2026-0${listaOrdenes.length + 1}`,
+                    fecha: 'Hoy',
+                    cliente: payloadOrden.cliente,
+                    telefono: payloadOrden.telefono,
+                    prenda: payloadOrden.prenda,
+                    cantidad: payloadOrden.cantidad,
+                    total: payloadOrden.total,
+                    anticipo: payloadOrden.anticipo,
+                    medioPago: payloadOrden.medioPago,
                     estado: 'Pendiente'
                 };
 
-                listaOrdenes.unshift(nuevaOrden);
+                listaOrdenes.unshift(nuevaOrdenLocal);
                 modalOrden.classList.add('d-none');
                 this.reset();
                 renderizarTablaOrdenes();
-                alert(`✅ Orden ${nuevaOrden.codigo} registrada con éxito.\n📦 Se ejecutó el descuento automático de ${telaUsada} metros de tela en el ERP de Inventario.`);
+                mostrarBannerDashboard(`✅ Orden ${nuevaOrdenLocal.codigo} registrada. Descuento calculado: ${telaUsada}m de tela.`, 'exito');
             });
 
-            // Botón Exportar Reporte Consolidado (Extensión Caso de Uso 5)
+            // Cargar órdenes y KPIs reales desde MySQL al abrir dashboard.html
+            async function cargarOrdenesDesdeMySQL() {
+                try {
+                    const resp = await fetch(URL_API_ORDENES, {
+                        method: 'GET',
+                        headers: obtenerCabecerasAuth()
+                    });
+                    const data = await resp.json();
+                    if (data && data.exito && Array.isArray(data.ordenes)) {
+                        listaOrdenes = data.ordenes;
+                        renderizarTablaOrdenes(data.kpis);
+                    }
+                } catch (err) {
+                    renderizarTablaOrdenes();
+                }
+            }
+
             document.getElementById('btnExportarReporte').addEventListener('click', function () {
                 window.print();
             });
 
-            // Inicializar gráficos y tabla
             dibujarGraficos('mes');
-            renderizarTablaOrdenes();
+            cargarOrdenesDesdeMySQL();
         });
     </script>
     <script src="../assets/js/navbar-rol.js"></script>

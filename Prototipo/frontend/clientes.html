@@ -15,7 +15,7 @@
          1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
     =========================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE (Por defecto para público general o cuando el Admin activa "Vista Cliente") -->
+        <!-- A. NAVBAR VISTA CLIENTE -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 
@@ -30,10 +30,10 @@
                 </button>
 
                 <!-- CONTENEDOR COLAPSABLE CLIENTE -->
-                <div class="collapse navbar-collapse" id="menuPrincipal">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
                     
-                    <!-- 2. CENTRO: ENLACES DEL CLIENTE -->
-                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4">
+                    <!-- 2. CENTRO: ENLACES DISTRIBUIDOS EQUITATIVAMENTE ENTRE EL LOGO Y LA DERECHA -->
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
                         </li>
@@ -48,35 +48,43 @@
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN VOLVER A ADMIN (Oculto para clientes reales) + CUENTA Y CARRITO -->
-                    <div class="d-flex justify-content-center align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                    <!-- 3. DERECHA: ÍCONOS DE PERFIL, CARRITO Y CERRAR CUENTA FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         
-                        <!-- Este botón SOLO aparece si el Administrador activó la "Vista Cliente" -->
-                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-2 d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Vista Admin
+                        <!-- Solo visible si el Administrador activó "Vista Cliente" -->
+                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
+                            🔒 Volver a Admin
                         </button>
 
-                        <a href="login.html" class="text-white icon-link" aria-label="Cuenta de Usuario" title="Cuenta">
+                        <!-- Ícono Cuenta / Perfil -->
+                        <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
-                        <a href="previsualizador.html" class="text-white icon-link" aria-label="Previsualizador 2D" title="Previsualizador 2D">
+
+                        <!-- Ícono Carrito / Previsualizador 2D -->
+                        <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
+
+                        <!-- Botón Cerrar Cuenta a la derecha -->
+                        <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
+                            Cerrar cuenta
+                        </button>
                     </div>
 
                 </div>
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR (Con botón para cambiar a "Vista Cliente") -->
+        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 
-                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER -->
+                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER FIJOS A LA IZQUIERDA -->
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
                     <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
@@ -86,51 +94,55 @@
                     </span>
                 </div>
 
+                <!-- Botón menú hamburguesa para celulares/tablets -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú administrativo">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <!-- CONTENEDOR COLAPSABLE ADMIN -->
-                <div class="collapse navbar-collapse" id="menuAdmin">
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
                     
-                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR -->
-                    <ul class="navbar-nav w-100 justify-content-center align-items-center my-3 my-lg-0 gap-2 gap-xl-3">
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="inventario.html">
+                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR CENTRADOS Y DISTRIBUIDOS ENTRE EL LOGO Y LA DERECHA -->
+                    <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
                                 📦 Inventario (ERP)
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="dashboard.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
                                 📊 Dashboard Ventas
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="clientes.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
                                 👥 Gestión de Clientes
                             </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link admin-nav-pill" href="previsualizador.html">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
                                 👕 Previsualizador 2D
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
+                                👤 Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: BOTÓN "VISTA CLIENTE" + USUARIO + SALIR -->
-                    <div class="d-flex flex-wrap justify-content-center align-items-center flex-shrink-0 gap-2">
-                        
-                        <!-- Botón para cambiar el Navbar a "Vista Cliente" -->
-                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1" title="Ver la barra de navegación tal como la ve el cliente">
+                    <!-- 3. DERECHA: CONTROLES DE ADMIN FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
                             👁️ Vista Cliente
                         </button>
 
-                        <div class="text-end d-none d-xxl-block text-white lh-sm ms-1">
+                        <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
                             <small class="d-block text-warning fw-bold">María / Humberto</small>
                             <small class="text-white-50" style="font-size: 0.72rem;">Admin Taller</small>
                         </div>
 
-                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3">
+                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap">
                             Salir
                         </a>
                     </div>
