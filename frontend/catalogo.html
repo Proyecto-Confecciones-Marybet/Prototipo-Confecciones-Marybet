@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confecciones Marybet - Catálogo de Prendas</title>
+    <!-- Bootstrap CSS Local -->
+    <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+    <!-- Hoja de estilos personalizada -->
+    <link rel="stylesheet" href="../assets/css/styles.css">
+
+    <!-- =================================================================
+         ESTILOS RETAIL UNIFICADOS CON LA PALETA DE CONFECCIONES MARYBET:
+         (#060407, #5B4A30, #FBE292), texto oscuro profundo (#060407) y tooltips (?)
+    ================================================================== -->
+    <style>
+        .shadcn-card,
+        .inventory-toolbar-card,
+        .custom-modal-card {
+            min-width: 0;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .row > [class*="col-"] {
+            min-width: 0;
+        }
+
+        /* Casillas y selectores con texto OSCURO PROFUNDO (#060407) */
+        main .form-control,
+        main .form-select {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            color: #060407 !important;
+            background-color: #ffffff !important;
+            border: 1.5px solid #5B4A30 !important;
+            font-weight: 600 !important;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+
+        main .form-control::placeholder {
+            color: #6b5e4c !important;
+            font-weight: 400 !important;
+        }
+
+        main .form-control:focus,
+        main .form-select:focus {
+            border-color: #060407 !important;
+            box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.65) !important;
+            background-color: #fffef9 !important;
+        }
+
+        .search-pill-box {
+            background-color: #ffffff !important;
+            border: 2px solid #5B4A30 !important;
+            border-radius: 50rem;
+        }
+
+        .search-pill-box .search-input-field {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            color: #060407 !important;
+            font-weight: 600 !important;
+        }
+
+        /* Botones oficiales */
+        .btn-marybet-primary {
+            background-color: #060407 !important;
+            color: #FBE292 !important;
+            border: 1.5px solid #060407 !important;
+            font-weight: 700 !important;
+            transition: all 0.2s ease;
+        }
+
+        .btn-marybet-primary:hover {
+            background-color: #5B4A30 !important;
+            color: #ffffff !important;
+            border-color: #5B4A30 !important;
+        }
+
+        .btn-marybet-crema {
+            background-color: #FBE292 !important;
+            color: #060407 !important;
+            border: 1.5px solid #5B4A30 !important;
+            font-weight: 700 !important;
+        }
+
+        .btn-marybet-crema:hover {
+            background-color: #f5d162 !important;
+            color: #060407 !important;
+        }
+
+        .btn-view-grid-cat {
+            background-color: #ffffff !important;
+            color: #060407 !important;
+            border: 1.5px solid #5B4A30 !important;
+            font-weight: 700 !important;
+        }
+
+        .btn-view-grid-cat.active {
+            background-color: #060407 !important;
+            color: #FBE292 !important;
+        }
+
+        /* Tarjeta de producto estilo Retail */
+        .retail-product-card {
+            border: 2px solid rgba(91, 74, 48, 0.24);
+            border-radius: 16px;
+            background-color: #ffffff;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            overflow: hidden;
+        }
+
+        body.dark-mode .retail-product-card {
+            background-color: #1c1920;
+            border-color: rgba(251, 226, 146, 0.25);
+        }
+
+        .retail-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 28px rgba(6, 4, 7, 0.14);
+            border-color: #5B4A30;
+        }
+
+        .retail-img-box {
+            width: 100%;
+            height: 235px;
+            background-color: #2b2318;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border-bottom: 2px solid rgba(91, 74, 48, 0.2);
+        }
+
+        .retail-product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .retail-product-card:hover .retail-product-img {
+            transform: scale(1.05);
+        }
+
+        .retail-img-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #060407 0%, #5B4A30 100%);
+            color: #FBE292;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Chips interactivos de tallas (S, M, L, XL, XXL) */
+        .btn-retail-size {
+            min-width: 38px;
+            padding: 0.28rem 0.45rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 8px;
+            border: 1.5px solid #5B4A30;
+            background-color: #ffffff;
+            color: #060407;
+            transition: all 0.15s ease;
+        }
+
+        .btn-retail-size.active {
+            background-color: #060407;
+            color: #FBE292;
+            border-color: #060407;
+            transform: scale(1.04);
+        }
+
+        .btn-retail-size.size-out {
+            background-color: #f8f9fa;
+            color: #999999;
+            border-style: dashed;
+            border-color: #cccccc;
+            text-decoration: line-through;
+        }
+
+        .btn-retail-size.size-out.active {
+            background-color: #6c757d;
+            color: #ffffff;
+            border-color: #6c757d;
+        }
+
+        /* Signo de interrogación (?) explicativo */
+        .help-q-mark {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            background-color: #FBE292;
+            color: #060407 !important;
+            border: 1.5px solid #5B4A30;
+            font-size: 0.72rem;
+            font-weight: 800;
+            line-height: 1;
+            cursor: help;
+            margin-left: 0.35rem;
+            flex-shrink: 0;
+            vertical-align: middle;
+            user-select: none;
+        }
+
+        .help-q-mark::after {
+            content: attr(data-help);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            width: 230px;
+            padding: 0.55rem 0.75rem;
+            background-color: #060407;
+            color: #ffffff;
+            border: 1.5px solid #FBE292;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            line-height: 1.35;
+            text-align: left;
+            white-space: normal;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 9999;
+        }
+
+        .help-q-mark:hover::after,
+        .help-q-mark:focus::after {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .retail-banner-top {
+            background: linear-gradient(135deg, #060407 0%, #5B4A30 100%);
+            color: #ffffff;
+            border: 2px solid #FBE292;
+            border-radius: 18px;
+        }
+    </style>
+</head>
+<body class="bg-previsualizador">
+
+    <!-- ==========================================
+         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
+    =========================================== -->
+    <header>
+        <!-- A. NAVBAR VISTA CLIENTE -->
+        <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
+                    <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
+                    <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-white" href="previsualizador.html">¡Personaliza tu prenda!</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center nav-separator">
+                            <a class="nav-link text-warning fw-bold" href="catalogo.html">Ver catálogo de prendas</a>
+                        </li>
+                        <li class="nav-item flex-fill text-center">
+                            <a class="nav-link text-white" href="#contactos">Contactos</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
+                            🔒 Volver a Admin
+                        </button>
+
+                        <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
+                            </svg>
+                        </a>
+
+                        <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                            </svg>
+                        </a>
+
+                        <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
+                            Cerrar cuenta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
+            <div class="container-fluid">
+                <div class="d-flex align-items-center gap-3 flex-shrink-0">
+                    <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
+                    </a>
+                    <span class="badge badge-admin-role d-none d-sm-inline-block">
+                        🔒 Modo Taller / Admin
+                    </span>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú administrativo">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
+                    <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
+                                📦 Inventario (ERP)
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
+                                📊 Dashboard Ventas
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
+                                👥 Gestión de Clientes
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
+                                👕 Previsualizador 2D
+                            </a>
+                        </li>
+                        <li class="nav-item flex-fill text-center px-1">
+                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
+                                👤 Mi Cuenta
+                            </a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
+                        <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
+                            👁️ Vista Cliente
+                        </button>
+
+                        <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
+                            <small class="d-block text-warning fw-bold">María / Humberto</small>
+                            <small class="text-white-50" style="font-size: 0.72rem;">Admin Taller</small>
+                        </div>
+
+                        <a href="login.html" id="btnSalirSesionAdmin" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap">
+                            Salir
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =====================================================
+         2. CONTENIDO PRINCIPAL: CATÁLOGO DE PRENDAS (VISTA RETAIL)
+    ====================================================== -->
+    <main class="py-4 px-3 px-lg-5">
+        <div class="container-fluid">
+
+            <!-- BANNER SUPERIOR DE TIENDA + MODO OSCURO -->
+            <div class="retail-banner-top p-4 mb-4 shadow-sm">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <span class="badge bg-warning text-dark fw-bold mb-2">🧵 CONFECCIÓN PROPIA EN LA CALERA</span>
+                        <h1 class="trabajos-main-title text-white mb-1">Catálogo de Prendas y Uniformes Disponibles</h1>
+                        <p class="mb-0 text-white-50">
+                            Explora nuestras poleras, pantalones, chaquetas y uniformes escolares disponibles por talla (<strong>S a XXL</strong>). Selecciona tu talla para consultar disponibilidad o encargar directo por WhatsApp.
+                        </p>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="previsualizador.html" class="btn btn-marybet-crema rounded-pill px-4 py-2">
+                            🎨 ¿Buscas un diseño personalizado? Ir al 2D
+                        </a>
+                        <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =================================================
+                 BARRA DE BÚSQUEDA RETAIL CON LUPA
+            ================================================== -->
+            <div class="inventory-search-wrapper mb-3">
+                <div class="search-pill-box d-flex align-items-center px-4 py-2 shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#060407" class="me-3 flex-shrink-0" viewBox="0 0 16 16">
+                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                    </svg>
+                    <input type="text" id="inputBuscarCatalogo" class="form-control border-0 bg-transparent search-input-field" placeholder="Buscar prenda por nombre, colegio o liceo (ej: Polera Piqué, Pantalón, Chaqueta, Liceo San Nicolás)...">
+                    <button type="button" id="btnLimpiarBusquedaCatalogo" class="btn btn-sm fw-bold d-none" style="color: #060407;" title="Borrar búsqueda">✕</button>
+                </div>
+            </div>
+
+            <!-- =================================================
+                 BARRA DE FILTROS RETAIL, ORDENAMIENTO Y VISTA DE FILAS (2 EN 2, 3 EN 3, 4 EN 4)
+            ================================================== -->
+            <div class="inventory-toolbar-card p-3 rounded-4 shadow-sm mb-4">
+                <div class="row g-3 align-items-end justify-content-between">
+                    
+                    <div class="col-12 col-xl-2">
+                        <span class="small fw-bold text-uppercase d-block" style="color: var(--color-cafe);">Catálogo Online</span>
+                        <span class="fw-bold fs-6" id="textoContadorCatalogo">Mostrando prendas</span>
+                    </div>
+
+                    <div class="col-12 col-xl-10">
+                        <div class="row g-2 align-items-end justify-content-xl-end">
+                            
+                            <!-- Filtro 1: Institución (Colegio / Liceo) -->
+                            <div class="col-6 col-sm-4 col-md-3">
+                                <label for="filtroCatalogoInstitucion" class="form-label small fw-bold mb-1">
+                                    Colegio / Institución
+                                    <span class="help-q-mark" tabindex="0" data-help="Filtra las prendas correspondientes a un colegio, liceo o institución específica.">?</span>
+                                </label>
+                                <select id="filtroCatalogoInstitucion" class="form-select form-select-sm rounded-pill">
+                                    <option value="todos" selected>Todas las instituciones</option>
+                                </select>
+                            </div>
+
+                            <!-- Filtro 2: Categoría (Deportiva / Formal) -->
+                            <div class="col-6 col-sm-4 col-md-2">
+                                <label for="filtroCatalogoCategoria" class="form-label small fw-bold mb-1">
+                                    Categoría
+                                    <span class="help-q-mark" tabindex="0" data-help="Filtra entre prendas deportivas (buzos, poleras de gimnasia) y formales (poleras piqué, pantalones).">?</span>
+                                </label>
+                                <select id="filtroCatalogoCategoria" class="form-select form-select-sm rounded-pill">
+                                    <option value="todos" selected>Todas</option>
+                                    <option value="Deportiva">🏃 Deportiva</option>
+                                    <option value="Formal">👔 Formal</option>
+                                </select>
+                            </div>
+
+                            <!-- Filtro 3: Talla Disponible -->
+                            <div class="col-6 col-sm-4 col-md-2">
+                                <label for="filtroCatalogoTalla" class="form-label small fw-bold mb-1">
+                                    Talla Disponible
+                                    <span class="help-q-mark" tabindex="0" data-help="Muestra únicamente las prendas que tienen unidades disponibles en la talla que selecciones.">?</span>
+                                </label>
+                                <select id="filtroCatalogoTalla" class="form-select form-select-sm rounded-pill">
+                                    <option value="todas" selected>Todas (S a XXL)</option>
+                                    <option value="S">Talla S</option>
+                                    <option value="M">Talla M</option>
+                                    <option value="L">Talla L</option>
+                                    <option value="XL">Talla XL</option>
+                                    <option value="XXL">Talla XXL</option>
+                                </select>
+                            </div>
+
+                            <!-- Ordenar por -->
+                            <div class="col-6 col-sm-6 col-md-2">
+                                <label for="selectOrdenarCatalogo" class="form-label small fw-bold mb-1">Ordenar por</label>
+                                <select id="selectOrdenarCatalogo" class="form-select form-select-sm rounded-pill">
+                                    <option value="nombre_asc" selected>Nombre (A - Z)</option>
+                                    <option value="nombre_desc">Nombre (Z - A)</option>
+                                    <option value="institucion_asc">Colegio / Institución</option>
+                                    <option value="stock_desc">Mayor Disponibilidad</option>
+                                </select>
+                            </div>
+
+                            <!-- Selector de Vista de Filas (2 en 2, 3 en 3, 4 en 4) -->
+                            <div class="col-12 col-sm-6 col-md-3 d-flex flex-column align-items-md-end">
+                                <label class="form-label small fw-bold mb-1">
+                                    Vista de Productos
+                                    <span class="help-q-mark" tabindex="0" data-help="Cambia cómo se muestran las prendas en pantalla: 2 en 2 (tarjetas grandes), 3 en 3 o 4 en 4.">?</span>
+                                </label>
+                                <div class="btn-group w-100" role="group">
+                                    <button type="button" class="btn btn-sm btn-view-grid-cat" data-cols="2">2 en 2</button>
+                                    <button type="button" class="btn btn-sm btn-view-grid-cat active" data-cols="3">3 en 3</button>
+                                    <button type="button" class="btn btn-sm btn-view-grid-cat" data-cols="4">4 en 4</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- =================================================
+                 GRILLA DE PRODUCTOS DEL CATÁLOGO RETAIL
+            ================================================== -->
+            <div class="row g-4" id="contenedorProductosCatalogo">
+                <!-- Se renderiza dinámicamente con JS desde MySQL / localStorage -->
+            </div>
+
+            <!-- =================================================
+                 MODAL DE VISTA RÁPIDA DE PRODUCTO (QUICK VIEW RETAIL)
+            ================================================== -->
+            <div id="modalDetalleProductoRetail" class="custom-modal-backdrop d-none">
+                <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 720px; width: 100%;">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <div>
+                            <span class="section-eyebrow" style="font-size: 0.75rem;" id="modalRetailInstitucion">🏫 Institución</span>
+                            <h3 class="h4 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;" id="modalRetailTitulo">Nombre de Prenda</h3>
+                        </div>
+                        <button type="button" id="btnCerrarModalRetail" class="btn-close"></button>
+                    </div>
+
+                    <div class="row g-4 align-items-center">
+                        <div class="col-12 col-md-6">
+                            <div class="retail-img-box rounded-4 border" style="height: 270px; cursor: default;">
+                                <img src="" id="modalRetailImg" alt="Prenda" class="retail-product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div class="retail-img-placeholder" style="display: none;">
+                                    <span class="fs-1 mb-2">👕</span>
+                                    <strong class="small">Confecciones Marybet</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <span class="badge bg-dark text-warning mb-2 px-3 py-1 rounded-pill" id="modalRetailEstilo">🏃 Deportiva</span>
+                            <p class="small mb-3" style="color: #060407;" id="modalRetailDescripcion"></p>
+
+                            <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
+                                <span class="small fw-bold d-block mb-2" style="color: #060407;">Disponibilidad por Talla:</span>
+                                <div class="d-flex justify-content-between gap-1 text-center" id="modalRetailTablaTallas"></div>
+                            </div>
+
+                            <a href="#" id="modalRetailBtnWhatsapp" target="_blank" class="btn btn-whatsapp-ready w-100 rounded-pill py-2 fw-bold">
+                                📲 Consultar / Encargar por WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- =================================================================
+         3. PIE DE PÁGINA (FOOTER)
+    ================================================================== -->
+    <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
+        <div class="container">
+            <div class="row gy-4 align-items-start justify-content-between">
+                <div class="col-12 col-md-6 col-lg-3 d-flex flex-column align-items-start">
+                    <a href="index.html" class="mb-4 d-inline-block text-decoration-none">
+                        <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" class="footer-logo">
+                    </a>
+                    <a href="https://wa.me/56999999999" target="_blank" class="footer-link d-flex align-items-center gap-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                            <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                        </svg>
+                        <span class="footer-phone">+569 9999 9999</span>
+                    </a>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h4 class="footer-heading">Hora de Atención</h4>
+                    <p class="footer-text mb-1">Lunes a Jueves</p>
+                    <ul class="footer-schedule-list mb-2">
+                        <li>08:30 a 17:30 hrs.</li>
+                    </ul>
+                    <p class="footer-text mb-1">Viernes</p>
+                    <ul class="footer-schedule-list mb-0">
+                        <li>08:30 a 14:00 hrs.</li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-2">
+                    <h4 class="footer-heading">Zona de atención</h4>
+                    <p class="footer-text mb-0">
+                        Las Cabritas,<br>
+                        Calle Principal 999
+                    </p>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-lg-end mt-lg-4 pt-lg-2">
+                    <div class="d-flex align-items-center" style="gap: 0.6cm;">
+                        <a href="https://www.instagram.com/confecciones_marybet/" target="_blank" class="footer-social-icon" aria-label="Instagram Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/mariabeatriz.varas.7" target="_blank" class="footer-social-icon" aria-label="Facebook Confecciones Marybet">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                            </svg>
+                        </a>
+                        <span class="footer-handle">@Confecciones.Marybet</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Local -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- =================================================================
+         MOTOR DEL CATÁLOGO RETAIL SINCRONIZADO CON EL INVENTARIO DEL TALLER
+    ================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const URL_API_CATALOGO = '../backend/api/inventario.php?solo_activas=1';
+            const TALLAS_OFICIALES = ['S', 'M', 'L', 'XL', 'XXL'];
+            const TELEFONO_TALLER = '56999999999';
+
+            // Evitar que hacer clic en el signo (?) dispare por accidente el control padre
+            document.addEventListener('click', function (e) {
+                if (e.target.classList.contains('help-q-mark')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            });
+
+            // 1. MODO OSCURO
+            document.getElementById('btnModoOscuro').addEventListener('click', function () {
+                document.body.classList.toggle('dark-mode');
+            });
+
+            // 2. CATÁLOGO BASE (SINCRONIZADO CON LAS PRENDAS ACTIVAS DE inventario.html)
+            const prendasSemillaActivas = [
+                {
+                    id: 501,
+                    institucion: 'Liceo San Nicolás (La Calera)',
+                    nombre: 'Polera Gimnasia Jersey / Panal',
+                    estilo: 'Deportiva',
+                    tallaSeleccionada: 'M',
+                    stockPorTalla: { S: 6, M: 14, L: 9, XL: 4, XXL: 2 },
+                    activa: true,
+                    imagen: '../assets/img/polera-deportiva-01.jpg',
+                    descripcion: 'Polera de gimnasia en tela Jersey/Panal respirable azul marino con vivos amarillos e insignia institucional bordada.'
+                },
+                {
+                    id: 502,
+                    institucion: 'Colegio Teresa Brown',
+                    nombre: 'Pantalón Escolar Formal Corte Recto',
+                    estilo: 'Formal',
+                    tallaSeleccionada: 'L',
+                    stockPorTalla: { S: 3, M: 7, L: 8, XL: 5, XXL: 1 },
+                    activa: true,
+                    imagen: '../assets/img/pantalon-formal-01.jpg',
+                    descripcion: 'Pantalón escolar formal corte recto con costuras reforzadas y excelente caída para uso diario.'
+                },
+                {
+                    id: 503,
+                    institucion: 'Liceo Industrial La Calera',
+                    nombre: 'Polera Piqué Cuello Polo Institucional',
+                    estilo: 'Formal',
+                    tallaSeleccionada: 'M',
+                    stockPorTalla: { S: 3, M: 10, L: 6, XL: 2, XXL: 0 },
+                    activa: true,
+                    imagen: '../assets/img/polera-pique-01.jpg',
+                    descripcion: 'Polera formal de Piqué algodón blanco con cuello tejido burdeo, botones frontales e insignia bordada.'
+                },
+                {
+                    id: 504,
+                    institucion: 'Colegio Bicentenario Quillota',
+                    nombre: 'Chaqueta Taslan Engomada Con Cierre y Gorro',
+                    estilo: 'Deportiva',
+                    tallaSeleccionada: 'L',
+                    stockPorTalla: { S: 5, M: 12, L: 10, XL: 11, XXL: 4 },
+                    activa: true,
+                    imagen: '../assets/img/chaqueta-buzo-01.jpg',
+                    descripcion: 'Chaqueta institucional impermeable en Taslan engomada con cierre frontal completo y gorro forrado.'
+                }
+            ];
+
+            let listaProductosCatalogo = prendasSemillaActivas;
+            let columnasVista = 3; // Por defecto 3 en 3, cambiable a 2 en 2 o 4 en 4
+
+            // Cargar solo prendas ACTIVAS desde localStorage si el administrador ya editó el inventario
+            try {
+                const guardadas = JSON.parse(localStorage.getItem('marybet_prendas_escolares'));
+                if (Array.isArray(guardadas) && guardadas.length > 0 && guardadas[0].stockPorTalla) {
+                    listaProductosCatalogo = guardadas.filter(p => p.activa !== false);
+                }
+            } catch (e) {}
+
+            function obtenerClaseColumnaRetail() {
+                if (columnasVista === 2) return 'col-12 col-md-6';
+                if (columnasVista === 3) return 'col-12 col-md-6 col-lg-4';
+                return 'col-12 col-sm-6 col-lg-4 col-xl-3';
+            }
+
+            document.querySelectorAll('.btn-view-grid-cat').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('.btn-view-grid-cat').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    columnasVista = parseInt(this.getAttribute('data-cols'), 10);
+                    renderizarCatalogoRetail();
+                });
+            });
+
+            function poblarFiltroInstituciones() {
+                const selectInst = document.getElementById('filtroCatalogoInstitucion');
+                const valorPrevio = selectInst.value;
+                const instituciones = [...new Set(listaProductosCatalogo.map(p => p.institucion))];
+
+                selectInst.innerHTML = '<option value="todos">Todas las instituciones</option>';
+                instituciones.forEach(inst => {
+                    const opt = document.createElement('option');
+                    opt.value = inst;
+                    opt.textContent = inst;
+                    selectInst.appendChild(opt);
+                });
+
+                if (instituciones.includes(valorPrevio)) {
+                    selectInst.value = valorPrevio;
+                }
+            }
+
+            function calcularStockTotal(producto) {
+                return TALLAS_OFICIALES.reduce((acc, t) => acc + (parseInt(producto.stockPorTalla?.[t], 10) || 0), 0);
+            }
+
+            // =========================================================
+            // 3. RENDERIZAR TARJETAS ESTILO RETAIL
+            // =========================================================
+            function renderizarCatalogoRetail() {
+                poblarFiltroInstituciones();
+
+                const contenedor = document.getElementById('contenedorProductosCatalogo');
+                const busqueda = document.getElementById('inputBuscarCatalogo').value.trim().toLowerCase();
+                const instFiltro = document.getElementById('filtroCatalogoInstitucion').value;
+                const catFiltro = document.getElementById('filtroCatalogoCategoria').value;
+                const tallaFiltro = document.getElementById('filtroCatalogoTalla').value;
+                const orden = document.getElementById('selectOrdenarCatalogo').value;
+
+                document.getElementById('btnLimpiarBusquedaCatalogo').classList.toggle('d-none', busqueda === '');
+
+                let filtrados = listaProductosCatalogo.filter(p => {
+                    if (p.activa === false) return false;
+                    const coincideTexto =
+                        p.nombre.toLowerCase().includes(busqueda) ||
+                        p.institucion.toLowerCase().includes(busqueda) ||
+                        p.descripcion.toLowerCase().includes(busqueda);
+                    const coincideInst = instFiltro === 'todos' || p.institucion === instFiltro;
+                    const coincideCat = catFiltro === 'todos' || p.estilo === catFiltro;
+                    const coincideTalla = tallaFiltro === 'todas' || ((p.stockPorTalla?.[tallaFiltro] || 0) > 0);
+                    return coincideTexto && coincideInst && coincideCat && coincideTalla;
+                });
+
+                filtrados.sort((a, b) => {
+                    if (orden === 'nombre_asc') return a.nombre.localeCompare(b.nombre);
+                    if (orden === 'nombre_desc') return b.nombre.localeCompare(a.nombre);
+                    if (orden === 'institucion_asc') return a.institucion.localeCompare(b.institucion);
+                    if (orden === 'stock_desc') return calcularStockTotal(b) - calcularStockTotal(a);
+                    return 0;
+                });
+
+                document.getElementById('textoContadorCatalogo').textContent = `Mostrando ${filtrados.length} prenda(s)`;
+                contenedor.innerHTML = '';
+
+                if (filtrados.length === 0) {
+                    contenedor.innerHTML = `
+                        <div class="col-12 text-center py-5">
+                            <div class="shadcn-card p-5">
+                                <p class="fs-5 fw-bold mb-1">No encontramos prendas disponibles con esos filtros</p>
+                                <p class="small subtitle-adaptive mb-3">Intenta seleccionar otra talla o institución, o diseña tu propia prenda en el Previsualizador 2D.</p>
+                                <a href="previsualizador.html" class="btn btn-marybet-primary rounded-pill px-4 py-2">
+                                    🎨 Ir al Previsualizador 2D
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const claseCol = obtenerClaseColumnaRetail();
+
+                filtrados.forEach(prod => {
+                    if (tallaFiltro !== 'todas') {
+                        prod.tallaSeleccionada = tallaFiltro;
+                    }
+                    const tallaElegida = prod.tallaSeleccionada || 'M';
+                    const stockTalla = prod.stockPorTalla?.[tallaElegida] ?? 0;
+                    const esDeportiva = prod.estilo === 'Deportiva';
+                    const hayStockEnTalla = stockTalla > 0;
+
+                    const msgWa = encodeURIComponent(
+                        `Hola Confecciones Marybet 👋, vi en su catálogo online la prenda "${prod.nombre}" (${prod.institucion}) y me gustaría consultar disponibilidad / encargar en Talla ${tallaElegida}.`
+                    );
+                    const linkWa = `https://wa.me/${TELEFONO_TALLER}?text=${msgWa}`;
+
+                    const col = document.createElement('div');
+                    col.className = claseCol;
+                    col.innerHTML = `
+                        <div class="retail-product-card h-100 d-flex flex-column justify-content-between shadow-sm">
+                            
+                            <div>
+                                <!-- Imagen estilo Retail con clic para Vista Rápida -->
+                                <div class="retail-img-box" title="Haz clic para ver detalles de la prenda">
+                                    <img src="${prod.imagen}" alt="${prod.nombre}" class="retail-product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <div class="retail-img-placeholder" style="display: none;">
+                                        <span class="fs-1 mb-1">${esDeportiva ? '🏃' : '👔'}</span>
+                                        <strong class="small">${prod.nombre}</strong>
+                                        <small class="text-white-50">${prod.institucion}</small>
+                                    </div>
+
+                                    <span class="badge ${esDeportiva ? 'bg-primary' : 'bg-dark text-warning'} position-absolute top-0 start-0 m-3 px-3 py-1 rounded-pill shadow-sm">
+                                        ${esDeportiva ? '🏃 Deportiva' : '👔 Formal'}
+                                    </span>
+
+                                    <span class="badge ${hayStockEnTalla ? 'bg-success' : 'bg-secondary'} position-absolute bottom-0 end-0 m-3 px-3 py-1 rounded-pill shadow-sm">
+                                        ${hayStockEnTalla ? `Disponible (${tallaElegida}): ${stockTalla} uds.` : `A pedido en Talla ${tallaElegida}`}
+                                    </span>
+                                </div>
+
+                                <!-- Información del Producto -->
+                                <div class="p-3 p-md-4 pb-2">
+                                    <span class="small fw-bold text-uppercase d-block mb-1" style="color: var(--color-cafe);">
+                                        🏫 ${prod.institucion}
+                                    </span>
+                                    <h3 class="h5 fw-bold mb-2" style="font-family: Georgia, serif;">${prod.nombre}</h3>
+                                    <p class="small subtitle-adaptive mb-3">${prod.descripcion}</p>
+
+                                    <!-- Selector de Tallas Retail (S, M, L, XL, XXL) -->
+                                    <div class="mb-2">
+                                        <span class="small fw-bold d-block mb-1">Selecciona tu talla:</span>
+                                        <div class="d-flex justify-content-between gap-1">
+                                            ${TALLAS_OFICIALES.map(t => {
+                                                const cant = prod.stockPorTalla?.[t] ?? 0;
+                                                const sinStock = cant === 0 ? 'size-out' : '';
+                                                return `
+                                                    <button type="button" class="btn btn-sm btn-retail-size flex-fill ${tallaElegida === t ? 'active' : ''} ${sinStock}" data-talla="${t}">
+                                                        ${t}
+                                                    </button>
+                                                `;
+                                            }).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botones de Acción Retail -->
+                            <div class="p-3 p-md-4 pt-2 border-top d-flex flex-column gap-2">
+                                <a href="${linkWa}" target="_blank" class="btn btn-sm btn-whatsapp-ready w-100 rounded-pill py-2 fw-bold">
+                                    📲 Encargar / Consultar Talla ${tallaElegida}
+                                </a>
+                                <button type="button" class="btn btn-sm btn-marybet-crema w-100 rounded-pill py-1 btn-vista-rapida">
+                                    👁️ Ver detalles de la prenda
+                                </button>
+                            </div>
+
+                        </div>
+                    `;
+
+                    // Seleccionar talla en la tarjeta
+                    col.querySelectorAll('.btn-retail-size').forEach(btnT => {
+                        btnT.addEventListener('click', function () {
+                            prod.tallaSeleccionada = this.getAttribute('data-talla');
+                            renderizarCatalogoRetail();
+                        });
+                    });
+
+                    // Abrir modal de vista rápida
+                    col.querySelector('.retail-img-box').addEventListener('click', () => abrirVistaRapidaProducto(prod));
+                    col.querySelector('.btn-vista-rapida').addEventListener('click', () => abrirVistaRapidaProducto(prod));
+
+                    contenedor.appendChild(col);
+                });
+            }
+
+            // =========================================================
+            // 4. MODAL DE VISTA RÁPIDA DE PRODUCTO
+            // =========================================================
+            const modalRetail = document.getElementById('modalDetalleProductoRetail');
+
+            function abrirVistaRapidaProducto(prod) {
+                document.getElementById('modalRetailInstitucion').textContent = `🏫 ${prod.institucion}`;
+                document.getElementById('modalRetailTitulo').textContent = prod.nombre;
+                document.getElementById('modalRetailEstilo').textContent = prod.estilo === 'Deportiva' ? '🏃 Línea Deportiva' : '👔 Línea Formal';
+                document.getElementById('modalRetailDescripcion').textContent = prod.descripcion;
+
+                const imgEl = document.getElementById('modalRetailImg');
+                imgEl.style.display = 'block';
+                imgEl.nextElementSibling.style.display = 'none';
+                imgEl.src = prod.imagen;
+
+                const tablaTallas = document.getElementById('modalRetailTablaTallas');
+                tablaTallas.innerHTML = TALLAS_OFICIALES.map(t => {
+                    const cant = prod.stockPorTalla?.[t] ?? 0;
+                    return `
+                        <div class="p-2 rounded-3 border bg-white flex-fill">
+                            <strong class="d-block small" style="color: #060407;">${t}</strong>
+                            <span class="badge ${cant > 0 ? 'bg-success' : 'bg-secondary'} mt-1">${cant > 0 ? cant + ' uds.' : 'A pedido'}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                const tallaElegida = prod.tallaSeleccionada || 'M';
+                const msgWa = encodeURIComponent(
+                    `Hola Confecciones Marybet 👋, me interesa la prenda "${prod.nombre}" (${prod.institucion}) en Talla ${tallaElegida}.`
+                );
+                document.getElementById('modalRetailBtnWhatsapp').href = `https://wa.me/${TELEFONO_TALLER}?text=${msgWa}`;
+
+                modalRetail.classList.remove('d-none');
+            }
+
+            document.getElementById('btnCerrarModalRetail').addEventListener('click', () => modalRetail.classList.add('d-none'));
+
+            // Eventos de filtros y búsqueda
+            document.getElementById('inputBuscarCatalogo').addEventListener('input', renderizarCatalogoRetail);
+            document.getElementById('btnLimpiarBusquedaCatalogo').addEventListener('click', function () {
+                document.getElementById('inputBuscarCatalogo').value = '';
+                renderizarCatalogoRetail();
+            });
+
+            ['filtroCatalogoInstitucion', 'filtroCatalogoCategoria', 'filtroCatalogoTalla', 'selectOrdenarCatalogo'].forEach(id => {
+                document.getElementById(id).addEventListener('change', renderizarCatalogoRetail);
+            });
+
+            // Sincronizar con MySQL (?solo_activas=1) al abrir la página
+            async function cargarCatalogoDesdeMySQL() {
+                try {
+                    const resp = await fetch(URL_API_CATALOGO, { method: 'GET' });
+                    const data = await resp.json();
+                    if (data && data.exito && Array.isArray(data.prendas) && data.prendas.length > 0) {
+                        listaProductosCatalogo = data.prendas;
+                    }
+                } catch (err) {}
+                renderizarCatalogoRetail();
+            }
+
+            cargarCatalogoDesdeMySQL();
+        });
+    </script>
+    <script src="../assets/js/navbar-rol.js"></script>
+</body>
+</html>
