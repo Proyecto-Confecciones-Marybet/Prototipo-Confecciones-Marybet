@@ -7,321 +7,7 @@
     <!-- Bootstrap CSS Local -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <!-- Hoja de estilos personalizada -->
-    <link rel="stylesheet" href="../assets/css/styles.css">
-
-    <!-- =================================================================
-         ESTILOS UNIFICADOS:
-         Paleta oficial (#060407, #5B4A30, #FBE292), texto oscuro profundo (#060407),
-         cero desbordes, tooltips (?) y panel lateral derecho en ambas secciones
-    ================================================================== -->
-    <style>
-        /* 1. Prevención total de desbordamiento lateral */
-        .shadcn-card,
-        .inventory-toolbar-card,
-        .fabric-detail-panel,
-        .manual-adjust-box,
-        .sirve-para-box,
-        .custom-modal-card {
-            min-width: 0;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        .row > [class*="col-"] {
-            min-width: 0;
-        }
-
-        /* 2. Casillas y selectores con texto OSCURO PROFUNDO (#060407) y alto contraste */
-        main .form-control,
-        main .form-select,
-        .custom-modal-card .form-control,
-        .custom-modal-card .form-select {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            color: #060407 !important;
-            background-color: #ffffff !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 600 !important;
-            text-overflow: ellipsis;
-            overflow: hidden;
-            white-space: nowrap;
-            box-sizing: border-box;
-        }
-
-        main textarea.form-control,
-        .custom-modal-card textarea.form-control {
-            white-space: pre-wrap;
-        }
-
-        main .form-control::placeholder,
-        .custom-modal-card .form-control::placeholder {
-            color: #6b5e4c !important;
-            font-weight: 400 !important;
-        }
-
-        main .form-control:focus,
-        main .form-select:focus,
-        .custom-modal-card .form-control:focus,
-        .custom-modal-card .form-select:focus {
-            border-color: #060407 !important;
-            box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.65) !important;
-            background-color: #fffef9 !important;
-        }
-
-        /* Resaltado cálido en los paneles derechos de edición */
-        .fabric-detail-panel .form-control,
-        .fabric-detail-panel .form-select {
-            background-color: #fffdf4 !important;
-            border-color: #8a6d3b !important;
-            color: #060407 !important;
-            font-weight: 700 !important;
-        }
-
-        /* Buscador superior con lupa */
-        .search-pill-box {
-            background-color: #ffffff !important;
-            border: 2px solid #5B4A30 !important;
-            border-radius: 50rem;
-        }
-
-        .search-pill-box .search-input-field {
-            border: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-            color: #060407 !important;
-            font-weight: 600 !important;
-        }
-
-        /* 3. Botones amigables con la paleta oficial (#060407, #5B4A30, #FBE292) */
-        .btn-marybet-primary {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-            border: 1.5px solid #060407 !important;
-            font-weight: 700 !important;
-            transition: all 0.2s ease;
-        }
-
-        .btn-marybet-primary:hover {
-            background-color: #5B4A30 !important;
-            color: #ffffff !important;
-            border-color: #5B4A30 !important;
-        }
-
-        .btn-marybet-cafe-solid {
-            background-color: #5B4A30 !important;
-            color: #ffffff !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-marybet-cafe-solid:hover {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-        }
-
-        .btn-marybet-crema {
-            background-color: #FBE292 !important;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-marybet-crema:hover {
-            background-color: #f5d162 !important;
-            color: #060407 !important;
-        }
-
-        /* Selector de sección Telas vs Prendas */
-        .shadcn-tabs-group {
-            background-color: #efeae0;
-            border: 1.5px solid #5B4A30;
-        }
-
-        .shadcn-tab-btn {
-            color: #060407 !important;
-            font-weight: 700 !important;
-            border: none;
-            background: transparent;
-            transition: all 0.2s ease;
-        }
-
-        .shadcn-tab-btn.active {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-        }
-
-        /* Selector de vista de filas (2 en 2, 3 en 3, 4 en 4) para ambas secciones */
-        .btn-view-grid,
-        .btn-view-grid-prendas {
-            background-color: #ffffff !important;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-view-grid.active,
-        .btn-view-grid-prendas.active {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-        }
-
-        /* 4. Banner Amarillo Visible de "EDITANDO" y Botón Verde "Terminar edición" */
-        .editing-alert-banner {
-            background-color: #ffda3b;
-            color: #060407;
-            border: 2px solid #060407;
-            border-radius: 12px;
-            padding: 0.65rem 0.9rem;
-            box-shadow: 0 4px 12px rgba(255, 218, 59, 0.35);
-        }
-
-        .btn-finish-editing-green {
-            background-color: #198754 !important;
-            color: #ffffff !important;
-            border: 2px solid #0f5132 !important;
-            font-weight: 700 !important;
-            box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
-        }
-
-        .btn-finish-editing-green:hover {
-            background-color: #146c43 !important;
-            color: #ffffff !important;
-        }
-
-        .fabric-card-selected,
-        .garment-card-selected {
-            border: 3px solid #ffda3b !important;
-            box-shadow: 0 0 0 4px rgba(255, 218, 59, 0.32) !important;
-        }
-
-        /* 5. Signo de interrogación (?) con recuadro explicativo flotante */
-        .help-q-mark {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
-            background-color: #FBE292;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30;
-            font-size: 0.72rem;
-            font-weight: 800;
-            line-height: 1;
-            cursor: help;
-            margin-left: 0.35rem;
-            flex-shrink: 0;
-            vertical-align: middle;
-            user-select: none;
-        }
-
-        .help-q-mark::after {
-            content: attr(data-help);
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            width: 235px;
-            padding: 0.55rem 0.75rem;
-            background-color: #060407;
-            color: #ffffff;
-            border: 1.5px solid #FBE292;
-            border-radius: 10px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            line-height: 1.35;
-            text-align: left;
-            white-space: normal;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 9999;
-        }
-
-        .help-q-mark:hover::after,
-        .help-q-mark:focus::after {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* 6. Tarjetas de Prendas Escolares y Tallas (S, M, L, XL, XXL) */
-        .garment-stock-card {
-            border: 2px solid rgba(91, 74, 48, 0.25);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            cursor: pointer;
-        }
-
-        .garment-stock-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 22px rgba(6, 4, 7, 0.12);
-        }
-
-        .garment-img-container {
-            width: 100%;
-            height: 195px;
-            background-color: #2b2318;
-            overflow: hidden;
-            border-bottom: 2px solid rgba(91, 74, 48, 0.2);
-        }
-
-        .garment-stock-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .garment-img-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #060407 0%, #5B4A30 100%);
-            color: #FBE292;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 1rem;
-        }
-
-        .btn-talla-chip {
-            min-width: 34px;
-            padding: 0.2rem 0.35rem;
-            font-size: 0.76rem;
-            font-weight: 700;
-            border-radius: 8px;
-            border: 1.5px solid #5B4A30;
-            background-color: #ffffff;
-            color: #060407;
-            transition: all 0.15s ease;
-        }
-
-        .btn-talla-chip.active,
-        .btn-talla-chip:hover {
-            background-color: #060407;
-            color: #FBE292;
-            border-color: #060407;
-        }
-
-        .btn-talla-chip.talla-agotada {
-            border-style: dashed;
-            color: #dc3545;
-        }
-
-        .garment-card-inactive {
-            opacity: 0.78;
-            border-style: dashed !important;
-            border-color: #6c757d !important;
-        }
-
-        .garment-card-inactive .garment-stock-img {
-            filter: grayscale(45%);
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=3">
 </head>
 <body class="bg-previsualizador">
 
@@ -451,10 +137,8 @@
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
 
-            <!-- Banner fluido de confirmación -->
             <div id="bannerNotificacionInventario" class="auth-status-banner" role="alert"></div>
 
-            <!-- TÍTULO SUPERIOR -->
             <div class="mb-3">
                 <span class="section-eyebrow">Gestión de Bodega en Tiempo Real (Caso de Uso 6)</span>
                 <h1 class="trabajos-main-title mb-1" id="tituloPrincipalInventario">Inventario de Telas, Hilos y Cierres</h1>
@@ -463,17 +147,9 @@
                 </p>
             </div>
 
-            <!-- =========================================================================
-                 BARRA DE ACCIONES CON MEDIDAS EXACTAS Y ALTO CONTRASTE:
-                 - Izquierda: [Telas, Hilos y Cierres | Stock de Prendas] -> (2cm) -> [Botones Negros con letra Crema separados por 1cm]
-                 - Derecha: [Stock Crítico] -> (0.2cm) -> [Campanita] + [Modo Oscuro]
-            ========================================================================== -->
+            <!-- BARRA DE ACCIONES CON MEDIDAS EXACTAS -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-                
-                <!-- BLOQUE IZQUIERDO -->
                 <div class="d-flex flex-wrap align-items-center">
-                    
-                    <!-- 1. Botones juntos: Telas, Hilos y Cierres / Stock de Prendas -->
                     <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex flex-shrink-0">
                         <button type="button" id="btnTabInsumos" class="shadcn-tab-btn rounded-pill active px-3 py-2">
                             🧵 Telas, Hilos y Cierres
@@ -483,9 +159,7 @@
                         </button>
                     </div>
 
-                    <!-- 2. Botones negros con letra crema (#FBE292) separados por 2 cm del selector y 1 cm entre sí -->
                     <div class="d-flex flex-wrap align-items-center mt-2 mt-xl-0" style="margin-left: 2cm; gap: 1cm;">
-                        
                         <div id="controlesHeaderInsumos" class="d-flex flex-wrap align-items-center" style="gap: 1cm;">
                             <button type="button" id="btnAbrirModalAlertas" class="btn btn-marybet-primary rounded-pill px-4 py-2">
                                 ⚙️ Modificar Alertas
@@ -509,13 +183,10 @@
                             📋 Historial de Movimientos
                             <span class="help-q-mark" tabindex="0" data-help="Consulta el registro histórico (Kardex) de todos los ingresos de tela, retiros por corte y mermas del taller.">?</span>
                         </button>
-
                     </div>
                 </div>
 
-                <!-- BLOQUE DERECHO: STOCK CRÍTICO A LA IZQUIERDA DE LA CAMPANA CON 0,2 CM DE SEPARACIÓN -->
                 <div class="d-flex align-items-center ms-auto" style="gap: 0.2cm;">
-                    
                     <button type="button" id="btnFiltroCriticoRapido" class="btn btn-alert-stock rounded-pill px-3 py-2 d-flex align-items-center gap-1 fw-bold">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#dc3545" stroke="#060407" stroke-width="2"/>
@@ -551,16 +222,13 @@
                             <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
                         </svg>
                     </button>
-
                 </div>
             </div>
 
             <!-- =========================================================================
-                 SECCIÓN A: INVENTARIO DE TELAS, HILOS Y CIERRES (MATERIAS PRIMAS)
+                 SECCIÓN A: INVENTARIO DE TELAS, HILOS Y CIERRES
             ========================================================================== -->
             <div id="seccionInsumosTaller">
-                
-                <!-- BARRA DE BÚSQUEDA CON LUPA -->
                 <div class="inventory-search-wrapper mb-3">
                     <div class="search-pill-box d-flex align-items-center px-4 py-2 shadow-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#060407" class="me-3 flex-shrink-0" viewBox="0 0 16 16">
@@ -571,7 +239,6 @@
                     </div>
                 </div>
 
-                <!-- FILTROS Y SELECTOR DE VISTA -->
                 <div class="inventory-toolbar-card p-3 rounded-4 shadow-sm mb-4">
                     <div class="row g-3 align-items-end justify-content-between">
                         <div class="col-12 col-xl-2">
@@ -581,7 +248,6 @@
 
                         <div class="col-12 col-xl-10">
                             <div class="row g-2 align-items-end justify-content-xl-end">
-                                <!-- Filtro 1: Categoría / Calidad de Tela -->
                                 <div class="col-6 col-sm-4 col-md-3">
                                     <label for="filtroTipoTela" class="form-label small fw-bold mb-1">
                                         Categoría / Calidad
@@ -608,7 +274,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Filtro 2: Nivel de Stock -->
                                 <div class="col-6 col-sm-4 col-md-2">
                                     <label for="filtroMetros" class="form-label small fw-bold mb-1">
                                         Nivel de Stock
@@ -622,7 +287,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Filtro 3: Color -->
                                 <div class="col-6 col-sm-4 col-md-2">
                                     <label for="filtroColor" class="form-label small fw-bold mb-1">Color</label>
                                     <select id="filtroColor" class="form-select form-select-sm rounded-pill">
@@ -639,7 +303,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Ordenar por -->
                                 <div class="col-6 col-sm-6 col-md-2">
                                     <label for="selectOrdenar" class="form-label small fw-bold mb-1">Ordenar por</label>
                                     <select id="selectOrdenar" class="form-select form-select-sm rounded-pill">
@@ -651,7 +314,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Vista de filas -->
                                 <div class="col-12 col-sm-6 col-md-3 d-flex flex-column align-items-md-end">
                                     <label class="form-label small fw-bold mb-1">
                                         Vista de Filas
@@ -668,7 +330,7 @@
                     </div>
                 </div>
 
-                <!-- GRILLA DE INSUMOS + PANEL LATERAL DERECHO DE DETALLE Y EDICIÓN -->
+                <!-- GRILLA DE INSUMOS + PANEL LATERAL DERECHO -->
                 <div class="row g-4 align-items-start">
                     <div class="col-12" id="columnaGrillaInventario">
                         <div class="row g-3" id="contenedorTarjetasTelas"></div>
@@ -679,11 +341,8 @@
                         </nav>
                     </div>
 
-                    <!-- PANEL INTERACTIVO DE DETALLE DE INSUMO (A LA DERECHA) -->
                     <div class="col-12 col-lg-5 col-xl-4 d-none sticky-canvas-col" id="columnaDetalleTela">
                         <div class="fabric-detail-panel p-4 rounded-4 shadow">
-                            
-                            <!-- Banner Amarillo de Edición Activa + Botón Verde Terminar Edición -->
                             <div class="editing-alert-banner mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                                 <div>
                                     <span class="badge bg-dark text-warning">✏️ EDITANDO INSUMO</span>
@@ -706,7 +365,6 @@
                                 <button type="button" id="btnCerrarDetalle" class="btn-close" aria-label="Cerrar panel"></button>
                             </div>
 
-                            <!-- Muestra visual y estado de stock -->
                             <div class="d-flex align-items-center gap-3 p-3 rounded-3 mb-3 fabric-sample-banner">
                                 <div id="detalleMuestraColor" class="fabric-color-circle flex-shrink-0"></div>
                                 <div class="flex-grow-1">
@@ -719,7 +377,6 @@
                                 </div>
                             </div>
 
-                            <!-- BLOQUE: CAMBIAR CATEGORÍA DEL TRABAJO Y CALIDAD DE TELA (FLUIDO / ANTIFLUIDO) -->
                             <div class="p-3 rounded-3 border bg-white mb-3">
                                 <span class="small fw-bold text-uppercase d-block mb-2" style="color: #060407;">
                                     🏷️ Clasificación del Trabajo y Calidad Textil
@@ -760,7 +417,6 @@
                                 </div>
                             </div>
 
-                            <!-- Descripción y Gasto de tela promedio -->
                             <div class="mb-3">
                                 <h3 class="h6 fw-bold mb-1" style="color: #060407;">📖 Descripción y Gasto Promedio</h3>
                                 <p class="small mb-2" style="color: #060407;" id="detalleDescripcion"></p>
@@ -785,7 +441,6 @@
                                 </div>
                             </div>
 
-                            <!-- Ajuste Rápido de Stock -->
                             <div class="p-3 rounded-3 manual-adjust-box">
                                 <h3 class="h6 fw-bold mb-1" style="color: #060407;">
                                     ⚡ Ajuste Rápido de Stock (Taller)
@@ -853,11 +508,8 @@
 
             <!-- =========================================================================
                  SECCIÓN B: STOCK DE PRENDAS DE COLEGIOS Y LICEOS
-                 (AHORA CON VISTA 2 EN 2 / 3 EN 3 / 4 EN 4 Y PANEL LATERAL DERECHO DE EDICIÓN)
             ========================================================================== -->
             <div id="seccionPrendasEscolares" class="d-none">
-                
-                <!-- BARRA DE BÚSQUEDA CON LUPA PARA PRENDAS -->
                 <div class="inventory-search-wrapper mb-3">
                     <div class="search-pill-box d-flex align-items-center px-4 py-2 shadow-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#060407" class="me-3 flex-shrink-0" viewBox="0 0 16 16">
@@ -868,7 +520,6 @@
                     </div>
                 </div>
 
-                <!-- BARRA DE FILTROS + SELECTOR DE VISTA (2 EN 2, 3 EN 3, 4 EN 4) -->
                 <div class="inventory-toolbar-card p-3 rounded-4 shadow-sm mb-4">
                     <div class="row g-3 align-items-end justify-content-between">
                         <div class="col-12 col-xl-2">
@@ -878,7 +529,6 @@
 
                         <div class="col-12 col-xl-10">
                             <div class="row g-2 align-items-end justify-content-xl-end">
-                                <!-- Colegio / Institución -->
                                 <div class="col-6 col-sm-4 col-md-3">
                                     <label for="filtroInstitucionPrenda" class="form-label small fw-bold mb-1">
                                         Colegio / Institución
@@ -889,7 +539,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Tipo de Prenda -->
                                 <div class="col-6 col-sm-4 col-md-2">
                                     <label for="filtroEstiloPrenda" class="form-label small fw-bold mb-1">Tipo de Prenda</label>
                                     <select id="filtroEstiloPrenda" class="form-select form-select-sm rounded-pill">
@@ -899,7 +548,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Stock en Talla -->
                                 <div class="col-6 col-sm-4 col-md-2">
                                     <label for="filtroTallaPrenda" class="form-label small fw-bold mb-1">Stock en Talla</label>
                                     <select id="filtroTallaPrenda" class="form-select form-select-sm rounded-pill">
@@ -912,7 +560,6 @@
                                     </select>
                                 </div>
 
-                                <!-- Estado Catálogo Cliente -->
                                 <div class="col-6 col-sm-6 col-md-2">
                                     <label for="filtroVisibilidadPrenda" class="form-label small fw-bold mb-1">
                                         Estado Catálogo
@@ -925,7 +572,6 @@
                                     </select>
                                 </div>
 
-                                <!-- NUEVO: Selector de Vista de Filas (2 en 2, 3 en 3, 4 en 4) para Prendas -->
                                 <div class="col-12 col-sm-6 col-md-3 d-flex flex-column align-items-md-end">
                                     <label class="form-label small fw-bold mb-1">
                                         Vista de Filas
@@ -942,19 +588,14 @@
                     </div>
                 </div>
 
-                <!-- CUERPO DE PRENDAS: GRILLA IZQUIERDA + RECUADRO DERECHO DE EDICIÓN CÓMODA -->
+                <!-- GRILLA IZQUIERDA + RECUADRO DERECHO DE EDICIÓN -->
                 <div class="row g-4 align-items-start">
-                    
-                    <!-- Columna de las tarjetas de prendas -->
                     <div class="col-12" id="columnaGrillaPrendas">
                         <div class="row g-3" id="contenedorTarjetasPrendas"></div>
                     </div>
 
-                    <!-- NUEVO RECUADRO LATERAL DERECHO PARA MODIFICAR CADA PRENDA CÓMODAMENTE -->
                     <div class="col-12 col-lg-5 col-xl-4 d-none sticky-canvas-col" id="columnaDetallePrenda">
                         <div class="fabric-detail-panel p-4 rounded-4 shadow">
-                            
-                            <!-- Banner Amarillo Visible de "EDITANDO PRENDA" + Botón Verde "Terminar edición" -->
                             <div class="editing-alert-banner mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                                 <div>
                                     <span class="badge bg-dark text-warning">✏️ EDITANDO PRENDA</span>
@@ -965,7 +606,6 @@
                                 </button>
                             </div>
 
-                            <!-- Cabecera del panel derecho de prenda -->
                             <div class="d-flex justify-content-between align-items-start mb-3 pb-2 border-bottom">
                                 <div>
                                     <div class="d-flex flex-wrap gap-1 mb-1">
@@ -978,7 +618,6 @@
                                 <button type="button" id="btnCerrarPanelDerechoPrenda" class="btn-close" aria-label="Cerrar panel"></button>
                             </div>
 
-                            <!-- Vista previa de imagen de la prenda + Switch de Visibilidad a Clientes -->
                             <div class="garment-img-container rounded-3 mb-3 position-relative" style="height: 165px;">
                                 <img src="../assets/img/polera-deportiva-01.jpg" id="panelPrendaImgPreview" alt="Vista previa prenda" class="garment-stock-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div class="garment-img-placeholder" style="display: none;">
@@ -987,7 +626,6 @@
                                 </div>
                             </div>
 
-                            <!-- Interruptor para Activar / Inactivar la prenda en la vista de clientes -->
                             <div class="form-check form-switch p-2 px-3 rounded-3 sirve-para-box d-flex align-items-center justify-content-between mb-3">
                                 <div>
                                     <label class="form-check-label small fw-bold d-block" for="panelPrendaCheckActiva" style="color: #060407;">
@@ -998,7 +636,6 @@
                                 <input class="form-check-input ms-2" type="checkbox" id="panelPrendaCheckActiva" style="width: 2.5em; height: 1.3em; cursor: pointer;" checked>
                             </div>
 
-                            <!-- 1. EDICIÓN DE TALLAS INDEPENDIENTES (S, M, L, XL, XXL) -->
                             <div class="p-3 rounded-3 manual-adjust-box mb-3">
                                 <h3 class="h6 fw-bold mb-2" style="color: #060407;">
                                     📏 Stock Independiente por Talla
@@ -1028,7 +665,6 @@
                                 </div>
                             </div>
 
-                            <!-- 2. EDICIÓN DE DATOS DE LA PRENDA (TÍTULO, INSTITUCIÓN, CATEGORÍA, IMAGEN, DESCRIPCIÓN) -->
                             <div class="p-3 rounded-3 border bg-white mb-3">
                                 <span class="small fw-bold text-uppercase d-block mb-2" style="color: #060407;">
                                     ✏️ Modificar Datos e Imagen de la Prenda
@@ -1069,7 +705,6 @@
                                 </div>
                             </div>
 
-                            <!-- 3. REGISTRAR MERMA DE PRENDA POR TALLA -->
                             <div class="p-3 rounded-3 manual-adjust-box mb-3">
                                 <strong class="small text-danger d-block mb-1">
                                     📉 Mermar Prenda Dañada por Talla
@@ -1101,7 +736,6 @@
                                 </div>
                             </div>
 
-                            <!-- Pie del panel derecho: Eliminar prenda o Terminar edición -->
                             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                 <button type="button" id="btnPanelEliminarPrenda" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">
                                     🗑️ Eliminar Prenda
@@ -1110,16 +744,12 @@
                                     ✅ Terminar edición
                                 </button>
                             </div>
-
                         </div>
                     </div>
-
                 </div>
             </div>
 
-            <!-- =================================================
-                 MODAL 1: INGRESAR NUEVA TELA, HILO O CIERRE AL CATÁLOGO
-            ================================================== -->
+            <!-- MODAL 1: INGRESAR NUEVA TELA, HILO O CIERRE -->
             <div id="modalNuevaTela" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 620px;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
@@ -1207,9 +837,7 @@
                 </div>
             </div>
 
-            <!-- =================================================
-                 MODAL 2: AGREGAR NUEVA PRENDA ESCOLAR AL STOCK
-            ================================================== -->
+            <!-- MODAL 2: AGREGAR NUEVA PRENDA ESCOLAR AL STOCK -->
             <div id="modalGestionPrenda" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg" style="max-height: 92vh; overflow-y: auto;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
@@ -1307,9 +935,7 @@
                 </div>
             </div>
 
-            <!-- =================================================
-                 MODAL 3: CONFIGURAR Y MODIFICAR ALERTAS DE STOCK
-            ================================================== -->
+            <!-- MODAL 3: CONFIGURAR ALERTAS DE STOCK -->
             <div id="modalConfigurarAlertas" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
@@ -1350,9 +976,7 @@
                 </div>
             </div>
 
-            <!-- =================================================
-                 MODAL 4: HISTORIAL DE MOVIMIENTOS DE INVENTARIO (TABLA movimientos_inventario)
-            ================================================== -->
+            <!-- MODAL 4: HISTORIAL DE MOVIMIENTOS -->
             <div id="modalHistorialMovimientos" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 860px; width: 100%; max-height: 90vh; overflow-y: auto;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
@@ -1461,22 +1085,41 @@
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
 
     <!-- =================================================================
-         LÓGICA COMPLETA DEL INVENTARIO:
-         Paneles laterales derechos tanto en Insumos como en Stock de Prendas,
-         vistas de 2 en 2 / 3 en 3 / 4 en 4 en ambas secciones y conexión MySQL
+         LÓGICA COMPLETA Y SINCRONIZADA DEL INVENTARIO (inventario.html)
     ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             
             const TALLAS_OFICIALES = ['S', 'M', 'L', 'XL', 'XXL'];
+            const URL_API_INVENTARIO = '../backend/api/inventario.php';
 
-            // Evitar que hacer clic en el signo (?) dispare por accidente el botón padre
             document.addEventListener('click', function (e) {
                 if (e.target.classList.contains('help-q-mark')) {
                     e.preventDefault();
                     e.stopPropagation();
                 }
             });
+
+            function obtenerCabecerasAuth() {
+                const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
+                const headers = { 'Content-Type': 'application/json' };
+                if (token) headers['Authorization'] = 'Bearer ' + token;
+                return headers;
+            }
+
+            async function enviarPeticionInventario(payload) {
+                try {
+                    const resp = await fetch(URL_API_INVENTARIO, {
+                        method: 'POST',
+                        cache: 'no-store',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify(payload)
+                    });
+                    return await resp.json();
+                } catch (err) {
+                    return null;
+                }
+            }
 
             function mostrarBannerInventario(msg, tipo = 'exito') {
                 const banner = document.getElementById('bannerNotificacionInventario');
@@ -1486,7 +1129,7 @@
                 setTimeout(() => banner.classList.remove('visible'), 4000);
             }
 
-            // 1. LOGO REALIZADO POR COORDENADAS SVG (REEMPLAZA EMOJIS ROJO, AMARILLO Y VERDE)
+            // 1. LOGO REALIZADO POR COORDENADAS SVG (VERDE, AMARILLO Y ROJO)
             function iconoStockSVG(nivel) {
                 let colorRelleno = '#2ecc71';
                 let colorBorde = '#0f5132';
@@ -1562,9 +1205,7 @@
             btnTabInsumos.addEventListener('click', () => cambiarSeccionInventario('insumos'));
             btnTabPrendas.addEventListener('click', () => cambiarSeccionInventario('prendas'));
 
-            // =========================================================
             // 4. CATÁLOGO DE TELAS, CALIDAD FLUIDO / ANTIFLUIDO, HILOS Y CIERRES
-            // =========================================================
             let catalogoTelas = [
                 {
                     id: 1, clase: 'tela', codigo: 'TEL-001', nombre: 'Franela Algodón Cardado', tipo: 'Franela',
@@ -1675,9 +1316,7 @@
                 });
             }
 
-            // =========================================================
-            // 5. SECCIÓN DE STOCK DE PRENDAS ESCOLARES + PANEL DERECHO DE EDICIÓN + VISTA 2 EN 2 / 3 EN 3 / 4 EN 4
-            // =========================================================
+            // 5. SECCIÓN DE STOCK DE PRENDAS ESCOLARES + SINCRONIZACIÓN REAL
             const prendasPorDefecto = [
                 {
                     id: 501,
@@ -1737,12 +1376,37 @@
                 }
             } catch (e) {}
 
-            let columnasVistaPrendas = 3; // Por defecto 3 en 3, cambiable a 2 en 2 o 4 en 4
+            let columnasVistaPrendas = 3;
             let prendaSeleccionadaId = null;
             let imagenPanelDerechoDataURL = null;
 
             const columnaGrillaPrendas = document.getElementById('columnaGrillaPrendas');
             const columnaDetallePrenda = document.getElementById('columnaDetallePrenda');
+
+            function guardarPrendasEnStorage() {
+                try {
+                    localStorage.setItem('marybet_prendas_escolares', JSON.stringify(catalogoPrendasEscolares));
+                } catch (e) {}
+            }
+
+            async function sincronizarPrendaConServidor(prenda) {
+                guardarPrendasEnStorage();
+                const res = await enviarPeticionInventario({
+                    accion: 'guardar_prenda',
+                    id: prenda.id,
+                    institucion: prenda.institucion,
+                    nombre: prenda.nombre,
+                    estilo: prenda.estilo,
+                    descripcion: prenda.descripcion,
+                    imagen: prenda.imagen,
+                    activa: prenda.activa,
+                    stockPorTalla: prenda.stockPorTalla
+                });
+                if (res && res.exito && res.id) {
+                    prenda.id = res.id;
+                    guardarPrendasEnStorage();
+                }
+            }
 
             function obtenerClaseColumnaPrendas() {
                 if (columnasVistaPrendas === 2) return 'col-12 col-md-6';
@@ -1750,7 +1414,6 @@
                 return 'col-12 col-sm-6 col-lg-4 col-xl-3';
             }
 
-            // Botones 2 en 2, 3 en 3, 4 en 4 para Stock de Prendas
             document.querySelectorAll('.btn-view-grid-prendas').forEach(btn => {
                 btn.addEventListener('click', function () {
                     document.querySelectorAll('.btn-view-grid-prendas').forEach(b => b.classList.remove('active'));
@@ -1759,10 +1422,6 @@
                     renderizarPrendasEscolares();
                 });
             });
-
-            function guardarPrendasEnStorage() {
-                localStorage.setItem('marybet_prendas_escolares', JSON.stringify(catalogoPrendasEscolares));
-            }
 
             function calcularTotalPrenda(prenda) {
                 return TALLAS_OFICIALES.reduce((acc, t) => acc + (parseInt(prenda.stockPorTalla[t], 10) || 0), 0);
@@ -1786,7 +1445,6 @@
                 }
             }
 
-            // Abrir el recuadro lateral derecho para modificar cómodamente una prenda escolar
             function abrirPanelDetallePrenda(idPrenda) {
                 const prenda = catalogoPrendasEscolares.find(p => p.id === idPrenda);
                 if (!prenda) return;
@@ -1794,7 +1452,6 @@
                 prendaSeleccionadaId = idPrenda;
                 imagenPanelDerechoDataURL = null;
 
-                // Achicar grilla izquierda y mostrar el panel derecho de prenda
                 columnaGrillaPrendas.className = 'col-12 col-lg-7 col-xl-8';
                 columnaDetallePrenda.classList.remove('d-none');
 
@@ -1813,7 +1470,8 @@
                 document.getElementById('panelPrendaInputInstitucion').value = prenda.institucion;
                 document.getElementById('panelPrendaInputNombre').value = prenda.nombre;
                 document.getElementById('panelPrendaSelectEstilo').value = prenda.estilo;
-                document.getElementById('panelPrendaInputRutaImg').value = prenda.imagen.startsWith('data:') ? '../assets/img/prenda-personalizada.jpg' : prenda.imagen;
+                document.getElementById('panelPrendaInputRutaImg').value = (prenda.imagen && prenda.imagen.startsWith('data:')) ? '' : (prenda.imagen || '../assets/img/prenda-colegio.jpg');
+                document.getElementById('panelPrendaInputRutaImg').placeholder = (prenda.imagen && prenda.imagen.startsWith('data:')) ? 'Foto subida desde tu PC (Activa)' : '../assets/img/prenda-colegio.jpg';
                 document.getElementById('panelPrendaInputFileImg').value = '';
                 document.getElementById('panelPrendaInputDescripcion').value = prenda.descripcion;
 
@@ -1844,7 +1502,6 @@
                 guardarCambiosDesdePanelDerechoPrenda(true);
             });
 
-            // Subir foto desde el panel derecho de prenda
             document.getElementById('panelPrendaInputFileImg').addEventListener('change', function (e) {
                 const file = e.target.files[0];
                 if (!file) return;
@@ -1859,7 +1516,15 @@
                 reader.readAsDataURL(file);
             });
 
-            // Actualizar tallas en vivo al cambiar los números en el panel derecho
+            document.getElementById('panelPrendaCheckActiva').addEventListener('change', function () {
+                if (!prendaSeleccionadaId) return;
+                const prenda = catalogoPrendasEscolares.find(p => p.id === prendaSeleccionadaId);
+                if (!prenda) return;
+                prenda.activa = this.checked;
+                sincronizarPrendaConServidor(prenda);
+                renderizarPrendasEscolares();
+            });
+
             TALLAS_OFICIALES.forEach(t => {
                 document.getElementById(`panelTalla_${t}`).addEventListener('input', function () {
                     if (!prendaSeleccionadaId) return;
@@ -1867,17 +1532,17 @@
                     if (!prenda) return;
                     prenda.stockPorTalla[t] = Math.max(0, parseInt(this.value, 10) || 0);
                     document.getElementById('panelPrendaBadgeTotal').textContent = `Total: ${calcularTotalPrenda(prenda)} uds.`;
+                    sincronizarPrendaConServidor(prenda);
                     renderizarPrendasEscolares();
                 });
             });
 
-            // Guardar cambios de datos de la prenda desde el panel lateral derecho
             async function guardarCambiosDesdePanelDerechoPrenda(cerrarAlGuardar = false) {
                 if (!prendaSeleccionadaId) return;
                 const prenda = catalogoPrendasEscolares.find(p => p.id === prendaSeleccionadaId);
                 if (!prenda) return;
 
-                const rutaTxt = document.getElementById('panelPrendaInputRutaImg').value.trim() || '../assets/img/prenda-colegio.jpg';
+                const rutaTxt = document.getElementById('panelPrendaInputRutaImg').value.trim();
 
                 prenda.institucion = document.getElementById('panelPrendaInputInstitucion').value.trim() || prenda.institucion;
                 prenda.nombre = document.getElementById('panelPrendaInputNombre').value.trim() || prenda.nombre;
@@ -1887,7 +1552,7 @@
 
                 if (imagenPanelDerechoDataURL) {
                     prenda.imagen = imagenPanelDerechoDataURL;
-                } else if (rutaTxt !== '../assets/img/prenda-personalizada.jpg') {
+                } else if (rutaTxt !== '' && rutaTxt !== '../assets/img/prenda-personalizada.jpg') {
                     prenda.imagen = rutaTxt;
                 }
 
@@ -1895,22 +1560,11 @@
                     prenda.stockPorTalla[t] = Math.max(0, parseInt(document.getElementById(`panelTalla_${t}`).value, 10) || 0);
                 });
 
-                guardarPrendasEnStorage();
-                await enviarPeticionInventario({
-                    accion: 'guardar_prenda',
-                    id: prenda.id,
-                    institucion: prenda.institucion,
-                    nombre: prenda.nombre,
-                    estilo: prenda.estilo,
-                    descripcion: prenda.descripcion,
-                    imagen: prenda.imagen,
-                    activa: prenda.activa,
-                    stockPorTalla: prenda.stockPorTalla
-                });
+                await sincronizarPrendaConServidor(prenda);
 
                 if (cerrarAlGuardar) {
                     cerrarPanelDetallePrenda();
-                    mostrarBannerInventario(`✅ Edición finalizada para "${prenda.nombre}".`, 'exito');
+                    mostrarBannerInventario(`✅ Edición finalizada para "${prenda.nombre}". Ya está actualizada en el catálogo de clientes.`, 'exito');
                 } else {
                     abrirPanelDetallePrenda(prenda.id);
                     mostrarBannerInventario(`💾 Cambios guardados en "${prenda.nombre}".`, 'exito');
@@ -1921,7 +1575,6 @@
                 guardarCambiosDesdePanelDerechoPrenda(false);
             });
 
-            // Aplicar Merma desde el panel derecho de prenda
             document.getElementById('btnPanelAplicarMerma').addEventListener('click', async function () {
                 if (!prendaSeleccionadaId) return;
                 const prenda = catalogoPrendasEscolares.find(p => p.id === prendaSeleccionadaId);
@@ -1948,6 +1601,7 @@
                     motivoM
                 );
 
+                guardarPrendasEnStorage();
                 await enviarPeticionInventario({
                     accion: 'ajustar_talla_prenda',
                     id: prenda.id,
@@ -1961,7 +1615,6 @@
                 mostrarBannerInventario(`📉 Merma de ${cantM} ud(s) en Talla ${tallaM} registrada.`, 'exito');
             });
 
-            // Eliminar prenda desde el panel derecho
             document.getElementById('btnPanelEliminarPrenda').addEventListener('click', async function () {
                 if (!prendaSeleccionadaId) return;
                 const prenda = catalogoPrendasEscolares.find(p => p.id === prendaSeleccionadaId);
@@ -1970,6 +1623,7 @@
                 if (confirm(`¿Eliminar definitivamente "${prenda.nombre} (${prenda.institucion})" del stock de prendas?`)) {
                     const idBorrar = prenda.id;
                     catalogoPrendasEscolares = catalogoPrendasEscolares.filter(p => p.id !== idBorrar);
+                    guardarPrendasEnStorage();
                     cerrarPanelDetallePrenda();
                     await enviarPeticionInventario({ accion: 'eliminar_prenda', id: idBorrar });
                     mostrarBannerInventario(`🗑️ Prenda "${prenda.nombre}" eliminada del inventario.`, 'exito');
@@ -2041,8 +1695,8 @@
                                     <img src="${prenda.imagen}" alt="${prenda.nombre}" class="garment-stock-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="garment-img-placeholder" style="display: none;">
                                         <span class="fs-1 mb-1">${esDeportiva ? '🏃' : '👔'}</span>
-                                        <span class="small fw-bold">Plantilla de Imagen:</span>
-                                        <code class="small text-warning">${prenda.imagen}</code>
+                                        <strong class="small d-block">${prenda.nombre}</strong>
+                                        <small class="text-white-50">${prenda.institucion}</small>
                                     </div>
 
                                     <span class="badge ${esDeportiva ? 'bg-primary' : 'bg-dark text-warning'} position-absolute top-0 start-0 m-2 px-3 py-1 rounded-pill shadow-sm">
@@ -2111,7 +1765,6 @@
                         </div>
                     `;
 
-                    // Evitar que los botones internos abran el panel sin querer, o abrirlo al pulsar la tarjeta / botón "Ver o ajustar"
                     col.querySelectorAll('.btn-talla-chip').forEach(btnTalla => {
                         btnTalla.addEventListener('click', function (e) {
                             e.stopPropagation();
@@ -2120,7 +1773,7 @@
                         });
                     });
 
-                    col.querySelector('.btn-restar-talla').addEventListener('click', function (e) {
+                    col.querySelector('.btn-restar-talla').addEventListener('click', async function (e) {
                         e.stopPropagation();
                         const t = prenda.tallaSeleccionada || 'M';
                         prenda.stockPorTalla[t] = Math.max(0, (prenda.stockPorTalla[t] || 0) - 1);
@@ -2133,11 +1786,12 @@
                             prenda.stockPorTalla[t],
                             `Venta / Retiro en Talla ${t}`
                         );
+                        await sincronizarPrendaConServidor(prenda);
                         if (prendaSeleccionadaId === prenda.id) abrirPanelDetallePrenda(prenda.id);
                         else renderizarPrendasEscolares();
                     });
 
-                    col.querySelector('.btn-sumar-talla').addEventListener('click', function (e) {
+                    col.querySelector('.btn-sumar-talla').addEventListener('click', async function (e) {
                         e.stopPropagation();
                         const t = prenda.tallaSeleccionada || 'M';
                         prenda.stockPorTalla[t] = (prenda.stockPorTalla[t] || 0) + 1;
@@ -2150,18 +1804,19 @@
                             prenda.stockPorTalla[t],
                             `Ingreso de stock en Talla ${t}`
                         );
+                        await sincronizarPrendaConServidor(prenda);
                         if (prendaSeleccionadaId === prenda.id) abrirPanelDetallePrenda(prenda.id);
                         else renderizarPrendasEscolares();
                     });
 
-                    col.querySelector('.btn-toggle-visibilidad').addEventListener('click', function (e) {
+                    col.querySelector('.btn-toggle-visibilidad').addEventListener('click', async function (e) {
                         e.stopPropagation();
                         prenda.activa = !prenda.activa;
+                        await sincronizarPrendaConServidor(prenda);
                         if (prendaSeleccionadaId === prenda.id) abrirPanelDetallePrenda(prenda.id);
                         else renderizarPrendasEscolares();
                     });
 
-                    // Al hacer clic en "Ver o ajustar ▸" o en la tarjeta, abre el recuadro lateral derecho
                     col.querySelector('.garment-stock-card').addEventListener('click', function () {
                         abrirPanelDetallePrenda(prenda.id);
                     });
@@ -2181,9 +1836,7 @@
                 el.addEventListener('change', renderizarPrendasEscolares);
             });
 
-            // =========================================================
-            // 6. MODAL PARA "+ AGREGAR NUEVA PRENDA" (Y ABRIRLA EN EL PANEL DERECHO)
-            // =========================================================
+            // 6. MODAL PARA "+ AGREGAR NUEVA PRENDA"
             const modalPrenda = document.getElementById('modalGestionPrenda');
             const formGestionPrenda = document.getElementById('formGestionPrenda');
             let imagenSubidaDataURL = null;
@@ -2216,9 +1869,9 @@
                 reader.readAsDataURL(file);
             });
 
-            formGestionPrenda.addEventListener('submit', function (e) {
+            formGestionPrenda.addEventListener('submit', async function (e) {
                 e.preventDefault();
-                const nuevoIdPrenda = Date.now();
+                const nuevoIdTemporal = Date.now();
                 const rutaTexto = document.getElementById('prendaRutaImagen').value.trim() || '../assets/img/prenda-colegio.jpg';
 
                 const nuevoStockPorTalla = {};
@@ -2227,7 +1880,7 @@
                 });
 
                 const nuevaPrenda = {
-                    id: nuevoIdPrenda,
+                    id: nuevoIdTemporal,
                     institucion: document.getElementById('prendaInstitucion').value.trim(),
                     nombre: document.getElementById('prendaNombre').value.trim(),
                     estilo: document.getElementById('prendaEstilo').value,
@@ -2241,14 +1894,14 @@
 
                 catalogoPrendasEscolares.unshift(nuevaPrenda);
                 modalPrenda.classList.add('d-none');
+
+                await sincronizarPrendaConServidor(nuevaPrenda);
                 renderizarPrendasEscolares();
-                abrirPanelDetallePrenda(nuevoIdPrenda);
-                mostrarBannerInventario('✅ Nueva prenda agregada y abierta en el panel derecho.', 'exito');
+                abrirPanelDetallePrenda(nuevaPrenda.id);
+                mostrarBannerInventario('✅ Nueva prenda guardada y sincronizada con el catálogo de clientes.', 'exito');
             });
 
-            // =========================================================
-            // 7. MODAL DE HISTORIAL DE MOVIMIENTOS (INGRESOS, CORTES Y MERMAS)
-            // =========================================================
+            // 7. MODAL DE HISTORIAL DE MOVIMIENTOS
             const modalHistorial = document.getElementById('modalHistorialMovimientos');
             let filtroTipoHistorial = 'todos';
 
@@ -2321,9 +1974,7 @@
                 });
             });
 
-            // =========================================================
             // 8. LÓGICA DE TELAS, HILOS, CIERRES, PAGINACIÓN Y NOTIFICACIONES
-            // =========================================================
             let columnasVista = 4;
             let paginaActual = 1;
             const itemsPorPagina = 8;
@@ -2562,7 +2213,7 @@
                 listaInputsUmbrales.querySelectorAll('.input-umbral-item[data-clase="tela"]').forEach(inp => { inp.value = valGlobal; });
             });
 
-            document.getElementById('btnGuardarAlertas').addEventListener('click', function () {
+            document.getElementById('btnGuardarAlertas').addEventListener('click', async function () {
                 listaInputsUmbrales.querySelectorAll('.input-umbral-item').forEach(inp => {
                     const id = parseInt(inp.getAttribute('data-id'), 10);
                     const nuevoMinimo = Math.max(1, parseInt(inp.value, 10) || 1);
@@ -2573,6 +2224,9 @@
                 modalAlertas.classList.add('d-none');
                 renderizarInventario();
                 if (telaSeleccionadaId) abrirPanelDetalle(telaSeleccionadaId);
+
+                const umbrales = catalogoTelas.map(item => ({ id: item.id, minimo: item.minimo }));
+                await enviarPeticionInventario({ accion: 'actualizar_umbrales', umbrales: umbrales });
                 mostrarBannerInventario('✅ Límites de alerta de stock actualizados.', 'exito');
             });
 
@@ -2794,7 +2448,7 @@
                 mostrarBannerInventario('✅ Edición finalizada.', 'exito');
             });
 
-            document.getElementById('btnGuardarClasificacionInsumo').addEventListener('click', function () {
+            document.getElementById('btnGuardarClasificacionInsumo').addEventListener('click', async function () {
                 if (!telaSeleccionadaId) return;
                 const item = catalogoTelas.find(t => t.id === telaSeleccionadaId);
                 if (!item) return;
@@ -2808,14 +2462,21 @@
                 item.ultimoMovimiento = `Categoría actualizada a "${nuevaCat}" • Calidad: "${nuevaCal}".`;
 
                 abrirPanelDetalle(item.id);
+                await enviarPeticionInventario({
+                    accion: 'actualizar_clasificacion_insumo',
+                    id: item.id,
+                    tipo: item.tipo,
+                    calidad: item.calidad
+                });
                 mostrarBannerInventario('✅ Categoría y calidad textil actualizadas correctamente.', 'exito');
             });
 
-            function aplicarAjusteStock(delta, motivoTexto) {
+            async function aplicarAjusteStock(delta, motivoTexto) {
                 if (!telaSeleccionadaId) return;
                 const item = catalogoTelas.find(t => t.id === telaSeleccionadaId);
                 if (!item) return;
 
+                const idActual = item.id;
                 item.cantidad = Number(Math.max(0, item.cantidad + delta).toFixed(2));
                 const unidadTxt = item.clase === 'hilo' ? 'hilo(s)' : (item.clase === 'cierre' ? 'cierre(s)' : 'm');
                 const signo = delta > 0 ? `+${delta} ${unidadTxt}` : `${delta} ${unidadTxt}`;
@@ -2836,6 +2497,13 @@
                 );
 
                 abrirPanelDetalle(item.id);
+
+                await enviarPeticionInventario({
+                    accion: 'ajustar_stock_insumo',
+                    id: idActual,
+                    delta: delta,
+                    motivo: motivoTexto
+                });
             }
 
             document.querySelectorAll('.btn-quick-adjust').forEach(btn => {
@@ -2857,12 +2525,14 @@
                 aplicarAjusteStock(cant, 'Reposición / Compra de insumo');
             });
 
-            document.getElementById('btnEliminarTelaCatalogo').addEventListener('click', function () {
+            document.getElementById('btnEliminarTelaCatalogo').addEventListener('click', async function () {
                 if (!telaSeleccionadaId) return;
                 const item = catalogoTelas.find(t => t.id === telaSeleccionadaId);
                 if (confirm(`¿Dar de baja "${item.nombre} (${item.color})" del inventario?`)) {
-                    catalogoTelas = catalogoTelas.filter(t => t.id !== telaSeleccionadaId);
+                    const idBorrar = item.id;
+                    catalogoTelas = catalogoTelas.filter(t => t.id !== idBorrar);
                     cerrarPanelEdicionInsumo();
+                    await enviarPeticionInventario({ accion: 'eliminar_insumo', id: idBorrar });
                     mostrarBannerInventario(`🗑️ Insumo "${item.nombre}" dado de baja.`, 'exito');
                 }
             });
@@ -2919,7 +2589,7 @@
             document.getElementById('btnCerrarModalNueva').addEventListener('click', () => modalNueva.classList.add('d-none'));
             document.getElementById('btnCancelarNuevaTela').addEventListener('click', () => modalNueva.classList.add('d-none'));
 
-            document.getElementById('formNuevaTela').addEventListener('submit', function (e) {
+            document.getElementById('formNuevaTela').addEventListener('submit', async function (e) {
                 e.preventDefault();
                 const nuevoId = Date.now();
                 const clase = selectClaseInsumo.value;
@@ -2961,40 +2631,35 @@
 
                 this.reset();
                 modalNueva.classList.add('d-none');
+
+                const res = await enviarPeticionInventario({
+                    accion: 'crear_insumo',
+                    clase: nuevoItem.clase,
+                    nombre: nuevoItem.nombre,
+                    tipo: nuevoItem.tipo,
+                    calidad: nuevoItem.calidad,
+                    color: nuevoItem.color,
+                    hex: nuevoItem.hex,
+                    cantidad: nuevoItem.cantidad,
+                    descripcion: nuevoItem.descripcion,
+                    sirvePara: nuevoItem.sirvePara
+                });
+                if (res && res.exito && res.id) {
+                    nuevoItem.id = res.id;
+                    if (res.codigo) nuevoItem.codigo = res.codigo;
+                }
+
                 renderizarInventario();
-                abrirPanelDetalle(nuevoId);
+                abrirPanelDetalle(nuevoItem.id);
                 mostrarBannerInventario(`✅ Insumo "${nuevoItem.nombre}" agregado correctamente.`, 'exito');
             });
 
-            // =========================================================
-            // 9. CONEXIÓN EN TIEMPO REAL CON ../backend/api/inventario.php
-            // =========================================================
-            const URL_API_INVENTARIO = '../backend/api/inventario.php';
-
-            function obtenerCabecerasAuth() {
-                const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
-                const headers = { 'Content-Type': 'application/json' };
-                if (token) headers['Authorization'] = 'Bearer ' + token;
-                return headers;
-            }
-
-            async function enviarPeticionInventario(payload) {
-                try {
-                    const resp = await fetch(URL_API_INVENTARIO, {
-                        method: 'POST',
-                        headers: obtenerCabecerasAuth(),
-                        body: JSON.stringify(payload)
-                    });
-                    return await resp.json();
-                } catch (err) {
-                    return null;
-                }
-            }
-
+            // 9. CARGA INICIAL SIN CACHÉ DESDE ../backend/api/inventario.php
             async function cargarInventarioDesdeMySQL() {
                 try {
-                    const resp = await fetch(URL_API_INVENTARIO, {
+                    const resp = await fetch(URL_API_INVENTARIO + '?_t=' + Date.now(), {
                         method: 'GET',
+                        cache: 'no-store',
                         headers: obtenerCabecerasAuth()
                     });
                     const data = await resp.json();
@@ -3006,7 +2671,14 @@
                             }));
                         }
                         if (Array.isArray(data.prendas) && data.prendas.length > 0) {
-                            catalogoPrendasEscolares = data.prendas;
+                            const locales = JSON.parse(localStorage.getItem('marybet_prendas_escolares') || '[]');
+                            catalogoPrendasEscolares = data.prendas.map(pBD => {
+                                const localMatch = locales.find(l => l.id === pBD.id);
+                                if (localMatch && localMatch.imagen && localMatch.imagen.startsWith('data:') && (!pBD.imagen || pBD.imagen.length < 300)) {
+                                    pBD.imagen = localMatch.imagen;
+                                }
+                                return pBD;
+                            });
                             guardarPrendasEnStorage();
                         }
                         if (Array.isArray(data.movimientos) && data.movimientos.length > 0) {
@@ -3017,69 +2689,6 @@
                     }
                 } catch (err) {}
             }
-
-            const aplicarAjusteStockOriginal = aplicarAjusteStock;
-            aplicarAjusteStock = async function (delta, motivoTexto) {
-                const idActual = telaSeleccionadaId;
-                aplicarAjusteStockOriginal(delta, motivoTexto);
-                if (idActual) {
-                    await enviarPeticionInventario({
-                        accion: 'ajustar_stock_insumo',
-                        id: idActual,
-                        delta: delta,
-                        motivo: motivoTexto
-                    });
-                    await cargarInventarioDesdeMySQL();
-                }
-            };
-
-            document.getElementById('btnGuardarAlertas').addEventListener('click', async function () {
-                const umbrales = catalogoTelas.map(item => ({ id: item.id, minimo: item.minimo }));
-                await enviarPeticionInventario({ accion: 'actualizar_umbrales', umbrales: umbrales });
-            });
-
-            document.getElementById('formNuevaTela').addEventListener('submit', async function () {
-                const recienCreado = catalogoTelas[0];
-                if (recienCreado) {
-                    const res = await enviarPeticionInventario({
-                        accion: 'crear_insumo',
-                        clase: recienCreado.clase,
-                        nombre: recienCreado.nombre,
-                        tipo: recienCreado.tipo,
-                        calidad: recienCreado.calidad,
-                        color: recienCreado.color,
-                        hex: recienCreado.hex,
-                        cantidad: recienCreado.cantidad,
-                        descripcion: recienCreado.descripcion,
-                        sirvePara: recienCreado.sirvePara
-                    });
-                    if (res && res.exito) {
-                        await cargarInventarioDesdeMySQL();
-                    }
-                }
-            });
-
-            document.getElementById('formGestionPrenda').addEventListener('submit', async function () {
-                const prendaObj = catalogoPrendasEscolares[0];
-                if (prendaObj) {
-                    const res = await enviarPeticionInventario({
-                        accion: 'guardar_prenda',
-                        id: 0,
-                        institucion: prendaObj.institucion,
-                        nombre: prendaObj.nombre,
-                        estilo: prendaObj.estilo,
-                        descripcion: prendaObj.descripcion,
-                        imagen: prendaObj.imagen,
-                        activa: prendaObj.activa,
-                        stockPorTalla: prendaObj.stockPorTalla
-                    });
-                    if (res && res.exito) {
-                        prendaObj.id = res.id;
-                        guardarPrendasEnStorage();
-                        renderizarPrendasEscolares();
-                    }
-                }
-            });
 
             renderizarInventario();
             cargarInventarioDesdeMySQL();

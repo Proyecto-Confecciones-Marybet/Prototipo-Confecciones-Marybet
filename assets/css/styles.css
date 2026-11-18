@@ -1876,3 +1876,523 @@ body.dark-mode .btn-talla-chip.active {
     border-style: dashed;
     color: #dc3545;
 }
+
+/* ==========================================================================
+   SISTEMA VISUAL UNIFICADO MARYBET (CLIENTES, INVENTARIO, CATÁLOGO, 2D Y DASHBOARD)
+   Paleta: Negro (#060407), Café Taller (#5B4A30), Crema Dorado (#FBE292)
+========================================================================== */
+
+/* 1. Prevención global de desbordamiento lateral en grillas y paneles */
+.clientes-layout-row > [class*="col-"],
+.row > [class*="col-"],
+.shadcn-card,
+.inventory-toolbar-card,
+.fabric-detail-panel,
+.manual-adjust-box,
+.sirve-para-box,
+.custom-modal-card,
+.customizer-sidebar,
+.canvas-workspace-card {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* 2. Casillas y selectores con texto oscuro profundo (#060407) y alto contraste */
+main .form-control,
+main .form-select,
+.custom-modal-card .form-control,
+.custom-modal-card .form-select,
+.quick-pay-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    color: #060407 !important;
+    background-color: #ffffff !important;
+    border: 1.5px solid #5B4A30 !important;
+    font-weight: 600 !important;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+main textarea.form-control,
+.custom-modal-card textarea.form-control {
+    white-space: pre-wrap;
+}
+
+main .form-control::placeholder,
+.custom-modal-card .form-control::placeholder {
+    color: #6b5e4c !important;
+    font-weight: 400 !important;
+}
+
+main .form-control:focus,
+main .form-select:focus,
+.custom-modal-card .form-control:focus,
+.custom-modal-card .form-select:focus {
+    border-color: #060407 !important;
+    box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.65) !important;
+    background-color: #fffef9 !important;
+}
+
+/* Resaltado cálido en formularios y paneles laterales en modo edición */
+.form-editing-mode .form-control,
+.form-editing-mode .form-select,
+.fabric-detail-panel .form-control,
+.fabric-detail-panel .form-select {
+    background-color: #fffdf2 !important;
+    border-color: #b58500 !important;
+    color: #060407 !important;
+    font-weight: 700 !important;
+}
+
+/* Buscadores superiores con lupa */
+.search-pill-box {
+    background-color: #ffffff !important;
+    border: 2px solid #5B4A30 !important;
+    border-radius: 50rem;
+}
+
+.search-pill-box .search-input-field {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: #060407 !important;
+    font-weight: 600 !important;
+}
+
+/* 3. Botones amigables con la paleta oficial y alto contraste */
+.btn-marybet-primary {
+    background-color: #060407 !important;
+    color: #FBE292 !important;
+    border: 1.5px solid #060407 !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease;
+}
+
+.btn-marybet-primary:hover {
+    background-color: #5B4A30 !important;
+    color: #ffffff !important;
+    border-color: #5B4A30 !important;
+}
+
+.btn-marybet-cafe-solid {
+    background-color: #5B4A30 !important;
+    color: #ffffff !important;
+    border: 1.5px solid #5B4A30 !important;
+    font-weight: 700 !important;
+}
+
+.btn-marybet-cafe-solid:hover {
+    background-color: #060407 !important;
+    color: #FBE292 !important;
+}
+
+.btn-marybet-crema {
+    background-color: #FBE292 !important;
+    color: #060407 !important;
+    border: 1.5px solid #5B4A30 !important;
+    font-weight: 700 !important;
+}
+
+.btn-marybet-crema:hover {
+    background-color: #f5d162 !important;
+    color: #060407 !important;
+}
+
+/* Pestañas y selectores de vista (2 en 2, 3 en 3, 4 en 4, Frente/Espalda) */
+.shadcn-tabs-group {
+    background-color: #efeae0;
+    border: 1.5px solid #5B4A30;
+}
+
+.shadcn-tab-btn {
+    color: #060407 !important;
+    font-weight: 700 !important;
+    border: none;
+    background: transparent;
+    transition: all 0.2s ease;
+}
+
+.shadcn-tab-btn.active {
+    background-color: #060407 !important;
+    color: #FBE292 !important;
+}
+
+.btn-view-grid,
+.btn-view-grid-prendas,
+.btn-view-grid-cat,
+.btn-view-toggle {
+    background-color: #ffffff !important;
+    color: #060407 !important;
+    border: 1.5px solid #5B4A30 !important;
+    font-weight: 700 !important;
+}
+
+.btn-view-grid.active,
+.btn-view-grid-prendas.active,
+.btn-view-grid-cat.active,
+.btn-view-toggle.active {
+    background-color: #060407 !important;
+    color: #FBE292 !important;
+    border-color: #060407 !important;
+}
+
+/* 4. Modo Edición Amarillo Visible y Botón Verde "Terminar edición" */
+.editing-alert-banner {
+    background-color: #ffda3b;
+    color: #060407;
+    border: 2px solid #060407;
+    border-radius: 12px;
+    padding: 0.65rem 0.95rem;
+    box-shadow: 0 4px 12px rgba(255, 218, 59, 0.35);
+}
+
+.btn-finish-editing-green {
+    background-color: #198754 !important;
+    color: #ffffff !important;
+    border: 2px solid #0f5132 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 10px rgba(25, 135, 84, 0.28);
+}
+
+.btn-finish-editing-green:hover {
+    background-color: #146c43 !important;
+    color: #ffffff !important;
+}
+
+.client-card-editing-active,
+.fabric-card-selected,
+.garment-card-selected {
+    border: 3px solid #ffda3b !important;
+    box-shadow: 0 0 0 4px rgba(255, 218, 59, 0.3) !important;
+}
+
+.sale-row-selected {
+    background-color: #fff9db !important;
+    outline: 2px solid #ffda3b;
+}
+
+/* Franja fija del Previsualizador 2D para que el banner amarillo no mueva el lienzo */
+.canvas-status-fixed-slot {
+    position: relative;
+    width: 100%;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.canvas-default-status-bar {
+    width: 100%;
+    min-height: 54px;
+    background-color: #fdfbf7;
+    border: 1.5px solid rgba(91, 74, 48, 0.35);
+    border-radius: 12px;
+    padding: 0.45rem 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.editing-alert-banner-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 15;
+    background-color: #ffda3b;
+    color: #060407;
+    border: 2px solid #060407;
+    border-radius: 12px;
+    padding: 0.4rem 0.85rem;
+    box-shadow: 0 4px 12px rgba(255, 218, 59, 0.35);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+.editing-alert-banner-overlay.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* 5. Signo de interrogación (?) con recuadro explicativo flotante */
+.help-q-mark {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background-color: #FBE292;
+    color: #060407 !important;
+    border: 1.5px solid #5B4A30;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+    cursor: help;
+    margin-left: 0.35rem;
+    flex-shrink: 0;
+    vertical-align: middle;
+    user-select: none;
+}
+
+.help-q-mark::after {
+    content: attr(data-help);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    width: 235px;
+    padding: 0.55rem 0.75rem;
+    background-color: #060407;
+    color: #ffffff;
+    border: 1.5px solid #FBE292;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 9999;
+}
+
+.help-q-mark:hover::after,
+.help-q-mark:focus::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 6. Catálogo Retail y Stock de Prendas Admin (Recuadro cuadrado fijo sin estirarse) */
+.garment-stock-card,
+.retail-product-card {
+    border: 2px solid rgba(91, 74, 48, 0.25);
+    border-radius: 16px;
+    background-color: #ffffff;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    overflow: hidden !important;
+    cursor: pointer;
+}
+
+body.dark-mode .garment-stock-card,
+body.dark-mode .retail-product-card {
+    background-color: #1c1920;
+    border-color: rgba(251, 226, 146, 0.25);
+}
+
+/* Recuadro contenedor de la foto con tamaño fijo y centrado */
+.garment-img-container,
+.retail-img-box {
+    width: 100% !important;
+    height: 260px !important;
+    max-height: 260px !important;
+    background-color: #fdfbf7;
+    padding: 12px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    position: relative;
+    border-bottom: 2px solid rgba(91, 74, 48, 0.2);
+    box-sizing: border-box;
+}
+
+body.dark-mode .garment-img-container,
+body.dark-mode .retail-img-box {
+    background-color: #242028;
+}
+
+/* Tamaño del recuadro en el panel lateral derecho de inventario y en el modal de catálogo */
+#columnaDetallePrenda .garment-img-container {
+    height: 220px !important;
+    max-height: 220px !important;
+}
+
+#modalDetalleProductoRetail .retail-img-box {
+    height: 300px !important;
+    max-height: 300px !important;
+}
+
+/* Regla estricta para la imagen: se ajusta al cuadrado sin estirarse ni salirse jamás */
+img.garment-stock-img,
+img.retail-product-img,
+#panelPrendaImgPreview,
+#modalRetailImg {
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 230px !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.3s ease;
+}
+
+#columnaDetallePrenda img.garment-stock-img,
+#panelPrendaImgPreview {
+    max-height: 195px !important;
+}
+
+#modalDetalleProductoRetail img.retail-product-img,
+#modalRetailImg {
+    max-height: 270px !important;
+}
+
+.garment-stock-card:hover img.garment-stock-img,
+.retail-product-card:hover img.retail-product-img {
+    transform: scale(1.03);
+}
+/* 7. Cajas de Pago Rápido (Clientes) y Ganancias (Dashboard / Retail) */
+.quick-payment-box,
+.consumption-summary-box {
+    background-color: #fdfbf7;
+    border: 1.5px solid #5B4A30;
+    border-radius: 12px;
+    padding: 0.75rem;
+}
+
+.badge-pago-listo,
+.badge-ganancia-total {
+    background-color: #198754 !important;
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: 50rem;
+    border: 1.5px solid #0f5132;
+}
+
+.badge-pago-pendiente {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: 50rem;
+}
+
+.summary-earnings-banner,
+.retail-banner-top {
+    background: linear-gradient(135deg, #060407 0%, #5B4A30 100%);
+    color: #ffffff;
+    border: 2px solid #FBE292;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+}
+
+/* 8. Menú Flotante de Accesibilidad y Quiénes Somos (index.html) */
+.accessibility-menu-panel {
+    position: fixed;
+    bottom: 86px;
+    right: 24px;
+    width: 270px;
+    background-color: #ffffff;
+    color: #060407;
+    border: 2px solid #5B4A30;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 12px 28px rgba(6, 4, 7, 0.28);
+    z-index: 1055;
+}
+
+body.dark-mode .accessibility-menu-panel {
+    background-color: #1c1920;
+    color: #f4ebd9;
+    border-color: #FBE292;
+}
+
+.btn-acc-option {
+    background-color: #fdfbf7;
+    color: #060407;
+    border: 1.5px solid #5B4A30;
+    font-weight: 700;
+    font-size: 0.82rem;
+    border-radius: 10px;
+    padding: 0.45rem 0.75rem;
+    text-align: left;
+    transition: all 0.15s ease;
+}
+
+.btn-acc-option:hover,
+.btn-acc-option.active {
+    background-color: #060407;
+    color: #FBE292;
+    border-color: #060407;
+}
+
+body.acc-highlight-links a,
+body.acc-highlight-links button {
+    outline: 2px dashed #FBE292 !important;
+    outline-offset: 2px;
+}
+
+.quienes-somos-badge {
+    background-color: #FBE292;
+    color: #060407;
+    border: 1.5px solid #5B4A30;
+    font-weight: 700;
+}
+
+.quienes-somos-card {
+    background-color: #fdfbf7;
+    border: 2px solid rgba(91, 74, 48, 0.25);
+    border-radius: 18px;
+}
+
+body.dark-mode .quienes-somos-card {
+    background-color: #1c1920;
+    border-color: rgba(251, 226, 146, 0.25);
+}
+
+
+/* Posicionamiento fijo para insignias sobre imágenes (Arriba a la izquierda sin salirse del recuadro) */
+.badge-disponible-topleft {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 10 !important;
+    max-width: calc(100% - 20px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    padding: 0.38rem 0.75rem !important;
+    border-radius: 50rem !important;
+    box-shadow: 0 3px 8px rgba(6, 4, 7, 0.25) !important;
+}
+
+/* Soporte explícito para esquinas en tarjetas de inventario admin */
+.garment-img-container .top-0.start-0 {
+    top: 10px !important;
+    left: 10px !important;
+    right: auto !important;
+    bottom: auto !important;
+}
+
+.garment-img-container .top-0.end-0 {
+    top: 10px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+}

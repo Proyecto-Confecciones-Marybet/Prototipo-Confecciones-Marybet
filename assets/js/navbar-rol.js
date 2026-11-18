@@ -1,28 +1,75 @@
 /**
- * Controlador de Rol, Sesión y Cambio de Vista (Administrador <-> Cliente)
- * Confecciones Marybet
+ * Controlador global de Barra de Navegación Dual (Cliente / Administrador)
+ * Ruta: Prototipo/assets/js/navbar-rol.js
  */
 document.addEventListener('DOMContentLoaded', function () {
-    const paginasExclusivasAdmin = ['inventario.html', 'dashboard.html', 'clientes.html'];
-    const paginaActual = window.location.pathname.split('/').pop() || 'index.html';
+    const navCliente = document.getElementById('navVistaCliente');
+    const navAdmin   = document.getElementById('navVistaAdmin');
+    const btnCambiarAVistaCliente = document.getElementById('btnCambiarAVistaCliente');
+    const btnVolverVistaAdmin     = document.getElementById('btnVolverVistaAdmin');
+    const btnSalirSesionAdmin     = document.getElementById('btnSalirSesionAdmin');
+    const btnCerrarCuentaCliente  = document.getElementById('btnCerrarCuentaCliente');
 
-    // Si se abre directamente una vista interna del taller en el prototipo, asegura el rol admin
-    if (paginasExclusivasAdmin.includes(paginaActual) && !localStorage.getItem('marybet_rol')) {
-        localStorage.setItem('marybet_rol', 'admin');
-        localStorage.setItem('marybet_vista', 'admin');
+    // 1. Asegurar automáticamente que el enlace "Guías y Blog" apunte siempre a "Ver catálogo de prendas" (catalogo.html)
+    document.querySelectorAll('#navVistaCliente a.nav-link').forEach(link => {
+        const href = link.getAttribute('href') || '';
+        const texto = link.textContent.trim().toLowerCase();
+        if (href.includes('#como-trabajamos') || texto.includes('guías y blog') || texto.includes('guias y blog')) {
+            link.setAttribute('href', 'catalogo.html');
+            link.textContent = 'Ver catálogo de prendas';
+        }
+    });
+
+    // 2. Si el usuario ya inició sesión, el ícono de perfil lleva a cuenta.html en lugar de login.html
+    const rolGuardado = localStorage.getItem('marybet_rol');
+    if (rolGuardado) {
+        document.querySelectorAll('#navVistaCliente a[href="login.html"]').forEach(a => {
+            a.setAttribute('href', 'cuenta.html');
+            a.setAttribute('title', 'Mi Cuenta (' + (localStorage.getItem('marybet_usuario') || 'Activo') + ')');
+        });
     }
 
-    const navAdmin = document.getElementById('navVistaAdmin');
-    const navCliente = document.getElementById('navVistaCliente');
-    const btnVolverAdmin = document.getElementById('btnVolverVistaAdmin');
-    const btnCambiarACliente = document.getElementById('btnCambiarAVistaCliente');
-    const btnSalirAdmin = document.getElementById('btnSalirSesionAdmin');
-    const btnCerrarCuentaCliente = document.getElementById('btnCerrarCuentaCliente');
+    function aplicarEstadoNavbar() {
+        const rol   = localStorage.getItem('marybet_rol'); // 'admin' | 'cliente' | null
+        const vista = localStorage.getItem('marybet_vista') || rol || 'cliente';
 
-    // Función centralizada para cerrar sesión y limpiar el navegador
+        if (!navCliente || !navAdmin) return;
+
+        if (rol === 'admin' && vista === 'admin') {
+            navCliente.classList.add('d-none');
+            navAdmin.classList.remove('d-none');
+        } else {
+            navAdmin.classList.add('d-none');
+            navCliente.classList.remove('d-none');
+
+            // Si es administrador viendo la vista cliente, mostrar botón "🔒 Volver a Admin"
+            if (btnVolverVistaAdmin) {
+                btnVolverVistaAdmin.classList.toggle('d-none', rol !== 'admin');
+            }
+
+            // Mostrar botón "Cerrar cuenta" si hay cualquier sesión activa
+            if (btnCerrarCuentaCliente) {
+                btnCerrarCuentaCliente.classList.toggle('d-none', !rol);
+            }
+        }
+    }
+
+    if (btnCambiarAVistaCliente) {
+        btnCambiarAVistaCliente.addEventListener('click', function () {
+            localStorage.setItem('marybet_vista', 'cliente');
+            aplicarEstadoNavbar();
+        });
+    }
+
+    if (btnVolverVistaAdmin) {
+        btnVolverVistaAdmin.addEventListener('click', function () {
+            localStorage.setItem('marybet_vista', 'admin');
+            aplicarEstadoNavbar();
+        });
+    }
+
     function cerrarSesionGlobal(e) {
         if (e) e.preventDefault();
-        sessionStorage.removeItem('marybet_token');
         localStorage.removeItem('marybet_token');
         localStorage.removeItem('marybet_rol');
         localStorage.removeItem('marybet_vista');
@@ -30,81 +77,17 @@ document.addEventListener('DOMContentLoaded', function () {
         localStorage.removeItem('marybet_correo');
         localStorage.removeItem('marybet_telefono');
         localStorage.removeItem('marybet_id_usuario');
-        window.location.href = 'login.html';
+        sessionStorage.removeItem('marybet_token');
+        window.location.href = 'index.html';
     }
 
-    function actualizarEstadoNavbar() {
-        const rolGuardado = localStorage.getItem('marybet_rol'); // 'admin', 'cliente' o null
-        const estaLogueado = rolGuardado === 'admin' || rolGuardado === 'cliente';
-        const esAdmin = rolGuardado === 'admin';
-        const vistaActual = localStorage.getItem('marybet_vista') || (esAdmin ? 'admin' : 'cliente');
-        const nombreUsuario = localStorage.getItem('marybet_usuario') || 'Mi Cuenta';
-
-        if (!navAdmin || !navCliente) return;
-
-        // 1. Alternar entre barra de Administrador y barra de Usuario
-        if (esAdmin && vistaActual === 'admin') {
-            navAdmin.classList.remove('d-none');
-            navCliente.classList.add('d-none');
-        } else {
-            navAdmin.classList.add('d-none');
-            navCliente.classList.remove('d-none');
-
-            // Si es administrador en "Vista Cliente", mostrar botón para regresar a Admin
-            if (btnVolverAdmin) {
-                btnVolverAdmin.classList.toggle('d-none', !esAdmin);
-            }
-        }
-
-        // 2. Configurar el ícono de persona y el botón "Cerrar cuenta" en el Navbar de Usuario
-        const linkIconoPersona = navCliente.querySelector('a[aria-label="Cuenta de Usuario"]');
-        if (linkIconoPersona) {
-            if (estaLogueado) {
-                linkIconoPersona.setAttribute('href', 'cuenta.html');
-                linkIconoPersona.setAttribute('title', `Mi Cuenta (${nombreUsuario})`);
-                const svg = linkIconoPersona.querySelector('svg');
-                if (svg) svg.setAttribute('fill', '#FBE292');
-            } else {
-                linkIconoPersona.setAttribute('href', 'login.html');
-                linkIconoPersona.setAttribute('title', 'Iniciar Sesión / Registrarse');
-                const svg = linkIconoPersona.querySelector('svg');
-                if (svg) svg.setAttribute('fill', 'currentColor');
-            }
-        }
-
-        if (btnCerrarCuentaCliente) {
-            btnCerrarCuentaCliente.classList.toggle('d-none', !estaLogueado);
-        }
-
-        // 3. Marcar como activo el botón de la página actual en el menú de Administrador
-        document.querySelectorAll('.admin-nav-pill').forEach(link => {
-            const href = link.getAttribute('href');
-            link.classList.toggle('active', href === paginaActual);
-        });
-    }
-
-    // Eventos de cambio de vista y cierre de sesión
-    if (btnCambiarACliente) {
-        btnCambiarACliente.addEventListener('click', function () {
-            localStorage.setItem('marybet_vista', 'cliente');
-            actualizarEstadoNavbar();
-        });
-    }
-
-    if (btnVolverAdmin) {
-        btnVolverAdmin.addEventListener('click', function () {
-            localStorage.setItem('marybet_vista', 'admin');
-            actualizarEstadoNavbar();
-        });
-    }
-
-    if (btnSalirAdmin) {
-        btnSalirAdmin.addEventListener('click', cerrarSesionGlobal);
+    if (btnSalirSesionAdmin) {
+        btnSalirSesionAdmin.addEventListener('click', cerrarSesionGlobal);
     }
 
     if (btnCerrarCuentaCliente) {
         btnCerrarCuentaCliente.addEventListener('click', cerrarSesionGlobal);
     }
 
-    actualizarEstadoNavbar();
+    aplicarEstadoNavbar();
 });
