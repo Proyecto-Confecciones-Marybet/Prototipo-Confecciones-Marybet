@@ -1,76 +1,77 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- El siguiente bloque define los metadatos esenciales de codificación, adaptabilidad móvil, manifiesto de acceso directo (PWA) y título del documento -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060407">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Marybet Taller">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/img/LogoCM.png">
     <title>Confecciones Marybet - Inicio</title>
-    <!-- Bootstrap CSS Local (Funciona sin internet) -->
+
+    <!-- El siguiente bloque vincula las hojas de estilo locales del marco visual Bootstrap y el sistema de diseño modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <!-- Hoja de estilos personalizada -->
-    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
 </head>
 <body>
 
-    <!-- ==========================================
-         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
-    =========================================== -->
+    <!-- La siguiente sección estructura el encabezado superior con navegación dual diferenciada para clientes y administradores -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE -->
+        <!-- El siguiente bloque define la barra de navegación pública orientada a visitantes y clientes registrados -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 
-                <!-- 1. IZQUIERDA: LOGO FIJO -->
+                <!-- El siguiente elemento presenta el logotipo institucional con enlace directo a la portada de inicio -->
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
                     <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
                 </a>
 
-                <!-- Botón menú hamburguesa para celulares -->
+                <!-- El siguiente botón despliega u oculta el menú de navegación en resoluciones móviles y tabletas -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE CLIENTE -->
+                <!-- El siguiente contenedor agrupa los enlaces centrales de navegación y los accesos rápidos de usuario -->
                 <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
                     
-                    <!-- 2. CENTRO: ENLACES DISTRIBUIDOS EQUITATIVAMENTE ENTRE EL LOGO Y LA DERECHA -->
+                    <!-- El siguiente bloque distribuye equitativamente los enlaces hacia las secciones principales de la plataforma -->
                     <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center nav-separator">
-                            <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
+                            <a class="nav-link text-white" href="#quienes-somos">Quienes Somos</a>
                         </li>
                         <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="previsualizador.html">¡Personaliza tu prenda!</a>
                         </li>
                         <li class="nav-item flex-fill text-center nav-separator">
-                            <a class="nav-link text-white" href="index.html#como-trabajamos">Guías y Blog</a>
+                            <a class="nav-link text-white" href="catalogo.html">Ver catálogo de prendas</a>
                         </li>
                         <li class="nav-item flex-fill text-center">
                             <a class="nav-link text-white" href="#contactos">Contactos</a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: ÍCONOS DE PERFIL, CARRITO Y CERRAR CUENTA FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <!-- El siguiente bloque alinea los controles de retorno administrativo, perfil de cuenta, acceso al personalizador y cierre de sesión -->
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         
-                        <!-- Solo visible si el Administrador activó "Vista Cliente" -->
                         <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Admin
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Volver a Admin
                         </button>
 
-                        <!-- Ícono Cuenta / Perfil -->
                         <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
 
-                        <!-- Ícono Carrito / Previsualizador 2D -->
                         <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
 
-                        <!-- Botón Cerrar Cuenta a la derecha -->
                         <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
                             Cerrar cuenta
                         </button>
@@ -80,61 +81,58 @@
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <!-- El siguiente bloque define la barra de navegación interna exclusiva para usuarios con rol administrativo -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 
-                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER FIJOS A LA IZQUIERDA -->
+                <!-- El siguiente contenedor presenta la marca institucional junto al identificador visual del entorno administrativo -->
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
                     <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
                     </a>
                     <span class="badge badge-admin-role d-none d-sm-inline-block">
-                        🔒 Modo Taller / Admin
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Modo Taller / Admin
                     </span>
                 </div>
 
-                <!-- Botón menú hamburguesa para celulares/tablets -->
+                <!-- El siguiente botón controla el despliegue responsivo de los módulos de gestión en dispositivos compactos -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú administrativo">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE ADMIN -->
+                <!-- El siguiente bloque organiza los accesos a módulos operativos del taller y los controles de vista o cierre -->
                 <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
-                    
-                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR CENTRADOS Y DISTRIBUIDOS ENTRE EL LOGO Y LA DERECHA -->
                     <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
-                                📦 Inventario (ERP)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg> Inventario (ERP)
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
-                                📊 Dashboard Ventas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg> Dashboard Ventas
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
-                                👥 Gestión de Clientes
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Gestión de Clientes
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
-                                👕 Previsualizador 2D
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg> Previsualizador 2D
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
-                                👤 Mi Cuenta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: CONTROLES DE ADMIN FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
-                            👁️ Vista Cliente
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Vista Cliente
                         </button>
 
                         <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
@@ -146,29 +144,21 @@
                             Salir
                         </a>
                     </div>
-
                 </div>
             </div>
         </nav>
     </header>
 
     <main>
-<!-- =====================================================
-             2. PORTADA PRINCIPAL (HERO CON CAPAS SUPERPUESTAS)
-        ====================================================== -->
+        <!-- La siguiente sección estructura el carrusel principal de bienvenida mediante capas visuales superpuestas -->
         <section id="heroCarousel" class="carousel slide hero-section" data-bs-interval="false">
             <div class="carousel-inner h-100">
                 
-                <!-- =========================================================
-                     PANTALLA 1 DEL CARRUSEL DE INICIO (Aparece por defecto)
-                ========================================================== -->
+                <!-- El siguiente bloque define la primera diapositiva promocional con llamada a cotización y catálogo -->
                 <div class="carousel-item active h-100">
                     <div class="hero-slide position-relative w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
-                        
-                        <!-- 1. IMAGEN DE FONDO (PANTALLA 1) -->
                         <img src="../assets/img/fondo-sala.png" alt="Fondo Confecciones Marybet" class="hero-bg-img">
 
-                        <!-- 2. TÍTULO Y SUBTÍTULO (PANTALLA 1) -->
                         <div class="hero-layer-text mt-4 mt-md-5 pt-3">
                             <h1 class="hero-title">Sobre la calidad y el oficio</h1>
                             <p class="hero-subtitle">
@@ -176,33 +166,24 @@
                             </p>
                         </div>
 
-                        <!-- 3. IMAGEN CENTRAL RECORTADA ABAJO (PANTALLA 1) -->
                         <img src="../assets/img/estudiantes.png" alt="Estudiantes uniformados" class="hero-center-bottom-img">
 
-                        <!-- 4. BOTONES DE ACCIÓN (PANTALLA 1) -->
                         <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
-                            <a href="https://wa.me/56900000000" target="_blank" class="btn btn-cta-dark rounded-pill">
+                            <a href="https://wa.me/56999999999" target="_blank" class="btn btn-cta-dark rounded-pill">
                                 Cotizar por Whatsapp
                             </a>
-                            <a href="#seccion-carrusel-tarjetas" class="btn btn-cta-cream rounded-pill">
-                                Ver trabajos
+                            <a href="catalogo.html" class="btn btn-cta-cream rounded-pill">
+                                Ver catálogo de prendas
                             </a>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- =========================================================
-                     PANTALLA 2 DEL CARRUSEL DE INICIO (Al presionar la flecha)
-                     -> Cambia aquí las rutas src="..." y los textos
-                ========================================================== -->
+                <!-- El siguiente bloque define la segunda diapositiva promocional orientada al diseño personalizado en 2D -->
                 <div class="carousel-item h-100">
                     <div class="hero-slide position-relative w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
-                        
-                        <!-- 1. CAMBIAR IMAGEN DE FONDO (PANTALLA 2) -->
                         <img src="../assets/img/fondo-sala.png" alt="Segunda portada" class="hero-bg-img">
 
-                        <!-- 2. CAMBIAR TÍTULO Y SUBTÍTULO (PANTALLA 2) -->
                         <div class="hero-layer-text mt-4 mt-md-5 pt-3">
                             <h2 class="hero-title">Diseños para tu generación</h2>
                             <p class="hero-subtitle">
@@ -210,58 +191,22 @@
                             </p>
                         </div>
 
-                        <!-- 3. CAMBIAR IMAGEN CENTRAL RECORTADA ABAJO (PANTALLA 2) -->
-                        <img src="../assets/img/" alt="Segunda imagen central" class="hero-center-bottom-img">
+                        <img src="../assets/img/estudiantes.png" alt="Segunda imagen central" class="hero-center-bottom-img">
 
-                        <!-- 4. BOTONES DE ACCIÓN (PANTALLA 2) -->
                         <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
-                            <a href="https://wa.me/56900000000" target="_blank" class="btn btn-cta-dark rounded-pill">
-                                Cotizar por Whatsapp
+                            <a href="previsualizador.html" class="btn btn-cta-dark rounded-pill">
+                                Personalizar en 2D
                             </a>
                             <a href="#seccion-carrusel-tarjetas" class="btn btn-cta-cream rounded-pill">
                                 Ver trabajos
                             </a>
                         </div>
-
                     </div>
                 </div>
-
-                <!-- =========================================================
-                     PANTALLA 3 DEL CARRUSEL DE INICIO (Opcional)
-                     -> Si quieres una 3ra pantalla, descomenta este bloque.
-                     -> Si solo quieres 2 pantallas, déjalo comentado o bórralo.
-                ========================================================== -->
-                <!--
-                <div class="carousel-item h-100">
-                    <div class="hero-slide position-relative w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
-                        
-                        <img src="../assets/img/fondo-sala-3.png" alt="Tercera portada" class="hero-bg-img">
-
-                        <div class="hero-layer-text mt-4 mt-md-5 pt-3">
-                            <h2 class="hero-title">Ropa clínica y salud</h2>
-                            <p class="hero-subtitle">
-                                Comodidad y resistencia<br>para tu jornada diaria.
-                            </p>
-                        </div>
-
-                        <img src="../assets/img/clinica-recortada.png" alt="Tercera imagen central" class="hero-center-bottom-img">
-
-                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
-                            <a href="https://wa.me/56900000000" target="_blank" class="btn btn-cta-dark rounded-pill">
-                                Cotizar por Whatsapp
-                            </a>
-                            <a href="#seccion-carrusel-tarjetas" class="btn btn-cta-cream rounded-pill">
-                                Ver trabajos
-                            </a>
-                        </div>
-
-                    </div>
-                </div>
-                -->
 
             </div>
 
-            <!-- Flechas laterales en círculo semitransparente -->
+            <!-- El siguiente par de controles gestiona el desplazamiento lateral entre las diapositivas de la portada -->
             <button class="carousel-control-prev custom-arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Anterior">
                 <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
                     <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
@@ -273,22 +218,42 @@
                 </svg>
             </button>
 
-            <!-- Botón Flotante de Accesibilidad -->
-            <button class="btn-accesibilidad" type="button" aria-label="Opciones de accesibilidad" title="Accesibilidad">
+            <!-- El siguiente botón flotante permite desplegar el cuadro de diálogo con ajustes de accesibilidad visual -->
+            <button id="btnAccesibilidadFlotante" class="btn-accesibilidad" type="button" aria-label="Opciones de accesibilidad" title="Opciones de Accesibilidad">
                 <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="white" viewBox="0 0 16 16">
                     <path d="M8 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M2.5 6.5A.5.5 0 0 1 3 6h10a.5.5 0 0 1 0 1H9.5v7a.5.5 0 0 1-1 0v-4h-1v4a.5.5 0 0 1-1 0V7H3a.5.5 0 0 1-.5-.5"/>
                 </svg>
             </button>
         </section>
 
-        <!-- =====================================================
-             FRANJA DE 3 BENEFICIOS CON IMAGEN A LA IZQUIERDA
-        ====================================================== -->
+        <!-- El siguiente bloque define el menú flotante con herramientas de escala tipográfica, contraste y resaltado de controles -->
+        <div id="panelMenuAccesibilidad" class="accessibility-menu-panel d-none" role="dialog" aria-label="Herramientas de accesibilidad">
+            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                <strong class="small text-uppercase">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Accesibilidad
+                </strong>
+                <button type="button" id="btnCerrarAccesibilidad" class="btn-close btn-sm" aria-label="Cerrar menú accesibilidad"></button>
+            </div>
+            <div class="d-flex flex-column gap-2">
+                <button type="button" id="btnAccAumentarTexto" class="btn btn-acc-option">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Aumentar tamaño de letra (A+)
+                </button>
+                <button type="button" id="btnAccModoOscuro" class="btn btn-acc-option">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Alternar Modo Oscuro / Contraste
+                </button>
+                <button type="button" id="btnAccResaltarBotones" class="btn btn-acc-option">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Resaltar enlaces y botones
+                </button>
+                <button type="button" id="btnAccRestablecer" class="btn btn-sm btn-outline-secondary rounded-pill mt-1 fw-bold">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Restablecer vista normal
+                </button>
+            </div>
+        </div>
+
+        <!-- La siguiente sección estructura la franja horizontal con los tres atributos diferenciales del taller -->
         <section class="features-cream-band position-relative py-4 px-3 px-lg-5">
             <div class="container py-2">
                 <div class="row g-4 align-items-center">
-                    
-                    <!-- 1. IZQUIERDA: "Confección a tu medida" -->
                     <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start">
                         <div class="d-flex align-items-center gap-3">
                             <div class="feature-icon-box">
@@ -298,7 +263,6 @@
                         </div>
                     </div>
 
-                    <!-- 2. CENTRO: "Personalizado con tu logo" -->
                     <div class="col-12 col-md-4 d-flex justify-content-center">
                         <div class="d-flex align-items-center gap-3">
                             <div class="feature-icon-box">
@@ -308,7 +272,6 @@
                         </div>
                     </div>
 
-                    <!-- 3. DERECHA: "Calidad que se nota" -->
                     <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
                         <div class="d-flex align-items-center gap-3">
                             <div class="feature-icon-box">
@@ -317,32 +280,97 @@
                             <span class="feature-item-text">Calidad que se nota</span>
                         </div>
                     </div>
-
                 </div>
             </div>
         </section> 
 
-        <!-- =================================================================
-             3. SECCIÓN CARRUSEL DE 6 RECUADROS ALARGADOS (01-03 y 04-06)
-        ================================================================== -->
+        <!-- La siguiente sección presenta la reseña institucional del taller, sus líneas textiles y especialidades operativas -->
+        <section id="quienes-somos" class="py-5 px-3 px-lg-5 section-white border-bottom">
+            <div class="container py-2">
+                <div class="quienes-somos-card p-4 p-lg-5 shadow-sm">
+                    <div class="row gy-4 align-items-center">
+                        <div class="col-12 col-lg-7">
+                            <span class="badge quienes-somos-badge rounded-pill px-3 py-2 mb-2">
+                                Taller Textil en La Calera • Región de Valparaíso
+                            </span>
+                            <h2 class="trabajos-main-title mb-3">Quiénes Somos</h2>
+                            <p class="mb-3" style="line-height: 1.7;">
+                                <strong>Confecciones Marybet</strong> es un taller familiar dedicado a la manufactura textil a medida, uniformes escolares, chaquetas generacionales de 3° y 4° medio, vestuario clínico y composturas personalizadas en el sector de Las Cabritas, La Calera.
+                            </p>
+                            <p class="mb-4" style="line-height: 1.7;">
+                                Seleccionamos telas de alta durabilidad (<em>Franela, Piqué, Taslan engomada, Softshell, Jersey y telas Antifluido certificadas</em>) y cuidamos cada terminación de costura y bordado para acompañar a colegios, instituciones de salud y familias de toda la provincia.
+                            </p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <a href="catalogo.html" class="btn btn-cta-dark rounded-pill px-4">
+                                    Ver catálogo de prendas
+                                </a>
+                                <a href="previsualizador.html" class="btn btn-cta-cream rounded-pill px-4">
+                                    Diseñar mi prenda en 2D
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- El siguiente bloque resume en cuatro tarjetas las áreas principales de confección y servicio personalizado -->
+                        <div class="col-12 col-lg-5">
+                            <div class="row g-3 text-center">
+                                <div class="col-6">
+                                    <div class="p-3 rounded-4 border bg-white h-100">
+                                        <span class="fs-2 d-block mb-1" style="color: var(--color-cafe);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-xl" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                                        </span>
+                                        <strong class="d-block text-dark">Colegios y Liceos</strong>
+                                        <small class="text-muted">Chaquetas generacionales y uniformes por talla (S a XXL).</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 rounded-4 border bg-white h-100">
+                                        <span class="fs-2 d-block mb-1" style="color: var(--color-cafe);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-xl" aria-hidden="true"><path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/></svg>
+                                        </span>
+                                        <strong class="d-block text-dark">Línea Clínica</strong>
+                                        <small class="text-muted">Trajes y delantales en tela Antifluido y Fluido.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 rounded-4 border bg-white h-100">
+                                        <span class="fs-2 d-block mb-1" style="color: var(--color-cafe);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-xl" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                        </span>
+                                        <strong class="d-block text-dark">Bordado Propio</strong>
+                                        <small class="text-muted">Insignias institucionales y nombres en espalda.</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 rounded-4 border bg-white h-100">
+                                        <span class="fs-2 d-block mb-1" style="color: var(--color-cafe);">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-xl" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                                        </span>
+                                        <strong class="d-block text-dark">A Medida</strong>
+                                        <small class="text-muted">Toma de medidas en terreno y ajustes personalizados.</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- La siguiente sección exhibe el catálogo documental de categorías de trabajo organizadas en un carrusel de seis tarjetas -->
         <section id="seccion-carrusel-tarjetas" class="py-5 px-3 px-lg-5 section-white">
             <div class="container py-3">
                 
-                <!-- TÍTULO Y SUBTÍTULO AL CENTRO -->
                 <div class="text-center mb-5">
                     <h2 class="trabajos-main-title">Documentación de trabajos</h2>
                     <p class="trabajos-subtitle">Hecho a mano, cosido con cariño</p>
                 </div>
                 
-                <!-- Carrusel de recuadros -->
                 <div id="carruselSeisPasos" class="carousel slide position-relative" data-bs-interval="false">
                     <div class="carousel-inner">
 
-                        <!-- GRUPO 1: MUESTRA LOS RECUADROS 01, 02 y 03 -->
+                        <!-- El siguiente bloque agrupa las primeras tres categorías de confección institucional y clínica -->
                         <div class="carousel-item active">
                             <div class="row g-4">
-                                
-                                <!-- RECUADRO 01 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <img src="../assets/img/recuadro01.jpg" alt="Categoría 01" class="vertical-card-img">
@@ -354,7 +382,6 @@
                                     </div>
                                 </div>
 
-                                <!-- RECUADRO 02 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <img src="../assets/img/recuadro02.jpg" alt="Categoría 02" class="vertical-card-img">
@@ -366,7 +393,6 @@
                                     </div>
                                 </div>
 
-                                <!-- RECUADRO 03 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <img src="../assets/img/recuadro03.jpg" alt="Categoría 03" class="vertical-card-img">
@@ -377,15 +403,12 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
 
-                        <!-- GRUPO 2: AL MOVER LAS FLECHAS MUESTRA LOS RECUADROS 04, 05 y 06 -->
+                        <!-- El siguiente bloque agrupa las categorías complementarias de bordado, atención en terreno y composturas -->
                         <div class="carousel-item">
                             <div class="row g-4">
-                                
-                                <!-- RECUADRO 04 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <img src="../assets/img/recuadro04.jpg" alt="Categoría 04" class="vertical-card-img">
@@ -397,7 +420,6 @@
                                     </div>
                                 </div>
 
-                                <!-- RECUADRO 05 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <img src="../assets/img/recuadro05.jpg" alt="Categoría 05" class="vertical-card-img">
@@ -409,7 +431,6 @@
                                     </div>
                                 </div>
 
-                                <!-- RECUADRO 06 -->
                                 <div class="col-12 col-md-4">
                                     <div class="vertical-card">
                                         <img src="../assets/img/recuadro06.jpg" alt="Categoría 06" class="vertical-card-img">
@@ -420,13 +441,11 @@
                                         </div>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
 
                     </div>
 
-                    <!-- FLECHAS DE CONTROL DEL CARRUSEL (01-03 <-> 04-06) -->
                     <button class="carousel-control-prev card-carousel-arrow prev-arrow" type="button" data-bs-target="#carruselSeisPasos" data-bs-slide="prev" aria-label="Ver anteriores">
                         <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
                             <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
@@ -442,23 +461,15 @@
             </div>
         </section>
 
-
-        <!-- =================================================================
-             4. SECCIÓN "COMO TRABAJAMOS" (AHORA CON FONDO #5B4A30)
-        ================================================================== -->
+        <!-- La siguiente sección describe el flujo operativo del taller dividido en tres etapas secuenciales -->
         <section id="como-trabajamos" class="py-5 px-3 px-lg-5 section-cafe">
             <div class="container pb-5">
-                
-                <!-- TÍTULOS ALINEADOS A LA IZQUIERDA -->
                 <div class="text-start mb-4">
                     <span class="section-eyebrow">Como trabajamos</span>
                     <h2 class="section-main-title">Tu pedido paso a paso</h2>
                 </div>
 
-                <!-- 3 IMÁGENES (IZQUIERDA, CENTRO Y DERECHA) CON TEXTO ADENTRO -->
                 <div class="row g-4">
-                    
-                    <!-- PASO 01 (IZQUIERDA) -->
                     <div class="col-12 col-md-4">
                         <div class="step-card">
                             <img src="../assets/img/paso01.jpg" alt="Paso 01" class="step-card-img">
@@ -470,7 +481,6 @@
                         </div>
                     </div>
 
-                    <!-- PASO 02 (CENTRO) -->
                     <div class="col-12 col-md-4">
                         <div class="step-card">
                             <img src="../assets/img/paso02.jpg" alt="Paso 02" class="step-card-img">
@@ -482,7 +492,6 @@
                         </div>
                     </div>
 
-                    <!-- PASO 03 (DERECHA) -->
                     <div class="col-12 col-md-4">
                         <div class="step-card">
                             <img src="../assets/img/paso03.jpg" alt="Paso 03" class="step-card-img">
@@ -493,21 +502,15 @@
                             </div>
                         </div>
                     </div>
-
                 </div>
-
             </div>
         </section>
     </main>
 
-    <!-- =================================================================
-         5. PIE DE PÁGINA (FOOTER)
-    ================================================================== -->
+    <!-- La siguiente sección estructura el pie de página institucional con canales de contacto, horarios, ubicación y redes sociales -->
     <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5">
         <div class="container">
             <div class="row gy-4 align-items-start justify-content-between">
-                
-                <!-- COLUMNA 1: LOGO Y WHATSAPP -->
                 <div class="col-12 col-md-6 col-lg-3 d-flex flex-column align-items-start">
                     <a href="index.html" class="mb-4 d-inline-block text-decoration-none">
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" class="footer-logo">
@@ -522,7 +525,6 @@
                     </a>
                 </div>
 
-                <!-- COLUMNA 2: HORA DE ATENCIÓN -->
                 <div class="col-12 col-sm-6 col-lg-3">
                     <h4 class="footer-heading">Hora de Atención</h4>
                     <p class="footer-text mb-1">Lunes a Jueves</p>
@@ -535,7 +537,6 @@
                     </ul>
                 </div>
 
-                <!-- COLUMNA 3: ZONA DE ATENCIÓN -->
                 <div class="col-12 col-sm-6 col-lg-2">
                     <h4 class="footer-heading">Zona de atención</h4>
                     <p class="footer-text mb-0">
@@ -544,41 +545,43 @@
                     </p>
                 </div>
 
-                <!-- COLUMNA 4: REDES SOCIALES (INSTAGRAM Y FACEBOOK SEPARADOS MENOS DE 1CM) -->
                 <div class="col-12 col-md-6 col-lg-4 d-flex align-items-center justify-content-lg-end mt-lg-4 pt-lg-2">
-                    <!-- Aquí se quitó gap-3 y se puso style="gap: 0.6cm;" directo en el contenedor de los íconos -->
                     <div class="d-flex align-items-center" style="gap: 0.6cm;">
-                        <!-- Ícono Instagram -->
                         <a href="https://www.instagram.com/confecciones_marybet/" target="_blank" class="footer-social-icon" aria-label="Instagram Confecciones Marybet">
                             <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
                             </svg>
                         </a>
-                        <!-- Ícono Facebook -->
                         <a href="https://www.facebook.com/mariabeatriz.varas.7" target="_blank" class="footer-social-icon" aria-label="Facebook Confecciones Marybet">
                             <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
                             </svg>
                         </a>
-                        <!-- Nombre de usuario -->
                         <span class="footer-handle">@Confecciones.Marybet</span>
                     </div>
                 </div>
-
             </div>
         </div>
     </footer>
     
-    <!-- Bootstrap JS Local -->
+    <!-- El siguiente bloque importa las bibliotecas de componentes interactivos y el controlador global de sesión e iconografía SVG -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar-rol.js?v=6"></script>
 
-<!-- MOTOR DE DESLIZAMIENTO HORIZONTAL PURO (SIN SALTOS VERTICALES) -->
+    <!-- El siguiente bloque implementa la transición horizontal de carruseles y las utilidades interactivas de accesibilidad -->
     <script>
+        /**
+         * El siguiente escuchador inicializa los controladores de deslizamiento horizontal
+         * y las herramientas de accesibilidad una vez completada la carga del documento.
+         */
         document.addEventListener('DOMContentLoaded', function () {
+            
+            /**
+             * El siguiente bloque gestiona la animación horizontal personalizada de los carruseles
+             * mediante transformaciones CSS sin desplazamientos verticales en la ventana.
+             */
             const buttons = document.querySelectorAll('[data-bs-slide]');
-
             buttons.forEach(function (btn) {
-                // Guardamos el destino y dirección y quitamos el atributo de Bootstrap para evitar conflictos
                 const targetSelector = btn.getAttribute('data-bs-target');
                 const direction = btn.getAttribute('data-bs-slide');
                 btn.removeAttribute('data-bs-slide');
@@ -605,7 +608,7 @@
                     const enterFrom = direction === 'next' ? '100%' : '-100%';
                     const exitTo = direction === 'next' ? '-100%' : '100%';
 
-                    // 1. Fijamos la diapositiva entrante encima (top: 0, left: 0) para que NO empuje la página hacia abajo
+                    // El siguiente conjunto de instrucciones posiciona la diapositiva entrante fuera del área visible antes de animar
                     nextItem.style.transition = 'none';
                     nextItem.style.position = 'absolute';
                     nextItem.style.top = '0';
@@ -615,10 +618,8 @@
                     nextItem.style.display = 'block';
                     nextItem.style.transform = `translateX(${enterFrom})`;
 
-                    // Forzar lectura de posición inicial
                     void nextItem.offsetWidth;
 
-                    // 2. Deslizar ambas horizontalmente al mismo tiempo
                     const transitionStyle = 'transform 0.55s ease-in-out';
                     currentItem.style.transition = transitionStyle;
                     nextItem.style.transition = transitionStyle;
@@ -626,7 +627,7 @@
                     currentItem.style.transform = `translateX(${exitTo})`;
                     nextItem.style.transform = 'translateX(0)';
 
-                    // 3. Limpiar propiedades al finalizar el movimiento
+                    // El siguiente temporizador restablece las propiedades en línea al finalizar la transición horizontal
                     setTimeout(function () {
                         currentItem.classList.remove('active');
                         currentItem.style.transition = '';
@@ -646,8 +647,62 @@
                     }, 550);
                 });
             });
+
+            /**
+             * El siguiente bloque administra la apertura, el cierre y las acciones visuales
+             * del panel flotante de accesibilidad de la página principal.
+             */
+            const btnAccFlotante = document.getElementById('btnAccesibilidadFlotante');
+            const panelAcc = document.getElementById('panelMenuAccesibilidad');
+            let escalaFuente = 100;
+
+            btnAccFlotante.addEventListener('click', function (e) {
+                e.stopPropagation();
+                panelAcc.classList.toggle('d-none');
+            });
+
+            document.getElementById('btnCerrarAccesibilidad').addEventListener('click', function () {
+                panelAcc.classList.add('d-none');
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!panelAcc.contains(e.target) && !btnAccFlotante.contains(e.target)) {
+                    panelAcc.classList.add('d-none');
+                }
+            });
+
+            // El siguiente escuchador incrementa progresivamente la escala tipográfica base del documento
+            document.getElementById('btnAccAumentarTexto').addEventListener('click', function () {
+                escalaFuente = escalaFuente >= 120 ? 100 : escalaFuente + 10;
+                document.documentElement.style.fontSize = escalaFuente + '%';
+                this.classList.toggle('active', escalaFuente > 100);
+            });
+
+            // El siguiente escuchador alterna el modo oscuro persistente de la sesión sincronizando todas las vistas
+            document.getElementById('btnAccModoOscuro').addEventListener('click', function () {
+                const activo = window.marybetAlternarTema ? window.marybetAlternarTema() : document.body.classList.toggle('dark-mode');
+                this.classList.toggle('active', activo);
+            });
+
+            // El siguiente escuchador activa o desactiva la demarcación visual de enlaces y botones interactivos
+            document.getElementById('btnAccResaltarBotones').addEventListener('click', function () {
+                const activo = document.body.classList.toggle('acc-highlight-links');
+                this.classList.toggle('active', activo);
+            });
+
+            // El siguiente escuchador restablece todos los parámetros de visualización a sus valores predeterminados en la sesión
+            document.getElementById('btnAccRestablecer').addEventListener('click', function () {
+                escalaFuente = 100;
+                document.documentElement.style.fontSize = '100%';
+                document.body.classList.remove('acc-highlight-links');
+                if (window.marybetEstablecerTema) {
+                    window.marybetEstablecerTema('claro');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                }
+                document.querySelectorAll('.btn-acc-option').forEach(b => b.classList.remove('active'));
+            });
         });
     </script>
-    <script src="../assets/js/navbar-rol.js"></script>
 </body>
 </html>

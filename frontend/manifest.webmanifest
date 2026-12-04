@@ -1,0 +1,48 @@
+{
+  "name": "Confecciones Marybet - Sistema de Taller",
+  "short_name": "Marybet Taller",
+  "description": "Plataforma modular de gestión de clientes, inventario ERP, ventas y previsualizador 2D de Confecciones Marybet.",
+  "lang": "es-CL",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#060407",
+  "theme_color": "#060407",
+  "icons": [
+    {
+      "src": "../assets/img/LogoCM.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/img/LogoCM.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard Ventas",
+      "short_name": "Ventas",
+      "url": "./dashboard.html"
+    },
+    {
+      "name": "Gestión de Clientes",
+      "short_name": "Clientes",
+      "url": "./clientes.html"
+    },
+    {
+      "name": "Inventario ERP",
+      "short_name": "Inventario",
+      "url": "./inventario.html"
+    },
+    {
+      "name": "Previsualizador 2D",
+      "short_name": "Diseño 2D",
+      "url": "./previsualizador.html"
+    }
+  ]
+}

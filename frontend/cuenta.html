@@ -2,37 +2,43 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060407">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Marybet Taller">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/img/LogoCM.png">
     <title>Confecciones Marybet - Mi Cuenta</title>
-    <!-- Bootstrap CSS Local -->
+    <!-- El siguiente bloque incorpora las hojas de estilo locales del marco visual e identidad modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <!-- Hoja de estilos personalizada -->
-    <link rel="stylesheet" href="../assets/css/styles.css">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
 </head>
 <body class="bg-previsualizador">
 
-    <!-- ==========================================
-         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
-    =========================================== -->
+    <!-- =================================================================
+         1. SISTEMA DE NAVEGACIÓN SUPERIOR DUAL (CLIENTE / ADMINISTRADOR)
+         El siguiente bloque define las barras de navegación pública y
+         administrativa controladas dinámicamente según la sesión activa.
+    ================================================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE -->
+        <!-- La siguiente sección representa la barra de navegación principal orientada a clientes -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 
-                <!-- 1. IZQUIERDA: LOGO FIJO -->
+                <!-- El siguiente elemento muestra el logotipo institucional con enlace al inicio -->
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
                     <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="55">
                 </a>
 
-                <!-- Botón menú hamburguesa para celulares -->
+                <!-- El siguiente botón despliega el menú colapsable en resoluciones móviles -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE CLIENTE -->
+                <!-- El siguiente contenedor agrupa los enlaces centrales y los accesos rápidos de cuenta -->
                 <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuPrincipal">
                     
-                    <!-- 2. CENTRO: ENLACES DISTRIBUIDOS EQUITATIVAMENTE ENTRE EL LOGO Y LA DERECHA -->
                     <ul class="navbar-nav w-100 justify-content-between align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center nav-separator">
                             <a class="nav-link text-white" href="index.html#quienes-somos">Quienes Somos</a>
@@ -41,36 +47,32 @@
                             <a class="nav-link text-white" href="previsualizador.html">¡Personaliza tu prenda!</a>
                         </li>
                         <li class="nav-item flex-fill text-center nav-separator">
-                            <a class="nav-link text-white" href="index.html#como-trabajamos">Guías y Blog</a>
+                            <a class="nav-link text-white" href="catalogo.html">Ver catálogo de prendas</a>
                         </li>
                         <li class="nav-item flex-fill text-center">
                             <a class="nav-link text-white" href="#contactos">Contactos</a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: ÍCONOS DE PERFIL, CARRITO Y CERRAR CUENTA FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
+                    <!-- El siguiente bloque agrupa los controles de retorno administrativo, perfil, diseñador y cierre de sesión -->
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         
-                        <!-- Solo visible si el Administrador activó "Vista Cliente" -->
                         <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Admin
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Volver a Admin
                         </button>
 
-                        <!-- Ícono Cuenta / Perfil -->
                         <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4"/>
                             </svg>
                         </a>
 
-                        <!-- Ícono Carrito / Previsualizador 2D -->
                         <a href="previsualizador.html" class="text-white icon-link d-flex align-items-center" aria-label="Previsualizador 2D" title="Previsualizador 2D">
                             <svg xmlns="http://www.w3.org/2000/svg" width="42" height="42" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                             </svg>
                         </a>
 
-                        <!-- Botón Cerrar Cuenta a la derecha -->
                         <button type="button" id="btnCerrarCuentaCliente" class="btn btn-sm btn-outline-warning rounded-pill px-3 py-1 text-nowrap d-none" title="Cerrar sesión actual">
                             Cerrar cuenta
                         </button>
@@ -80,61 +82,57 @@
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <!-- La siguiente sección representa la barra de navegación exclusiva para administradores y operarios -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 
-                <!-- 1. IZQUIERDA: LOGO + INSIGNIA DE MODO TALLER FIJOS A LA IZQUIERDA -->
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
                     <a class="navbar-brand d-flex align-items-center me-0" href="index.html">
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
                     </a>
                     <span class="badge badge-admin-role d-none d-sm-inline-block">
-                        🔒 Modo Taller / Admin
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Modo Taller / Admin
                     </span>
                 </div>
 
-                <!-- Botón menú hamburguesa para celulares/tablets -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAdmin" aria-controls="menuAdmin" aria-expanded="false" aria-label="Abrir menú administrativo">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- CONTENEDOR COLAPSABLE ADMIN -->
                 <div class="collapse navbar-collapse justify-content-between align-items-center" id="menuAdmin">
                     
-                    <!-- 2. CENTRO: MÓDULOS DEL ADMINISTRADOR CENTRADOS Y DISTRIBUIDOS ENTRE EL LOGO Y LA DERECHA -->
+                    <!-- La siguiente lista enlaza con los cinco módulos operativos del sistema administrativo -->
                     <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
-                                📦 Inventario (ERP)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>Inventario (ERP)
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
-                                📊 Dashboard Ventas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>Dashboard Ventas
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
-                                👥 Gestión de Clientes
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Gestión de Clientes
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
-                                👕 Previsualizador 2D
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Previsualizador 2D
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
-                            <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
-                                👤 Mi Cuenta
+                            <a class="nav-link admin-nav-pill active d-inline-block text-nowrap" href="cuenta.html">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
-                    <!-- 3. DERECHA: CONTROLES DE ADMIN FIJOS A LA DERECHA (SEPARACIÓN 0.5CM) -->
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
-                            👁️ Vista Cliente
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Vista Cliente
                         </button>
 
                         <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
@@ -152,13 +150,15 @@
         </nav>
     </header>
 
-    <!-- =====================================================
-         2. CONTENIDO PRINCIPAL: GESTIÓN DE CUENTA (VER, MODIFICAR, ELIMINAR)
-    ====================================================== -->
+    <!-- =================================================================
+         2. SECCIÓN PRINCIPAL DE ADMINISTRACIÓN DE PERFIL Y SEGURIDAD
+         El siguiente bloque estructura el resumen de identidad del usuario,
+         el formulario de actualización de credenciales y la baja de cuenta.
+    ================================================================== -->
     <main class="py-5 px-3 px-lg-5">
         <div class="container" style="max-width: 980px;">
 
-            <!-- Encabezado + Modo Oscuro -->
+            <!-- El siguiente bloque dispone el título principal del módulo y el conmutador de modo oscuro -->
             <div class="d-flex justify-content-between align-items-start mb-4 gap-3">
                 <div>
                     <span class="section-eyebrow">Configuración de Perfil y Seguridad</span>
@@ -166,7 +166,7 @@
                     <p class="subtitle-adaptive mb-0">Revisa, actualiza o administra la información personal y credenciales de acceso de tu cuenta.</p>
                 </div>
 
-                <button type="button" id="btnModoOscuro" class="btn-theme-box flex-shrink-0" title="Activar / Desactivar Modo Oscuro">
+                <button type="button" id="btnModoOscuro" class="btn-theme-box flex-shrink-0" title="Activar / Desactivar Modo Oscuro" aria-label="Activar o desactivar modo oscuro">
                     <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
                     </svg>
@@ -175,12 +175,9 @@
 
             <div class="row g-4 align-items-start">
                 
-                <!-- ==================================================
-                     COLUMNA IZQUIERDA: TARJETA RESUMEN DE IDENTIDAD Y CIERRE DE SESIÓN
-                ================================================== -->
+                <!-- La siguiente columna presenta la tarjeta de resumen de identidad y el botón de cierre de sesión -->
                 <div class="col-12 col-md-4">
                     <div class="shadcn-card p-4 text-center">
-                        <!-- Avatar con iniciales -->
                         <div id="avatarInicialesCuenta" class="client-avatar-circle mx-auto mb-3" style="width: 78px; height: 78px; font-size: 1.75rem;">
                             CM
                         </div>
@@ -200,22 +197,21 @@
                         </div>
 
                         <button type="button" id="btnCerrarSesionTarjeta" class="btn btn-outline-dark w-100 rounded-pill fw-bold py-2">
-                            🚪 Cerrar Sesión
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Cerrar Sesión
                         </button>
                     </div>
                 </div>
 
-                <!-- =================================================
-                     COLUMNA DERECHA: FORMULARIO DE EDICIÓN + ZONA DE ELIMINAR CUENTA
-                ================================================== -->
+                <!-- La siguiente columna contiene el formulario de actualización de perfil y la sección de baja permanente -->
                 <div class="col-12 col-md-8">
                     
-                    <!-- Banner de notificaciones fluidas -->
                     <div id="bannerPerfil" class="auth-status-banner" role="alert"></div>
 
-                    <!-- TARJETA 1: MODIFICAR DATOS PERSONALES Y CONTRASEÑA -->
+                    <!-- El siguiente bloque permite editar los datos de contacto y sustituir la contraseña actual -->
                     <div class="shadcn-card p-4 mb-4">
-                        <h3 class="shadcn-section-title mb-1">✏️ Datos de la Cuenta</h3>
+                        <h3 class="shadcn-section-title mb-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Datos de la Cuenta
+                        </h3>
                         <p class="small subtitle-adaptive mb-3 pb-2 border-bottom">Modifica los campos que desees actualizar y presiona guardar.</p>
 
                         <form id="formActualizarPerfil" novalidate>
@@ -237,10 +233,10 @@
                                     <div id="errPerfilCorreo" class="field-error-msg"></div>
                                 </div>
 
-                                <!-- Sección opcional de cambio de contraseña -->
+                                <!-- El siguiente bloque agrupa los campos opcionales para el cambio seguro de contraseña -->
                                 <div class="col-12 pt-2 border-top">
                                     <span class="small fw-bold text-uppercase d-block mb-2" style="color: var(--color-cafe);">
-                                        🔒 Cambiar Contraseña (Dejar en blanco si no deseas cambiarla)
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Cambiar Contraseña (Dejar en blanco si no deseas cambiarla)
                                     </span>
                                 </div>
 
@@ -248,8 +244,8 @@
                                     <label for="perfilPassActual" class="form-label small fw-bold mb-1">Contraseña Actual</label>
                                     <div class="input-group">
                                         <input type="password" id="perfilPassActual" class="form-control login-input border-end-0" placeholder="Tu clave actual">
-                                        <button type="button" class="btn btn-eye-hold" data-target="perfilPassActual" title="Mantén presionado para ver">
-                                            👁️
+                                        <button type="button" class="btn btn-eye-hold" data-target="perfilPassActual" title="Mantén presionado para visualizar" aria-label="Visualizar contraseña actual">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                                         </button>
                                     </div>
                                     <div id="errPerfilPassActual" class="field-error-msg"></div>
@@ -259,8 +255,8 @@
                                     <label for="perfilPassNueva" class="form-label small fw-bold mb-1">Nueva Contraseña</label>
                                     <div class="input-group">
                                         <input type="password" id="perfilPassNueva" class="form-control login-input border-end-0" placeholder="Mínimo 6 caracteres">
-                                        <button type="button" class="btn btn-eye-hold" data-target="perfilPassNueva" title="Mantén presionado para ver">
-                                            👁️
+                                        <button type="button" class="btn btn-eye-hold" data-target="perfilPassNueva" title="Mantén presionado para visualizar" aria-label="Visualizar nueva contraseña">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                                         </button>
                                     </div>
                                     <div id="errPerfilPassNueva" class="field-error-msg"></div>
@@ -269,23 +265,25 @@
 
                             <div class="d-flex justify-content-end mt-4 pt-3 border-top">
                                 <button type="submit" class="btn btn-cta-dark rounded-pill px-4 py-2 fw-bold">
-                                    💾 Guardar Cambios de la Cuenta
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar Cambios de la Cuenta
                                 </button>
                             </div>
                         </form>
                     </div>
 
-                    <!-- TARJETA 2: ELIMINAR CUENTA -->
+                    <!-- El siguiente bloque presenta la opción crítica de eliminación definitiva de la cuenta -->
                     <div class="shadcn-card shadcn-card-alert p-4">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                             <div>
-                                <h3 class="h6 fw-bold text-danger mb-1">⚠️ Eliminar Cuenta Permanentemente</h3>
+                                <h3 class="h6 fw-bold text-danger mb-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Eliminar Cuenta Permanentemente
+                                </h3>
                                 <p class="small subtitle-adaptive mb-0">
                                     Al eliminar tu cuenta se borrarán tus datos personales de acceso del sistema. Esta acción no se puede deshacer.
                                 </p>
                             </div>
                             <button type="button" id="btnAbrirModalEliminarCuenta" class="btn btn-outline-danger rounded-pill px-4 fw-bold">
-                                🗑️ Eliminar mi Cuenta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>Eliminar mi Cuenta
                             </button>
                         </div>
                     </div>
@@ -293,14 +291,12 @@
                 </div>
             </div>
 
-            <!-- =================================================
-                 MODAL DE CONFIRMACIÓN PARA ELIMINAR LA CUENTA
-            ================================================== -->
+            <!-- El siguiente bloque define la ventana modal de confirmación mediante contraseña para eliminar la cuenta -->
             <div id="modalConfirmarEliminarCuenta" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card p-4 rounded-4 shadow-lg">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <h3 class="h5 fw-bold text-danger mb-0" style="font-family: Georgia, serif;">Confirmar Eliminación de Cuenta</h3>
-                        <button type="button" id="btnCerrarModalEliminar" class="btn-close"></button>
+                        <button type="button" id="btnCerrarModalEliminar" class="btn-close" aria-label="Cerrar ventana"></button>
                     </div>
 
                     <p class="small mb-3">
@@ -326,7 +322,9 @@
     </main>
 
     <!-- =================================================================
-         3. PIE DE PÁGINA (FOOTER)
+         3. PIE DE PÁGINA INSTITUCIONAL (FOOTER)
+         El siguiente bloque exhibe los canales de contacto, horarios de
+         atención, ubicación física y redes sociales del taller.
     ================================================================== -->
     <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
         <div class="container">
@@ -383,43 +381,50 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS Local -->
+    <!-- El siguiente bloque incorpora los controladores locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js"></script>
+    <script src="../assets/js/navbar-rol.js?v=6"></script>
 
-    <!-- =====================================================
-         LÓGICA INTERACTIVA DE GESTIÓN DE CUENTA (VER, EDITAR, ELIMINAR)
-    ====================================================== -->
+    <!-- =================================================================
+         LÓGICA INTERACTIVA DE GESTIÓN DE PERFIL (CONSULTA, EDICIÓN Y BAJA)
+         El siguiente bloque gestiona la comunicación autenticada mediante
+         JWT con el endpoint auth.php y la validación de formularios.
+    ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', async function () {
             
-            // Verificar que exista una sesión iniciada; si no, redirigir a login.html
+            // El siguiente bloque verifica la existencia de una sesión activa antes de renderizar la vista
+            const tokenActual = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token');
             const rolActual = localStorage.getItem('marybet_rol');
-            if (!rolActual) {
-                window.location.href = 'login.html';
+            if (!tokenActual || !rolActual) {
+                window.location.replace('login.html');
                 return;
             }
 
-            // Modo Oscuro
-            document.getElementById('btnModoOscuro').addEventListener('click', function () {
-                document.body.classList.toggle('dark-mode');
-            });
-
-            // Ojo de contraseña (mantener presionado para ver)
+            // El siguiente conjunto de escuchadores permite revelar temporalmente las contraseñas en ordenadores y pantallas táctiles móviles
             document.querySelectorAll('.btn-eye-hold').forEach(btn => {
                 const input = document.getElementById(btn.getAttribute('data-target'));
-                btn.addEventListener('mousedown', (e) => { e.preventDefault(); input.type = 'text'; });
-                btn.addEventListener('mouseup', () => { input.type = 'password'; });
-                btn.addEventListener('mouseleave', () => { input.type = 'password'; });
+                const mostrar = (e) => { e.preventDefault(); input.type = 'text'; btn.classList.add('active-eye'); };
+                const ocultar = () => { input.type = 'password'; btn.classList.remove('active-eye'); };
+                btn.addEventListener('mousedown', mostrar);
+                btn.addEventListener('mouseup', ocultar);
+                btn.addEventListener('mouseleave', ocultar);
+                btn.addEventListener('touchstart', mostrar, { passive: false });
+                btn.addEventListener('touchend', ocultar);
+                btn.addEventListener('touchcancel', ocultar);
             });
 
-            // Utilidad para mostrar errores debajo de casillas con desvanecimiento fluido
+            /**
+             * La siguiente función despliega un mensaje de validación contextual bajo el campo indicado,
+             * incorporando iconografía vectorial y sanitización de texto.
+             */
             function mostrarErrorCasilla(idInput, idError, msg) {
                 const inp = document.getElementById(idInput);
                 const err = document.getElementById(idError);
                 if (inp) inp.classList.add('input-error-active');
                 if (err) {
-                    err.innerHTML = `<span class="error-icon-bullet">⚠️</span> <span>${msg}</span>`;
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                    err.innerHTML = `<span class="error-icon-bullet">${window.marybetIcono('alert-triangle', 15)}</span> <span>${esc(msg)}</span>`;
                     err.classList.add('visible');
                     setTimeout(() => {
                         err.classList.remove('visible');
@@ -428,14 +433,17 @@
                 }
             }
 
+            /**
+             * La siguiente función presenta notificaciones generales de éxito o error en el panel superior.
+             */
             function mostrarBannerPerfil(msg, tipo = 'exito') {
                 const b = document.getElementById('bannerPerfil');
-                b.textContent = msg;
-                b.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
-                setTimeout(() => b.classList.remove('visible'), 4200);
+                if (window.marybetMostrarBanner) {
+                    window.marybetMostrarBanner(b, msg, tipo, 4200);
+                }
             }
 
-            // Cargar datos actuales del usuario en la vista
+            // El siguiente objeto define el estado inicial del perfil a partir de los metadatos de sesión
             const idUsuario = localStorage.getItem('marybet_id_usuario') || 1;
             let datosUsuario = {
                 id_usuario: idUsuario,
@@ -445,11 +453,17 @@
                 rol: rolActual
             };
 
+            /**
+             * La siguiente función sincroniza los valores del usuario en la tarjeta de resumen y en el formulario.
+             */
             function pintarDatosEnPantalla(u) {
-                const iniciales = u.nombre.split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase();
+                const iniciales = (u.nombre || 'CM').split(' ').map(p => p[0]).join('').substring(0, 2).toUpperCase();
                 document.getElementById('avatarInicialesCuenta').textContent = iniciales || 'CM';
                 document.getElementById('resumenNombreCuenta').textContent = u.nombre;
-                document.getElementById('resumenRolCuenta').textContent = u.rol === 'admin' ? '🔒 Administrador Taller' : '👤 Cliente Registrado';
+                const esAdmin = u.rol === 'admin' || u.rol === 'operario';
+                document.getElementById('resumenRolCuenta').innerHTML = esAdmin
+                    ? `${window.marybetIcono('lock', 13, 'me-1')} Administrador Taller`
+                    : `${window.marybetIcono('user', 13, 'me-1')} Cliente Registrado`;
                 document.getElementById('resumenCorreoCuenta').textContent = u.correo;
                 document.getElementById('resumenTelefonoCuenta').textContent = u.telefono || 'No registrado';
 
@@ -458,22 +472,29 @@
                 document.getElementById('perfilTelefono').value = u.telefono || '';
             }
 
-            // Intentar traer datos frescos desde MySQL (si está corriendo en XAMPP)
+            // El siguiente bloque consulta la información actualizada del perfil directamente desde la base de datos MySQL
             try {
                 const resp = await fetch('../backend/api/auth.php', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ accion: 'obtener_perfil', id_usuario: idUsuario })
+                    headers: window.marybetCabecerasAuth(),
+                    body: JSON.stringify({ accion: 'obtener_perfil' })
                 });
+                if (resp.status === 401) {
+                    window.marybetLimpiarSesion();
+                    window.location.replace('login.html');
+                    return;
+                }
                 const res = await resp.json();
                 if (res.exito && res.usuario) {
                     datosUsuario = res.usuario;
                 }
-            } catch (e) { /* Usa datos locales si no está en XAMPP */ }
+            } catch (e) {
+                // En caso de desconexión temporal del servidor local, se conservan los metadatos almacenados en sesión
+            }
 
             pintarDatosEnPantalla(datosUsuario);
 
-            // Guardar modificaciones de cuenta
+            // El siguiente escuchador procesa la validación y envío del formulario de actualización de perfil
             document.getElementById('formActualizarPerfil').addEventListener('submit', async function (e) {
                 e.preventDefault();
                 const nombre = document.getElementById('perfilNombre').value.trim();
@@ -502,10 +523,9 @@
                 try {
                     const resp = await fetch('../backend/api/auth.php', {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: window.marybetCabecerasAuth(),
                         body: JSON.stringify({
                             accion: 'actualizar_perfil',
-                            id_usuario: idUsuario,
                             nombre: nombre,
                             correo: correo,
                             telefono: telefono,
@@ -513,14 +533,24 @@
                             password_nueva: passNueva
                         })
                     });
+                    if (resp.status === 401 && !passNueva) {
+                        window.marybetLimpiarSesion();
+                        window.location.replace('login.html');
+                        return;
+                    }
                     const res = await resp.json();
                     if (!resp.ok || !res.exito) {
                         mostrarErrorCasilla('perfilPassActual', 'errPerfilPassActual', res.mensaje || 'No se pudieron actualizar los datos.');
                         return;
                     }
                     datosUsuario = res.usuario;
+                    if (res.token) {
+                        localStorage.setItem('marybet_token', res.token);
+                        sessionStorage.setItem('marybet_token', res.token);
+                    }
                 } catch (err) {
-                    datosUsuario = { ...datosUsuario, nombre, correo, telefono };
+                    mostrarBannerPerfil('No se pudo conectar con el servidor XAMPP para guardar los cambios.', 'error');
+                    return;
                 }
 
                 localStorage.setItem('marybet_usuario', datosUsuario.nombre);
@@ -530,22 +560,16 @@
                 document.getElementById('perfilPassNueva').value = '';
 
                 pintarDatosEnPantalla(datosUsuario);
-                mostrarBannerPerfil('✅ Los datos de tu cuenta han sido actualizados correctamente.', 'exito');
+                mostrarBannerPerfil('Los datos de tu cuenta han sido actualizados correctamente.', 'exito');
             });
 
-            // Botón Cerrar Sesión de la tarjeta izquierda
+            // El siguiente escuchador ejecuta el cierre de sesión desde la tarjeta lateral de identidad
             document.getElementById('btnCerrarSesionTarjeta').addEventListener('click', function () {
-                localStorage.removeItem('marybet_token');
-                localStorage.removeItem('marybet_rol');
-                localStorage.removeItem('marybet_vista');
-                localStorage.removeItem('marybet_usuario');
-                localStorage.removeItem('marybet_correo');
-                localStorage.removeItem('marybet_telefono');
-                localStorage.removeItem('marybet_id_usuario');
+                window.marybetLimpiarSesion();
                 window.location.href = 'login.html';
             });
 
-            // Modal Eliminar Cuenta
+            // El siguiente bloque controla la apertura, cancelación y confirmación del diálogo de eliminación de cuenta
             const modalEliminar = document.getElementById('modalConfirmarEliminarCuenta');
             document.getElementById('btnAbrirModalEliminarCuenta').addEventListener('click', () => modalEliminar.classList.remove('d-none'));
             document.getElementById('btnCerrarModalEliminar').addEventListener('click', () => modalEliminar.classList.add('d-none'));
@@ -561,10 +585,9 @@
                 try {
                     const resp = await fetch('../backend/api/auth.php', {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: window.marybetCabecerasAuth(),
                         body: JSON.stringify({
                             accion: 'eliminar_cuenta',
-                            id_usuario: idUsuario,
                             password: passConfirm
                         })
                     });
@@ -573,7 +596,10 @@
                         mostrarErrorCasilla('inputPassConfirmarEliminar', 'errEliminarCuenta', res.mensaje || 'Contraseña incorrecta. Inténtalo nuevamente.');
                         return;
                     }
-                } catch (err) { /* Respaldo local */ }
+                } catch (err) {
+                    mostrarErrorCasilla('inputPassConfirmarEliminar', 'errEliminarCuenta', 'No se pudo conectar con el servidor XAMPP para eliminar la cuenta.');
+                    return;
+                }
 
                 localStorage.clear();
                 sessionStorage.clear();
