@@ -1,21 +1,42 @@
 <?php
 /**
- * Endpoint API REST del Previsualizador 2D (Guardado de Capas JSON y Cotizaciones)
- * Implementa el Caso de Uso 1 y conecta con Órdenes de Confección
+ * Endpoint API REST del Previsualizador Interactivo 2D y Estimación de Cotizaciones.
+ *
+ * El presente controlador gestiona la persistencia relacional y documental (JSON) de las propuestas
+ * gráficas generadas en el configurador bidimensional de prendas, permitiendo la consulta diferenciada
+ * por rol de usuario, la derivación transaccional hacia órdenes de confección del taller y la baja controlada.
+ *
  * Ruta: Prototipo/backend/api/previsualizador.php
  */
 
+/**
+ * El siguiente bloque establece directivas HTTP para deshabilitar el almacenamiento en caché
+ * de los diseños y cotizaciones dinámicas gestionadas por el previsualizador.
+ */
+header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
+header("Pragma: no-cache");
+
+/**
+ * El siguiente conjunto de instrucciones incorpora los módulos de acceso a base de datos y autenticación JWT.
+ */
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/jwt_helper.php';
 
+/**
+ * El siguiente bloque obtiene la instancia activa de conexión PDO e identifica el método HTTP de la solicitud.
+ */
 $pdo = obtenerConexionPDO();
 $metodo = $_SERVER['REQUEST_METHOD'];
 
 /**
- * Asegura que la tabla disenos_previsualizacion exista con soporte JSON completo
- * para almacenar colores, variantes (cierre/gorro), consumo de tela y capas 2D.
+ * La siguiente función asegura la existencia e integridad estructural de la tabla destinada a almacenar
+ * los diseños bidimensionales, sus parámetros constructivos, el cálculo de consumo textil y la configuración JSON de capas.
+ *
+ * @param PDO $pdo Instancia activa de conexión a la base de datos.
+ * @return void
  */
 function inicializarTablaDisenos2D(PDO $pdo) {
+    // El siguiente bloque define y crea la tabla de diseños de previsualización si aún no se encuentra presente en el esquema.
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS disenos_previsualizacion (
             id_diseno INT AUTO_INCREMENT PRIMARY KEY,
@@ -37,7 +58,7 @@ function inicializarTablaDisenos2D(PDO $pdo) {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
 
-    // Verificar columnas adicionales por si la tabla fue creada con una versión previa del SQL
+    // El siguiente conjunto de instrucciones inspecciona las columnas vigentes de la tabla y garantiza la presencia de todos los atributos requeridos.
     $columnas = $pdo->query("SHOW COLUMNS FROM disenos_previsualizacion")->fetchAll(PDO::FETCH_COLUMN);
     if (!in_array('codigo_diseno', $columnas)) {
         $pdo->exec("ALTER TABLE disenos_previsualizacion ADD COLUMN codigo_diseno VARCHAR(30) NOT NULL DEFAULT 'DIS-2026-01' AFTER id_diseno");
@@ -68,35 +89,73 @@ function inicializarTablaDisenos2D(PDO $pdo) {
     }
 }
 
+/**
+ * La siguiente instrucción ejecuta la validación estructural de la tabla antes de procesar la solicitud HTTP.
+ */
 inicializarTablaDisenos2D($pdo);
 
-// =========================================================================
-// 1. MÉTODO GET: LISTAR DISEÑOS 2D GUARDADOS EN MYSQL
-// =========================================================================
+/**
+ * Esta sección procesa las solicitudes HTTP GET orientadas a recuperar el historial de diseños 2D almacenados,
+ * aplicando aislamiento por propietario para clientes y visibilidad global para personal administrativo y operativo.
+ */
 if ($metodo === 'GET') {
-    $stmt = $pdo->query("
-        SELECT 
-            id_diseno,
-            codigo_diseno,
-            nombre_cliente_colegio,
-            telefono_contacto,
-            categoria_prenda,
-            modelo_nombre,
-            tela_seleccionada,
-            variante_cierre,
-            variante_gorro,
-            cantidad_prendas,
-            gasto_unitario_m,
-            gasto_total_m,
-            monto_total_estimado,
-            configuracion_json,
-            DATE_FORMAT(fecha_creacion, '%d/%m/%Y %H:%i') AS fecha_formateada
-        FROM disenos_previsualizacion
-        ORDER BY id_diseno DESC
-        LIMIT 30
-    ");
+    $usuarioToken = verificarTokenJWT();
+    if (!$usuarioToken) {
+        responderJSON(['exito' => true, 'disenos' => []]);
+    }
+
+    // El siguiente bloque determina el alcance de la consulta según el rol verificado en el token JWT.
+    $esAdmin = in_array($usuarioToken['rol'] ?? '', ['admin', 'operario'], true);
+    if ($esAdmin) {
+        $stmt = $pdo->query("
+            SELECT 
+                id_diseno,
+                codigo_diseno,
+                nombre_cliente_colegio,
+                telefono_contacto,
+                categoria_prenda,
+                modelo_nombre,
+                tela_seleccionada,
+                variante_cierre,
+                variante_gorro,
+                cantidad_prendas,
+                gasto_unitario_m,
+                gasto_total_m,
+                monto_total_estimado,
+                configuracion_json,
+                DATE_FORMAT(fecha_creacion, '%d/%m/%Y %H:%i') AS fecha_formateada
+            FROM disenos_previsualizacion
+            ORDER BY id_diseno DESC
+            LIMIT 30
+        ");
+    } else {
+        $stmt = $pdo->prepare("
+            SELECT 
+                id_diseno,
+                codigo_diseno,
+                nombre_cliente_colegio,
+                telefono_contacto,
+                categoria_prenda,
+                modelo_nombre,
+                tela_seleccionada,
+                variante_cierre,
+                variante_gorro,
+                cantidad_prendas,
+                gasto_unitario_m,
+                gasto_total_m,
+                monto_total_estimado,
+                configuracion_json,
+                DATE_FORMAT(fecha_creacion, '%d/%m/%Y %H:%i') AS fecha_formateada
+            FROM disenos_previsualizacion
+            WHERE id_usuario = ?
+            ORDER BY id_diseno DESC
+            LIMIT 30
+        ");
+        $stmt->execute([(int)$usuarioToken['id_usuario']]);
+    }
     $filas = $stmt->fetchAll();
 
+    // Esta sección normaliza cada registro recuperado y decodifica su objeto JSON de configuración cromática y gráfica.
     $disenos = array_map(function ($r) {
         return [
             'id'              => (int)$r['id_diseno'],
@@ -123,9 +182,10 @@ if ($metodo === 'GET') {
     ]);
 }
 
-// =========================================================================
-// 2. MÉTODO POST: GUARDAR DISEÑO 2D, ENVIAR A ÓRDENES O ELIMINAR
-// =========================================================================
+/**
+ * Esta sección procesa las solicitudes HTTP POST destinadas al almacenamiento de propuestas de diseño 2D,
+ * su conversión opcional en órdenes de confección y la eliminación autorizada de registros previos.
+ */
 if ($metodo === 'POST') {
     $entrada = json_decode(file_get_contents("php://input"), true) ?? [];
     $accion = $entrada['accion'] ?? '';
@@ -133,9 +193,10 @@ if ($metodo === 'POST') {
     $usuarioToken = verificarTokenJWT();
     $idUsuario = $usuarioToken['id_usuario'] ?? null;
 
-    // ---------------------------------------------------------------------
-    // ACCIÓN A: GUARDAR DISEÑO 2D Y OPCIONALMENTE CREAR ORDEN EN EL TALLER
-    // ---------------------------------------------------------------------
+    /**
+     * Esta subsección persiste de forma transaccional un nuevo diseño bidimensional junto con su estimación
+     * de consumo textil y costo, generando adicionalmente una orden de confección cuando lo solicita personal autorizado.
+     */
     if ($accion === 'guardar_diseno') {
         $cliente        = trim($entrada['cliente'] ?? 'Cliente Mostrador');
         $telefono       = trim($entrada['telefono'] ?? '569');
@@ -148,7 +209,8 @@ if ($metodo === 'POST') {
         $gastoUnitario  = max(0.5, (float)($entrada['gastoUnitario'] ?? 1.80));
         $gastoTotal     = round($cantidad * $gastoUnitario, 2);
         $montoEstimado  = max(0, (int)($entrada['montoEstimado'] ?? 25000));
-        $crearOrden     = !empty($entrada['enviarADashboard']);
+        $esAdmin        = $usuarioToken && in_array($usuarioToken['rol'] ?? '', ['admin', 'operario'], true);
+        $crearOrden     = $esAdmin && !empty($entrada['enviarADashboard']);
         $configJson     = $entrada['configuracion'] ?? [];
 
         if ($cliente === '') {
@@ -157,6 +219,7 @@ if ($metodo === 'POST') {
 
         $pdo->beginTransaction();
         try {
+            // El siguiente bloque calcula y valida la unicidad del código identificador asignado al diseño 2D.
             $totalDisenos = (int)$pdo->query("SELECT COUNT(*) FROM disenos_previsualizacion")->fetchColumn();
             $codigoDiseno = 'DIS-2026-' . str_pad((string)($totalDisenos + 1), 2, '0', STR_PAD_LEFT);
 
@@ -166,6 +229,7 @@ if ($metodo === 'POST') {
                 $codigoDiseno = 'DIS-2026-' . rand(100, 999);
             }
 
+            // Esta sección inserta en la base de datos los parámetros técnicos del diseño y la serialización JSON de sus capas.
             $stmtInsert = $pdo->prepare("
                 INSERT INTO disenos_previsualizacion
                 (codigo_diseno, id_usuario, nombre_cliente_colegio, telefono_contacto, categoria_prenda, modelo_nombre, tela_seleccionada, variante_cierre, variante_gorro, cantidad_prendas, gasto_unitario_m, gasto_total_m, monto_total_estimado, configuracion_json)
@@ -189,13 +253,14 @@ if ($metodo === 'POST') {
             ]);
             $nuevoIdDiseno = (int)$pdo->lastInsertId();
 
+            // Si un usuario administrativo u operario solicita derivar la propuesta al taller, este bloque crea la orden pendiente vinculada.
             $codigoOrdenCreada = null;
             if ($crearOrden) {
                 $totalOrd = (int)$pdo->query("SELECT COUNT(*) FROM ordenes_confeccion")->fetchColumn();
                 $codigoOrdenCreada = 'ORD-2026-' . str_pad((string)($totalOrd + 1), 2, '0', STR_PAD_LEFT);
                 $aplicaVolumen = ($cantidad >= 15) ? 1 : 0;
                 $anticipoSugerido = (int)round($montoEstimado * 0.5);
-                $descCompleta = "$modeloNombre ($varianteCierre • $varianteGorro) | Tela: $tela [$codigoDiseno]";
+                $descCompleta = "$modeloNombre ($varianteCierre, $varianteGorro) | Tela: $tela [$codigoDiseno]";
 
                 $stmtOrd = $pdo->prepare("
                     INSERT INTO ordenes_confeccion
@@ -215,7 +280,7 @@ if ($metodo === 'POST') {
                 ]);
             }
 
-            registrarAuditoria($pdo, $idUsuario ?? 1, 'GUARDAR_DISENO_2D', 'Previsualizador 2D', "Guardado $codigoDiseno ($modeloNombre - $gastoTotal m)");
+            registrarAuditoria($pdo, $idUsuario, 'GUARDAR_DISENO_2D', 'Previsualizador 2D', "Guardado $codigoDiseno ($modeloNombre - $gastoTotal m)");
             $pdo->commit();
 
             responderJSON([
@@ -228,27 +293,49 @@ if ($metodo === 'POST') {
             ], 201);
         } catch (Exception $e) {
             $pdo->rollBack();
+            error_log("[Marybet Previsualizador Error] " . $e->getMessage());
             responderJSON([
                 'exito'   => false,
-                'mensaje' => 'Error al guardar el diseño en la base de datos.',
-                'detalle' => $e->getMessage()
+                'mensaje' => 'Error al guardar el diseño en la base de datos.'
             ], 500);
         }
     }
 
-    // ---------------------------------------------------------------------
-    // ACCIÓN B: ELIMINAR UN DISEÑO GUARDADO
-    // ---------------------------------------------------------------------
+    /**
+     * Esta subsección elimina un diseño previamente almacenado, verificando que el solicitante autenticado
+     * posea rol administrativo/operativo o sea el titular propietario del registro a suprimir.
+     */
     if ($accion === 'eliminar_diseno') {
+        $payload = requerirAutenticacion();
+        $idSolicitante = (int)$payload['id_usuario'];
+        $esAdmin = in_array($payload['rol'] ?? '', ['admin', 'operario'], true);
         $idDiseno = (int)($entrada['id'] ?? 0);
-        $del = $pdo->prepare("DELETE FROM disenos_previsualizacion WHERE id_diseno = ?");
-        $del->execute([$idDiseno]);
 
-        registrarAuditoria($pdo, $idUsuario ?? 1, 'ELIMINAR_DISENO_2D', 'Previsualizador 2D', "Eliminado diseño ID #$idDiseno");
+        if ($idDiseno <= 0) {
+            responderJSON(['exito' => false, 'mensaje' => 'ID de diseño inválido.'], 400);
+        }
+
+        // El siguiente bloque aplica la sentencia de borrado diferenciada según el nivel de privilegios del usuario.
+        if ($esAdmin) {
+            $del = $pdo->prepare("DELETE FROM disenos_previsualizacion WHERE id_diseno = ?");
+            $del->execute([$idDiseno]);
+        } else {
+            $del = $pdo->prepare("DELETE FROM disenos_previsualizacion WHERE id_diseno = ? AND id_usuario = ?");
+            $del->execute([$idDiseno, $idSolicitante]);
+            if ($del->rowCount() === 0) {
+                responderJSON(['exito' => false, 'mensaje' => 'No tienes permiso para eliminar este diseño.'], 403);
+            }
+        }
+
+        registrarAuditoria($pdo, $idSolicitante, 'ELIMINAR_DISENO_2D', 'Previsualizador 2D', "Eliminado diseño ID #$idDiseno");
         responderJSON(['exito' => true, 'mensaje' => 'Diseño eliminado correctamente.']);
     }
 
+    // El siguiente bloque retorna un estado HTTP 400 cuando el parámetro de acción no es reconocido.
     responderJSON(['exito' => false, 'mensaje' => 'Acción no reconocida en previsualizador.php.'], 400);
 }
 
+/**
+ * La siguiente instrucción rechaza con código HTTP 405 cualquier solicitud realizada bajo métodos no permitidos.
+ */
 responderJSON(['exito' => false, 'mensaje' => 'Método HTTP no permitido.'], 405);

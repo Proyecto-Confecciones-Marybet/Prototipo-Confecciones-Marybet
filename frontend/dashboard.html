@@ -2,254 +2,27 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060407">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Marybet Taller">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/img/LogoCM.png">
     <title>Confecciones Marybet - Dashboard e Historial de Ventas</title>
-    <!-- Bootstrap CSS Local -->
+    <!-- El siguiente bloque incorpora las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <!-- Hoja de estilos personalizada -->
-    <link rel="stylesheet" href="../assets/css/styles.css">
-
-    <!-- =================================================================
-         ESTILOS UNIFICADOS CON CLIENTES, INVENTARIO Y PREVISUALIZADOR:
-         Paleta oficial (#060407, #5B4A30, #FBE292), texto oscuro profundo (#060407),
-         cero desbordes laterales, tooltips (?) y panel derecho con modo edición amarillo/verde
-    ================================================================== -->
-    <style>
-        /* 1. Prevención total de desbordamiento lateral */
-        .shadcn-card,
-        .fabric-detail-panel,
-        .manual-adjust-box,
-        .sirve-para-box,
-        .custom-modal-card {
-            min-width: 0;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        .row > [class*="col-"] {
-            min-width: 0;
-        }
-
-        /* 2. Casillas y selectores con texto OSCURO PROFUNDO (#060407) y alto contraste */
-        main .form-control,
-        main .form-select,
-        .custom-modal-card .form-control,
-        .custom-modal-card .form-select {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            color: #060407 !important;
-            background-color: #ffffff !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 600 !important;
-            text-overflow: ellipsis;
-            overflow: hidden;
-            white-space: nowrap;
-            box-sizing: border-box;
-        }
-
-        main textarea.form-control,
-        .custom-modal-card textarea.form-control {
-            white-space: pre-wrap;
-        }
-
-        main .form-control::placeholder,
-        .custom-modal-card .form-control::placeholder {
-            color: #6b5e4c !important;
-            font-weight: 400 !important;
-        }
-
-        main .form-control:focus,
-        main .form-select:focus,
-        .custom-modal-card .form-control:focus,
-        .custom-modal-card .form-select:focus {
-            border-color: #060407 !important;
-            box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.65) !important;
-            background-color: #fffef9 !important;
-        }
-
-        /* Buscador con lupa */
-        .search-pill-box {
-            background-color: #ffffff !important;
-            border: 2px solid #5B4A30 !important;
-            border-radius: 50rem;
-        }
-
-        .search-pill-box .search-input-field {
-            border: none !important;
-            box-shadow: none !important;
-            background: transparent !important;
-            color: #060407 !important;
-            font-weight: 600 !important;
-        }
-
-        /* 3. Botones amigables con la paleta oficial (#060407, #5B4A30, #FBE292) */
-        .btn-marybet-primary {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-            border: 1.5px solid #060407 !important;
-            font-weight: 700 !important;
-            transition: all 0.2s ease;
-        }
-
-        .btn-marybet-primary:hover {
-            background-color: #5B4A30 !important;
-            color: #ffffff !important;
-            border-color: #5B4A30 !important;
-        }
-
-        .btn-marybet-cafe-solid {
-            background-color: #5B4A30 !important;
-            color: #ffffff !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-marybet-cafe-solid:hover {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-        }
-
-        .btn-marybet-crema {
-            background-color: #FBE292 !important;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-marybet-crema:hover {
-            background-color: #f5d162 !important;
-            color: #060407 !important;
-        }
-
-        /* Selector de temporalidad (Día, Semana, Meses, Año) */
-        .shadcn-tabs-group {
-            background-color: #efeae0;
-            border: 1.5px solid #5B4A30;
-        }
-
-        .shadcn-tab-btn {
-            color: #060407 !important;
-            font-weight: 700 !important;
-            border: none;
-            background: transparent;
-            transition: all 0.2s ease;
-        }
-
-        .shadcn-tab-btn.active {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-        }
-
-        /* 4. Banner Amarillo Visible de "EDITANDO" y Botón Verde "Terminar edición" */
-        .editing-alert-banner {
-            background-color: #ffda3b;
-            color: #060407;
-            border: 2px solid #060407;
-            border-radius: 12px;
-            padding: 0.65rem 0.9rem;
-            box-shadow: 0 4px 12px rgba(255, 218, 59, 0.35);
-        }
-
-        .btn-finish-editing-green {
-            background-color: #198754 !important;
-            color: #ffffff !important;
-            border: 2px solid #0f5132 !important;
-            font-weight: 700 !important;
-            box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
-        }
-
-        .btn-finish-editing-green:hover {
-            background-color: #146c43 !important;
-            color: #ffffff !important;
-        }
-
-        .sale-row-selected {
-            background-color: #fff9db !important;
-            outline: 2px solid #ffda3b;
-        }
-
-        /* 5. Signo de interrogación (?) con recuadro explicativo flotante */
-        .help-q-mark {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
-            background-color: #FBE292;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30;
-            font-size: 0.72rem;
-            font-weight: 800;
-            line-height: 1;
-            cursor: help;
-            margin-left: 0.35rem;
-            flex-shrink: 0;
-            vertical-align: middle;
-            user-select: none;
-        }
-
-        .help-q-mark::after {
-            content: attr(data-help);
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            width: 235px;
-            padding: 0.55rem 0.75rem;
-            background-color: #060407;
-            color: #ffffff;
-            border: 1.5px solid #FBE292;
-            border-radius: 10px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            line-height: 1.35;
-            text-align: left;
-            white-space: normal;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 9999;
-        }
-
-        .help-q-mark:hover::after,
-        .help-q-mark:focus::after {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* 6. Insignias de ganancia en el Historial de Ventas */
-        .badge-ganancia-total {
-            background-color: #198754;
-            color: #ffffff;
-            font-size: 0.9rem;
-            font-weight: 700;
-            padding: 0.38rem 0.85rem;
-            border-radius: 50rem;
-            border: 1.5px solid #0f5132;
-        }
-
-        .summary-earnings-banner {
-            background: linear-gradient(135deg, #060407 0%, #5B4A30 100%);
-            color: #ffffff;
-            border: 2px solid #FBE292;
-            border-radius: 14px;
-            padding: 1rem 1.25rem;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
 </head>
 <body class="bg-previsualizador">
 
-    <!-- ==========================================
-         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
-    =========================================== -->
+    <!-- =================================================================
+         1. SISTEMA DE NAVEGACIÓN SUPERIOR DUAL (CLIENTE / ADMINISTRADOR)
+         El siguiente bloque estructura las barras de navegación pública y
+         administrativa gestionadas según el rol autenticado.
+    ================================================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE -->
+        <!-- La siguiente sección define la barra de navegación orientada a clientes -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
@@ -278,7 +51,7 @@
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Admin
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Volver a Admin
                         </button>
 
                         <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
@@ -301,7 +74,7 @@
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <!-- La siguiente sección define la barra de navegación administrativa del taller -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
@@ -309,7 +82,7 @@
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
                     </a>
                     <span class="badge badge-admin-role d-none d-sm-inline-block">
-                        🔒 Modo Taller / Admin
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Modo Taller / Admin
                     </span>
                 </div>
 
@@ -321,34 +94,34 @@
                     <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
-                                📦 Inventario (ERP)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>Inventario (ERP)
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap active" href="dashboard.html">
-                                📊 Dashboard Ventas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>Dashboard Ventas
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
-                                👥 Gestión de Clientes
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Gestión de Clientes
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
-                                👕 Previsualizador 2D
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Previsualizador 2D
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
-                                👤 Mi Cuenta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
-                            👁️ Vista Cliente
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Vista Cliente
                         </button>
 
                         <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
@@ -365,16 +138,18 @@
         </nav>
     </header>
 
-    <!-- =====================================================
-         2. CONTENIDO PRINCIPAL DEL DASHBOARD E HISTORIAL DE VENTAS
-    ====================================================== -->
+    <!-- =================================================================
+         2. CONTENIDO PRINCIPAL: PANEL DE CONTROL FINANCIERO Y VENTAS
+         El siguiente bloque integra los indicadores clave de rendimiento,
+         los gráficos evolutivos y el registro consolidado de ventas.
+    ================================================================== -->
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
 
-            <!-- Banner fluido de notificaciones -->
+            <!-- El siguiente contenedor muestra avisos operativos sobre transacciones y sincronizaciones -->
             <div id="bannerNotificacionDashboard" class="auth-status-banner" role="alert"></div>
 
-            <!-- CABECERA DEL DASHBOARD + SELECTOR DE TIEMPO (DÍA, SEMANA, MESES, AÑO) + ACCIONES -->
+            <!-- El siguiente bloque presenta el encabezado del módulo, el selector de horizonte temporal y las acciones globales -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
                 <div>
                     <span class="section-eyebrow">Inteligencia de Negocios y Finanzas en Tiempo Real (Caso de Uso 5)</span>
@@ -384,10 +159,9 @@
                     </p>
                 </div>
 
-                <!-- Barra de herramientas con signos (?) explicativos -->
+                <!-- El siguiente conjunto de controles permite alternar períodos, registrar entregas e imprimir reportes -->
                 <div class="d-flex align-items-center flex-wrap gap-2">
                     
-                    <!-- Selector de Período: Día, Semana, Meses, Año -->
                     <div class="d-flex align-items-center">
                         <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex" role="group" aria-label="Filtro de periodo de ventas">
                             <button type="button" class="shadcn-tab-btn rounded-pill px-3 py-1" data-periodo="dia">Día</button>
@@ -398,20 +172,17 @@
                         <span class="help-q-mark" tabindex="0" data-help="Cambia la vista del gráfico y de los indicadores superiores para analizar cómo han ido las ventas a lo largo del Día (por horas), la Semana, los Meses o el Año completo.">?</span>
                     </div>
 
-                    <!-- Botón Registrar Venta Entregada -->
                     <button type="button" id="btnAbrirModalVenta" class="btn btn-marybet-primary rounded-pill px-4 py-2">
-                        + Registrar Venta Entregada
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Registrar Venta Entregada
                         <span class="help-q-mark" tabindex="0" data-help="Registra un pedido entregado o una venta directa de prendas de colegio, sumando la ganancia al historial y descontando el stock en Inventario.">?</span>
                     </button>
 
-                    <!-- Botón Exportar Reporte -->
                     <button type="button" id="btnExportarReporte" class="btn btn-marybet-crema rounded-pill px-3 py-2">
-                        📄 Exportar Reporte
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Exportar Reporte
                         <span class="help-q-mark" tabindex="0" data-help="Genera una versión limpia para imprimir o guardar en PDF el balance de ganancias y el historial de ventas.">?</span>
                     </button>
 
-                    <!-- Botón Luna Modo Oscuro -->
-                    <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro">
+                    <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro" aria-label="Activar o desactivar modo oscuro">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                             <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
                         </svg>
@@ -419,12 +190,14 @@
                 </div>
             </div>
 
-            <!-- =================================================
-                 FILA 1: 4 TARJETAS DE KPIs CONECTADAS EN TIEMPO REAL
-            ================================================== -->
+            <!-- =================================================================
+                 FILA DE INDICADORES CLAVE DE RENDIMIENTO (KPIs EN TIEMPO REAL)
+                 El siguiente bloque exhibe cuatro tarjetas de resumen conectadas
+                 con ventas entregadas, clientes en taller, prendas y bodega.
+            ================================================================== -->
             <div class="row g-3 mb-4">
                 
-                <!-- KPI 1: Ganancia Total en Ventas Entregadas -->
+                <!-- La siguiente tarjeta resume los ingresos totales percibidos por pedidos entregados -->
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div class="shadcn-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
@@ -433,7 +206,9 @@
                                     Dinero Ganado (Entregados)
                                     <span class="help-q-mark" tabindex="0" data-help="Suma el dinero total ingresado por los pedidos que ya fueron terminados y entregados a sus clientes.">?</span>
                                 </span>
-                                <span class="shadcn-icon-badge">💰</span>
+                                <span class="shadcn-icon-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                </span>
                             </div>
                             <div class="shadcn-metric-value text-success" id="kpiGananciaTotal">$3.480.000</div>
                             <span class="badge shadcn-badge-positive mt-1" id="kpiVentasVariacion">+18.4% en el período seleccionado</span>
@@ -445,7 +220,7 @@
                     </div>
                 </div>
 
-                <!-- KPI 2: Sincronización con Gestión de Clientes -->
+                <!-- La siguiente tarjeta monitorea el volumen de pedidos activos, listos y entregados en Gestión de Clientes -->
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div class="shadcn-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
@@ -454,7 +229,9 @@
                                     Estado de Clientes (En Vivo)
                                     <span class="help-q-mark" tabindex="0" data-help="Conectado en tiempo real con Gestión de Clientes: muestra cuántos encargos siguen en taller y cuántos ya fueron entregados.">?</span>
                                 </span>
-                                <span class="shadcn-icon-badge">👥</span>
+                                <span class="shadcn-icon-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                </span>
                             </div>
                             <div class="shadcn-metric-value" id="kpiClientesEntregados">6 Entregados</div>
                             <span class="small subtitle-adaptive d-block mt-1" id="kpiAbonosEnCursoTexto">Abonos en taller: $415.000</span>
@@ -462,13 +239,13 @@
                         <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center small">
                             <span>En taller: <strong id="kpiClientesEnTaller">2</strong> • Listos: <strong class="text-success" id="kpiClientesListos">1</strong></span>
                             <a href="clientes.html" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1" style="font-size: 0.75rem;">
-                                Ver Clientes ➔
+                                Ver Clientes <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon ms-1" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- KPI 3: Sincronización con Stock de Prendas Escolares (Inventario) -->
+                <!-- La siguiente tarjeta informa el inventario disponible de prendas confeccionadas por talla -->
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div class="shadcn-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
@@ -477,7 +254,9 @@
                                     Stock Prendas de Colegio
                                     <span class="help-q-mark" tabindex="0" data-help="Conectado en tiempo real con la sección 'Stock de Prendas' de Inventario (tallas S a XXL listas para venta inmediata).">?</span>
                                 </span>
-                                <span class="shadcn-icon-badge">👕</span>
+                                <span class="shadcn-icon-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                                </span>
                             </div>
                             <div class="shadcn-metric-value" id="kpiPrendasStockTotal">118 Unidades</div>
                             <span class="badge shadcn-badge-positive mt-1" id="kpiModelosActivosTexto">4 modelos activos para clientes</span>
@@ -485,13 +264,13 @@
                         <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center small">
                             <span class="subtitle-adaptive">Tallas S a XXL disponibles</span>
                             <a href="inventario.html" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1" style="font-size: 0.75rem;">
-                                Ver Prendas ➔
+                                Ver Prendas <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon ms-1" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- KPI 4: Alertas de Stock Crítico de Telas, Hilos y Cierres -->
+                <!-- La siguiente tarjeta contabiliza los insumos textiles que se encuentran bajo el umbral crítico -->
                 <div class="col-12 col-sm-6 col-xl-3">
                     <div class="shadcn-card shadcn-card-alert p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
@@ -500,7 +279,9 @@
                                     Alertas de Bodega (ERP)
                                     <span class="help-q-mark" tabindex="0" data-help="Muestra cuántas telas, hilos o cierres están bajo el mínimo crítico en la bodega del taller.">?</span>
                                 </span>
-                                <span class="shadcn-icon-badge">⚠️</span>
+                                <span class="shadcn-icon-badge">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon text-danger" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                                </span>
                             </div>
                             <div class="shadcn-metric-value text-danger" id="kpiAlertasCriticas">3 Insumos</div>
                             <span class="small subtitle-adaptive d-block mt-1" id="kpiDetalleCriticosTexto">Telas, hilos y cierres bajo el mínimo</span>
@@ -508,7 +289,7 @@
                         <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
                             <span class="small subtitle-adaptive">Sincronizado con Kardex</span>
                             <a href="inventario.html" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1" style="font-size: 0.75rem;">
-                                Ir a Bodega ➔
+                                Ir a Bodega <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon ms-1" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
                             </a>
                         </div>
                     </div>
@@ -516,12 +297,14 @@
 
             </div>
 
-            <!-- =================================================
-                 FILA 2: GRÁFICOS INTERACTIVOS (DÍA, SEMANA, MESES, AÑO + DONA)
-            ================================================== -->
+            <!-- =================================================================
+                 SECCIÓN DE VISUALIZACIÓN GRÁFICA DE DESEMPEÑO Y CATEGORÍAS
+                 El siguiente bloque aloja los lienzos HTML5 de barras comparativas
+                 y distribución porcentual de ingresos por familia de prendas.
+            ================================================================== -->
             <div class="row g-4 mb-4">
                 
-                <!-- GRÁFICO 1 (IZQUIERDA): DESEMPEÑO DE VENTAS POR DÍA, SEMANA, MESES O AÑO -->
+                <!-- El siguiente bloque presenta el gráfico de barras comparativo según el período activo -->
                 <div class="col-12 col-lg-7">
                     <div class="shadcn-card p-3 p-md-4 h-100">
                         <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
@@ -549,7 +332,7 @@
                     </div>
                 </div>
 
-                <!-- GRÁFICO 2 (DERECHA): DISTRIBUCIÓN DE GANANCIAS POR CATEGORÍA -->
+                <!-- El siguiente bloque presenta el gráfico circular de proporción de ventas por categoría textil -->
                 <div class="col-12 col-lg-5">
                     <div class="shadcn-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
                         <div>
@@ -579,19 +362,21 @@
             </div>
 
             <!-- =========================================================================
-                 FILA 3: HISTORIAL DE VENTAS Y PEDIDOS ENTREGADOS
-                 (Reemplaza por completo a "Órdenes de Confección y Seguimiento de Taller")
+                 SECCIÓN CONSOLIDADA DE HISTORIAL DE VENTAS Y PEDIDOS ENTREGADOS
+                 El siguiente bloque gestiona la tabla filtrable de entregas completadas
+                 y el panel lateral de ajuste administrativo.
             ========================================================================== -->
             <div class="row g-4 align-items-start">
                 
-                <!-- COLUMNA DE LA TABLA DE HISTORIAL DE VENTAS -->
+                <!-- La siguiente columna aloja el resumen financiero filtrado y la tabla histórica de ventas -->
                 <div class="col-12" id="columnaTablaHistorialVentas">
                     <div class="shadcn-card p-3 p-md-4">
                         
-                        <!-- Banner resumen de Ganancia Total Acumulada -->
                         <div class="summary-earnings-banner mb-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
                             <div>
-                                <span class="badge bg-warning text-dark fw-bold mb-1">✅ PEDIDOS ENTREGADOS A CLIENTES</span>
+                                <span class="badge bg-warning text-dark fw-bold mb-1">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>PEDIDOS ENTREGADOS A CLIENTES
+                                </span>
                                 <h2 class="h4 fw-bold mb-0" style="font-family: Georgia, serif;">Historial de Ventas y Ganancias del Taller</h2>
                                 <small class="text-white-50">
                                     Aquí aparecen automáticamente todos los pedidos marcados como <strong>"Entregado"</strong> en Gestión de Clientes y las ventas directas de stock.
@@ -606,12 +391,14 @@
                             </div>
                         </div>
 
-                        <!-- Buscador y Filtros del Historial de Ventas -->
+                        <!-- El siguiente bloque dispone los controles de búsqueda textual, perfil, medio de pago y sincronización -->
                         <div class="row g-2 align-items-end justify-content-between mb-3">
                             <div class="col-12 col-md-5">
                                 <label for="inputBuscarVenta" class="form-label small fw-bold mb-1" style="color: #060407;">Buscar en el Historial de Ventas</label>
                                 <div class="search-pill-box d-flex align-items-center px-3 py-1">
-                                    <span class="me-2">🔍</span>
+                                    <span class="me-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#060407" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    </span>
                                     <input type="text" id="inputBuscarVenta" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Buscar por cliente, colegio, prenda o código...">
                                 </div>
                             </div>
@@ -623,10 +410,10 @@
                                 </label>
                                 <select id="filtroCategoriaVenta" class="form-select form-select-sm rounded-pill">
                                     <option value="todos" selected>Todos los clientes</option>
-                                    <option value="Institución / Colegio">🏫 Colegios / Cursos</option>
-                                    <option value="Salud / Clínico">⚕️ Salud / Clínico</option>
-                                    <option value="Particular">👤 Particulares</option>
-                                    <option value="Venta Stock Prendas">👕 Venta Stock Prendas</option>
+                                    <option value="Institución / Colegio">Colegios / Cursos</option>
+                                    <option value="Salud / Clínico">Salud / Clínico</option>
+                                    <option value="Particular">Particulares</option>
+                                    <option value="Venta Stock Prendas">Venta Stock Prendas</option>
                                 </select>
                             </div>
 
@@ -642,13 +429,13 @@
 
                             <div class="col-12 col-md-2 text-md-end">
                                 <button type="button" id="btnSincronizarEntregados" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-2 w-100">
-                                    🔄 Sincronizar
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>Sincronizar
                                     <span class="help-q-mark" tabindex="0" data-help="Actualiza en tiempo real los pedidos entregados desde Gestión de Clientes y el stock de Inventario.">?</span>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Tabla de Historial de Ventas -->
+                        <!-- La siguiente tabla presenta los registros individuales de ventas entregadas -->
                         <div class="table-responsive">
                             <table class="table shadcn-table align-middle mb-0">
                                 <thead>
@@ -669,20 +456,19 @@
                     </div>
                 </div>
 
-                <!-- =================================================
-                     PANEL LATERAL DERECHO PARA EDITAR UNA VENTA ENTREGADA ("Ver o ajustar ▸")
-                ================================================== -->
+                <!-- La siguiente columna despliega el panel contextual de edición y eliminación de un registro de venta -->
                 <div class="col-12 col-lg-5 col-xl-4 d-none sticky-canvas-col" id="columnaDetalleVenta">
                     <div class="fabric-detail-panel p-4 rounded-4 shadow">
                         
-                        <!-- Banner Amarillo Visible de "EDITANDO VENTA" + Botón Verde "Terminar edición" -->
                         <div class="editing-alert-banner mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <div>
-                                <span class="badge bg-dark text-warning">✏️ EDITANDO VENTA ENTREGADA</span>
+                                <span class="badge bg-dark text-warning">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>EDITANDO VENTA ENTREGADA
+                                </span>
                                 <small class="fw-bold d-block mt-1">Modifica el detalle o monto ganado abajo.</small>
                             </div>
                             <button type="button" id="btnTerminarEdicionVentaArriba" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-1">
-                                ✅ Terminar edición
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Terminar edición
                             </button>
                         </div>
 
@@ -703,10 +489,10 @@
                             <div class="col-6">
                                 <label class="small fw-bold mb-1" style="color: #060407;">Perfil / Categoría:</label>
                                 <select id="editVentaPerfil" class="form-select form-select-sm">
-                                    <option value="Institución / Colegio">🏫 Colegio / Curso</option>
-                                    <option value="Salud / Clínico">⚕️ Salud / Clínico</option>
-                                    <option value="Particular">👤 Particular</option>
-                                    <option value="Venta Stock Prendas">👕 Venta Stock Prendas</option>
+                                    <option value="Institución / Colegio">Colegio / Curso</option>
+                                    <option value="Salud / Clínico">Salud / Clínico</option>
+                                    <option value="Particular">Particular</option>
+                                    <option value="Venta Stock Prendas">Venta Stock Prendas</option>
                                 </select>
                             </div>
 
@@ -736,7 +522,9 @@
 
                             <div class="col-12 mt-2">
                                 <div class="p-3 rounded-3 border bg-white">
-                                    <label class="small fw-bold d-block mb-1" style="color: #060407;">💰 Dinero Total Ganado en esta Venta ($ CLP):</label>
+                                    <label class="small fw-bold d-block mb-1" style="color: #060407;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Dinero Total Ganado en esta Venta ($ CLP):
+                                    </label>
                                     <input type="number" id="editVentaTotalGanado" class="form-control form-control-sm fs-5" min="0" step="500">
                                 </div>
                             </div>
@@ -744,10 +532,10 @@
 
                         <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
                             <button type="button" id="btnEliminarVentaHistorial" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">
-                                🗑️ Eliminar Registro
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>Eliminar Registro
                             </button>
                             <button type="button" id="btnTerminarEdicionVentaAbajo" class="btn btn-sm btn-finish-editing-green rounded-pill px-4 py-2">
-                                ✅ Terminar edición
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Terminar edición
                             </button>
                         </div>
 
@@ -756,17 +544,21 @@
 
             </div>
 
-            <!-- =================================================
-                 MODAL: REGISTRAR NUEVA VENTA ENTREGADA (CONECTADO A INVENTARIO Y CLIENTES)
-            ================================================== -->
+            <!-- =================================================================
+                 CUADRO MODAL PARA EL REGISTRO DE NUEVAS VENTAS ENTREGADAS
+                 El siguiente bloque permite ingresar una entrega directa y
+                 ejecutar automáticamente el descuento de tela en bodega.
+            ================================================================== -->
             <div id="modalNuevaVenta" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <div>
                             <span class="section-eyebrow" style="font-size: 0.75rem;">Ingreso Directo al Historial de Ventas y Descuento ERP</span>
-                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">💰 Registrar Venta Entregada</h3>
+                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Registrar Venta Entregada
+                            </h3>
                         </div>
-                        <button type="button" id="btnCerrarModalVenta" class="btn-close"></button>
+                        <button type="button" id="btnCerrarModalVenta" class="btn-close" aria-label="Cerrar ventana"></button>
                     </div>
 
                     <form id="formNuevaVenta">
@@ -779,10 +571,10 @@
                             <div class="col-12 col-sm-5">
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;">Perfil de Venta</label>
                                 <select id="ventaPerfil" class="form-select form-select-sm">
-                                    <option value="Institución / Colegio" selected>🏫 Colegio / Curso</option>
-                                    <option value="Venta Stock Prendas">👕 Venta Stock Prendas</option>
-                                    <option value="Salud / Clínico">⚕️ Salud / Clínico</option>
-                                    <option value="Particular">👤 Cliente Particular</option>
+                                    <option value="Institución / Colegio" selected>Colegio / Curso</option>
+                                    <option value="Venta Stock Prendas">Venta Stock Prendas</option>
+                                    <option value="Salud / Clínico">Salud / Clínico</option>
+                                    <option value="Particular">Cliente Particular</option>
                                 </select>
                             </div>
 
@@ -816,7 +608,7 @@
                                 <div class="form-check form-switch p-2 px-3 rounded-3 sirve-para-box">
                                     <input class="form-check-input ms-0 me-2" type="checkbox" id="checkTarifaVolumenVenta" checked>
                                     <label class="form-check-label small fw-bold" for="checkTarifaVolumenVenta" style="color: #060407;">
-                                        🏷️ Aplicar 12% descuento por volumen (Pedidos desde 15 prendas)
+                                        Aplicar 12% descuento por volumen (Pedidos desde 15 prendas)
                                     </label>
                                 </div>
                             </div>
@@ -828,7 +620,9 @@
                                         <input type="number" id="ventaMontoTotalGanado" class="form-control form-control-sm fs-5 mt-1" value="550000" required>
                                     </div>
                                     <div class="text-end">
-                                        <span class="badge bg-dark text-warning d-block mb-1">⚙️ Conexión ERP Inventario</span>
+                                        <span class="badge bg-dark text-warning d-block mb-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Conexión ERP Inventario
+                                        </span>
                                         <small class="fw-bold text-danger" id="modalTelaADescontar">Descuento: 45.00 m de tela</small>
                                     </div>
                                 </div>
@@ -838,7 +632,7 @@
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
                             <button type="button" id="btnCancelarVenta" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold">Cancelar</button>
                             <button type="submit" class="btn btn-sm btn-finish-editing-green rounded-pill px-4 py-2">
-                                ✅ Guardar Venta en el Historial
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Guardar Venta en el Historial
                             </button>
                         </div>
                     </form>
@@ -849,7 +643,9 @@
     </main>
 
     <!-- =================================================================
-         3. PIE DE PÁGINA (FOOTER)
+         3. PIE DE PÁGINA INSTITUCIONAL (FOOTER)
+         El siguiente bloque exhibe la información de contacto, horarios,
+         ubicación física y canales sociales de Confecciones Marybet.
     ================================================================== -->
     <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
         <div class="container">
@@ -906,12 +702,14 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS Local -->
+    <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar-rol.js?v=6"></script>
 
     <!-- =================================================================
-         MOTOR DEL DASHBOARD: GRÁFICOS (DÍA, SEMANA, MESES, AÑO),
-         HISTORIAL DE VENTAS ENTREGADAS Y CONEXIÓN CON INVENTARIO Y CLIENTES
+         MOTOR ANALÍTICO DEL DASHBOARD Y SINCRONIZACIÓN TRANSACCIONAL
+         El siguiente bloque renderiza los gráficos en lienzo HTML5, administra
+         el historial de ventas entregadas y consulta indicadores en tiempo real.
     ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -923,7 +721,7 @@
             let periodoActual = 'meses';
             let ventaSeleccionadaId = null;
 
-            // Evitar que hacer clic en el signo (?) dispare por accidente el botón padre
+            // El siguiente escuchador previene que los indicadores de ayuda (?) activen botones contenedores
             document.addEventListener('click', function (e) {
                 if (e.target.classList.contains('help-q-mark')) {
                     e.preventDefault();
@@ -931,34 +729,36 @@
                 }
             });
 
-            function obtenerCabecerasAuth() {
+            const obtenerCabecerasAuth = window.marybetCabecerasAuth || function () {
                 const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
                 const headers = { 'Content-Type': 'application/json' };
                 if (token) headers['Authorization'] = 'Bearer ' + token;
                 return headers;
-            }
+            };
 
+            /**
+             * La siguiente función formatea valores numéricos bajo el estándar monetario de pesos chilenos (CLP).
+             */
             function formatearCLP(monto) {
                 return '$' + Number(monto || 0).toLocaleString('es-CL');
             }
 
+            /**
+             * La siguiente función despliega notificaciones operativas en el contenedor superior del panel.
+             */
             function mostrarBannerDashboard(mensaje, tipo = 'exito') {
                 const banner = document.getElementById('bannerNotificacionDashboard');
-                if (!banner) return;
-                banner.textContent = mensaje;
-                banner.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
-                setTimeout(() => banner.classList.remove('visible'), 4500);
+                if (window.marybetMostrarBanner) {
+                    window.marybetMostrarBanner(banner, mensaje, tipo, 4500);
+                }
             }
 
-            // 1. MODO OSCURO
-            document.getElementById('btnModoOscuro').addEventListener('click', function () {
-                document.body.classList.toggle('dark-mode');
+            // El siguiente escuchador actualiza el contraste de los gráficos cada vez que cambia el tema de la sesión
+            window.addEventListener('marybet:tema-cambiado', function () {
                 dibujarGraficos(periodoActual);
             });
 
-            // =========================================================
-            // 2. DATOS DINÁMICOS DE EVOLUCIÓN POR DÍA, SEMANA, MESES Y AÑO
-            // =========================================================
+            // El siguiente objeto estructura las series comparativas de ingresos por horizonte temporal
             const datosPorPeriodo = {
                 'dia': {
                     titulo: 'Evolución de Ventas del Día (Por Horas)',
@@ -1015,7 +815,8 @@
             };
 
             // =========================================================
-            // 3. CATÁLOGO DE HISTORIAL DE VENTAS (PEDIDOS YA ENTREGADOS)
+            // El siguiente bloque declara el catálogo de historial de ventas entregadas
+            // y su mecanismo de persistencia local de respaldo.
             // =========================================================
             let historialVentasEntregadas = [
                 {
@@ -1075,7 +876,7 @@
                 }
             ];
 
-            // Cargar respaldo en localStorage si se registraron ventas previas
+            // El siguiente bloque recupera el respaldo en localStorage cuando existen ventas registradas previamente.
             try {
                 const guardadas = JSON.parse(localStorage.getItem('marybet_historial_ventas'));
                 if (Array.isArray(guardadas) && guardadas.length > 0) {
@@ -1088,7 +889,8 @@
             }
 
             // =========================================================
-            // 4. DIBUJAR GRÁFICOS INTERACTIVOS EN CANVAS (BARRAS + DONA)
+            // La siguiente función renderiza los gráficos interactivos en Canvas 2D
+            // correspondientes a la evolución financiera (barras) y participación por categoría (dona).
             // =========================================================
             function dibujarGraficos(clavePeriodo) {
                 const datos = datosPorPeriodo[clavePeriodo] || datosPorPeriodo['meses'];
@@ -1099,7 +901,7 @@
                 document.getElementById('tituloGraficoEvolucion').textContent = datos.titulo;
                 document.getElementById('kpiVentasVariacion').textContent = datos.variacion;
 
-                // A. GRÁFICO DE BARRAS: DINERO GANADO VS PERÍODO ANTERIOR / META
+                // El siguiente bloque dibuja el gráfico de barras comparativo entre ingresos obtenidos y meta del período.
                 const canvasBarras = document.getElementById('canvasGraficoBarras');
                 const ctxB = canvasBarras.getContext('2d');
                 ctxB.clearRect(0, 0, canvasBarras.width, canvasBarras.height);
@@ -1135,7 +937,7 @@
                 datos.etiquetasBarras.forEach((etiqueta, idx) => {
                     const centroGrupoX = padLeft + idx * pasoGrupo + pasoGrupo / 2;
 
-                    // Barra 1: Dinero Ganado (#5B4A30)
+                    // El siguiente conjunto de líneas traza la primera barra correspondiente al ingreso obtenido (#5B4A30).
                     const vGanado = datos.valoresGanado[idx];
                     const hGanado = (vGanado / maxVal) * altoUtil;
                     const xGanado = centroGrupoX - anchoBarra - 3;
@@ -1150,7 +952,7 @@
                     ctxB.textAlign = 'center';
                     ctxB.fillText(`$${vGanado}k`, xGanado + anchoBarra / 2, yGanado - 10);
 
-                    // Barra 2: Meta / Período Anterior (#FBE292)
+                    // El siguiente conjunto de líneas traza la segunda barra correspondiente a la meta o período anterior (#FBE292).
                     const vMeta = datos.valoresMeta[idx];
                     const hMeta = (vMeta / maxVal) * altoUtil;
                     const xMeta = centroGrupoX + 3;
@@ -1172,7 +974,7 @@
                     ctxB.fillText(etiqueta, centroGrupoX, canvasBarras.height - 16);
                 });
 
-                // B. GRÁFICO DE DONA: GANANCIA POR CATEGORÍA
+                // El siguiente bloque dibuja el gráfico de dona con la distribución porcentual de ganancias por categoría.
                 const canvasDona = document.getElementById('canvasGraficoDona');
                 const ctxD = canvasDona.getContext('2d');
                 ctxD.clearRect(0, 0, canvasDona.width, canvasDona.height);
@@ -1233,7 +1035,7 @@
                 ctx.closePath();
             }
 
-            // Botones Día, Semana, Meses, Año
+            // El siguiente bloque vincula los botones de período (Día, Semana, Meses y Año) con la actualización gráfica.
             document.querySelectorAll('.shadcn-tab-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
                     document.querySelectorAll('.shadcn-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1244,7 +1046,8 @@
             });
 
             // =========================================================
-            // 5. RENDERIZAR TABLA DE HISTORIAL DE VENTAS Y PANEL DERECHO DE EDICIÓN
+            // La siguiente sección administra el renderizado de la tabla de historial de ventas
+            // y las operaciones del panel lateral de edición financiera.
             // =========================================================
             const columnaTablaVentas = document.getElementById('columnaTablaHistorialVentas');
             const columnaDetalleVenta = document.getElementById('columnaDetalleVenta');
@@ -1274,7 +1077,7 @@
                     sumaUnidadesVendidas += Number(v.cantidad || 0);
                 });
 
-                // Actualizar KPIs superiores y banner de ganancia total
+                // El siguiente bloque actualiza los indicadores superiores de gestión (KPIs) y el resumen financiero filtrado.
                 const totalGlobalGanado = historialVentasEntregadas.reduce((acc, v) => acc + Number(v.totalGanado || 0), 0);
                 const totalGlobalUnidades = historialVentasEntregadas.reduce((acc, v) => acc + Number(v.cantidad || 0), 0);
 
@@ -1295,27 +1098,28 @@
                     return;
                 }
 
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                 filtradas.forEach(venta => {
                     const activa = ventaSeleccionadaId === venta.id ? 'sale-row-selected' : '';
                     const tr = document.createElement('tr');
                     tr.className = activa;
                     tr.innerHTML = `
                         <td>
-                            <strong class="font-monospace d-block" style="color: #060407;">${venta.codigo}</strong>
-                            <small style="color: #5B4A30; font-weight: 600;">📅 ${venta.fecha}</small>
+                            <strong class="font-monospace d-block" style="color: #060407;">${esc(venta.codigo)}</strong>
+                            <small style="color: #5B4A30; font-weight: 600;">${window.marybetIcono('calendar', 13, 'me-1')}${esc(venta.fecha)}</small>
                         </td>
                         <td>
-                            <strong class="d-block" style="color: #060407;">${venta.cliente}</strong>
-                            <span class="badge bg-marybet-cafe text-white mt-1">${venta.perfil || 'Cliente'}</span>
+                            <strong class="d-block" style="color: #060407;">${esc(venta.cliente)}</strong>
+                            <span class="badge bg-marybet-cafe text-white mt-1">${esc(venta.perfil || 'Cliente')}</span>
                         </td>
                         <td>
-                            <span class="small d-block fw-bold" style="color: #060407;">${venta.prenda}</span>
+                            <span class="small d-block fw-bold" style="color: #060407;">${esc(venta.prenda)}</span>
                         </td>
                         <td>
-                            <span class="badge bg-dark text-warning rounded-pill px-3 py-1">${venta.cantidad} uds.</span>
+                            <span class="badge bg-dark text-warning rounded-pill px-3 py-1">${Number(venta.cantidad) || 0} uds.</span>
                         </td>
                         <td>
-                            <span class="badge bg-white text-dark border border-dark px-2 py-1">${venta.medioPago || 'Transferencia'}</span>
+                            <span class="badge bg-white text-dark border border-dark px-2 py-1">${esc(venta.medioPago || 'Transferencia')}</span>
                         </td>
                         <td>
                             <span class="badge-ganancia-total">
@@ -1324,7 +1128,7 @@
                         </td>
                         <td class="text-end">
                             <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1 btn-ver-ajustar-venta">
-                                Ver o ajustar ▸
+                                Ver o ajustar ${window.marybetIcono('chevron-right', 14, 'ms-1')}
                             </button>
                         </td>
                     `;
@@ -1357,6 +1161,9 @@
                 document.getElementById('editVentaTotalGanado').value = venta.totalGanado;
 
                 renderizarHistorialVentas();
+                if (window.marybetEnfocarPanelMovil) {
+                    window.marybetEnfocarPanelMovil(columnaDetalleVenta);
+                }
             }
 
             function cerrarPanelEdicionVenta() {
@@ -1396,7 +1203,7 @@
                 } catch (e) {}
 
                 cerrarPanelEdicionVenta();
-                mostrarBannerDashboard(`✅ Edición finalizada. Venta ${venta.codigo} actualizada en el historial.`, 'exito');
+                mostrarBannerDashboard(`Edición finalizada. Venta ${venta.codigo} actualizada en el historial.`, 'exito');
             }
 
             document.getElementById('btnCerrarPanelVenta').addEventListener('click', cerrarPanelEdicionVenta);
@@ -1419,7 +1226,7 @@
                             body: JSON.stringify({ accion: 'eliminar_orden', id: idBorrar })
                         });
                     } catch (e) {}
-                    mostrarBannerDashboard(`🗑️ Registro ${venta.codigo} eliminado del historial.`, 'exito');
+                    mostrarBannerDashboard(`Registro ${venta.codigo} eliminado del historial.`, 'exito');
                 }
             });
 
@@ -1428,7 +1235,8 @@
             document.getElementById('filtroMedioPagoVenta').addEventListener('change', renderizarHistorialVentas);
 
             // =========================================================
-            // 6. MODAL NUEVA VENTA ENTREGADA (CONECTADO A INVENTARIO Y CLIENTES)
+            // La siguiente sección gestiona la ventana modal de registro de nuevas ventas entregadas,
+            // sincronizando importes y descuentos de metraje con los módulos de Inventario y Ordenes.
             // =========================================================
             const modalVenta = document.getElementById('modalNuevaVenta');
             const selectPrenda = document.getElementById('ventaPrenda');
@@ -1491,7 +1299,8 @@
                             cantidad: cantidad,
                             tarifaVolumen: checkTarifa.checked,
                             total: totalGanado,
-                            anticipo: totalGanado, // Venta entregada: 100% pagada
+                            // El siguiente atributo establece el anticipo igual al total al tratarse de una venta ya entregada.
+                            anticipo: totalGanado,
                             medioPago: medioPago,
                             telaPorPrenda: telaPorPrenda,
                             estadoInicial: 'Terminada'
@@ -1502,7 +1311,7 @@
                         modalVenta.classList.add('d-none');
                         this.reset();
                         await sincronizarTodoEnTiempoReal();
-                        mostrarBannerDashboard(`💰 Venta ${res.codigo} registrada en el historial (+${formatearCLP(totalGanado)}) y descontada en Inventario.`, 'exito');
+                        mostrarBannerDashboard(`Venta ${res.codigo} registrada en el historial (+${formatearCLP(totalGanado)}) y descontada en Inventario.`, 'exito');
                         return;
                     }
                 } catch (err) {}
@@ -1523,14 +1332,15 @@
                 modalVenta.classList.add('d-none');
                 this.reset();
                 renderizarHistorialVentas();
-                mostrarBannerDashboard(`💰 Venta ${nuevaVenta.codigo} agregada al Historial de Ventas (+${formatearCLP(totalGanado)}).`, 'exito');
+                mostrarBannerDashboard(`Venta ${nuevaVenta.codigo} agregada al Historial de Ventas (+${formatearCLP(totalGanado)}).`, 'exito');
             });
 
             // =========================================================
-            // 7. SINCRONIZACIÓN EN TIEMPO REAL CON INVENTARIO Y CLIENTES
+            // La siguiente función ejecuta la sincronización en tiempo real de indicadores
+            // consultando las APIs de inventario, clientes y órdenes de confección.
             // =========================================================
             async function sincronizarTodoEnTiempoReal() {
-                // A. Sincronizar Stock de Prendas Escolares desde localStorage e Inventario MySQL
+                // El siguiente bloque sincroniza las existencias de prendas escolares desde el respaldo local y el servidor MySQL.
                 try {
                     const prendasLocal = JSON.parse(localStorage.getItem('marybet_prendas_escolares'));
                     if (Array.isArray(prendasLocal) && prendasLocal.length > 0) {
@@ -1570,7 +1380,7 @@
                     }
                 } catch (e) {}
 
-                // B. Sincronizar Clientes y Pedidos Entregados desde api/clientes.php y api/ordenes.php
+                // El siguiente bloque consulta las fichas de clientes y órdenes activas para actualizar contadores y ventas entregadas.
                 try {
                     const respCli = await fetch(URL_API_CLIENTES, { method: 'GET', headers: obtenerCabecerasAuth() });
                     const dataCli = await respCli.json();
@@ -1587,7 +1397,7 @@
                         document.getElementById('kpiClientesListos').textContent = listos;
                         document.getElementById('kpiAbonosEnCursoTexto').textContent = `Abonos en taller: ${formatearCLP(abonosEnTaller)}`;
 
-                        // Incorporar automáticamente al Historial de Ventas todo cliente marcado como "Entregado"
+                        // El siguiente ciclo incorpora al historial financiero toda ficha de cliente con estado Entregado.
                         entregados.forEach(c => {
                             const codigoRef = c.ficha || `CLI-${c.id}`;
                             const yaExiste = historialVentasEntregadas.some(v => v.codigo === codigoRef);
@@ -1612,7 +1422,7 @@
                     const respOrd = await fetch(URL_API_ORDENES, { method: 'GET', headers: obtenerCabecerasAuth() });
                     const dataOrd = await respOrd.json();
                     if (dataOrd && dataOrd.exito && Array.isArray(dataOrd.ordenes)) {
-                        // Tomar órdenes terminadas/entregadas de la BD
+                        // El siguiente bloque incorpora las órdenes finalizadas provenientes de la base de datos de producción.
                         const terminadas = dataOrd.ordenes.filter(o => o.estado === 'Terminada' || o.estado === 'Entregado');
                         terminadas.forEach(o => {
                             const yaEsta = historialVentasEntregadas.some(v => v.codigo === o.codigo);
@@ -1639,7 +1449,7 @@
 
             document.getElementById('btnSincronizarEntregados').addEventListener('click', async function () {
                 await sincronizarTodoEnTiempoReal();
-                mostrarBannerDashboard('🔄 Historial de ventas, clientes y stock de inventario sincronizados en tiempo real.', 'exito');
+                mostrarBannerDashboard('Historial de ventas, clientes y stock de inventario sincronizados en tiempo real.', 'exito');
             });
 
             document.getElementById('btnExportarReporte').addEventListener('click', function () {
@@ -1651,6 +1461,5 @@
             sincronizarTodoEnTiempoReal();
         });
     </script>
-    <script src="../assets/js/navbar-rol.js"></script>
 </body>
 </html>

@@ -1,236 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+    <!-- El siguiente bloque define los metadatos esenciales de codificación, adaptabilidad móvil, manifiesto de acceso directo y título del módulo -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060407">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Marybet Taller">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/img/LogoCM.png">
     <title>Confecciones Marybet - Gestión de Clientes y Trabajos</title>
-    <!-- Bootstrap CSS Local -->
+
+    <!-- El siguiente bloque enlaza la hoja de estilos local de Bootstrap y el sistema de diseño modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <!-- Hoja de estilos personalizada -->
-    <link rel="stylesheet" href="../assets/css/styles.css">
-
-    <!-- =================================================================
-         ESTILOS ESPECÍFICOS DE CORRECCIÓN DE BORDES, PALETA, TOOLTIPS (?)
-         MODO EDICIÓN AMARILLO/VERDE Y PAGO RÁPIDO
-    ================================================================== -->
-    <style>
-        /* 1. Prevención total de desbordamiento lateral en tarjetas y columnas */
-        .clientes-layout-row > [class*="col-"],
-        .shadcn-card,
-        .manual-adjust-box,
-        .sirve-para-box {
-            min-width: 0;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        #formRegistroCliente .row > [class*="col-"] {
-            min-width: 0;
-        }
-
-        /* 2. Casillas y selectores con texto OSCURO PROFUNDO (#060407), nunca gris ni desbordado */
-        #formRegistroCliente .form-control,
-        #formRegistroCliente .form-select,
-        .quick-pay-input {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            color: #060407 !important;
-            background-color: #ffffff !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 600;
-            text-overflow: ellipsis;
-            overflow: hidden;
-            white-space: nowrap;
-            box-sizing: border-box;
-        }
-
-        #formRegistroCliente textarea.form-control {
-            white-space: pre-wrap;
-        }
-
-        #formRegistroCliente .form-control::placeholder {
-            color: #6b5e4c !important;
-            font-weight: 400;
-        }
-
-        #formRegistroCliente .form-control:focus,
-        #formRegistroCliente .form-select:focus {
-            border-color: #060407 !important;
-            box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.65) !important;
-            background-color: #fffef9 !important;
-        }
-
-        /* Cuando el formulario está en modo edición, resaltar las casillas para indicar que son modificables */
-        .form-editing-mode .form-control,
-        .form-editing-mode .form-select {
-            background-color: #fffdf2 !important;
-            border-color: #b58500 !important;
-            color: #060407 !important;
-            font-weight: 700 !important;
-        }
-
-        /* 3. Botones amigables con la paleta oficial (#060407, #5B4A30, #FBE292) y alto contraste */
-        .btn-marybet-primary {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-            border: 1.5px solid #060407 !important;
-            font-weight: 700 !important;
-            transition: all 0.2s ease;
-        }
-
-        .btn-marybet-primary:hover {
-            background-color: #5B4A30 !important;
-            color: #ffffff !important;
-            border-color: #5B4A30 !important;
-        }
-
-        .btn-marybet-cafe-solid {
-            background-color: #5B4A30 !important;
-            color: #ffffff !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-marybet-cafe-solid:hover {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-        }
-
-        .btn-marybet-crema {
-            background-color: #FBE292 !important;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-marybet-crema:hover {
-            background-color: #f5d162 !important;
-            color: #060407 !important;
-        }
-
-        /* 4. Banner Amarillo Visible de "EDITANDO" y Botón Verde de "Terminar edición" */
-        .editing-alert-banner {
-            background-color: #ffda3b;
-            color: #060407;
-            border: 2px solid #060407;
-            border-radius: 12px;
-            padding: 0.75rem 1rem;
-            box-shadow: 0 4px 12px rgba(255, 218, 59, 0.35);
-            animation: pulseEditBanner 2s infinite ease-in-out;
-        }
-
-        @keyframes pulseEditBanner {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.01); }
-        }
-
-        .btn-finish-editing-green {
-            background-color: #198754 !important;
-            color: #ffffff !important;
-            border: 2px solid #0f5132 !important;
-            font-weight: 700 !important;
-            box-shadow: 0 4px 10px rgba(25, 135, 84, 0.3);
-        }
-
-        .btn-finish-editing-green:hover {
-            background-color: #146c43 !important;
-            color: #ffffff !important;
-        }
-
-        .client-card-editing-active {
-            border: 3px solid #ffda3b !important;
-            box-shadow: 0 0 0 4px rgba(255, 218, 59, 0.28) !important;
-        }
-
-        /* 5. Signo de interrogación (?) con recuadro explicativo flotante al pasar el mouse */
-        .help-q-mark {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
-            background-color: #FBE292;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30;
-            font-size: 0.72rem;
-            font-weight: 800;
-            line-height: 1;
-            cursor: help;
-            margin-left: 0.35rem;
-            flex-shrink: 0;
-            vertical-align: middle;
-            user-select: none;
-        }
-
-        .help-q-mark::after {
-            content: attr(data-help);
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            width: 230px;
-            padding: 0.55rem 0.75rem;
-            background-color: #060407;
-            color: #ffffff;
-            border: 1.5px solid #FBE292;
-            border-radius: 10px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            line-height: 1.35;
-            text-align: left;
-            white-space: normal;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 9999;
-        }
-
-        .help-q-mark:hover::after,
-        .help-q-mark:focus::after {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        /* 6. Caja de Edición Rápida de Pago en cada tarjeta y en el panel de edición */
-        .quick-payment-box {
-            background-color: #fdfbf7;
-            border: 1.5px solid #5B4A30;
-            border-radius: 12px;
-            padding: 0.75rem;
-        }
-
-        .badge-pago-listo {
-            background-color: #198754 !important;
-            color: #ffffff !important;
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 0.4rem 0.85rem;
-            border-radius: 50rem;
-        }
-
-        .badge-pago-pendiente {
-            background-color: #dc3545 !important;
-            color: #ffffff !important;
-            font-size: 0.85rem;
-            font-weight: 700;
-            padding: 0.4rem 0.85rem;
-            border-radius: 50rem;
-        }
-    </style>
+    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
 </head>
 <body class="bg-previsualizador">
 
-    <!-- ==========================================
-         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
-    =========================================== -->
+    <!-- La siguiente sección estructura el encabezado con barra de navegación dual adaptable según el rol autenticado (Cliente o Administrador) -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE -->
+        <!-- El siguiente bloque define la barra de navegación pública correspondiente a la vista de cliente -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
@@ -259,7 +49,8 @@
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Admin
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Volver a Admin
                         </button>
 
                         <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
@@ -282,7 +73,7 @@
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <!-- El siguiente bloque define la barra de navegación interna correspondiente al perfil administrativo del taller -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
@@ -290,7 +81,8 @@
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
                     </a>
                     <span class="badge badge-admin-role d-none d-sm-inline-block">
-                        🔒 Modo Taller / Admin
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        Modo Taller / Admin
                     </span>
                 </div>
 
@@ -302,34 +94,40 @@
                     <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
-                                📦 Inventario (ERP)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+                                Inventario (ERP)
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
-                                📊 Dashboard Ventas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                                Dashboard Ventas
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap active" href="clientes.html">
-                                👥 Gestión de Clientes
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                Gestión de Clientes
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
-                                👕 Previsualizador 2D
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                                Previsualizador 2D
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
-                                👤 Mi Cuenta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
-                            👁️ Vista Cliente
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            Vista Cliente
                         </button>
 
                         <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
@@ -346,16 +144,14 @@
         </nav>
     </header>
 
-    <!-- =====================================================
-         2. CONTENIDO PRINCIPAL: GESTIÓN DE CLIENTES Y PEDIDOS
-    ====================================================== -->
+    <!-- La siguiente sección principal estructura el entorno operativo de gestión de fichas de clientes, carrito de confección y control de pagos -->
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
 
-            <!-- Banner fluido de confirmación -->
+            <!-- El siguiente contenedor aloja las notificaciones dinámicas de confirmación o advertencia del módulo -->
             <div id="bannerNotificacionClientes" class="auth-status-banner" role="alert"></div>
 
-            <!-- CABECERA SUPERIOR + CONTADORES RÁPIDOS + MODO OSCURO -->
+            <!-- El siguiente bloque presenta el título institucional de la vista, los indicadores cuantitativos resumidos y el conmutador de tema visual -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
                 <div>
                     <span class="section-eyebrow">Atención en Mostrador, Colegios y Carrito de Pedidos</span>
@@ -382,38 +178,52 @@
                 </div>
             </div>
 
+            <!-- El siguiente selector rápido para pantallas móviles permite saltar entre la lista de fichas y el formulario de ingreso -->
+            <div class="d-flex d-lg-none gap-2 mb-3">
+                <a href="#contenedorListaClientes" class="btn btn-marybet-primary rounded-pill flex-fill py-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Ver Lista de Clientes
+                </a>
+                <a href="#tarjetaFormularioCliente" class="btn btn-marybet-crema rounded-pill flex-fill py-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nuevo / Editar
+                </a>
+            </div>
+
             <div class="row g-4 align-items-start clientes-layout-row">
-                
-                <!-- =================================================
-                     COLUMNA IZQUIERDA: FORMULARIO SIN DESBORDES + BANNER AMARILLO DE EDICIÓN
-                ================================================== -->
+
+                <!-- La siguiente columna izquierda contiene el formulario integral de registro y edición de clientes, abonos, prendas y medidas antropométricas -->
                 <div class="col-12 col-lg-5 col-xl-5">
                     <div class="shadcn-card p-3 p-md-4" id="tarjetaFormularioCliente">
-                        
-                        <!-- BANNER AMARILLO VISIBLE DE MODO EDICIÓN (Aparece al presionar "Ver o ajustar") -->
+
+                        <!-- El siguiente bloque despliega una franja informativa superior cuando una ficha existente se encuentra en proceso de edición -->
                         <div id="bannerModoEdicionAmarillo" class="editing-alert-banner mb-3 d-none">
                             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                                 <div>
-                                    <span class="badge bg-dark text-warning mb-1">✏️ MODO EDICIÓN ACTIVO</span>
+                                    <span class="badge bg-dark text-warning mb-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                        MODO EDICIÓN ACTIVO
+                                    </span>
                                     <h3 class="h6 fw-bold mb-0" id="textoClienteEditando">Editando a: Cliente</h3>
-                                    <small class="fw-bold d-block">Todos los campos de abajo tienen texto oscuro editable.</small>
+                                    <small class="fw-bold d-block">Todos los campos inferiores admiten modificación directa.</small>
                                 </div>
                                 <div class="d-flex align-items-center gap-2">
-                                    <!-- Botón Verde Rápido para Terminar Edición desde arriba -->
                                     <button type="button" id="btnTerminarEdicionArriba" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-1">
-                                        ✅ Terminar edición
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                        Terminar edición
                                     </button>
                                     <button type="button" id="btnCancelarEdicion" class="btn btn-sm btn-dark rounded-pill px-2 py-1" title="Salir sin guardar cambios">
-                                        ✕
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Cabecera normal del formulario -->
+                        <!-- El siguiente bloque define el encabezado descriptivo del formulario de ingreso o actualización -->
                         <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                             <div>
-                                <h2 class="shadcn-section-title mb-0" id="tituloFormularioCliente">➕ Registrar Nuevo Cliente y Pedido</h2>
+                                <h2 class="shadcn-section-title mb-0" id="tituloFormularioCliente">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                    Registrar Nuevo Cliente y Pedido
+                                </h2>
                                 <small class="subtitle-adaptive">Completa los datos y arma el carrito de prendas</small>
                             </div>
                         </div>
@@ -421,16 +231,18 @@
                         <form id="formRegistroCliente" novalidate>
                             <input type="hidden" id="clienteIdEdicion" value="">
 
-                            <!-- =================================================
-                                 EDICIÓN RÁPIDA DE PAGO ARRIBA (Para no tener que bajar hasta el final)
-                            ================================================== -->
+                            <!-- El siguiente bloque estructura el módulo superior de control financiero para registrar el monto total y los anticipos abonados -->
                             <div class="quick-payment-box mb-3">
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-1">
                                     <span class="small fw-bold text-uppercase" style="color: #060407;">
-                                        💳 Control Rápido de Pago y Abono
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                                        Control Rápido de Pago y Abono
                                         <span class="help-q-mark" tabindex="0" data-help="Confirma con 1 clic si el cliente pagó el abono del 50%, el total, o escribe el monto exacto que entregó hoy.">?</span>
                                     </span>
-                                    <span id="badgeEstadoPagoFormulario" class="badge-pago-pendiente">⏳ Falta por pagar: $0</span>
+                                    <span id="badgeEstadoPagoFormulario" class="badge-pago-pendiente d-inline-flex align-items-center gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                        <span>Falta por pagar: $0</span>
+                                    </span>
                                 </div>
 
                                 <div class="row g-2 align-items-center">
@@ -443,21 +255,22 @@
                                         <input type="number" id="inputAbonoCliente" class="form-control form-control-sm" min="0" step="500" value="0" required>
                                     </div>
 
-                                    <!-- Botones rápidos de confirmación de pago -->
+                                    <!-- El siguiente conjunto de botones aplica porcentajes predefinidos de anticipo o liquidación completa del pedido -->
                                     <div class="col-12 d-flex flex-wrap gap-1 mt-2">
                                         <button type="button" id="btnRapidoAbono50" class="btn btn-sm btn-marybet-crema rounded-pill px-2 py-1 flex-fill">
                                             Abono 50%
                                             <span class="help-q-mark" tabindex="0" data-help="Calcula y registra automáticamente el 50% del valor total como anticipo pagado.">?</span>
                                         </button>
                                         <button type="button" id="btnRapidoPagoTotal" class="btn btn-sm btn-finish-editing-green rounded-pill px-2 py-1 flex-fill">
-                                            ✅ Pago Total Listo
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                            Pago Total Listo
                                             <span class="help-q-mark" tabindex="0" data-help="Marca el 100% del pedido como pagado, dejando el saldo pendiente en $0 (Pago Listo).">?</span>
                                         </button>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- 1. DATOS PERSONALES DEL CLIENTE -->
+                            <!-- El siguiente bloque captura los datos identificatorios, de contacto y clasificación institucional del cliente -->
                             <span class="small fw-bold text-uppercase d-block mb-2" style="color: var(--color-cafe);">1. Datos del Cliente o Institución</span>
                             <div class="row g-2 mb-3">
                                 <div class="col-12 col-sm-6">
@@ -488,25 +301,23 @@
                                         <span class="help-q-mark" tabindex="0" data-help="Clasifica si es un cliente particular de mostrador, un colegio/curso generacional o del área clínica.">?</span>
                                     </label>
                                     <select id="selectTipoCliente" class="form-select form-select-sm">
-                                        <option value="Particular" selected>👤 Cliente Particular</option>
-                                        <option value="Institución / Colegio">🏫 Colegio / Curso</option>
-                                        <option value="Salud / Clínico">⚕️ Salud / Clínico</option>
-                                        <option value="Escolar Individual">🎓 Escolar Individual</option>
+                                        <option value="Particular" selected>Cliente Particular</option>
+                                        <option value="Institución / Colegio">Colegio / Curso</option>
+                                        <option value="Salud / Clínico">Salud / Clínico</option>
+                                        <option value="Escolar Individual">Escolar Individual</option>
                                     </select>
                                 </div>
                             </div>
 
-                            <!-- =================================================
-                                 2. CARRITO DE PRENDAS (DISEÑO EN FILAS LIMPIAS QUE NO SOBRESALEN)
-                            ================================================== -->
+                            <!-- El siguiente bloque estructura el constructor interactivo del carrito de prendas, composturas y cálculo de consumo textil -->
                             <span class="small fw-bold text-uppercase d-block mb-2 pt-2 border-top" style="color: var(--color-cafe);">
                                 2. Armar Carrito de Prendas o Trabajos
                             </span>
 
                             <div class="p-3 rounded-3 mb-3 manual-adjust-box">
                                 <div class="row g-2">
-                                    
-                                    <!-- Prenda o Trabajo (Ancho completo col-12 para que jamás se salga hacia la derecha) -->
+
+                                    <!-- El siguiente selector permite escoger la prenda o arreglo junto con sus metadatos técnicos de costo y metraje unitario -->
                                     <div class="col-12">
                                         <label for="selectPrendaCarrito" class="form-label small fw-bold mb-1" style="color: #060407;">
                                             Prenda o Trabajo
@@ -526,14 +337,14 @@
                                                 <option value="Traje / Delantal Clínico" data-precio="21000" data-gasto="1.80" data-insumo="Antifluido" data-admite-variantes="no">Traje / Delantal Clínico Antifluido (1.80 m)</option>
                                             </optgroup>
                                             <optgroup label="Composturas y Arreglos">
-                                                <option value="Cambio de Cierre" data-precio="5500" data-gasto="0.00" data-insumo="Cierre + Hilo" data-admite-variantes="no">🧥 Cambio de Cierre ($5.500)</option>
-                                                <option value="Basta / Ruedo de Pantalón" data-precio="3500" data-gasto="0.00" data-insumo="Cierre + Hilo" data-admite-variantes="no">✂️ Basta / Ajuste de Largo ($3.500)</option>
-                                                <option value="Entalle / Ajuste de Prenda" data-precio="6000" data-gasto="0.00" data-insumo="Cierre + Hilo" data-admite-variantes="no">📏 Entalle / Ajuste de Talla ($6.000)</option>
+                                                <option value="Cambio de Cierre" data-precio="5500" data-gasto="0.00" data-insumo="Cierre + Hilo" data-admite-variantes="no">Cambio de Cierre ($5.500)</option>
+                                                <option value="Basta / Ruedo de Pantalón" data-precio="3500" data-gasto="0.00" data-insumo="Cierre + Hilo" data-admite-variantes="no">Basta / Ajuste de Largo ($3.500)</option>
+                                                <option value="Entalle / Ajuste de Prenda" data-precio="6000" data-gasto="0.00" data-insumo="Cierre + Hilo" data-admite-variantes="no">Entalle / Ajuste de Talla ($6.000)</option>
                                             </optgroup>
                                         </select>
                                     </div>
 
-                                    <!-- Tipo de Tela / Insumo (Ancho completo col-12 para lectura limpia sin desbordar) -->
+                                    <!-- El siguiente selector especifica el tejido o insumo textil requerido para la línea actual del carrito -->
                                     <div class="col-12">
                                         <label for="selectTelaEspecificaCarrito" class="form-label small fw-bold mb-1" style="color: #060407;">
                                             Tipo de Tela / Insumo
@@ -553,7 +364,7 @@
                                         </select>
                                     </div>
 
-                                    <!-- Variantes Polerón y Chaqueta: Abertura y Capucha/Gorro bien contenidas -->
+                                    <!-- El siguiente contenedor configura las variantes estructurales de abertura frontal y capucha aplicables a polerones y chaquetas -->
                                     <div id="bloqueVariantesPoleronChaqueta" class="col-12">
                                         <div class="p-2 rounded-3 border bg-white row g-2 m-0">
                                             <div class="col-12 col-sm-6">
@@ -562,8 +373,8 @@
                                                     <span class="help-q-mark" tabindex="0" data-help="Define si el polerón o chaqueta lleva cierre frontal completo o es cerrado.">?</span>
                                                 </label>
                                                 <select id="selectVarianteCierre" class="form-select form-select-sm">
-                                                    <option value="Con cierre" selected>🧥 Con cierre</option>
-                                                    <option value="Cerrado">👕 Cerrado</option>
+                                                    <option value="Con cierre" selected>Con cierre</option>
+                                                    <option value="Cerrado">Cerrado</option>
                                                 </select>
                                             </div>
                                             <div class="col-12 col-sm-6">
@@ -572,14 +383,14 @@
                                                     <span class="help-q-mark" tabindex="0" data-help="Indica si la prenda se confeccionará con gorro (capucha) o cuello limpio sin gorro.">?</span>
                                                 </label>
                                                 <select id="selectVarianteGorro" class="form-select form-select-sm">
-                                                    <option value="Con gorro" selected>🧢 Con gorro</option>
-                                                    <option value="Sin gorro">⭕ Sin gorro</option>
+                                                    <option value="Con gorro" selected>Con gorro</option>
+                                                    <option value="Sin gorro">Sin gorro</option>
                                                 </select>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <!-- Talla, Cantidad y Precio Unitario -->
+                                    <!-- El siguiente conjunto de campos define la talla, el número de unidades y el valor unitario de la prenda seleccionada -->
                                     <div class="col-4">
                                         <label for="selectTallaCarrito" class="form-label small fw-bold mb-1" style="color: #060407;">Talla</label>
                                         <select id="selectTallaCarrito" class="form-select form-select-sm">
@@ -602,19 +413,23 @@
                                         <input type="number" id="inputPrecioUnitarioCarrito" class="form-control form-control-sm" min="0" step="500" value="25000">
                                     </div>
 
-                                    <!-- Botón Agregar al Carrito de ancho completo con contraste crema sobre negro -->
+                                    <!-- El siguiente botón incorpora el ítem configurado a la lista acumulada del pedido -->
                                     <div class="col-12 mt-2">
                                         <button type="button" id="btnAgregarAlCarrito" class="btn btn-sm btn-marybet-primary w-100 rounded-pill py-2">
-                                            🛒 + Agregar Prenda o Trabajo al Carrito
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                            + Agregar Prenda o Trabajo al Carrito
                                             <span class="help-q-mark" tabindex="0" data-help="Suma esta prenda y cantidad a la lista del cliente y actualiza automáticamente el valor total del pedido.">?</span>
                                         </button>
                                     </div>
                                 </div>
 
-                                <!-- LISTADO VISUAL DEL CARRITO -->
+                                <!-- El siguiente bloque visualiza el desglose del carrito, el metraje estimado y la opción de tarifa preferencial por volumen -->
                                 <div class="mt-3 pt-2 border-top">
                                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-1">
-                                        <span class="small fw-bold" style="color: #060407;">🛒 Lista del pedido:</span>
+                                        <span class="small fw-bold" style="color: #060407;">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                            Lista del pedido:
+                                        </span>
                                         <div>
                                             <span class="badge bg-dark text-warning" id="badgeTotalUnidadesCarrito">0 uds.</span>
                                             <span class="badge bg-marybet-cafe text-white" id="badgeGastoTelaCarrito">Tela: 0.00 m</span>
@@ -627,13 +442,14 @@
                                     <div class="form-check form-switch mt-2">
                                         <input class="form-check-input" type="checkbox" id="checkDescuentoVolumenCliente">
                                         <label class="form-check-label small fw-bold" for="checkDescuentoVolumenCliente" style="color: #060407;">
-                                            🏷️ Aplicar 12% descuento por volumen (Desde 15 prendas)
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                                            Aplicar 12% descuento por volumen (Desde 15 prendas)
                                         </label>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- 3. DETALLES ADICIONALES E INSUMO EN BODEGA (SIN DESBORDAR) -->
+                            <!-- El siguiente bloque vincula el insumo principal de bodega, la sincronización con el panel de ventas y las especificaciones técnicas -->
                             <div class="row g-2 mb-3">
                                 <div class="col-12">
                                     <label for="selectInsumoAsociado" class="form-label small fw-bold mb-1" style="color: #060407;">
@@ -656,8 +472,8 @@
                                         <span class="help-q-mark" tabindex="0" data-help="Elige si deseas que este pedido también aparezca como Orden de Producción en el Dashboard de Ventas.">?</span>
                                     </label>
                                     <select id="selectSincronizarDashboard" class="form-select form-select-sm">
-                                        <option value="si" selected>📊 Subir también a Órdenes del Dashboard</option>
-                                        <option value="no">📁 Guardar solo en Ficha de Clientes</option>
+                                        <option value="si" selected>Subir también a Órdenes del Dashboard</option>
+                                        <option value="no">Guardar solo en Ficha de Clientes</option>
                                     </select>
                                 </div>
 
@@ -668,16 +484,17 @@
                                 </div>
                             </div>
 
-                            <!-- =================================================
-                                 4. MEDIDAS FÍSICAS DIFERENCIADAS: PANTALÓN (6) vs SUPERIOR (7)
-                            ================================================== -->
+                            <!-- El siguiente bloque desplegable gestiona la toma de medidas antropométricas diferenciadas para tren superior (7 medidas) o pantalón (6 medidas) -->
                             <div class="mb-3">
                                 <button type="button" id="btnToggleMedidas" class="btn btn-sm btn-marybet-crema w-100 d-flex justify-content-between align-items-center py-2 px-3 rounded-3">
                                     <span>
-                                        📐 Anotar Medidas Físicas (Pantalón o Superior)
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+                                        Anotar Medidas Físicas (Pantalón o Superior)
                                         <span class="help-q-mark" tabindex="0" data-help="Haz clic para desplegar la ficha de medidas: 7 medidas para Chaqueta/Polera/Polerón o 6 medidas para Pantalón.">?</span>
                                     </span>
-                                    <span id="flechaMedidas">▾</span>
+                                    <span id="flechaMedidas">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                    </span>
                                 </button>
 
                                 <div id="panelMedidasFisicas" class="collapsible-colors mt-2">
@@ -687,12 +504,12 @@
                                                 ¿Qué prenda estás midiendo?
                                             </label>
                                             <select id="selectTipoMedidaPrenda" class="form-select form-select-sm">
-                                                <option value="superior" selected>👕 Chaqueta / Polera / Polerón (7 medidas)</option>
-                                                <option value="pantalon">👖 Pantalón (6 medidas)</option>
+                                                <option value="superior" selected>Chaqueta / Polera / Polerón (7 medidas)</option>
+                                                <option value="pantalon">Pantalón (6 medidas)</option>
                                             </select>
                                         </div>
 
-                                        <!-- A. 7 MEDIDAS SUPERIOR -->
+                                        <!-- El siguiente subconjunto de campos captura las siete dimensiones anatómicas requeridas para prendas superiores -->
                                         <div id="grupoMedidasSuperior" class="row g-2">
                                             <div class="col-6">
                                                 <label class="small fw-bold" style="color:#060407;">1. Ancho espalda</label>
@@ -724,7 +541,7 @@
                                             </div>
                                         </div>
 
-                                        <!-- B. 6 MEDIDAS PANTALÓN -->
+                                        <!-- El siguiente subconjunto de campos captura las seis dimensiones anatómicas requeridas para confección de pantalones -->
                                         <div id="grupoMedidasPantalon" class="row g-2 d-none">
                                             <div class="col-6">
                                                 <label class="small fw-bold" style="color:#060407;">1. Contorno cintura</label>
@@ -755,26 +572,29 @@
                                 </div>
                             </div>
 
-                            <!-- BOTÓN PRINCIPAL: Cambia a VERDE ("✅ Terminar edición") cuando se está editando -->
+                            <!-- El siguiente botón de envío registra un nuevo pedido o confirma la actualización cuando el modo de edición se encuentra activo -->
                             <button type="submit" id="btnGuardarCliente" class="btn btn-marybet-primary w-100 rounded-pill py-2">
-                                <span id="textoBtnGuardarCliente">💾 Guardar Cliente y Subir Pedido</span>
+                                <span id="textoBtnGuardarCliente">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                                    Guardar Cliente y Subir Pedido
+                                </span>
                                 <span class="help-q-mark" tabindex="0" data-help="Guarda la ficha del cliente, su carrito de prendas y el estado de su pago en el sistema.">?</span>
                             </button>
                         </form>
                     </div>
                 </div>
 
-                <!-- =================================================
-                     COLUMNA DERECHA: DIRECTORIO DE CLIENTES CON PAGO RÁPIDO DIRECTO
-                ================================================== -->
+                <!-- La siguiente columna derecha presenta el directorio filtrable de clientes registrados con actualización directa de estados y abonos -->
                 <div class="col-12 col-lg-7 col-xl-7">
-                    
-                    <!-- BARRA DE BÚSQUEDA Y FILTROS RÁPIDOS -->
+
+                    <!-- El siguiente bloque contiene la barra de búsqueda textual y los selectores de filtrado por estado operativo y perfil -->
                     <div class="shadcn-card p-3 mb-3">
                         <div class="row g-2 align-items-center">
                             <div class="col-12 col-md-6">
                                 <div class="search-pill-box d-flex align-items-center px-3 py-1">
-                                    <span class="me-2">🔍</span>
+                                    <span class="me-2 d-inline-flex align-items-center">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                    </span>
                                     <input type="text" id="inputBuscarCliente" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Buscar por cliente, colegio, prenda o teléfono...">
                                 </div>
                             </div>
@@ -782,29 +602,27 @@
                             <div class="col-6 col-md-3">
                                 <select id="filtroEstadoTrabajo" class="form-select form-select-sm custom-input rounded-pill">
                                     <option value="todos" selected>Todos los estados</option>
-                                    <option value="Pendiente">⏳ Pendientes</option>
-                                    <option value="En Costura">🧵 En Costura</option>
-                                    <option value="Listo para Entrega">✅ Listos para Entrega</option>
-                                    <option value="Entregado">📦 Entregados</option>
+                                    <option value="Pendiente">Pendientes</option>
+                                    <option value="En Costura">En Costura</option>
+                                    <option value="Listo para Entrega">Listos para Entrega</option>
+                                    <option value="Entregado">Entregados</option>
                                 </select>
                             </div>
 
                             <div class="col-6 col-md-3">
                                 <select id="filtroCategoriaTrabajo" class="form-select form-select-sm custom-input rounded-pill">
                                     <option value="todos" selected>Todos los perfiles</option>
-                                    <option value="Institución / Colegio">🏫 Colegios / Cursos</option>
-                                    <option value="Salud / Clínico">⚕️ Salud / Clínico</option>
-                                    <option value="Particular">👤 Particulares</option>
-                                    <option value="Escolar Individual">🎓 Escolar Individual</option>
+                                    <option value="Institución / Colegio">Colegios / Cursos</option>
+                                    <option value="Salud / Clínico">Salud / Clínico</option>
+                                    <option value="Particular">Particulares</option>
+                                    <option value="Escolar Individual">Escolar Individual</option>
                                 </select>
                             </div>
                         </div>
                     </div>
 
-                    <!-- TARJETAS INTERACTIVAS DE CLIENTES REGISTRADOS -->
-                    <div class="row g-3" id="contenedorTarjetasClientes">
-                        <!-- Se llena dinámicamente con JS -->
-                    </div>
+                    <!-- El siguiente contenedor aloja las tarjetas interactivas de fichas de clientes generadas dinámicamente mediante JavaScript -->
+                    <div class="row g-3" id="contenedorTarjetasClientes"></div>
 
                 </div>
 
@@ -813,9 +631,7 @@
         </div>
     </main>
 
-    <!-- =================================================================
-         3. PIE DE PÁGINA (FOOTER)
-    ================================================================== -->
+    <!-- La siguiente sección estructura el pie de página institucional con datos de contacto telefónico, horarios de atención y enlaces a redes sociales -->
     <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
         <div class="container">
             <div class="row gy-4 align-items-start justify-content-between">
@@ -871,67 +687,87 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS Local -->
+    <!-- El siguiente bloque carga las dependencias locales de Bootstrap y el módulo global de iconografía SVG, seguridad XSS y navegación por rol -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar-rol.js?v=6"></script>
 
-    <!-- =================================================================
-         LÓGICA COMPLETA DE GESTIÓN DE CLIENTES (clientes.html)
-    ================================================================== -->
+    <!-- El siguiente script implementa la lógica integral del módulo de gestión de clientes, carrito de confección, control de abonos y sincronización con el servidor -->
     <script>
+        /**
+         * El siguiente bloque inicializa el controlador principal de clientes una vez completada
+         * la construcción del árbol DOM y cargadas las utilidades globales del sistema.
+         */
         document.addEventListener('DOMContentLoaded', function () {
 
             const URL_API_CLIENTES = '../backend/api/clientes.php';
             let clienteEditandoId = null;
 
-            // Evitar que hacer clic en el signo (?) dispare por accidente el botón padre
+            /**
+             * El siguiente escuchador intercepta los clics sobre los indicadores de ayuda contextual (?)
+             * para impedir la activación involuntaria de botones o etiquetas contenedoras.
+             */
             document.addEventListener('click', function (e) {
-                if (e.target.classList.contains('help-q-mark')) {
+                if (e.target.classList && e.target.classList.contains('help-q-mark')) {
                     e.preventDefault();
                     e.stopPropagation();
                 }
             });
 
+            /**
+             * La siguiente función construye las cabeceras HTTP requeridas para peticiones JSON autenticadas
+             * mediante token JWT almacenado en la sesión del navegador.
+             */
             function obtenerCabecerasAuth() {
+                if (typeof window.marybetCabecerasAuth === 'function') {
+                    return window.marybetCabecerasAuth();
+                }
                 const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
                 const headers = { 'Content-Type': 'application/json' };
                 if (token) headers['Authorization'] = 'Bearer ' + token;
                 return headers;
             }
 
+            /**
+             * La siguiente función da formato monetario en pesos chilenos (CLP) a un valor numérico entero.
+             */
             function formatearCLP(monto) {
                 return '$' + Number(monto || 0).toLocaleString('es-CL');
             }
 
+            /**
+             * La siguiente función despliega un mensaje informativo o de error en el banner superior
+             * empleando el componente global con iconografía vectorial SVG.
+             */
             function mostrarBannerClientes(msg, tipo = 'exito') {
                 const banner = document.getElementById('bannerNotificacionClientes');
                 if (!banner) return;
-                banner.textContent = msg;
-                banner.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
-                setTimeout(() => banner.classList.remove('visible'), 4200);
+                window.marybetMostrarBanner(banner, msg, tipo, 4200);
             }
 
+            /**
+             * La siguiente función muestra un mensaje de validación bajo un campo específico del formulario,
+             * sanitizando el texto y anteponiendo un ícono vectorial de advertencia.
+             */
             function mostrarErrorCampo(idError, msg) {
                 const el = document.getElementById(idError);
                 if (!el) return;
-                el.innerHTML = `<span class="error-icon-bullet">⚠️</span> <span>${msg}</span>`;
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                el.innerHTML = `<span class="error-icon-bullet">${window.marybetIcono('alert-triangle', 15)}</span> <span>${esc(msg)}</span>`;
                 el.classList.add('visible');
                 setTimeout(() => el.classList.remove('visible'), 4200);
             }
 
-            // =========================================================
-            // 1. MODO OSCURO, FECHA Y DESPLEGABLE DE MEDIDAS
-            // =========================================================
-            document.getElementById('btnModoOscuro').addEventListener('click', function () {
-                document.body.classList.toggle('dark-mode');
-            });
-
+            /**
+             * El siguiente bloque configura la fecha sugerida de entrega y el panel colapsable
+             * de medidas antropométricas con indicador vectorial dinámico.
+             */
             const btnToggleMedidas = document.getElementById('btnToggleMedidas');
             const panelMedidas = document.getElementById('panelMedidasFisicas');
             const flechaMedidas = document.getElementById('flechaMedidas');
 
             btnToggleMedidas.addEventListener('click', function () {
                 const abierto = panelMedidas.classList.toggle('open');
-                flechaMedidas.textContent = abierto ? '▴' : '▾';
+                flechaMedidas.innerHTML = window.marybetIcono(abierto ? 'chevron-up' : 'chevron-down', 16);
             });
 
             const inputFecha = document.getElementById('inputFechaEntrega');
@@ -939,24 +775,30 @@
             fechaSugerida.setDate(fechaSugerida.getDate() + 5);
             inputFecha.value = fechaSugerida.toISOString().split('T')[0];
 
-            // =========================================================
-            // 2. CONTROL RÁPIDO DE PAGO EN EL FORMULARIO ("FALTA POR PAGAR" O "PAGO LISTO")
-            // =========================================================
+            /**
+             * El siguiente conjunto de referencias y funciones administra el cálculo en tiempo real
+             * del saldo pendiente de pago dentro del formulario lateral.
+             */
             const inputPrecioTotal = document.getElementById('inputPrecioTotal');
             const inputAbonoCliente = document.getElementById('inputAbonoCliente');
             const badgeEstadoPagoForm = document.getElementById('badgeEstadoPagoFormulario');
 
+            /**
+             * La siguiente función evalúa la diferencia entre el valor total del pedido y el abono registrado
+             * para actualizar la insignia visual de estado financiero del formulario.
+             */
             function actualizarEstadoVisualPagoFormulario() {
                 const total = Math.max(0, parseInt(inputPrecioTotal.value, 10) || 0);
                 const abono = Math.max(0, parseInt(inputAbonoCliente.value, 10) || 0);
                 const falta = Math.max(0, total - abono);
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
 
                 if (total > 0 && falta === 0) {
-                    badgeEstadoPagoForm.className = 'badge-pago-listo';
-                    badgeEstadoPagoForm.textContent = '✅ PAGO LISTO ($0 pendiente)';
+                    badgeEstadoPagoForm.className = 'badge-pago-listo d-inline-flex align-items-center gap-1';
+                    badgeEstadoPagoForm.innerHTML = `${window.marybetIcono('check-circle', 14)} <span>PAGO LISTO ($0 pendiente)</span>`;
                 } else {
-                    badgeEstadoPagoForm.className = 'badge-pago-pendiente';
-                    badgeEstadoPagoForm.textContent = `⏳ Falta por pagar: ${formatearCLP(falta)}`;
+                    badgeEstadoPagoForm.className = 'badge-pago-pendiente d-inline-flex align-items-center gap-1';
+                    badgeEstadoPagoForm.innerHTML = `${window.marybetIcono('clock', 14)} <span>Falta por pagar: ${esc(formatearCLP(falta))}</span>`;
                 }
             }
 
@@ -975,9 +817,10 @@
                 actualizarEstadoVisualPagoFormulario();
             });
 
-            // =========================================================
-            // 3. MEDIDAS DINÁMICAS: CHAQUETA/POLERA/POLERÓN (7) vs PANTALÓN (6)
-            // =========================================================
+            /**
+             * El siguiente bloque gestiona la alternancia entre los formularios de medidas anatómicas
+             * correspondientes a prendas superiores (7 variables) y pantalones (6 variables).
+             */
             const selectTipoMedidaPrenda = document.getElementById('selectTipoMedidaPrenda');
             const grupoMedidasSuperior = document.getElementById('grupoMedidasSuperior');
             const grupoMedidasPantalon = document.getElementById('grupoMedidasPantalon');
@@ -988,6 +831,10 @@
                 grupoMedidasSuperior.classList.toggle('d-none', esPantalon);
             });
 
+            /**
+             * La siguiente función recolecta y estructura en un objeto JSON las medidas físicas ingresadas
+             * de acuerdo con la categoría anatómica activa en el selector.
+             */
             function obtenerObjetoMedidasActual() {
                 if (selectTipoMedidaPrenda.value === 'pantalon') {
                     return {
@@ -1012,6 +859,10 @@
                 };
             }
 
+            /**
+             * La siguiente función restablece y asigna los valores de medidas físicas en los controles
+             * del formulario al cargar una ficha existente para su revisión o ajuste.
+             */
             function cargarMedidasEnInputs(m = {}) {
                 ['medSup_espalda', 'medSup_busto', 'medSup_cintura', 'medSup_cadera', 'medSup_manga', 'medSup_largo', 'medSup_cuello',
                  'medPan_cintura', 'medPan_cadera', 'medPan_largo', 'medPan_alturaCadera', 'medPan_basta', 'medPan_rodilla'].forEach(id => {
@@ -1041,9 +892,10 @@
                 }
             }
 
-            // =========================================================
-            // 4. CARRITO DE PRENDAS Y CÁLCULO DE METROS DE TELA
-            // =========================================================
+            /**
+             * El siguiente bloque administra el estado del carrito de prendas del pedido actual,
+             * ajustando precios sugeridos, telas compatibles, variantes y metraje acumulado.
+             */
             let carritoActual = [];
 
             const selectPrendaCarrito = document.getElementById('selectPrendaCarrito');
@@ -1081,6 +933,10 @@
                 }
             });
 
+            /**
+             * La siguiente función calcula el total de unidades, los metros lineales de tela requeridos
+             * y el monto total del carrito, aplicando descuento mayorista cuando corresponde.
+             */
             function recalcularTotalesDelCarrito(conservarAbonoEnEdicion = false) {
                 const totalUnidades = carritoActual.reduce((acc, item) => acc + (parseInt(item.cantidad, 10) || 0), 0);
                 const totalMetros = carritoActual.reduce((acc, item) => acc + ((parseInt(item.cantidad, 10) || 0) * (parseFloat(item.gastoTelaUnitario) || 0)), 0);
@@ -1100,6 +956,10 @@
                 actualizarEstadoVisualPagoFormulario();
             }
 
+            /**
+             * La siguiente función renderiza visualmente los elementos contenidos en el carrito del formulario
+             * y enlaza los controles individuales de eliminación de líneas.
+             */
             function renderizarCarritoFormulario(conservarAbonoEnEdicion = false) {
                 const contenedor = document.getElementById('contenedorItemsCarrito');
                 contenedor.innerHTML = '';
@@ -1107,7 +967,7 @@
                 if (carritoActual.length === 0) {
                     contenedor.innerHTML = `
                         <div class="p-2 rounded-3 border bg-white text-center small" style="color: #060407;">
-                            Aún no hay prendas en la lista. Elige una arriba y presiona <strong>"🛒 + Agregar"</strong>.
+                            Aún no hay prendas en la lista. Elige una arriba y presiona <strong>${window.marybetIcono('cart', 14, 'me-1')}+ Agregar</strong>.
                         </div>
                     `;
                     recalcularTotalesDelCarrito(conservarAbonoEnEdicion);
@@ -1119,19 +979,20 @@
                     const metrosItem = (item.cantidad * (item.gastoTelaUnitario || 0)).toFixed(2);
                     const infoMetros = item.gastoTelaUnitario > 0 ? ` • ${metrosItem}m` : '';
 
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                     const div = document.createElement('div');
                     div.className = 'p-2 px-3 rounded-3 border bg-white d-flex justify-content-between align-items-center gap-2';
                     div.innerHTML = `
                         <div style="min-width: 0;">
-                            <strong class="small d-block text-truncate" style="color: #060407;">${item.cantidad}x ${item.prenda}</strong>
+                            <strong class="small d-block text-truncate" style="color: #060407;">${item.cantidad}x ${esc(item.prenda)}</strong>
                             <small style="color: #5B4A30; font-weight: 600;">
-                                Talla: <strong>${item.talla}</strong> • ${formatearCLP(item.precioUnitario)}${infoMetros}
+                                Talla: <strong>${esc(item.talla)}</strong> • ${formatearCLP(item.precioUnitario)}${infoMetros}
                             </small>
                         </div>
                         <div class="d-flex align-items-center gap-2 flex-shrink-0">
                             <strong class="small" style="color: #060407;">${formatearCLP(subtotalItem)}</strong>
                             <button type="button" class="btn btn-sm btn-outline-danger rounded-circle py-0 px-2 btn-quitar-item-carrito" title="Quitar prenda">
-                                ✕
+                                ${window.marybetIcono('x', 13)}
                             </button>
                         </div>
                     `;
@@ -1191,9 +1052,10 @@
 
             checkDescuentoVolumen.addEventListener('change', () => recalcularTotalesDelCarrito(false));
 
-            // =========================================================
-            // 5. DATOS INICIALES DE CLIENTES
-            // =========================================================
+            /**
+             * El siguiente arreglo define las fichas iniciales de respaldo utilizadas mientras
+             * se sincronizan los registros persistidos en la base de datos relacional.
+             */
             let listaClientes = [
                 {
                     id: 1,
@@ -1243,7 +1105,7 @@
                     },
                     fechaEntrega: '2026-11-18',
                     total: 273000,
-                    abono: 273000, // Ejemplo con Pago Listo
+                    abono: 273000,
                     estado: 'Listo para Entrega'
                 },
                 {
@@ -1272,9 +1134,10 @@
                 }
             ];
 
-            // =========================================================
-            // 6. RENDERIZAR TARJETAS DE CLIENTES CON EDICIÓN RÁPIDA DE PAGO DIRECTA
-            // =========================================================
+            /**
+             * La siguiente función recalcula y actualiza los contadores superiores de clientes totales,
+             * encargos activos en costura y pedidos listos para retiro.
+             */
             function actualizarContadores() {
                 document.getElementById('contadorTotalClientes').textContent = listaClientes.length;
                 const enTaller = listaClientes.filter(c => c.estado === 'Pendiente' || c.estado === 'En Costura').length;
@@ -1283,6 +1146,10 @@
                 document.getElementById('contadorTrabajosListos').textContent = listos;
             }
 
+            /**
+             * La siguiente función asíncrona envía la actualización individual de una ficha de cliente
+             * hacia el endpoint PHP/MySQL tras registrar cambios directos de abono en su tarjeta.
+             */
             async function sincronizarClienteIndividualConMySQL(c) {
                 try {
                     await fetch(URL_API_CLIENTES, {
@@ -1311,6 +1178,10 @@
                 } catch (err) {}
             }
 
+            /**
+             * La siguiente función filtra el listado de clientes según los criterios de búsqueda activa
+             * y construye dinámicamente las tarjetas interactivas con controles de pago, estado y WhatsApp.
+             */
             function renderizarClientes() {
                 actualizarContadores();
                 const contenedor = document.getElementById('contenedorTarjetasClientes');
@@ -1367,31 +1238,32 @@
                     );
                     const linkWa = `https://wa.me/${(c.telefono || '').replace(/\D/g, '')}?text=${msgWa}`;
 
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                     const m = c.medidas || {};
                     let htmlMedidas = '';
                     if (m.tipoPrendaMedida === 'Pantalón' && (m.cintura || m.cadera || m.largoTotal || m.ruedoBasta)) {
                         htmlMedidas = `
                             <div class="d-flex flex-wrap gap-2 mt-2 small px-1" style="color: #060407;">
-                                <span>👖 <strong>Medidas Pantalón:</strong></span>
-                                <span>Cintura: <strong>${m.cintura || '-'} cm</strong></span> •
-                                <span>Cadera: <strong>${m.cadera || '-'} cm</strong></span> •
-                                <span>Largo: <strong>${m.largoTotal || '-'} cm</strong></span> •
-                                <span>Alt. cadera: <strong>${m.alturaCadera || '-'} cm</strong></span> •
-                                <span>Basta: <strong>${m.ruedoBasta || '-'} cm</strong></span> •
-                                <span>Rodilla: <strong>${m.alturaRodilla || '-'} cm</strong></span>
+                                <span>${window.marybetIcono('ruler', 14, 'me-1')}<strong>Medidas Pantalón:</strong></span>
+                                <span>Cintura: <strong>${esc(m.cintura || '-')} cm</strong></span> •
+                                <span>Cadera: <strong>${esc(m.cadera || '-')} cm</strong></span> •
+                                <span>Largo: <strong>${esc(m.largoTotal || '-')} cm</strong></span> •
+                                <span>Alt. cadera: <strong>${esc(m.alturaCadera || '-')} cm</strong></span> •
+                                <span>Basta: <strong>${esc(m.ruedoBasta || '-')} cm</strong></span> •
+                                <span>Rodilla: <strong>${esc(m.alturaRodilla || '-')} cm</strong></span>
                             </div>
                         `;
                     } else if (m.anchoEspalda || m.busto || m.largoManga || m.cuello || m.pecho || m.cintura) {
                         htmlMedidas = `
                             <div class="d-flex flex-wrap gap-2 mt-2 small px-1" style="color: #060407;">
-                                <span>👕 <strong>Medidas Superior:</strong></span>
-                                <span>Espalda: <strong>${m.anchoEspalda || '-'} cm</strong></span> •
-                                <span>Busto: <strong>${m.busto || m.pecho || '-'} cm</strong></span> •
-                                <span>Cintura: <strong>${m.cintura || '-'} cm</strong></span> •
-                                <span>Cadera: <strong>${m.cadera || '-'} cm</strong></span> •
-                                <span>Manga: <strong>${m.largoManga || '-'} cm</strong></span> •
-                                <span>Largo: <strong>${m.largoTotal || m.largo || '-'} cm</strong></span> •
-                                <span>Cuello: <strong>${m.cuello || '-'} cm</strong></span>
+                                <span>${window.marybetIcono('shirt', 14, 'me-1')}<strong>Medidas Superior:</strong></span>
+                                <span>Espalda: <strong>${esc(m.anchoEspalda || '-')} cm</strong></span> •
+                                <span>Busto: <strong>${esc(m.busto || m.pecho || '-')} cm</strong></span> •
+                                <span>Cintura: <strong>${esc(m.cintura || '-')} cm</strong></span> •
+                                <span>Cadera: <strong>${esc(m.cadera || '-')} cm</strong></span> •
+                                <span>Manga: <strong>${esc(m.largoManga || '-')} cm</strong></span> •
+                                <span>Largo: <strong>${esc(m.largoTotal || m.largo || '-')} cm</strong></span> •
+                                <span>Cuello: <strong>${esc(m.cuello || '-')} cm</strong></span>
                             </div>
                         `;
                     }
@@ -1400,73 +1272,73 @@
                     col.className = 'col-12';
                     col.innerHTML = `
                         <div class="shadcn-card client-ticket-card p-3 p-md-4 ${estaListo ? 'border-success' : ''} ${seEstaEditando ? 'client-card-editing-active' : ''}">
-                            
+
                             ${seEstaEditando ? `
                                 <div class="editing-alert-banner mb-3 py-2 px-3 d-flex justify-content-between align-items-center">
-                                    <strong>✏️ EDITANDO ESTA FICHA AHORA EN EL PANEL IZQUIERDO</strong>
+                                    <strong>${window.marybetIcono('edit', 15, 'me-1')}EDITANDO ESTA FICHA AHORA EN EL PANEL IZQUIERDO</strong>
                                     <span class="badge bg-dark text-warning">Modo Edición Activo</span>
                                 </div>
                             ` : ''}
 
-                            <!-- Encabezado de la Ficha -->
+                            <!-- El siguiente bloque estructura el encabezado identificatorio de la ficha y el selector de estado operativo -->
                             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-2 mb-3 border-bottom">
                                 <div class="d-flex align-items-center gap-3">
                                     <div class="client-avatar-circle flex-shrink-0">
-                                        ${(c.nombre || 'C').charAt(0).toUpperCase()}${(c.apellido || 'M').charAt(0).toUpperCase()}
+                                        ${esc((c.nombre || 'C').charAt(0).toUpperCase())}${esc((c.apellido || 'M').charAt(0).toUpperCase())}
                                     </div>
                                     <div>
                                         <div class="d-flex align-items-center gap-2 flex-wrap">
-                                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">${c.nombre} ${c.apellido}</h3>
-                                            <span class="badge bg-marybet-cafe text-white">${c.ficha}</span>
-                                            <span class="badge bg-dark text-warning">🛒 ${sumaUnidades} uds.</span>
-                                            ${sumaMetros > 0 ? `<span class="badge bg-warning text-dark border border-dark">✂️ Tela: ${sumaMetros.toFixed(2)} m</span>` : ''}
+                                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">${esc(c.nombre)} ${esc(c.apellido)}</h3>
+                                            <span class="badge bg-marybet-cafe text-white">${esc(c.ficha)}</span>
+                                            <span class="badge bg-dark text-warning">${window.marybetIcono('cart', 13, 'me-1')}${sumaUnidades} uds.</span>
+                                            ${sumaMetros > 0 ? `<span class="badge bg-warning text-dark border border-dark">${window.marybetIcono('scissors', 13, 'me-1')}Tela: ${sumaMetros.toFixed(2)} m</span>` : ''}
                                         </div>
                                         <div class="small mt-1" style="color: #5B4A30; font-weight: 600;">
-                                            📞 <strong>+${c.telefono}</strong> • 📅 Entrega: <strong>${c.fechaEntrega}</strong>
+                                            ${window.marybetIcono('phone', 14, 'me-1')}<strong>+${esc(c.telefono)}</strong> • ${window.marybetIcono('calendar', 14, 'me-1')}Entrega: <strong>${esc(c.fechaEntrega)}</strong>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="d-flex align-items-center gap-1">
                                     <select class="form-select form-select-sm status-select-pill select-estado-cliente" style="color: #060407; font-weight: 700;">
-                                        <option value="Pendiente" ${c.estado === 'Pendiente' ? 'selected' : ''}>⏳ Pendiente</option>
-                                        <option value="En Costura" ${c.estado === 'En Costura' ? 'selected' : ''}>🧵 En Costura</option>
-                                        <option value="Listo para Entrega" ${c.estado === 'Listo para Entrega' ? 'selected' : ''}>✅ Listo para Entrega</option>
-                                        <option value="Entregado" ${c.estado === 'Entregado' ? 'selected' : ''}>📦 Entregado</option>
+                                        <option value="Pendiente" ${c.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                                        <option value="En Costura" ${c.estado === 'En Costura' ? 'selected' : ''}>En Costura</option>
+                                        <option value="Listo para Entrega" ${c.estado === 'Listo para Entrega' ? 'selected' : ''}>Listo para Entrega</option>
+                                        <option value="Entregado" ${c.estado === 'Entregado' ? 'selected' : ''}>Entregado</option>
                                     </select>
                                     <span class="help-q-mark" tabindex="0" data-help="Cambia el estado del pedido. Al elegir 'Listo para Entrega' se habilita el aviso directo por WhatsApp.">?</span>
                                 </div>
                             </div>
 
                             <div class="row g-3 align-items-stretch">
-                                <!-- Desglose de prendas y medidas -->
+                                <!-- El siguiente bloque detalla las prendas solicitadas, el insumo principal asociado y las medidas registradas -->
                                 <div class="col-12 col-md-7">
                                     <div class="p-3 rounded-3 sirve-para-box h-100">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <strong class="small text-uppercase" style="color: #060407;">🛍️ Prendas Solicitadas:</strong>
-                                            <span class="badge bg-dark text-white">${c.insumo}</span>
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
+                                            <strong class="small text-uppercase" style="color: #060407;">${window.marybetIcono('bag', 15, 'me-1')}Prendas Solicitadas:</strong>
+                                            <span class="badge bg-dark text-warning">${esc(c.insumo)}</span>
                                         </div>
 
                                         <div class="d-flex flex-wrap gap-2 mb-2">
                                             ${itemsCarrito.map(item => `
                                                 <span class="badge bg-white text-dark border border-dark px-2 py-1">
-                                                    <strong>${item.cantidad}x</strong> ${item.prenda} • Talla: <strong>${item.talla}</strong>
+                                                    <strong>${item.cantidad}x</strong> ${esc(item.prenda)} • Talla: <strong>${esc(item.talla)}</strong>
                                                 </span>
                                             `).join('')}
                                         </div>
 
-                                        <p class="mb-0 small" style="color: #060407;"><strong>Detalle:</strong> ${c.descripcion}</p>
+                                        <p class="mb-0 small" style="color: #060407;"><strong>Detalle:</strong> ${esc(c.descripcion)}</p>
                                         ${htmlMedidas}
                                     </div>
                                 </div>
 
-                                <!-- EDICIÓN RÁPIDA DE PAGO DIRECTA EN LA TARJETA (Sin bajar al formulario) -->
+                                <!-- El siguiente bloque integra el módulo de actualización financiera directa dentro de la propia tarjeta del cliente -->
                                 <div class="col-12 col-md-5">
                                     <div class="quick-payment-box h-100 d-flex flex-column justify-content-between">
                                         <div>
                                             <div class="d-flex justify-content-between align-items-center mb-1">
                                                 <span class="small fw-bold" style="color: #060407;">
-                                                    💳 Estado del Pago
+                                                    ${window.marybetIcono('credit-card', 15, 'me-1')}Estado del Pago
                                                     <span class="help-q-mark" tabindex="0" data-help="Edición rápida: confirma si pagó el abono, el total, o escribe cuánto dinero entregó y presiona Aceptar.">?</span>
                                                 </span>
                                             </div>
@@ -1476,24 +1348,24 @@
                                                 <span class="text-success fw-bold">Pagado: ${formatearCLP(c.abono)}</span>
                                             </div>
 
-                                            <!-- Muestra cuánto falta por pagar o dice "PAGO LISTO" -->
+                                            <!-- El siguiente indicador muestra si el pedido se encuentra saldado o informa el monto restante por cobrar -->
                                             <div class="my-2 text-center">
                                                 ${pagoCompletado ? `
-                                                    <span class="badge-pago-listo d-block w-100">✅ PAGO LISTO</span>
+                                                    <span class="badge-pago-listo d-block w-100">${window.marybetIcono('check-circle', 15, 'me-1')}PAGO LISTO</span>
                                                 ` : `
-                                                    <span class="badge-pago-pendiente d-block w-100">⏳ Falta por pagar: ${formatearCLP(saldo)}</span>
+                                                    <span class="badge-pago-pendiente d-block w-100">${window.marybetIcono('clock', 15, 'me-1')}Falta por pagar: ${formatearCLP(saldo)}</span>
                                                 `}
                                             </div>
                                         </div>
 
-                                        <!-- Controles directos de pago rápido -->
+                                        <!-- El siguiente grupo de controles permite registrar abonos porcentuales o montos exactos de forma inmediata -->
                                         <div class="mt-1 pt-2 border-top">
                                             <div class="d-flex gap-1 mb-2">
                                                 <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill py-1 px-2 flex-fill btn-card-abono50" style="font-size: 0.74rem;">
                                                     Abono 50%
                                                 </button>
                                                 <button type="button" class="btn btn-sm btn-finish-editing-green rounded-pill py-1 px-2 flex-fill btn-card-pagototal" style="font-size: 0.74rem;">
-                                                    ✅ Pago Total
+                                                    ${window.marybetIcono('check-circle', 13, 'me-1')}Pago Total
                                                 </button>
                                             </div>
 
@@ -1508,15 +1380,15 @@
                                 </div>
                             </div>
 
-                            <!-- Pie de tarjeta: Botones con signo (?) explicativo -->
+                            <!-- El siguiente pie de tarjeta agrupa las acciones de edición integral, eliminación del registro y notificación vía WhatsApp -->
                             <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 pt-2 border-top gap-2">
                                 <div class="d-flex flex-wrap gap-2">
                                     <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1 btn-editar-cliente">
-                                        ✏️ Ver o ajustar
+                                        ${window.marybetIcono('edit', 14, 'me-1')}Ver o ajustar
                                         <span class="help-q-mark" tabindex="0" data-help="Carga todos los datos de este cliente en el panel izquierdo con el modo 'Editando' en amarillo para modificar prendas, medidas o textos.">?</span>
                                     </button>
                                     <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 fw-bold btn-eliminar-cliente">
-                                        🗑️ Eliminar
+                                        ${window.marybetIcono('trash', 14, 'me-1')}Eliminar
                                         <span class="help-q-mark" tabindex="0" data-help="Elimina esta ficha de cliente del listado.">?</span>
                                     </button>
                                 </div>
@@ -1524,12 +1396,12 @@
                                 <div>
                                     ${estaListo ? `
                                         <a href="${linkWa}" target="_blank" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 py-1 fw-bold">
-                                            📲 Avisar "Listo" por WhatsApp
+                                            ${window.marybetIcono('message-circle', 15, 'me-1')}Avisar "Listo" por WhatsApp
                                             <span class="help-q-mark" tabindex="0" data-help="Abre WhatsApp con el mensaje automático indicando las prendas listas y si el pago está listo o queda saldo pendiente.">?</span>
                                         </a>
                                     ` : `
                                         <a href="${linkWa}" target="_blank" class="btn btn-sm btn-marybet-cafe-solid rounded-pill px-3 py-1">
-                                            💬 Contactar WhatsApp
+                                            ${window.marybetIcono('message-circle', 15, 'me-1')}Contactar WhatsApp
                                         </a>
                                     `}
                                 </div>
@@ -1538,7 +1410,7 @@
                         </div>
                     `;
 
-                    // 1. Pago rápido: Confirmar Abono 50% directo en la tarjeta
+                    // El siguiente escuchador aplica un anticipo automático equivalente al 50% del total directamente desde la tarjeta
                     col.querySelector('.btn-card-abono50').addEventListener('click', async function () {
                         c.abono = Math.round(c.total * 0.5);
                         if (clienteEditandoId === c.id) {
@@ -1547,10 +1419,10 @@
                         }
                         renderizarClientes();
                         await sincronizarClienteIndividualConMySQL(c);
-                        mostrarBannerClientes(`💳 Abono del 50% (${formatearCLP(c.abono)}) confirmado para ${c.nombre}. Falta por pagar: ${formatearCLP(c.total - c.abono)}.`, 'exito');
+                        mostrarBannerClientes(`Abono del 50% (${formatearCLP(c.abono)}) confirmado para ${c.nombre}. Falta por pagar: ${formatearCLP(c.total - c.abono)}.`, 'exito');
                     });
 
-                    // 2. Pago rápido: Confirmar Pago Total directo en la tarjeta ("PAGO LISTO")
+                    // El siguiente escuchador liquida el 100% del valor total del pedido directamente desde la tarjeta
                     col.querySelector('.btn-card-pagototal').addEventListener('click', async function () {
                         c.abono = c.total;
                         if (clienteEditandoId === c.id) {
@@ -1559,10 +1431,10 @@
                         }
                         renderizarClientes();
                         await sincronizarClienteIndividualConMySQL(c);
-                        mostrarBannerClientes(`✅ ¡PAGO LISTO! Se registró el pago total (${formatearCLP(c.total)}) de ${c.nombre} ${c.apellido}.`, 'exito');
+                        mostrarBannerClientes(`PAGO LISTO: Se registró el pago total (${formatearCLP(c.total)}) de ${c.nombre} ${c.apellido}.`, 'exito');
                     });
 
-                    // 3. Pago rápido: Escribir cuánto pagó y darle a "Aceptar"
+                    // El siguiente escuchador registra el monto personalizado digitado en el campo rápido de la tarjeta
                     col.querySelector('.btn-aceptar-pago-directo').addEventListener('click', async function () {
                         const inputDirecto = col.querySelector('.input-monto-directo');
                         const montoIngresado = Math.max(0, parseInt(inputDirecto.value, 10) || 0);
@@ -1577,13 +1449,13 @@
 
                         const restante = Math.max(0, c.total - c.abono);
                         if (restante === 0 && c.total > 0) {
-                            mostrarBannerClientes(`✅ ¡PAGO LISTO! ${c.nombre} completó el total de ${formatearCLP(c.total)}.`, 'exito');
+                            mostrarBannerClientes(`PAGO LISTO: ${c.nombre} completó el total de ${formatearCLP(c.total)}.`, 'exito');
                         } else {
-                            mostrarBannerClientes(`💳 Pago actualizado a ${formatearCLP(c.abono)} para ${c.nombre}. Falta por pagar: ${formatearCLP(restante)}.`, 'exito');
+                            mostrarBannerClientes(`Pago actualizado a ${formatearCLP(c.abono)} para ${c.nombre}. Falta por pagar: ${formatearCLP(restante)}.`, 'exito');
                         }
                     });
 
-                    // 4. Cambiar estado del trabajo
+                    // El siguiente escuchador actualiza el estado de avance productivo del encargo y lo sincroniza con el servidor
                     col.querySelector('.select-estado-cliente').addEventListener('change', async function (e) {
                         c.estado = e.target.value;
                         renderizarClientes();
@@ -1596,12 +1468,12 @@
                         } catch (err) {}
                     });
 
-                    // 5. Activar modo "Editando" en amarillo y botón verde "Terminar edición"
+                    // El siguiente escuchador carga la ficha seleccionada en el formulario izquierdo bajo modalidad de edición
                     col.querySelector('.btn-editar-cliente').addEventListener('click', function () {
                         cargarClienteEnFormulario(c);
                     });
 
-                    // 6. Eliminar ficha
+                    // El siguiente escuchador solicita confirmación y elimina la ficha del cliente tanto localmente como en la base de datos
                     col.querySelector('.btn-eliminar-cliente').addEventListener('click', async function () {
                         if (!confirm(`¿Eliminar la ficha y pedido de ${c.nombre} ${c.apellido}?`)) return;
                         listaClientes = listaClientes.filter(item => item.id !== c.id);
@@ -1620,26 +1492,30 @@
                 });
             }
 
-            // =========================================================
-            // 7. ACTIVAR MODO "EDITANDO" (AMARILLO) Y BOTÓN VERDE "TERMINAR EDICIÓN"
-            // =========================================================
+            /**
+             * El siguiente conjunto de referencias y funciones controla el ciclo de edición de fichas,
+             * la limpieza del formulario y la persistencia de pedidos.
+             */
             const formCliente = document.getElementById('formRegistroCliente');
             const bannerModoEdicionAmarillo = document.getElementById('bannerModoEdicionAmarillo');
             const btnGuardarCliente = document.getElementById('btnGuardarCliente');
             const textoBtnGuardarCliente = document.getElementById('textoBtnGuardarCliente');
 
+            /**
+             * La siguiente función vuelca los atributos, el carrito y las medidas de un cliente en el formulario
+             * lateral, activando los indicadores visuales del modo de edición.
+             */
             function cargarClienteEnFormulario(c) {
                 clienteEditandoId = c.id;
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
 
-                // Mostrar Banner Amarillo Visible de "Editando" y pintar casillas con texto oscuro profundo
                 bannerModoEdicionAmarillo.classList.remove('d-none');
                 document.getElementById('textoClienteEditando').textContent = `Editando a: ${c.nombre} ${c.apellido} (${c.ficha})`;
                 formCliente.classList.add('form-editing-mode');
 
-                // Cambiar el botón principal a color VERDE con el texto "Terminar edición"
-                document.getElementById('tituloFormularioCliente').textContent = `✏️ Editando Ficha de ${c.nombre}`;
+                document.getElementById('tituloFormularioCliente').innerHTML = `${window.marybetIcono('edit', 18, 'me-1')}Editando Ficha de ${esc(c.nombre)}`;
                 btnGuardarCliente.className = 'btn btn-finish-editing-green w-100 rounded-pill py-2';
-                textoBtnGuardarCliente.textContent = '✅ Terminar edición';
+                textoBtnGuardarCliente.innerHTML = `${window.marybetIcono('check-circle', 16, 'me-1')}Terminar edición`;
 
                 document.getElementById('clienteIdEdicion').value = c.id;
                 document.getElementById('inputNombreCliente').value = c.nombre;
@@ -1659,12 +1535,21 @@
 
                 cargarMedidasEnInputs(c.medidas || {});
                 panelMedidas.classList.add('open');
-                flechaMedidas.textContent = '▴';
+                flechaMedidas.innerHTML = window.marybetIcono('chevron-up', 16);
 
                 renderizarClientes();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                const tarjetaForm = document.getElementById('tarjetaFormularioCliente');
+                if (tarjetaForm) {
+                    tarjetaForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
             }
 
+            /**
+             * La siguiente función restablece todos los controles del formulario a su estado inicial
+             * de registro nuevo, desactivando el modo de edición.
+             */
             function limpiarFormulario() {
                 clienteEditandoId = null;
                 formCliente.reset();
@@ -1675,13 +1560,16 @@
                 renderizarCarritoFormulario(false);
                 cargarMedidasEnInputs({});
 
+                panelMedidas.classList.remove('open');
+                flechaMedidas.innerHTML = window.marybetIcono('chevron-down', 16);
+
                 document.getElementById('clienteIdEdicion').value = '';
                 document.getElementById('inputTelefonoCliente').value = '569';
                 inputFecha.value = fechaSugerida.toISOString().split('T')[0];
 
-                document.getElementById('tituloFormularioCliente').textContent = '➕ Registrar Nuevo Cliente y Pedido';
+                document.getElementById('tituloFormularioCliente').innerHTML = `${window.marybetIcono('plus', 18, 'me-1')}Registrar Nuevo Cliente y Pedido`;
                 btnGuardarCliente.className = 'btn btn-marybet-primary w-100 rounded-pill py-2';
-                textoBtnGuardarCliente.textContent = '💾 Guardar Cliente y Subir Pedido';
+                textoBtnGuardarCliente.innerHTML = `${window.marybetIcono('save', 16, 'me-1')}Guardar Cliente y Subir Pedido`;
 
                 actualizarEstadoVisualPagoFormulario();
                 renderizarClientes();
@@ -1692,6 +1580,10 @@
                 formCliente.requestSubmit();
             });
 
+            /**
+             * El siguiente escuchador procesa el envío del formulario, valida los campos obligatorios
+             * y transmite la carga útil JSON al backend para crear o actualizar la ficha del cliente.
+             */
             formCliente.addEventListener('submit', async function (e) {
                 e.preventDefault();
                 const idEdicion = document.getElementById('clienteIdEdicion').value;
@@ -1708,7 +1600,7 @@
                     return;
                 }
                 if (carritoActual.length === 0) {
-                    mostrarErrorCampo('errCarritoVacio', 'Agrega al menos una prenda al carrito con el botón "🛒 + Agregar".');
+                    mostrarErrorCampo('errCarritoVacio', 'Agrega al menos una prenda al carrito con el botón "+ Agregar".');
                     return;
                 }
                 if (!descripcion) {
@@ -1750,7 +1642,7 @@
                     if (res && res.exito) {
                         limpiarFormulario();
                         await cargarClientesDesdeMySQL();
-                        mostrarBannerClientes(`✅ Edición finalizada y guardada correctamente para ${nombre} ${apellido}.`, 'exito');
+                        mostrarBannerClientes(`Edición finalizada y guardada correctamente para ${nombre} ${apellido}.`, 'exito');
                         return;
                     }
                 } catch (err) {}
@@ -1760,7 +1652,7 @@
                     if (idx !== -1) {
                         listaClientes[idx] = { ...listaClientes[idx], ...payloadCliente };
                     }
-                    mostrarBannerClientes(`✅ Edición finalizada para ${nombre} ${apellido}.`, 'exito');
+                    mostrarBannerClientes(`Edición finalizada para ${nombre} ${apellido}.`, 'exito');
                 } else {
                     const numFicha = String(listaClientes.length + 1).padStart(3, '0');
                     listaClientes.unshift({
@@ -1769,13 +1661,17 @@
                         ficha: `CLI-${numFicha}`,
                         estado: 'Pendiente'
                     });
-                    mostrarBannerClientes(`✅ Nuevo pedido de ${nombre} ${apellido} registrado correctamente.`, 'exito');
+                    mostrarBannerClientes(`Nuevo pedido de ${nombre} ${apellido} registrado correctamente.`, 'exito');
                 }
 
                 limpiarFormulario();
                 renderizarClientes();
             });
 
+            /**
+             * La siguiente función consulta el endpoint REST de clientes para poblar el directorio
+             * con las fichas almacenadas en la base de datos MySQL.
+             */
             async function cargarClientesDesdeMySQL() {
                 try {
                     const resp = await fetch(URL_API_CLIENTES, {
@@ -1790,6 +1686,10 @@
                 renderizarClientes();
             }
 
+            /**
+             * El siguiente bloque enlaza los controles de búsqueda y filtrado con el renderizado dinámico
+             * e inicia la carga inicial de datos del módulo.
+             */
             document.getElementById('inputBuscarCliente').addEventListener('input', renderizarClientes);
             document.getElementById('filtroEstadoTrabajo').addEventListener('change', renderizarClientes);
             document.getElementById('filtroCategoriaTrabajo').addEventListener('change', renderizarClientes);
@@ -1798,6 +1698,5 @@
             cargarClientesDesdeMySQL();
         });
     </script>
-    <script src="../assets/js/navbar-rol.js"></script>
 </body>
 </html>

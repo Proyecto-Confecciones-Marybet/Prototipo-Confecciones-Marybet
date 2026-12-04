@@ -1,8 +1,492 @@
 /**
- * Controlador global de Barra de Navegación Dual (Cliente / Administrador)
+ * Módulo Central de Seguridad, Iconografía Vectorial SVG, Persistencia de Tema,
+ * Navegación Responsiva Móvil y Asistente de Conexión en Red Local (LAN).
+ *
+ * El siguiente archivo estructura de manera modular las capacidades transversales
+ * compartidas por todas las interfaces del sistema Confecciones Marybet:
+ *   1. Sanitización contra XSS y catálogo centralizado de iconografía SVG sin emojis.
+ *   2. Persistencia automática del Modo Oscuro / Claro en sessionStorage en todas las
+ *      páginas mientras el sitio web permanezca abierto.
+ *   3. Control de navegación dual (Cliente / Administrador) validado mediante JWT.
+ *   4. Barra inferior táctil adaptable para operación cómoda desde teléfonos celulares.
+ *   5. Generador vectorial local de códigos QR (ISO/IEC 18004) y asistente de acceso
+ *      directo (PWA) para conexión inmediata desde dispositivos móviles en la red Wi-Fi.
+ *
  * Ruta: Prototipo/assets/js/navbar-rol.js
  */
-document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    /**
+     * La siguiente constante define la clave de almacenamiento de sesión utilizada para
+     * conservar el modo visual (oscuro o claro) entre páginas hasta cerrar el sitio web.
+     */
+    const CLAVE_TEMA_SESION = 'marybet_tema_sesion';
+
+    /**
+     * El siguiente objeto define el mapa de caracteres especiales HTML que deben
+     * ser codificados antes de insertarse dinámicamente en el árbol DOM.
+     */
+    const MAPA_ESCAPE_HTML = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    };
+
+    /**
+     * El siguiente diccionario contiene los trazados vectoriales (viewBox 0 0 24 24)
+     * del sistema de iconografía institucional utilizado en toda la plataforma.
+     */
+    const CATALOGO_ICONOS_SVG = {
+        'lock': '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+        'package': '<path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/>',
+        'chart': '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/>',
+        'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+        'shirt': '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+        'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+        'eye-off': '<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/>',
+        'log-out': '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+        'check-circle': '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+        'check': '<polyline points="20 6 9 17 4 12"/>',
+        'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+        'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        'info': '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+        'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+        'ban': '<circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>',
+        'edit': '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        'trash': '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>',
+        'plus': '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+        'minus': '<line x1="5" y1="12" x2="19" y2="12"/>',
+        'save': '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+        'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+        'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+        'send': '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+        'refresh': '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
+        'search': '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+        'sliders': '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+        'bell': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+        'printer': '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+        'x': '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+        'chevron-down': '<polyline points="6 9 12 15 18 9"/>',
+        'chevron-up': '<polyline points="18 15 12 9 6 15"/>',
+        'chevron-right': '<polyline points="9 18 15 12 9 6"/>',
+        'chevron-left': '<polyline points="15 18 9 12 15 6"/>',
+        'cart': '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+        'bag': '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        'scissors': '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+        'layers': '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+        'spool': '<ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M7 5v14"/><path d="M17 5v14"/><ellipse cx="12" cy="19" rx="7" ry="2.5"/><line x1="7" y1="9.5" x2="17" y2="9.5"/><line x1="7" y1="14.5" x2="17" y2="14.5"/>',
+        'ruler': '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>',
+        'credit-card': '<rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+        'dollar': '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+        'phone': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+        'mail': '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+        'calendar': '<rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+        'building': '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+        'message-circle': '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+        'palette': '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+        'folder': '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>',
+        'activity': '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+        'briefcase': '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+        'shield': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        'graduation': '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+        'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        'trophy': '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+        'medical': '<path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/>',
+        'crown': '<path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/>',
+        'award': '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+        'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+        'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        'smartphone': '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+        'wifi': '<path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/>',
+        'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+        'home': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+        'qr-code': '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
+        'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+    };
+
+    window.MARYBET_ICONOS_SVG = CATALOGO_ICONOS_SVG;
+
+    /**
+     * La siguiente función retorna el marcado HTML de un ícono vectorial SVG
+     * perteneciente al catálogo institucional, con dimensiones y clases configurables.
+     */
+    window.marybetIcono = function (nombre, tamano = 16, claseExtra = '') {
+        const trazado = CATALOGO_ICONOS_SVG[nombre] || CATALOGO_ICONOS_SVG['info'];
+        const dim = Number(tamano) || 16;
+        const cls = ('mb-icon ' + (claseExtra || '')).trim();
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${dim}" height="${dim}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls}" aria-hidden="true">${trazado}</svg>`;
+    };
+
+    /**
+     * La siguiente función sanitiza cualquier cadena de texto para impedir
+     * ataques de inyección de código HTML o JavaScript (Cross-Site Scripting).
+     */
+    window.marybetEscaparHTML = function (valor) {
+        return String(valor ?? '').replace(/[&<>"']/g, ch => MAPA_ESCAPE_HTML[ch]);
+    };
+
+    /**
+     * La siguiente función despliega un mensaje informativo o de error en un contenedor
+     * de notificación superior, incorporando un ícono vectorial acorde al estado.
+     */
+    window.marybetMostrarBanner = function (elementoBanner, mensaje, tipo = 'exito', duracionMs = 4200) {
+        if (!elementoBanner) return;
+        const nombreIcono = tipo === 'exito' ? 'check-circle' : 'alert-triangle';
+        elementoBanner.innerHTML = `${window.marybetIcono(nombreIcono, 18, 'me-1')} <span>${window.marybetEscaparHTML(mensaje)}</span>`;
+        elementoBanner.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
+        setTimeout(() => elementoBanner.classList.remove('visible'), duracionMs);
+    };
+
+    /**
+     * La siguiente función valida que la ruta de una imagen corresponda únicamente
+     * a recursos locales permitidos, direcciones HTTP(S) válidas o imágenes Base64 seguras.
+     */
+    window.marybetUrlImagenSegura = function (url, fallback = '../assets/img/prenda-colegio.jpg') {
+        const limpia = String(url ?? '').trim();
+        if (/^(\.\.\/assets\/img\/[a-zA-Z0-9._/\-]+|https?:\/\/[^\s"'<>]+|data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+)$/i.test(limpia)) {
+            return limpia;
+        }
+        return fallback;
+    };
+
+    /**
+     * La siguiente función verifica que un código cromático respete estrictamente
+     * la notación hexadecimal estándar antes de aplicarse en estilos en línea.
+     */
+    window.marybetColorHexSeguro = function (hex, fallback = '#1b2a4a') {
+        const limpio = String(hex ?? '').trim();
+        return /^#[0-9a-fA-F]{3,6}$/.test(limpio) ? limpio : fallback;
+    };
+
+    /**
+     * La siguiente función construye el objeto de cabeceras HTTP para peticiones JSON,
+     * adjuntando el token Bearer JWT cuando existe una sesión activa.
+     */
+    window.marybetCabecerasAuth = function () {
+        const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
+        const headers = { 'Content-Type': 'application/json' };
+        if (token) {
+            headers['Authorization'] = 'Bearer ' + token;
+        }
+        return headers;
+    };
+
+    /**
+     * La siguiente función elimina las credenciales y metadatos de sesión almacenados
+     * en el navegador al cerrar la cuenta o detectarse un token inválido.
+     */
+    window.marybetLimpiarSesion = function () {
+        const claves = [
+            'marybet_token',
+            'marybet_rol',
+            'marybet_vista',
+            'marybet_usuario',
+            'marybet_correo',
+            'marybet_telefono',
+            'marybet_id_usuario'
+        ];
+        claves.forEach(k => localStorage.removeItem(k));
+        sessionStorage.removeItem('marybet_token');
+    };
+
+    // =========================================================================
+    // MÓDULO 2: GESTOR DE TEMA PERSISTENTE EN SESIÓN (MODO OSCURO / CLARO)
+    // El siguiente bloque conserva el tema elegido en todas las páginas mientras
+    // la pestaña o ventana del sitio web permanezca abierta (sessionStorage).
+    // =========================================================================
+
+    /**
+     * La siguiente función consulta el modo visual vigente almacenado en la sesión actual.
+     */
+    window.marybetObtenerTemaSesion = function () {
+        try {
+            return sessionStorage.getItem(CLAVE_TEMA_SESION) === 'oscuro' ? 'oscuro' : 'claro';
+        } catch (_) {
+            return 'claro';
+        }
+    };
+
+    /**
+     * La siguiente función actualiza el ícono y los atributos de accesibilidad de todos
+     * los controles conmutadores de tema presentes en la interfaz activa.
+     */
+    function sincronizarBotonesTemaDOM(esOscuro) {
+        const icono = esOscuro ? window.marybetIcono('sun', 20) : window.marybetIcono('moon', 20);
+        const etiqueta = esOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+
+        document.querySelectorAll('#btnModoOscuro, [data-mb-toggle-tema="1"]').forEach(btn => {
+            btn.innerHTML = icono;
+            btn.setAttribute('title', etiqueta);
+            btn.setAttribute('aria-label', etiqueta);
+            btn.setAttribute('aria-pressed', esOscuro ? 'true' : 'false');
+        });
+
+        const btnAccModoOscuro = document.getElementById('btnAccModoOscuro');
+        if (btnAccModoOscuro) {
+            btnAccModoOscuro.classList.toggle('active', esOscuro);
+        }
+    }
+
+    /**
+     * La siguiente función aplica el modo oscuro o claro sobre el documento, guarda la
+     * preferencia en sessionStorage y notifica a los componentes gráficos suscritos.
+     */
+    window.marybetEstablecerTema = function (modo, emitirEvento = true) {
+        const esOscuro = (modo === 'oscuro' || modo === true);
+        try {
+            sessionStorage.setItem(CLAVE_TEMA_SESION, esOscuro ? 'oscuro' : 'claro');
+        } catch (_) {}
+
+        if (document.body) {
+            document.body.classList.toggle('dark-mode', esOscuro);
+            sincronizarBotonesTemaDOM(esOscuro);
+        }
+
+        if (emitirEvento) {
+            window.dispatchEvent(new CustomEvent('marybet:tema-cambiado', {
+                detail: { oscuro: esOscuro, modo: esOscuro ? 'oscuro' : 'claro' }
+            }));
+        }
+        return esOscuro;
+    };
+
+    /**
+     * La siguiente función alterna entre el modo oscuro y el modo claro en toda la sesión.
+     */
+    window.marybetAlternarTema = function () {
+        const actualmenteOscuro = document.body
+            ? document.body.classList.contains('dark-mode')
+            : (window.marybetObtenerTemaSesion() === 'oscuro');
+        return window.marybetEstablecerTema(!actualmenteOscuro, true);
+    };
+
+    /**
+     * La siguiente instrucción restaura de forma síncrona el modo activo apenas carga
+     * este módulo, evitando parpadeos visuales antes de renderizar los scripts de página.
+     */
+    if (document.body) {
+        window.marybetEstablecerTema(window.marybetObtenerTemaSesion(), false);
+    }
+
+    // =========================================================================
+    // MÓDULO 3: GENERADOR VECTORIAL LOCAL DE CÓDIGOS QR (ISO/IEC 18004)
+    // El siguiente bloque codifica cualquier dirección URL de la red local en un
+    // código QR SVG estándar (Versiones 1 a 4, Nivel L) sin librerías externas.
+    // =========================================================================
+
+    /**
+     * La siguiente función genera el marcado SVG de un código QR escaneable por cámaras
+     * de teléfonos celulares para abrir directamente el enlace local del taller.
+     */
+    window.marybetGenerarQrSVG = function (texto, dimensionPx = 196) {
+        const bytes = Array.from(new TextEncoder().encode(String(texto || '')));
+        const TABLA_VERSIONES = [
+            null,
+            { v: 1, n: 21, datos: 19, ec: 7, align: [] },
+            { v: 2, n: 25, datos: 34, ec: 10, align: [6, 18] },
+            { v: 3, n: 29, datos: 55, ec: 15, align: [6, 22] },
+            { v: 4, n: 33, datos: 80, ec: 20, align: [6, 26] }
+        ];
+
+        let cfg = TABLA_VERSIONES[4];
+        for (let v = 1; v <= 4; v++) {
+            if (bytes.length + 2 <= TABLA_VERSIONES[v].datos) {
+                cfg = TABLA_VERSIONES[v];
+                break;
+            }
+        }
+
+        const bytesRecortados = bytes.slice(0, cfg.datos - 2);
+        const bits = [];
+        const agregarBits = (val, len) => {
+            for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+
+        // Indicador de modo Byte (0100) y longitud de carga útil
+        agregarBits(0b0100, 4);
+        agregarBits(bytesRecortados.length, 8);
+        bytesRecortados.forEach(b => agregarBits(b, 8));
+
+        const maxBits = cfg.datos * 8;
+        agregarBits(0, Math.min(4, maxBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const codewordsDatos = [];
+        for (let i = 0; i < bits.length; i += 8) {
+            let byteVal = 0;
+            for (let b = 0; b < 8; b++) byteVal = (byteVal << 1) | bits[i + b];
+            codewordsDatos.push(byteVal);
+        }
+        const rellenos = [0xEC, 0x11];
+        let idxRelleno = 0;
+        while (codewordsDatos.length < cfg.datos) {
+            codewordsDatos.push(rellenos[idxRelleno++ % 2]);
+        }
+
+        // Aritmética en Cuerpo de Galois GF(256) con polinomio primitivo 0x11D para Reed-Solomon
+        const gfExp = new Uint8Array(512);
+        const gfLog = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+            gfExp[i] = x;
+            gfLog[x] = i;
+            x <<= 1;
+            if (x & 0x100) x ^= 0x11D;
+        }
+        for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+        const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : gfExp[gfLog[a] + gfLog[b]];
+
+        let gen = [1];
+        for (let i = 0; i < cfg.ec; i++) {
+            const sig = new Array(gen.length + 1).fill(0);
+            for (let j = 0; j < gen.length; j++) {
+                sig[j] ^= gen[j];
+                sig[j + 1] ^= gfMul(gen[j], gfExp[i]);
+            }
+            gen = sig;
+        }
+
+        const resto = new Array(cfg.ec).fill(0);
+        codewordsDatos.forEach(dato => {
+            const factor = dato ^ resto[0];
+            resto.shift();
+            resto.push(0);
+            for (let j = 0; j < cfg.ec; j++) {
+                resto[j] ^= gfMul(gen[j + 1], factor);
+            }
+        });
+
+        const totalCodewords = codewordsDatos.concat(resto);
+        const N = cfg.n;
+        const matriz = Array.from({ length: N }, () => new Array(N).fill(0));
+        const reservado = Array.from({ length: N }, () => new Array(N).fill(false));
+
+        const fijarModulo = (f, c, valor) => {
+            if (f >= 0 && f < N && c >= 0 && c < N) {
+                matriz[f][c] = valor ? 1 : 0;
+                reservado[f][c] = true;
+            }
+        };
+
+        const trazarBuscador = (filaBase, colBase) => {
+            for (let df = -1; df <= 7; df++) {
+                for (let dc = -1; dc <= 7; dc++) {
+                    const f = filaBase + df, c = colBase + dc;
+                    if (f < 0 || f >= N || c < 0 || c >= N) continue;
+                    const enBordeExt = (df >= 0 && df <= 6 && (dc === 0 || dc === 6)) || (dc >= 0 && dc <= 6 && (df === 0 || df === 6));
+                    const enCentro = (df >= 2 && df <= 4 && dc >= 2 && dc <= 4);
+                    fijarModulo(f, c, enBordeExt || enCentro);
+                }
+            }
+        };
+
+        trazarBuscador(0, 0);
+        trazarBuscador(0, N - 7);
+        trazarBuscador(N - 7, 0);
+
+        for (let i = 8; i < N - 8; i++) {
+            if (!reservado[6][i]) fijarModulo(6, i, i % 2 === 0);
+            if (!reservado[i][6]) fijarModulo(i, 6, i % 2 === 0);
+        }
+
+        if (cfg.align.length > 0) {
+            const pos = cfg.align[1];
+            for (let df = -2; df <= 2; df++) {
+                for (let dc = -2; dc <= 2; dc++) {
+                    const oscuro = Math.max(Math.abs(df), Math.abs(dc)) !== 1;
+                    fijarModulo(pos + df, pos + dc, oscuro);
+                }
+            }
+        }
+
+        // Módulo oscuro fijo y reserva de áreas de información de formato (Nivel L = 01, Máscara 0 = 000)
+        fijarModulo(N - 8, 8, 1);
+        for (let i = 0; i < 9; i++) {
+            if (!reservado[8][i]) reservado[8][i] = true;
+            if (!reservado[i][8]) reservado[i][8] = true;
+        }
+        for (let i = 0; i < 8; i++) {
+            reservado[8][N - 1 - i] = true;
+            reservado[N - 1 - i][8] = true;
+        }
+
+        // Recorrido en zigzag de dos columnas desde el extremo derecho hacia la izquierda
+        const flujoFinal = [];
+        totalCodewords.forEach(cw => {
+            for (let b = 7; b >= 0; b--) flujoFinal.push((cw >>> b) & 1);
+        });
+
+        let ptr = 0;
+        let haciaArriba = true;
+        for (let col = N - 1; col >= 1; col -= 2) {
+            if (col === 6) col--;
+            for (let paso = 0; paso < N; paso++) {
+                const fila = haciaArriba ? (N - 1 - paso) : paso;
+                for (let dc = 0; dc < 2; dc++) {
+                    const c = col - dc;
+                    if (!reservado[fila][c]) {
+                        const bitDato = ptr < flujoFinal.length ? flujoFinal[ptr++] : 0;
+                        const mascara = ((fila + c) % 2 === 0) ? 1 : 0;
+                        matriz[fila][c] = bitDato ^ mascara;
+                    }
+                }
+            }
+            haciaArriba = !haciaArriba;
+        }
+
+        // Inserción de los 15 bits BCH de formato (Nivel L + Máscara 0 -> 0x77C4)
+        const FORMATO_L_M0 = 0x77C4;
+        const coordsFormato1 = [
+            [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+            [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+        ];
+        const coordsFormato2 = [
+            [N - 1, 8], [N - 2, 8], [N - 3, 8], [N - 4, 8], [N - 5, 8], [N - 6, 8], [N - 7, 8],
+            [8, N - 8], [8, N - 7], [8, N - 6], [8, N - 5], [8, N - 4], [8, N - 3], [8, N - 2], [8, N - 1]
+        ];
+        for (let i = 0; i < 15; i++) {
+            const bitFmt = (FORMATO_L_M0 >>> (14 - i)) & 1;
+            matriz[coordsFormato1[i][0]][coordsFormato1[i][1]] = bitFmt;
+            matriz[coordsFormato2[i][0]][coordsFormato2[i][1]] = bitFmt;
+        }
+
+        const margen = 2;
+        const totalUnidades = N + margen * 2;
+        let rutas = '';
+        for (let f = 0; f < N; f++) {
+            for (let c = 0; c < N; c++) {
+                if (matriz[f][c]) {
+                    rutas += `M${c + margen},${f + margen}h1v1h-1z`;
+                }
+            }
+        }
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${dimensionPx}" height="${dimensionPx}" viewBox="0 0 ${totalUnidades} ${totalUnidades}" shape-rendering="crispEdges" role="img" aria-label="Código QR de conexión móvil"><rect width="${totalUnidades}" height="${totalUnidades}" fill="#ffffff"/><path d="${rutas}" fill="#060407"/></svg>`;
+    };
+
+    /**
+     * La siguiente función desplaza suavemente la vista hacia un panel lateral de edición
+     * cuando el usuario opera desde la pantalla reducida de un teléfono celular.
+     */
+    window.marybetEnfocarPanelMovil = function (elementoPanel) {
+        const panel = typeof elementoPanel === 'string'
+            ? document.getElementById(elementoPanel)
+            : elementoPanel;
+        if (!panel || window.innerWidth >= 992) return;
+        setTimeout(() => {
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 90);
+    };
+})();
+
+/**
+ * El siguiente bloque inicializa al cargar el DOM los controladores de navegación por rol,
+ * el enlace global del modo oscuro/claro, la barra inferior táctil, el registro del
+ * trabajador de servicio PWA y el asistente interactivo de conexión móvil en red local.
+ */
+document.addEventListener('DOMContentLoaded', async function () {
     const navCliente = document.getElementById('navVistaCliente');
     const navAdmin   = document.getElementById('navVistaAdmin');
     const btnCambiarAVistaCliente = document.getElementById('btnCambiarAVistaCliente');
@@ -10,7 +494,742 @@ document.addEventListener('DOMContentLoaded', function () {
     const btnSalirSesionAdmin     = document.getElementById('btnSalirSesionAdmin');
     const btnCerrarCuentaCliente  = document.getElementById('btnCerrarCuentaCliente');
 
-    // 1. Asegurar automáticamente que el enlace "Guías y Blog" apunte siempre a "Ver catálogo de prendas" (catalogo.html)
+    const PAGINAS_SOLO_ADMIN = ['dashboard.html', 'inventario.html', 'clientes.html'];
+    const PAGINAS_CON_SESION = ['cuenta.html'];
+    const paginaActual = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+    let rolVerificado = null;
+    let eventoInstalacionPWA = null;
+    let temporizadorMonitorStock = null;
+    let conteoAlertasCriticasActual = 0;
+
+    // Registro del Service Worker para habilitar "Agregar a pantalla de inicio" y notificaciones móviles
+    if ('serviceWorker' in navigator && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+        navigator.serviceWorker.register('./sw-marybet.js').catch(function () {});
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        eventoInstalacionPWA = e;
+        const btnInstalar = document.getElementById('mbBtnInstalarPWA');
+        if (btnInstalar) btnInstalar.classList.remove('d-none');
+    });
+
+    /**
+     * La siguiente función reproduce un aviso acústico breve y vibración táctil en el teléfono
+     * cuando se detecta automáticamente una nueva alerta crítica de falta de stock.
+     */
+    function emitirAvisoSensorialMovil() {
+        try {
+            if (navigator.vibrate) {
+                navigator.vibrate([220, 100, 220]);
+            }
+            const CtxAudio = window.AudioContext || window.webkitAudioContext;
+            if (CtxAudio) {
+                const ctx = new CtxAudio();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(660, ctx.currentTime);
+                osc.frequency.setValueAtTime(880, ctx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.4);
+            }
+        } catch (_) {}
+    }
+
+    /**
+     * La siguiente función despliega una notificación nativa en la barra del teléfono (vía Service Worker
+     * o API Notification) acompañada de una tarjeta flotante superior visible en cualquier navegador móvil.
+     */
+    async function mostrarAlertaMovilFaltaStock(titulo, detalle, totalCriticos) {
+        emitirAvisoSensorialMovil();
+
+        // Intento de notificación nativa del sistema operativo (Android / Windows)
+        if ('Notification' in window && Notification.permission === 'granted') {
+            const opcionesNotif = {
+                body: detalle,
+                icon: '../assets/img/LogoCM.png',
+                badge: '../assets/img/LogoCM.png',
+                tag: 'marybet-alerta-stock',
+                renotify: true,
+                vibrate: [220, 100, 220],
+                data: { url: './inventario.html' }
+            };
+            try {
+                if ('serviceWorker' in navigator) {
+                    const reg = await navigator.serviceWorker.getRegistration();
+                    if (reg && reg.showNotification) {
+                        await reg.showNotification(titulo, opcionesNotif);
+                    } else {
+                        new Notification(titulo, opcionesNotif);
+                    }
+                } else {
+                    new Notification(titulo, opcionesNotif);
+                }
+            } catch (_) {}
+        }
+
+        // Tarjeta flotante móvil garantizada incluso en conexiones HTTP locales (Android / iPhone)
+        let toast = document.getElementById('mbToastAlertaStock');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'mbToastAlertaStock';
+            toast.className = 'mb-stock-push-toast';
+            document.body.appendChild(toast);
+        }
+
+        toast.innerHTML = `
+            <div class="d-flex align-items-start justify-content-between gap-2">
+                <div class="d-flex align-items-start gap-2">
+                    <span class="badge bg-danger rounded-circle p-2 flex-shrink-0">
+                        ${window.marybetIcono('bell', 16)}
+                    </span>
+                    <div>
+                        <strong class="d-block small text-warning">${window.marybetEscaparHTML(titulo)}</strong>
+                        <span class="small d-block text-white">${window.marybetEscaparHTML(detalle)}</span>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            <a href="inventario.html" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1">
+                                Revisar Bodega (${Number(totalCriticos) || 1})
+                            </a>
+                            <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3 py-1" data-mb-cerrar-toast="1">
+                                Entendido
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        toast.classList.add('visible');
+        const btnCerrarToast = toast.querySelector('[data-mb-cerrar-toast="1"]');
+        if (btnCerrarToast) {
+            btnCerrarToast.onclick = () => toast.classList.remove('visible');
+        }
+        setTimeout(() => {
+            if (toast) toast.classList.remove('visible');
+        }, 9500);
+    }
+
+    /**
+     * La siguiente función actualiza el globo rojo contador de alertas de stock sobre los
+     * botones de acceso móvil en la barra superior y en la barra inferior táctil.
+     */
+    function actualizarInsigniasConteoStock(cantidad) {
+        conteoAlertasCriticasActual = Number(cantidad) || 0;
+        document.querySelectorAll('.btn-abrir-conexion-movil, [data-mb-abrir-movil="1"]').forEach(btn => {
+            btn.classList.add('position-relative');
+            let badge = btn.querySelector('.mb-nav-stock-badge');
+            if (conteoAlertasCriticasActual > 0) {
+                if (!badge) {
+                    badge = document.createElement('span');
+                    badge.className = 'mb-nav-stock-badge';
+                    btn.appendChild(badge);
+                }
+                badge.textContent = String(conteoAlertasCriticasActual);
+            } else if (badge) {
+                badge.remove();
+            }
+        });
+    }
+
+    /**
+     * La siguiente función consulta periódicamente el endpoint de alertas críticas de bodega
+     * cuando hay un administrador autenticado y dispara notificaciones automáticas ante nuevos quiebres.
+     */
+    async function verificarStockCriticoEnSegundoPlano(forzarAviso = false) {
+        if (rolVerificado !== 'admin') return;
+        try {
+            const resp = await fetch('../backend/api/alertas_stock.php?_t=' + Date.now(), {
+                method: 'GET',
+                headers: window.marybetCabecerasAuth(),
+                cache: 'no-store'
+            });
+            if (!resp.ok) return;
+            const data = await resp.json();
+            if (!data || !data.exito) return;
+
+            const alertas = Array.isArray(data.alertas) ? data.alertas : [];
+            actualizarInsigniasConteoStock(alertas.length);
+
+            let vistasPrevias = {};
+            try {
+                vistasPrevias = JSON.parse(localStorage.getItem('marybet_alertas_stock_vistas') || '{}') || {};
+            } catch (_) {}
+
+            const nuevasDetectadas = alertas.filter(a => {
+                return !(a.clave in vistasPrevias) || Number(a.actual) < Number(vistasPrevias[a.clave]);
+            });
+
+            const nuevoMapa = {};
+            alertas.forEach(a => { nuevoMapa[a.clave] = a.actual; });
+            localStorage.setItem('marybet_alertas_stock_vistas', JSON.stringify(nuevoMapa));
+
+            if ((nuevasDetectadas.length > 0 || forzarAviso) && alertas.length > 0) {
+                const primera = nuevasDetectadas[0] || alertas[0];
+                const textoExtra = alertas.length > 1 ? ` (+${alertas.length - 1} más en nivel crítico)` : '';
+                await mostrarAlertaMovilFaltaStock(
+                    'Alerta Automática: Falta de Stock',
+                    `${primera.titulo}: ${primera.detalle}${textoExtra}`,
+                    alertas.length
+                );
+            }
+        } catch (_) {}
+    }
+
+    /**
+     * La siguiente función activa el ciclo automático de vigilancia de existencias para administradores.
+     */
+    function iniciarMonitorStockMovil() {
+        if (temporizadorMonitorStock || rolVerificado !== 'admin') return;
+        verificarStockCriticoEnSegundoPlano(false);
+        temporizadorMonitorStock = setInterval(() => {
+            verificarStockCriticoEnSegundoPlano(false);
+        }, 35000);
+
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && rolVerificado === 'admin') {
+                verificarStockCriticoEnSegundoPlano(false);
+            }
+        });
+    }
+
+    /**
+     * El siguiente bloque inyecta en ambas barras superiores los botones modulares de
+     * conexión móvil (código QR / alertas / respaldos) y conmutación global de modo oscuro/claro.
+     */
+    function inicializarControlesModularesSuperiores() {
+        [navCliente, navAdmin].forEach(nav => {
+            if (!nav) return;
+            const contenedorAcciones = nav.querySelector('.collapse > div.d-flex:last-child') || nav.querySelector('.mb-nav-actions');
+            if (!contenedorAcciones) return;
+
+            contenedorAcciones.classList.add('mb-nav-actions');
+            contenedorAcciones.style.removeProperty('gap');
+
+            if (!contenedorAcciones.querySelector('.btn-abrir-conexion-movil')) {
+                const btnMovil = document.createElement('button');
+                btnMovil.type = 'button';
+                btnMovil.className = 'btn-navbar-utility btn-abrir-conexion-movil position-relative';
+                btnMovil.setAttribute('title', 'Celular, Alertas de Stock y Respaldo Mensual');
+                btnMovil.setAttribute('aria-label', 'Celular, Alertas de Stock y Respaldo Mensual');
+                btnMovil.innerHTML = window.marybetIcono('smartphone', 19);
+                btnMovil.addEventListener('click', () => window.marybetAbrirModalMovil());
+                contenedorAcciones.insertBefore(btnMovil, contenedorAcciones.firstChild);
+            }
+
+            if (!contenedorAcciones.querySelector('[data-mb-toggle-tema="1"]')) {
+                const btnTemaNav = document.createElement('button');
+                btnTemaNav.type = 'button';
+                btnTemaNav.className = 'btn-navbar-utility';
+                btnTemaNav.setAttribute('data-mb-toggle-tema', '1');
+                btnTemaNav.addEventListener('click', () => window.marybetAlternarTema());
+                contenedorAcciones.insertBefore(btnTemaNav, contenedorAcciones.firstChild);
+            }
+        });
+
+        const btnTemaPagina = document.getElementById('btnModoOscuro');
+        if (btnTemaPagina && !btnTemaPagina.hasAttribute('data-mb-bound')) {
+            btnTemaPagina.setAttribute('data-mb-bound', '1');
+            btnTemaPagina.addEventListener('click', function (e) {
+                e.preventDefault();
+                window.marybetAlternarTema();
+            });
+        }
+
+        window.marybetEstablecerTema(window.marybetObtenerTemaSesion(), false);
+    }
+
+    /**
+     * El siguiente bloque construye y actualiza la barra inferior táctil para pantallas
+     * móviles (< 992 px), facilitando a los administradores y clientes cambiar de módulo con una mano.
+     */
+    function renderizarBarraInferiorMovil() {
+        let barra = document.getElementById('mbBarraInferiorMovil');
+        if (!barra) {
+            barra = document.createElement('nav');
+            barra.id = 'mbBarraInferiorMovil';
+            barra.className = 'mb-mobile-bottom-nav';
+            barra.setAttribute('aria-label', 'Navegación rápida móvil');
+            document.body.appendChild(barra);
+        }
+
+        const vista = localStorage.getItem('marybet_vista') || rolVerificado || 'cliente';
+        const modoAdminActivo = (rolVerificado === 'admin' && vista === 'admin');
+
+        const items = modoAdminActivo
+            ? [
+                { etiqueta: 'Ventas', icono: 'chart', href: 'dashboard.html', activo: paginaActual === 'dashboard.html' },
+                { etiqueta: 'Clientes', icono: 'users', href: 'clientes.html', activo: paginaActual === 'clientes.html' },
+                { etiqueta: 'Bodega', icono: 'package', href: 'inventario.html', activo: paginaActual === 'inventario.html' },
+                { etiqueta: 'Diseño 2D', icono: 'shirt', href: 'previsualizador.html', activo: paginaActual === 'previsualizador.html' },
+                { etiqueta: 'Celular', icono: 'smartphone', accion: 'movil', activo: false }
+            ]
+            : [
+                { etiqueta: 'Inicio', icono: 'home', href: 'index.html', activo: paginaActual === 'index.html' },
+                { etiqueta: 'Catálogo', icono: 'bag', href: 'catalogo.html', activo: paginaActual === 'catalogo.html' },
+                { etiqueta: 'Diseño 2D', icono: 'shirt', href: 'previsualizador.html', activo: paginaActual === 'previsualizador.html' },
+                { etiqueta: 'Celular', icono: 'smartphone', accion: 'movil', activo: false },
+                {
+                    etiqueta: rolVerificado ? 'Cuenta' : 'Ingresar',
+                    icono: 'user',
+                    href: rolVerificado ? 'cuenta.html' : 'login.html',
+                    activo: paginaActual === 'cuenta.html' || paginaActual === 'login.html'
+                }
+            ];
+
+        barra.innerHTML = items.map(it => {
+            const cls = 'mb-mobile-nav-item' + (it.activo ? ' active' : '');
+            if (it.accion === 'movil') {
+                return `<button type="button" class="${cls} position-relative" data-mb-abrir-movil="1">${window.marybetIcono(it.icono, 20)}<span>${window.marybetEscaparHTML(it.etiqueta)}</span></button>`;
+            }
+            return `<a href="${it.href}" class="${cls}">${window.marybetIcono(it.icono, 20)}<span>${window.marybetEscaparHTML(it.etiqueta)}</span></a>`;
+        }).join('');
+
+        const btnMovilBarra = barra.querySelector('[data-mb-abrir-movil="1"]');
+        if (btnMovilBarra) {
+            btnMovilBarra.addEventListener('click', () => window.marybetAbrirModalMovil());
+        }
+        actualizarInsigniasConteoStock(conteoAlertasCriticasActual);
+    }
+
+    /**
+     * La siguiente función despliega el centro modular de conexión móvil (QR y acceso directo),
+     * configuración de notificaciones automáticas de stock al celular y respaldos mensuales SQL.
+     */
+    window.marybetAbrirModalMovil = async function (pestanaInicial = 'conexion') {
+        let modal = document.getElementById('mbModalConexionMovil');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'mbModalConexionMovil';
+            modal.className = 'mb-lan-modal-backdrop d-none';
+            modal.innerHTML = `
+                <div class="mb-lan-modal-card" role="dialog" aria-modal="true" aria-labelledby="mbTituloModalMovil">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                        <div>
+                            <span class="badge bg-dark text-warning rounded-pill px-3 py-1 mb-1">
+                                ${window.marybetIcono('wifi', 13, 'me-1')} Centro Móvil y Seguridad del Taller
+                            </span>
+                            <h2 id="mbTituloModalMovil" class="h5 fw-bold mb-0" style="font-family: Georgia, serif;">
+                                Celular, Alertas y Respaldo Mensual
+                            </h2>
+                        </div>
+                        <button type="button" id="mbCerrarModalMovil" class="btn btn-sm btn-outline-secondary rounded-circle p-2 flex-shrink-0" aria-label="Cerrar ventana">
+                            ${window.marybetIcono('x', 16)}
+                        </button>
+                    </div>
+
+                    <div id="mbBarraPestanasAdminModal" class="shadcn-tabs-group p-1 rounded-3 d-flex flex-wrap gap-1 mb-3 d-none">
+                        <button type="button" class="shadcn-tab-btn rounded-3 flex-fill active py-1 px-2" data-mb-sec-modal="conexion">
+                            ${window.marybetIcono('smartphone', 14, 'me-1')} Celular / QR
+                        </button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 flex-fill py-1 px-2" data-mb-sec-modal="alertas">
+                            ${window.marybetIcono('bell', 14, 'me-1')} Alertas Stock
+                        </button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 flex-fill py-1 px-2" data-mb-sec-modal="respaldos">
+                            ${window.marybetIcono('save', 14, 'me-1')} Respaldo BD
+                        </button>
+                    </div>
+
+                    <!-- SECCIÓN 1: CONEXIÓN CELULAR Y ACCESO DIRECTO -->
+                    <div id="mbPanelModal_conexion">
+                        <p class="small subtitle-adaptive mb-2">
+                            Conecta el celular al <strong>mismo Wi-Fi</strong> que este computador y escanea el código QR o copia el enlace directo.
+                        </p>
+
+                        <div class="shadcn-tabs-group p-1 rounded-3 d-flex flex-wrap gap-1 mb-3">
+                            <button type="button" class="shadcn-tab-btn rounded-3 flex-fill active py-1 px-2" data-mb-qr-modo="taller">
+                                ${window.marybetIcono('lock', 14, 'me-1')} Acceso Taller (Admin)
+                            </button>
+                            <button type="button" class="shadcn-tab-btn rounded-3 flex-fill py-1 px-2" data-mb-qr-modo="inicio">
+                                ${window.marybetIcono('home', 14, 'me-1')} Vista General
+                            </button>
+                        </div>
+
+                        <div class="text-center mb-3">
+                            <div id="mbContenedorQr" class="mb-qr-frame mb-2"></div>
+                            <div id="mbEstadoRedTexto" class="small fw-bold" style="color: #198754;">Detectando dirección IPv4 de tu red Wi-Fi...</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold mb-1">Enlace directo para abrir en el celular:</label>
+                            <div class="d-flex flex-column flex-sm-row gap-2 align-items-stretch">
+                                <div id="mbTextoUrlMovil" class="mb-url-copy-box flex-grow-1 d-flex align-items-center">Cargando...</div>
+                                <button type="button" id="mbBtnCopiarUrlMovil" class="btn btn-marybet-primary rounded-3 px-3 fw-bold flex-shrink-0">
+                                    ${window.marybetIcono('copy', 15, 'me-1')} Copiar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-3 rounded-3 border bg-light-adaptive mb-2">
+                            <div class="fw-bold small mb-2">
+                                ${window.marybetIcono('smartphone', 15, 'me-1')} Crear Acceso Directo de 1 toque en el celular:
+                            </div>
+                            <button type="button" id="mbBtnInstalarPWA" class="btn btn-finish-editing-green w-100 rounded-pill py-2 mb-2 d-none">
+                                ${window.marybetIcono('download', 16, 'me-1')} Instalar Acceso Directo en este dispositivo
+                            </button>
+                            <ol class="small mb-0 ps-3">
+                                <li class="mb-1">Abre el enlace superior en Chrome (Android) o Safari (iPhone).</li>
+                                <li class="mb-1">En <strong>Android</strong>: menú de tres puntos y pulsa <strong>"Agregar a pantalla principal"</strong>.</li>
+                                <li>En <strong>iPhone</strong>: botón <strong>Compartir</strong> y pulsa <strong>"Agregar a inicio"</strong>.</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN 2: NOTIFICACIONES AUTOMÁTICAS AL CELULAR POR FALTA DE STOCK -->
+                    <div id="mbPanelModal_alertas" class="d-none">
+                        <p class="small subtitle-adaptive mb-3">
+                            El sistema vigila automáticamente el inventario cada vez que se descuentan telas, hilos, cierres o prendas y alerta de inmediato cuando falta stock.
+                        </p>
+
+                        <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                <strong class="small">${window.marybetIcono('bell', 15, 'me-1')} Avisos en el Navegador / App Móvil</strong>
+                                <span id="mbEstadoPermisoNotif" class="badge bg-secondary">Verificando...</span>
+                            </div>
+                            <p class="small subtitle-adaptive mb-2">
+                                Recibe sonido, vibración y aviso automático mientras usas la plataforma en tu celular o computador.
+                            </p>
+                            <button type="button" id="mbBtnActivarNotifNavegador" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 w-100">
+                                ${window.marybetIcono('bell', 15, 'me-1')} Permitir notificaciones en este dispositivo
+                            </button>
+                        </div>
+
+                        <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
+                            <strong class="small d-block mb-1">
+                                ${window.marybetIcono('smartphone', 15, 'me-1')} Push Directo a Pantalla Bloqueada (App gratuita ntfy)
+                            </strong>
+                            <p class="small subtitle-adaptive mb-2">
+                                Para recibir alertas en tu celular incluso fuera del taller o con el navegador cerrado, instala la app gratuita <strong>ntfy</strong> (Android / iOS), suscríbete al mismo nombre de canal y actívalo aquí:
+                            </p>
+                            <div class="mb-2">
+                                <input type="text" id="mbInputCanalNtfy" class="form-control form-control-sm" placeholder="Ej: marybet-alertas-calera">
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="mbCheckActivoNtfy">
+                                <label class="form-check-label small fw-bold" for="mbCheckActivoNtfy">
+                                    Enviar push automático al celular cuando falte stock
+                                </label>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" id="mbBtnGuardarCanalPush" class="btn btn-sm btn-marybet-primary rounded-pill px-3 flex-fill">
+                                    ${window.marybetIcono('save', 14, 'me-1')} Guardar canal
+                                </button>
+                                <button type="button" id="mbBtnProbarAlertaMovil" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 flex-fill">
+                                    ${window.marybetIcono('send', 14, 'me-1')} Probar alerta ahora
+                                </button>
+                            </div>
+                            <div id="mbMensajeEstadoPush" class="small fw-bold mt-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- SECCIÓN 3: RESPALDO MENSUAL AUTOMÁTICO DE LA BASE DE DATOS -->
+                    <div id="mbPanelModal_respaldos" class="d-none">
+                        <p class="small subtitle-adaptive mb-3">
+                            La base de datos MySQL del taller se guarda de forma <strong>automática cada mes</strong> en la carpeta protegida <code>backend/backups/</code> para evitar cualquier pérdida de información.
+                        </p>
+
+                        <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
+                            <div id="mbResumenRespaldoMensual" class="small fw-bold mb-2">Consultando estado de respaldos...</div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="button" id="mbBtnCrearRespaldoAhora" class="btn btn-sm btn-marybet-primary rounded-pill px-3 flex-fill">
+                                    ${window.marybetIcono('save', 14, 'me-1')} Guardar copia ahora
+                                </button>
+                                <button type="button" id="mbBtnDescargarUltimoSql" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 flex-fill">
+                                    ${window.marybetIcono('download', 14, 'me-1')} Descargar último .SQL
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="mbListaRespaldosSql" class="d-flex flex-column gap-2 mb-2" style="max-height: 170px; overflow-y: auto;"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small subtitle-adaptive">
+                        <span id="mbTextoLocalhostPc">PC: http://localhost/Prototipo/</span>
+                        <button type="button" id="mbBtnCerrarInferiorMovil" class="btn btn-sm btn-marybet-crema rounded-pill px-3">Listo</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            const cerrar = () => modal.classList.add('d-none');
+            modal.querySelector('#mbCerrarModalMovil').addEventListener('click', cerrar);
+            modal.querySelector('#mbBtnCerrarInferiorMovil').addEventListener('click', cerrar);
+            modal.addEventListener('click', function (ev) {
+                if (ev.target === modal) cerrar();
+            });
+
+            modal.querySelectorAll('[data-mb-sec-modal]').forEach(btnSec => {
+                btnSec.addEventListener('click', function () {
+                    const destino = this.getAttribute('data-mb-sec-modal');
+                    modal.querySelectorAll('[data-mb-sec-modal]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    ['conexion', 'alertas', 'respaldos'].forEach(clave => {
+                        const p = modal.querySelector('#mbPanelModal_' + clave);
+                        if (p) p.classList.toggle('d-none', clave !== destino);
+                    });
+                });
+            });
+
+            modal.querySelector('#mbBtnInstalarPWA').addEventListener('click', async function () {
+                if (!eventoInstalacionPWA) return;
+                eventoInstalacionPWA.prompt();
+                await eventoInstalacionPWA.userChoice.catch(() => {});
+                eventoInstalacionPWA = null;
+                this.classList.add('d-none');
+            });
+
+            modal.querySelector('#mbBtnCopiarUrlMovil').addEventListener('click', async function () {
+                const textoCopiar = modal.querySelector('#mbTextoUrlMovil').textContent.trim();
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(textoCopiar);
+                    } else {
+                        const area = document.createElement('textarea');
+                        area.value = textoCopiar;
+                        document.body.appendChild(area);
+                        area.select();
+                        document.execCommand('copy');
+                        area.remove();
+                    }
+                    this.innerHTML = `${window.marybetIcono('check', 15, 'me-1')} Copiado`;
+                    setTimeout(() => {
+                        this.innerHTML = `${window.marybetIcono('copy', 15, 'me-1')} Copiar`;
+                    }, 2000);
+                } catch (_) {}
+            });
+
+            modal.querySelector('#mbBtnActivarNotifNavegador').addEventListener('click', async function () {
+                if (!('Notification' in window)) {
+                    modal.querySelector('#mbMensajeEstadoPush').textContent = 'Este navegador móvil usa la alerta visual y sonora integrada (o activa el canal ntfy abajo).';
+                    return;
+                }
+                const permiso = await Notification.requestPermission();
+                actualizarEstadoPermisoUI(modal);
+                if (permiso === 'granted') {
+                    await mostrarAlertaMovilFaltaStock('Notificaciones Activadas', 'Tu dispositivo avisará automáticamente cuando falte stock en bodega.', conteoAlertasCriticasActual || 1);
+                }
+            });
+
+            modal.querySelector('#mbBtnGuardarCanalPush').addEventListener('click', async function () {
+                const canal = modal.querySelector('#mbInputCanalNtfy').value.trim();
+                const activo = modal.querySelector('#mbCheckActivoNtfy').checked;
+                const msgEl = modal.querySelector('#mbMensajeEstadoPush');
+                try {
+                    const r = await fetch('../backend/api/alertas_stock.php', {
+                        method: 'POST',
+                        headers: window.marybetCabecerasAuth(),
+                        body: JSON.stringify({ accion: 'guardar_config_push', canalNtfy: canal, activoPushExterno: activo })
+                    });
+                    const j = await r.json();
+                    msgEl.style.color = '#198754';
+                    msgEl.textContent = (j && j.mensaje) ? j.mensaje : 'Configuración guardada.';
+                } catch (_) {
+                    msgEl.style.color = '#dc3545';
+                    msgEl.textContent = 'No se pudo conectar con el servidor local.';
+                }
+            });
+
+            modal.querySelector('#mbBtnProbarAlertaMovil').addEventListener('click', async function () {
+                const msgEl = modal.querySelector('#mbMensajeEstadoPush');
+                msgEl.textContent = 'Enviando alerta de prueba...';
+                try {
+                    const r = await fetch('../backend/api/alertas_stock.php', {
+                        method: 'POST',
+                        headers: window.marybetCabecerasAuth(),
+                        body: JSON.stringify({ accion: 'probar_notificacion' })
+                    });
+                    const j = await r.json();
+                    await mostrarAlertaMovilFaltaStock(
+                        'Prueba de Alerta de Stock',
+                        (j && j.resumenPrueba) ? j.resumenPrueba : 'El monitor automático de stock está operativo.',
+                        (j && j.totalCriticos) ? j.totalCriticos : 1
+                    );
+                    msgEl.style.color = '#198754';
+                    msgEl.textContent = (j && j.enviadoExterno)
+                        ? 'Alerta mostrada en pantalla y enviada por push a tu celular.'
+                        : 'Alerta de prueba activada en pantalla y sonido.';
+                } catch (_) {
+                    await mostrarAlertaMovilFaltaStock('Prueba Local de Alerta', 'Aviso móvil operativo en pantalla.', 1);
+                }
+            });
+
+            modal.querySelector('#mbBtnCrearRespaldoAhora').addEventListener('click', async function () {
+                this.disabled = true;
+                try {
+                    await fetch('../backend/api/respaldos.php', {
+                        method: 'POST',
+                        headers: window.marybetCabecerasAuth(),
+                        body: JSON.stringify({ accion: 'generar_respaldo_ahora' })
+                    });
+                    await cargarDatosRespaldosEnModal(modal);
+                } catch (_) {}
+                this.disabled = false;
+            });
+
+            modal.querySelector('#mbBtnDescargarUltimoSql').addEventListener('click', async function () {
+                const nombreArchivo = this.getAttribute('data-archivo') || '';
+                if (!nombreArchivo) return;
+                await descargarArchivoRespaldoSQL(nombreArchivo);
+            });
+        }
+
+        function actualizarEstadoPermisoUI(m) {
+            const badge = m.querySelector('#mbEstadoPermisoNotif');
+            if (!('Notification' in window)) {
+                badge.className = 'badge bg-warning text-dark';
+                badge.textContent = 'Alerta integrada activa';
+            } else if (Notification.permission === 'granted') {
+                badge.className = 'badge bg-success';
+                badge.textContent = 'Activas en este equipo';
+            } else if (Notification.permission === 'denied') {
+                badge.className = 'badge bg-danger';
+                badge.textContent = 'Bloqueadas en navegador';
+            } else {
+                badge.className = 'badge bg-secondary';
+                badge.textContent = 'Pendiente de activar';
+            }
+        }
+
+        async function descargarArchivoRespaldoSQL(nombreArchivo) {
+            try {
+                const r = await fetch('../backend/api/respaldos.php?descargar=' + encodeURIComponent(nombreArchivo), {
+                    method: 'GET',
+                    headers: window.marybetCabecerasAuth()
+                });
+                if (!r.ok) return;
+                const blob = await r.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = nombreArchivo;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+            } catch (_) {}
+        }
+
+        async function cargarDatosRespaldosEnModal(m) {
+            const resumenEl = m.querySelector('#mbResumenRespaldoMensual');
+            const listaEl = m.querySelector('#mbListaRespaldosSql');
+            const btnDesc = m.querySelector('#mbBtnDescargarUltimoSql');
+            try {
+                const r = await fetch('../backend/api/respaldos.php?_t=' + Date.now(), {
+                    method: 'GET',
+                    headers: window.marybetCabecerasAuth(),
+                    cache: 'no-store'
+                });
+                if (!r.ok) return;
+                const j = await r.json();
+                if (!j || !j.exito) return;
+
+                resumenEl.innerHTML = `${window.marybetIcono('check-circle', 15, 'me-1 text-success')} Respaldo mensual <strong>${window.marybetEscaparHTML(j.archivoMesActual)}</strong> guardado • Próximo automático: ${window.marybetEscaparHTML(j.proximoRespaldo)}`;
+
+                const respaldos = Array.isArray(j.respaldos) ? j.respaldos : [];
+                if (respaldos.length > 0) {
+                    btnDesc.setAttribute('data-archivo', respaldos[0].archivo);
+                    listaEl.innerHTML = respaldos.slice(0, 6).map(item => `
+                        <div class="d-flex justify-content-between align-items-center gap-2 p-2 rounded-3 border">
+                            <div class="small">
+                                <strong class="d-block font-monospace">${window.marybetEscaparHTML(item.archivo)}</strong>
+                                <span class="subtitle-adaptive">${window.marybetEscaparHTML(item.fecha)} • ${Number(item.tamanoKb) || 0} KB</span>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-2 py-1" data-mb-dl-sql="${window.marybetEscaparHTML(item.archivo)}">
+                                ${window.marybetIcono('download', 14)}
+                            </button>
+                        </div>
+                    `).join('');
+                    listaEl.querySelectorAll('[data-mb-dl-sql]').forEach(b => {
+                        b.onclick = () => descargarArchivoRespaldoSQL(b.getAttribute('data-mb-dl-sql'));
+                    });
+                }
+            } catch (_) {}
+        }
+
+        const esAdminModal = (rolVerificado === 'admin');
+        modal.querySelector('#mbBarraPestanasAdminModal').classList.toggle('d-none', !esAdminModal);
+        const secActiva = esAdminModal ? pestanaInicial : 'conexion';
+        modal.querySelectorAll('[data-mb-sec-modal]').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-mb-sec-modal') === secActiva);
+        });
+        ['conexion', 'alertas', 'respaldos'].forEach(c => {
+            modal.querySelector('#mbPanelModal_' + c).classList.toggle('d-none', c !== secActiva);
+        });
+
+        if (eventoInstalacionPWA) {
+            modal.querySelector('#mbBtnInstalarPWA').classList.remove('d-none');
+        }
+        actualizarEstadoPermisoUI(modal);
+        modal.classList.remove('d-none');
+
+        if (esAdminModal) {
+            fetch('../backend/api/alertas_stock.php?_t=' + Date.now(), { headers: window.marybetCabecerasAuth() })
+                .then(r => r.ok ? r.json() : null)
+                .then(j => {
+                    if (j && j.exito && j.configPush) {
+                        modal.querySelector('#mbInputCanalNtfy').value = j.configPush.canalNtfy || '';
+                        modal.querySelector('#mbCheckActivoNtfy').checked = !!j.configPush.activoPushExterno;
+                    }
+                }).catch(() => {});
+            cargarDatosRespaldosEnModal(modal);
+        }
+
+        const origenActual = window.location.origin + window.location.pathname.replace(/\/frontend\/[^/]*$/i, '');
+        let datosRed = {
+            urlMovilTaller: origenActual + '/?modo=admin',
+            urlMovilInicio: origenActual + '/',
+            urlLocalhost: 'http://localhost/Prototipo/',
+            ipPrincipal: window.location.hostname,
+            conectadoEnLan: window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1'
+        };
+
+        try {
+            const resp = await fetch('../backend/api/red_local.php?_t=' + Date.now(), { cache: 'no-store' });
+            if (resp.ok) {
+                const json = await resp.json();
+                if (json && json.exito) {
+                    datosRed = json;
+                }
+            }
+        } catch (_) {}
+
+        let modoSeleccionado = 'taller';
+        const actualizarVistaQr = () => {
+            const urlActiva = modoSeleccionado === 'taller' ? datosRed.urlMovilTaller : datosRed.urlMovilInicio;
+            modal.querySelector('#mbTextoUrlMovil').textContent = urlActiva;
+            modal.querySelector('#mbContenedorQr').innerHTML = window.marybetGenerarQrSVG(urlActiva, 192);
+            modal.querySelector('#mbTextoLocalhostPc').textContent = 'PC: ' + (datosRed.urlLocalhost || 'http://localhost/Prototipo/');
+
+            const estadoEl = modal.querySelector('#mbEstadoRedTexto');
+            if (datosRed.conectadoEnLan && datosRed.ipPrincipal) {
+                estadoEl.style.color = '#198754';
+                estadoEl.innerHTML = `${window.marybetIcono('check-circle', 15, 'me-1')} Red Wi-Fi activa detectada (${window.marybetEscaparHTML(datosRed.ipPrincipal)})`;
+            } else {
+                estadoEl.style.color = '#b58500';
+                estadoEl.innerHTML = `${window.marybetIcono('alert-triangle', 15, 'me-1')} Verifica que este PC esté conectado a Wi-Fi y Apache activo en XAMPP`;
+            }
+        };
+
+        modal.querySelectorAll('[data-mb-qr-modo]').forEach(btnModo => {
+            btnModo.onclick = function () {
+                modal.querySelectorAll('[data-mb-qr-modo]').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                modoSeleccionado = this.getAttribute('data-mb-qr-modo');
+                actualizarVistaQr();
+            };
+        });
+
+        actualizarVistaQr();
+    };
+
+    /**
+     * El siguiente bloque normaliza los enlaces heredados de la barra de cliente
+     * para garantizar que dirijan siempre hacia el catálogo público de prendas.
+     */
     document.querySelectorAll('#navVistaCliente a.nav-link').forEach(link => {
         const href = link.getAttribute('href') || '';
         const texto = link.textContent.trim().toLowerCase();
@@ -20,40 +1239,145 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // 2. Si el usuario ya inició sesión, el ícono de perfil lleva a cuenta.html en lugar de login.html
-    const rolGuardado = localStorage.getItem('marybet_rol');
-    if (rolGuardado) {
-        document.querySelectorAll('#navVistaCliente a[href="login.html"]').forEach(a => {
-            a.setAttribute('href', 'cuenta.html');
-            a.setAttribute('title', 'Mi Cuenta (' + (localStorage.getItem('marybet_usuario') || 'Activo') + ')');
+    /**
+     * El siguiente bloque normaliza los contenedores de contacto del pie de página
+     * asignando la clase responsiva modular para pantallas verticales.
+     */
+    document.querySelectorAll('footer div.d-flex').forEach(div => {
+        if ((div.getAttribute('style') || '').includes('0.6cm')) {
+            div.classList.add('mb-footer-contacts');
+            div.style.removeProperty('gap');
+        }
+    });
+
+    inicializarControlesModularesSuperiores();
+
+    /**
+     * La siguiente función actualiza el destino y la descripción emergente del ícono
+     * de perfil según exista o no una sesión autenticada.
+     */
+    function actualizarEnlacePerfil() {
+        const nombreSeguro = String(localStorage.getItem('marybet_usuario') || 'Activo').replace(/[<>"]/g, '');
+        document.querySelectorAll('#navVistaCliente a[href="login.html"], #navVistaCliente a[href="cuenta.html"]').forEach(a => {
+            if (rolVerificado) {
+                a.setAttribute('href', 'cuenta.html');
+                a.setAttribute('title', 'Mi Cuenta (' + nombreSeguro + ')');
+            } else {
+                a.setAttribute('href', 'login.html');
+                a.setAttribute('title', 'Iniciar Sesión');
+            }
         });
     }
 
+    /**
+     * La siguiente función alterna la visibilidad entre la barra pública y la barra
+     * administrativa de acuerdo con el rol verificado y actualiza la barra móvil inferior.
+     */
     function aplicarEstadoNavbar() {
-        const rol   = localStorage.getItem('marybet_rol'); // 'admin' | 'cliente' | null
-        const vista = localStorage.getItem('marybet_vista') || rol || 'cliente';
+        const vista = localStorage.getItem('marybet_vista') || rolVerificado || 'cliente';
+
+        actualizarEnlacePerfil();
+        renderizarBarraInferiorMovil();
+        if (rolVerificado === 'admin') {
+            iniciarMonitorStockMovil();
+        }
 
         if (!navCliente || !navAdmin) return;
 
-        if (rol === 'admin' && vista === 'admin') {
+        if (rolVerificado === 'admin' && vista === 'admin') {
             navCliente.classList.add('d-none');
             navAdmin.classList.remove('d-none');
         } else {
             navAdmin.classList.add('d-none');
             navCliente.classList.remove('d-none');
 
-            // Si es administrador viendo la vista cliente, mostrar botón "🔒 Volver a Admin"
             if (btnVolverVistaAdmin) {
-                btnVolverVistaAdmin.classList.toggle('d-none', rol !== 'admin');
+                btnVolverVistaAdmin.classList.toggle('d-none', rolVerificado !== 'admin');
             }
 
-            // Mostrar botón "Cerrar cuenta" si hay cualquier sesión activa
             if (btnCerrarCuentaCliente) {
-                btnCerrarCuentaCliente.classList.toggle('d-none', !rol);
+                btnCerrarCuentaCliente.classList.toggle('d-none', !rolVerificado);
             }
         }
     }
 
+    /**
+     * La siguiente función gestiona el cierre global de la sesión activa y redirige
+     * al usuario hacia la página de inicio.
+     */
+    function cerrarSesionGlobal(e) {
+        if (e) e.preventDefault();
+        window.marybetLimpiarSesion();
+        window.location.href = 'index.html';
+    }
+
+    /**
+     * El siguiente bloque verifica la validez del token JWT contra el endpoint de
+     * autenticación para impedir accesos no autorizados por manipulación local.
+     */
+    const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
+
+    if (!token) {
+        if (localStorage.getItem('marybet_rol')) {
+            window.marybetLimpiarSesion();
+        }
+        rolVerificado = null;
+        aplicarEstadoNavbar();
+
+        if (PAGINAS_SOLO_ADMIN.includes(paginaActual) || PAGINAS_CON_SESION.includes(paginaActual)) {
+            window.location.replace('login.html');
+            return;
+        }
+    } else {
+        const rolLocal = localStorage.getItem('marybet_rol');
+        rolVerificado = (rolLocal === 'admin' || rolLocal === 'cliente') ? rolLocal : null;
+        aplicarEstadoNavbar();
+
+        try {
+            const resp = await fetch('../backend/api/auth.php', {
+                method: 'GET',
+                headers: window.marybetCabecerasAuth(),
+                cache: 'no-store'
+            });
+
+            if (resp.status === 401 || resp.status === 403) {
+                window.marybetLimpiarSesion();
+                rolVerificado = null;
+                aplicarEstadoNavbar();
+                if (PAGINAS_SOLO_ADMIN.includes(paginaActual) || PAGINAS_CON_SESION.includes(paginaActual)) {
+                    window.location.replace('login.html');
+                    return;
+                }
+            } else if (resp.ok) {
+                const data = await resp.json();
+                if (data && data.exito && data.usuario) {
+                    const rolServidor = (data.usuario.rol === 'admin' || data.usuario.rol === 'operario') ? 'admin' : 'cliente';
+                    rolVerificado = rolServidor;
+                    localStorage.setItem('marybet_rol', rolServidor);
+                    localStorage.setItem('marybet_usuario', data.usuario.nombre || '');
+                    localStorage.setItem('marybet_correo', data.usuario.correo || '');
+                    localStorage.setItem('marybet_telefono', data.usuario.telefono || '');
+                    localStorage.setItem('marybet_id_usuario', String(data.usuario.id_usuario));
+
+                    if (PAGINAS_SOLO_ADMIN.includes(paginaActual) && rolServidor !== 'admin') {
+                        window.location.replace('index.html');
+                        return;
+                    }
+                    aplicarEstadoNavbar();
+                }
+            }
+        } catch (err) {
+            if (PAGINAS_SOLO_ADMIN.includes(paginaActual) && rolVerificado !== 'admin') {
+                window.location.replace('login.html');
+                return;
+            }
+        }
+    }
+
+    /**
+     * El siguiente conjunto de escuchadores asocia los controles de cambio de vista
+     * y cierre de sesión presentes en ambas barras de navegación.
+     */
     if (btnCambiarAVistaCliente) {
         btnCambiarAVistaCliente.addEventListener('click', function () {
             localStorage.setItem('marybet_vista', 'cliente');
@@ -63,22 +1387,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (btnVolverVistaAdmin) {
         btnVolverVistaAdmin.addEventListener('click', function () {
+            if (rolVerificado !== 'admin') return;
             localStorage.setItem('marybet_vista', 'admin');
             aplicarEstadoNavbar();
         });
-    }
-
-    function cerrarSesionGlobal(e) {
-        if (e) e.preventDefault();
-        localStorage.removeItem('marybet_token');
-        localStorage.removeItem('marybet_rol');
-        localStorage.removeItem('marybet_vista');
-        localStorage.removeItem('marybet_usuario');
-        localStorage.removeItem('marybet_correo');
-        localStorage.removeItem('marybet_telefono');
-        localStorage.removeItem('marybet_id_usuario');
-        sessionStorage.removeItem('marybet_token');
-        window.location.href = 'index.html';
     }
 
     if (btnSalirSesionAdmin) {
@@ -89,5 +1401,12 @@ document.addEventListener('DOMContentLoaded', function () {
         btnCerrarCuentaCliente.addEventListener('click', cerrarSesionGlobal);
     }
 
-    aplicarEstadoNavbar();
+    /**
+     * Si el usuario ingresó desde el lanzador o acceso directo con ?panel_movil=1,
+     * el siguiente bloque despliega automáticamente el asistente con el código QR.
+     */
+    const paramsUrl = new URLSearchParams(window.location.search);
+    if (paramsUrl.get('panel_movil') === '1') {
+        window.marybetAbrirModalMovil();
+    }
 });

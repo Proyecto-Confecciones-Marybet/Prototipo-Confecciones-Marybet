@@ -2,230 +2,28 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060407">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Marybet Taller">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/img/LogoCM.png">
     <title>Confecciones Marybet - Previsualizador 2D de Prendas</title>
-    <!-- Bootstrap CSS Local -->
+    <!-- El siguiente enlace incorpora la hoja de estilos base de Bootstrap desde almacenamiento local -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <!-- Hoja de estilos personalizada -->
-    <link rel="stylesheet" href="../assets/css/styles.css">
-
-    <!-- =================================================================
-         ESTILOS UNIFICADOS:
-         Paleta oficial (#060407, #5B4A30, #FBE292), texto oscuro profundo (#060407),
-         cero desbordes laterales, tooltips (?) y banner amarillo FIJO sin mover el lienzo
-    ================================================================== -->
-    <style>
-        /* 1. Prevención estricta de desbordamiento lateral */
-        .customizer-sidebar,
-        .canvas-workspace-card,
-        .shadcn-card,
-        .manual-adjust-box,
-        .sirve-para-box {
-            min-width: 0;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-
-        .row > [class*="col-"] {
-            min-width: 0;
-        }
-
-        /* 2. Casillas y selectores con texto OSCURO PROFUNDO (#060407) y alto contraste */
-        main .form-control,
-        main .form-select {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            color: #060407 !important;
-            background-color: #ffffff !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 600 !important;
-            text-overflow: ellipsis;
-            overflow: hidden;
-            white-space: nowrap;
-            box-sizing: border-box;
-        }
-
-        main .form-control::placeholder {
-            color: #6b5e4c !important;
-            font-weight: 400 !important;
-        }
-
-        main .form-control:focus,
-        main .form-select:focus {
-            border-color: #060407 !important;
-            box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.65) !important;
-            background-color: #fffef9 !important;
-        }
-
-        /* 3. Botones amigables con la paleta oficial (#060407, #5B4A30, #FBE292) */
-        .btn-marybet-primary {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-            border: 1.5px solid #060407 !important;
-            font-weight: 700 !important;
-            transition: all 0.2s ease;
-        }
-
-        .btn-marybet-primary:hover {
-            background-color: #5B4A30 !important;
-            color: #ffffff !important;
-            border-color: #5B4A30 !important;
-        }
-
-        .btn-marybet-crema {
-            background-color: #FBE292 !important;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-marybet-crema:hover {
-            background-color: #f5d162 !important;
-            color: #060407 !important;
-        }
-
-        /* Botones de Vista Delantera / Espalda */
-        .btn-view-toggle {
-            background-color: #ffffff !important;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30 !important;
-            font-weight: 700 !important;
-        }
-
-        .btn-view-toggle.active {
-            background-color: #060407 !important;
-            color: #FBE292 !important;
-            border-color: #060407 !important;
-        }
-
-        /* 4. FRANJA SUPERIOR DE ALTURA FIJA (EVITA QUE EL LIENZO SE MUEVA AL APARECER EL BANNER AMARILLO) */
-        .canvas-status-fixed-slot {
-            position: relative;
-            width: 100%;
-            min-height: 54px;
-            display: flex;
-            align-items: center;
-            margin-bottom: 0.5rem;
-        }
-
-        .canvas-default-status-bar {
-            width: 100%;
-            min-height: 54px;
-            background-color: #fdfbf7;
-            border: 1.5px solid rgba(91, 74, 48, 0.35);
-            border-radius: 12px;
-            padding: 0.45rem 0.9rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* El banner amarillo se superpone exactamente sobre la barra de estado sin empujar el lienzo */
-        .editing-alert-banner-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: 15;
-            background-color: #ffda3b;
-            color: #060407;
-            border: 2px solid #060407;
-            border-radius: 12px;
-            padding: 0.4rem 0.85rem;
-            box-shadow: 0 4px 12px rgba(255, 218, 59, 0.35);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.18s ease, visibility 0.18s ease;
-        }
-
-        .editing-alert-banner-overlay.active {
-            opacity: 1;
-            visibility: visible;
-            pointer-events: auto;
-        }
-
-        .btn-finish-editing-green {
-            background-color: #198754 !important;
-            color: #ffffff !important;
-            border: 2px solid #0f5132 !important;
-            font-weight: 700 !important;
-            box-shadow: 0 4px 10px rgba(25, 135, 84, 0.25);
-        }
-
-        .btn-finish-editing-green:hover {
-            background-color: #146c43 !important;
-            color: #ffffff !important;
-        }
-
-        /* 5. Signo de interrogación (?) con recuadro explicativo flotante */
-        .help-q-mark {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 19px;
-            height: 19px;
-            border-radius: 50%;
-            background-color: #FBE292;
-            color: #060407 !important;
-            border: 1.5px solid #5B4A30;
-            font-size: 0.72rem;
-            font-weight: 800;
-            line-height: 1;
-            cursor: help;
-            margin-left: 0.3rem;
-            flex-shrink: 0;
-            vertical-align: middle;
-            user-select: none;
-        }
-
-        .help-q-mark::after {
-            content: attr(data-help);
-            position: absolute;
-            bottom: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%) translateY(4px);
-            width: 230px;
-            padding: 0.55rem 0.75rem;
-            background-color: #060407;
-            color: #ffffff;
-            border: 1.5px solid #FBE292;
-            border-radius: 10px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            line-height: 1.35;
-            text-align: left;
-            white-space: normal;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-            transition: opacity 0.2s ease, transform 0.2s ease;
-            z-index: 9999;
-        }
-
-        .help-q-mark:hover::after,
-        .help-q-mark:focus::after {
-            opacity: 1;
-            visibility: visible;
-            transform: translateX(-50%) translateY(0);
-        }
-    </style>
+    <!-- El siguiente enlace carga el sistema de diseño modular, modo oscuro e iconografía institucional -->
+    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
 </head>
 <body class="bg-previsualizador">
 
     <!-- ==========================================
-         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
+         ENCABEZADO DE NAVEGACIÓN DUAL POR ROL
+         Esta sección estructura la barra pública para clientes y la barra
+         administrativa para el personal del taller, gestionadas por navbar-rol.js?v=6.
     =========================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE -->
+        <!-- El siguiente bloque renderiza la barra de navegación pública orientada al cliente -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
@@ -254,7 +52,8 @@
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Admin
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            Volver a Admin
                         </button>
 
                         <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
@@ -277,7 +76,7 @@
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <!-- El siguiente bloque renderiza la barra de navegación administrativa exclusiva del taller -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
@@ -285,7 +84,8 @@
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
                     </a>
                     <span class="badge badge-admin-role d-none d-sm-inline-block">
-                        🔒 Modo Taller / Admin
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        Modo Taller / Admin
                     </span>
                 </div>
 
@@ -297,34 +97,40 @@
                     <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
-                                📦 Inventario (ERP)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+                                Inventario (ERP)
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
-                                📊 Dashboard Ventas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
+                                Dashboard Ventas
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
-                                👥 Gestión de Clientes
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                Gestión de Clientes
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap active" href="previsualizador.html">
-                                👕 Previsualizador 2D
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                                Previsualizador 2D
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
-                                👤 Mi Cuenta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
-                            👁️ Vista Cliente
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                            Vista Cliente
                         </button>
 
                         <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
@@ -342,15 +148,17 @@
     </header>
 
     <!-- =====================================================
-         2. CONTENEDOR PRINCIPAL DEL PREVISUALIZADOR 2D
+         CONTENEDOR PRINCIPAL DEL PREVISUALIZADOR 2D
+         Esta sección renderiza la interfaz interactiva modular de diseño
+         y personalización de prendas institucionales (Caso de Uso 1).
     ====================================================== -->
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
             
-            <!-- Banner fluido de confirmación -->
+            <!-- El siguiente contenedor despliega notificaciones dinámicas de estado y confirmación -->
             <div id="bannerNotificacion2D" class="auth-status-banner" role="alert"></div>
 
-            <!-- ENCABEZADO SUPERIOR + BOTÓN DE MODO OSCURO -->
+            <!-- El siguiente bloque presenta el título descriptivo del módulo y el conmutador de modo visual -->
             <div class="d-flex justify-content-between align-items-start mb-3 gap-3">
                 <div>
                     <span class="section-eyebrow">Diseñador Interactivo Modular (Caso de Uso 1)</span>
@@ -370,12 +178,14 @@
             <div class="row g-4 align-items-start">
                 
                 <!-- =================================================
-                     COLUMNA IZQUIERDA: CONTROLES DE PERSONALIZACIÓN
+                     PANEL LATERAL IZQUIERDO DE PARÁMETROS DE DISEÑO
+                     Esta sección agrupa los controles de morfología,
+                     tejido, cortes geométricos, paleta cromática e insignias.
                 ================================================== -->
                 <div class="col-12 col-lg-5 col-xl-4">
                     <div class="customizer-sidebar p-3 p-md-4 rounded-4 shadow-sm">
                         
-                        <!-- 1. PRENDA BASE, TELA REAL Y VARIANTES ESTRUCTURALES (CIERRE / GORRO) -->
+                        <!-- El siguiente bloque configura la categoría de prenda base, la calidad textil y las variantes estructurales -->
                         <div class="customizer-block mb-3 pb-3 border-bottom">
                             <h2 class="customizer-section-title" style="color: #060407;">
                                 1. Prenda Base, Tela y Variantes
@@ -383,18 +193,18 @@
                             </h2>
                             
                             <div class="row g-2">
-                                <!-- Categoría de Prenda Base -->
+                                <!-- El siguiente selector define la línea morfológica base de la prenda -->
                                 <div class="col-12">
                                     <label for="selectCategoria" class="form-label small fw-bold mb-1" style="color: #060407;">Línea de Prenda Base</label>
                                     <select id="selectCategoria" class="form-select form-select-sm">
-                                        <option value="poleron" selected>🧥 Polerón o Chaqueta Generacional</option>
-                                        <option value="polera">👕 Polera Piqué o Gimnasia Manga Corta</option>
-                                        <option value="pantalon">👖 Pantalón Escolar o de Buzo</option>
-                                        <option value="delantal">⚕️ Delantal / Traje Clínico</option>
+                                        <option value="poleron" selected>Polerón o Chaqueta Generacional</option>
+                                        <option value="polera">Polera Piqué o Gimnasia Manga Corta</option>
+                                        <option value="pantalon">Pantalón Escolar o de Buzo</option>
+                                        <option value="delantal">Delantal / Traje Clínico</option>
                                     </select>
                                 </div>
 
-                                <!-- Tela Específica -->
+                                <!-- El siguiente selector asigna la composición textil y su textura asociada en el lienzo -->
                                 <div class="col-12">
                                     <label for="selectTela" class="form-label small fw-bold mb-1" style="color: #060407;">
                                         Tipo de Tela y Calidad Textil
@@ -408,12 +218,12 @@
                                         <option value="Jersey Deportivo">Jersey (Poleras de Gimnasia)</option>
                                         <option value="Tela Fantasía">Tela Fantasía (Poleras de Gimnasia)</option>
                                         <option value="Tela Panal">Tela Panal Respirable (Gimnasia)</option>
-                                        <option value="Antifluido Clínico">💧 Calidad Antifluido (Trajes Clínicos)</option>
-                                        <option value="Fluido Clínico">🌊 Calidad Fluido Estándar</option>
+                                        <option value="Antifluido Clínico">Calidad Antifluido (Trajes Clínicos)</option>
+                                        <option value="Fluido Clínico">Calidad Fluido Estándar</option>
                                     </select>
                                 </div>
 
-                                <!-- Modelo Base (Para Polerones y Chaquetas) -->
+                                <!-- El siguiente selector aplica configuraciones predeterminadas para polerones y chaquetas -->
                                 <div class="col-12" id="bloqueModeloPoleron">
                                     <label for="selectTipoPoleron" class="form-label small fw-bold mb-1" style="color: #060407;">Modelo Preconfigurado</label>
                                     <select id="selectTipoPoleron" class="form-select form-select-sm">
@@ -426,31 +236,32 @@
                                 </div>
                             </div>
 
-                            <!-- INTERRUPTORES RÁPIDOS: CON CIERRE / CERRADO Y CON GORRO / SIN GORRO -->
+                            <!-- El siguiente subpanel permite alternar de forma directa la abertura frontal y la presencia de capucha -->
                             <div id="bloqueVariantesRápidas" class="p-2 rounded-3 border bg-white mt-2">
                                 <span class="small fw-bold d-block mb-1" style="color: #060407;">
-                                    ⚡ Variantes Rápidas (Polerón / Chaqueta)
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                    Variantes Rápidas (Polerón / Chaqueta)
                                     <span class="help-q-mark" tabindex="0" data-help="Alterna con un clic si el polerón o chaqueta lleva cierre frontal o es cerrado, y si incluye gorro (capucha) o va sin gorro.">?</span>
                                 </span>
                                 <div class="row g-2">
                                     <div class="col-6">
                                         <label class="small fw-bold d-block mb-1" style="color: #5B4A30;">Abertura Frontal:</label>
                                         <select id="selectRapidoCierre" class="form-select form-select-sm">
-                                            <option value="Con cierre" selected>🧥 Con Cierre / Botones</option>
-                                            <option value="Cerrado">👕 Cerrado (Liso)</option>
+                                            <option value="Con cierre" selected>Con Cierre / Botones</option>
+                                            <option value="Cerrado">Cerrado (Liso)</option>
                                         </select>
                                     </div>
                                     <div class="col-6">
                                         <label class="small fw-bold d-block mb-1" style="color: #5B4A30;">Gorro / Capucha:</label>
                                         <select id="selectRapidoGorro" class="form-select form-select-sm">
-                                            <option value="Con gorro" selected>🧢 Con Gorro</option>
-                                            <option value="Sin gorro">⭕ Sin Gorro</option>
+                                            <option value="Con gorro" selected>Con Gorro</option>
+                                            <option value="Sin gorro">Sin Gorro</option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Piezas detalladas -->
+                            <!-- El siguiente conjunto de controles detalla las piezas constructivas individuales de la prenda -->
                             <div id="panelPiezasPoleron" class="row g-2 mt-2 pt-2 border-top">
                                 <div class="col-6">
                                     <label for="selectCuello" class="form-label small fw-bold mb-1" style="color: #060407;">Cuello / Gorro</label>
@@ -495,7 +306,7 @@
                             </div>
                         </div>
 
-                        <!-- 2. CORTES Y DISEÑOS EN EL PECHO / MANGAS -->
+                        <!-- El siguiente bloque configura los cortes geométricos del torso y las franjas deportivas en mangas -->
                         <div class="customizer-block mb-3 pb-3 border-bottom">
                             <h2 class="customizer-section-title" style="color: #060407;">
                                 2. Cortes y Franjas de Diseño
@@ -527,7 +338,7 @@
                             </div>
                         </div>
 
-                        <!-- 3. SECCIÓN DESPLEGABLE DE COLORES -->
+                        <!-- Esta sección gestiona el panel desplegable de asignación cromática independiente por pieza -->
                         <div class="customizer-block mb-3 pb-3 border-bottom">
                             <h2 class="customizer-section-title mb-2" style="color: #060407;">
                                 3. Colores de la Prenda
@@ -535,8 +346,13 @@
                             </h2>
                             
                             <button type="button" id="btnToggleColores" class="btn btn-marybet-primary w-100 d-flex justify-content-between align-items-center py-2 px-3 rounded-3">
-                                <span>🎨 Modificar colores por pieza</span>
-                                <span id="iconoFlechaColores" class="arrow-rotate">▾</span>
+                                <span class="d-inline-flex align-items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                                    Modificar colores por pieza
+                                </span>
+                                <span id="iconoFlechaColores" class="arrow-rotate d-inline-flex align-items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
                             </button>
 
                             <div id="contenedorColoresDesplegable" class="collapsible-colors">
@@ -547,7 +363,7 @@
                             </div>
                         </div>
 
-                        <!-- 4. BORDADO DE NOMBRES DE ALUMNOS (ESPECIAL ESPALDA) -->
+                        <!-- El siguiente bloque parametriza la simulación de bordado de nombres generacionales en la espalda -->
                         <div class="customizer-block mb-3 pb-3 border-bottom p-2 rounded-3 bg-back-feature">
                             <div class="d-flex justify-content-between align-items-center mb-1">
                                 <h2 class="customizer-section-title mb-0" style="color: #060407;">
@@ -578,17 +394,18 @@
                                     <label for="pickerColorNombres" class="small fw-bold mb-0" style="color: #060407;">Color hilo:</label>
                                     <input type="color" id="pickerColorNombres" value="#FBE292" class="form-control form-control-color" style="max-width: 48px;">
                                     <button type="button" id="btnIrAEspalda" class="btn btn-sm btn-marybet-crema rounded-pill px-3 ms-auto">
-                                        Ver Espalda ↻
+                                        Ver Espalda
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon ms-1" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 5. AGREGAR TEXTOS, EMOJIS E INSIGNIAS -->
+                        <!-- Esta sección permite incorporar textos personalizados, insignias vectoriales institucionales y logotipos externos -->
                         <div class="customizer-block">
                             <h2 class="customizer-section-title" style="color: #060407;">
                                 5. Estampar Textos o Insignias
-                                <span class="help-q-mark" tabindex="0" data-help="Escribe nombres o iniciales, agrega escudos rápidos o sube la insignia oficial del colegio en PNG/JPG.">?</span>
+                                <span class="help-q-mark" tabindex="0" data-help="Escribe nombres o iniciales, agrega insignias vectoriales institucionales o sube el escudo oficial del colegio en PNG/JPG.">?</span>
                             </h2>
 
                             <div class="row g-1 mb-2">
@@ -596,11 +413,11 @@
                                     <input type="text" id="inputTextoPrenda" class="form-control form-control-sm" placeholder="Texto o nombre..." maxlength="24">
                                 </div>
                                 <div class="col-2">
-                                    <input type="color" id="colorTextoPicker" value="#FBE292" class="form-control form-control-color w-100" title="Color de la letra">
+                                    <input type="color" id="colorTextoPicker" value="#FBE292" class="form-control form-control-color w-100" title="Color de texto e insignia">
                                 </div>
                                 <div class="col-3">
                                     <button type="button" id="btnAgregarTexto" class="btn btn-sm btn-marybet-primary w-100 h-100">
-                                        + Texto
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Texto
                                     </button>
                                 </div>
                             </div>
@@ -618,16 +435,20 @@
                                 </select>
                             </div>
 
-                            <label class="small fw-bold d-block mb-1" style="color: #060407;">Agregar Insignia Rápida:</label>
-                            <div class="d-flex justify-content-between gap-1 flex-wrap mb-3">
-                                <button type="button" class="btn-emoji" data-emoji="🎓">🎓</button>
-                                <button type="button" class="btn-emoji" data-emoji="🛡️">🛡️</button>
-                                <button type="button" class="btn-emoji" data-emoji="⭐">⭐</button>
-                                <button type="button" class="btn-emoji" data-emoji="🏆">🏆</button>
-                                <button type="button" class="btn-emoji" data-emoji="⚕️">⚕️</button>
-                                <button type="button" class="btn-emoji" data-emoji="👑">👑</button>
-                                <button type="button" class="btn-emoji" data-emoji="🦁">🦁</button>
+                            <!-- El siguiente bloque permite elegir emojis rápidos o abrir el catálogo completo compatible con Android y Windows -->
+                            <label class="small fw-bold d-block mb-1" style="color: #060407;">Insignias y Emojis para Estampar:</label>
+                            <div class="d-flex gap-1 flex-wrap mb-2">
+                                <button type="button" class="btn-emoji btn-insignia" data-emoji="🎓" title="Birrete Graduación">🎓</button>
+                                <button type="button" class="btn-emoji btn-insignia" data-emoji="🛡️" title="Escudo">🛡️</button>
+                                <button type="button" class="btn-emoji btn-insignia" data-emoji="⭐" title="Estrella">⭐</button>
+                                <button type="button" class="btn-emoji btn-insignia" data-emoji="🏆" title="Trofeo">🏆</button>
+                                <button type="button" class="btn-emoji btn-insignia" data-emoji="⚕️" title="Salud / Clínico">⚕️</button>
+                                <button type="button" class="btn-emoji btn-insignia" data-emoji="👑" title="Corona">👑</button>
+                                <button type="button" class="btn-emoji btn-insignia" data-emoji="🦁" title="León">🦁</button>
                             </div>
+                            <button type="button" id="btnAbrirSelectorEmojis" class="btn btn-marybet-primary w-100 rounded-pill py-2 mb-3">
+                                Elegir emoji (Catálogo Android / Windows)
+                            </button>
 
                             <label for="inputSubirLogo" class="form-label small fw-bold mb-1" style="color: #060407;">Cargar Insignia desde tu dispositivo (PNG/JPG):</label>
                             <input class="form-control form-control-sm" type="file" id="inputSubirLogo" accept="image/*">
@@ -637,23 +458,27 @@
                 </div>
 
                 <!-- =================================================
-                     COLUMNA DERECHA: LIENZO 2D FIJO (SIN SALTOS) + EXPORTACIÓN PNG Y ENVÍO A COTIZACIÓN
+                     COLUMNA DERECHA: ÁREA DE RENDERIZADO 2D Y EXPORTACIÓN
+                     Esta sección aloja el lienzo gráfico interactivo, los controles
+                     de edición espacial, la descarga de imágenes y el envío a cotización.
                 ================================================== -->
                 <div class="col-12 col-lg-7 col-xl-8 sticky-canvas-col">
                     <div class="canvas-workspace-card p-3 p-md-4 rounded-4 shadow-sm d-flex flex-column align-items-center">
                         
-                        <!-- BARRA SUPERIOR DE VISTAS DEL LIENZO -->
+                        <!-- El siguiente bloque agrupa los selectores de vista frontal/trasera y el indicador de optimización gráfica -->
                         <div class="w-100 d-flex flex-wrap justify-content-between align-items-center mb-2 pb-2 border-bottom gap-2">
                             <div class="btn-group" role="group" aria-label="Cambiar vista de prenda">
                                 <button type="button" id="btnVistaFrente" class="btn btn-view-toggle active">
-                                    👕 Vista Delantera
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                                    Vista Delantera
                                 </button>
                                 <button type="button" id="btnVistaEspalda" class="btn btn-view-toggle">
-                                    🔄 Vista Espalda (Atrás)
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                                    Vista Espalda (Atrás)
                                 </button>
                             </div>
 
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="d-flex align-items-center flex-wrap gap-2">
                                 <button type="button" id="btnLimpiarVista" class="btn btn-sm btn-marybet-crema rounded-pill px-3">
                                     Vaciar elementos de esta vista
                                 </button>
@@ -661,64 +486,86 @@
                         </div>
 
                         <!-- =================================================
-                             FRANJA DE ALTURA FIJA (EL BANNER AMARILLO SE SUPERPONE AQUÍ SIN MOVER EL LIENZO)
+                             FRANJA DE ESTADO Y EDICIÓN DE ELEMENTOS
+                             El siguiente contenedor de altura fija aloja la barra informativa
+                             y el panel superpuesto de ajuste del elemento seleccionado.
                         ================================================== -->
                         <div class="canvas-status-fixed-slot">
-                            <!-- Barra informativa normal cuando no se está editando ningún elemento -->
+                            <!-- El siguiente bloque muestra el resumen del modelo actual cuando no existe selección activa -->
                             <div class="canvas-default-status-bar">
                                 <span class="badge bg-marybet-cafe text-white px-3 py-2" id="badgeInfoPrenda">Polerón Americano | Vista Delantera</span>
                                 <span class="small fw-bold" style="color: #5B4A30;">
-                                    💡 Haz clic en un elemento para moverlo, arrastra sus esquinas o presiona <strong>Suprimir</strong> para borrarlo.
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                                    Haz clic en un elemento para moverlo, arrastra sus esquinas o presiona <strong>Suprimir</strong> para borrarlo.
                                 </span>
                             </div>
 
-                            <!-- Banner Amarillo superpuesto en el mismo espacio fijo (0px de salto) -->
+                            <!-- El siguiente panel se superpone al seleccionar un elemento en el lienzo para ajustar su escala o eliminarlo -->
                             <div id="bannerEdicionElemento2D" class="editing-alert-banner-overlay">
                                 <div class="d-flex align-items-center gap-2">
-                                    <span class="badge bg-dark text-warning">✏️ EDITANDO EL LIENZO</span>
+                                    <span class="badge bg-dark text-warning">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                                        EDITANDO EL LIENZO
+                                    </span>
                                     <strong class="small d-none d-md-inline">Usa Suprimir para borrar o ajusta tamaño:</strong>
                                 </div>
                                 <div class="d-flex align-items-center flex-wrap gap-1 ms-auto">
-                                    <button type="button" id="btnAchicarElemento" class="btn btn-sm btn-marybet-crema px-2 py-0" title="Achicar">−</button>
+                                    <button type="button" id="btnAchicarElemento" class="btn btn-sm btn-marybet-crema px-2 py-0" title="Achicar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                    </button>
                                     <span id="badgeTamanoActual" class="badge bg-dark text-warning px-2 py-1">42</span>
-                                    <button type="button" id="btnAgrandarElemento" class="btn btn-sm btn-marybet-crema px-2 py-0" title="Agrandar">+</button>
+                                    <button type="button" id="btnAgrandarElemento" class="btn btn-sm btn-marybet-crema px-2 py-0" title="Agrandar">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                    </button>
                                     <button type="button" id="btnEliminarSeleccionado" class="btn btn-sm btn-danger rounded-pill px-2 py-0 fw-bold" title="Tecla Suprimir">
-                                        🗑️ Suprimir
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                                        Suprimir
                                     </button>
                                     <button type="button" id="btnTerminarEdicionElemento2D" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-0">
-                                        ✅ Terminar edición
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                        Terminar edición
                                     </button>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- LIENZO CENTRAL 2D (PERMANECE 100% ESTÁTICO) -->
+                        <!-- El siguiente elemento canvas constituye la superficie principal de representación vectorial 2D -->
                         <div class="canvas-container-box position-relative my-1">
                             <canvas id="lienzoPrenda" width="650" height="580"></canvas>
                         </div>
 
                         <!-- =================================================
-                             BARRA DE ACCIONES INFERIOR: EXPORTAR PNG (FRONTAL / TRASERA) Y ENVIAR A COTIZACIÓN
+                             BARRA DE ACCIONES DE EXPORTACIÓN Y COTIZACIÓN
+                             Esta sección dispone los controles de descarga local en PNG/WebP
+                             y el envío directo de la ficha técnica al servidor.
                         ================================================== -->
                         <div class="w-100 mt-3 pt-3 border-top d-flex flex-wrap justify-content-between align-items-center gap-3">
                             
-                            <!-- Botones para exportar la imagen frontal y trasera en PNG -->
+                            <!-- El siguiente grupo de controles gestiona el formato y la descarga independiente de cada vista -->
                             <div class="d-flex flex-wrap align-items-center gap-2">
+                                <select id="selectFormatoExportacion" class="form-select form-select-sm rounded-pill fw-bold" style="width: auto; min-width: 145px; color: #060407;" aria-label="Formato de exportación">
+                                    <option value="png" selected>Formato: PNG</option>
+                                    <option value="webp">Formato: WebP (Ligero)</option>
+                                </select>
+
                                 <button type="button" id="btnExportarFrontalPNG" class="btn btn-marybet-crema rounded-pill px-3 py-2">
-                                    📥 Exportar Frontal (PNG)
-                                    <span class="help-q-mark" tabindex="0" data-help="Descarga en formato PNG la vista delantera limpia de tu prenda personalizada.">?</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    Exportar Frontal
+                                    <span class="help-q-mark" tabindex="0" data-help="Descarga la vista delantera limpia en formato PNG o WebP comprimido.">?</span>
                                 </button>
 
                                 <button type="button" id="btnExportarTraseraPNG" class="btn btn-marybet-crema rounded-pill px-3 py-2">
-                                    📥 Exportar Trasera (PNG)
-                                    <span class="help-q-mark" tabindex="0" data-help="Descarga en formato PNG la vista de espalda limpia de tu prenda personalizada.">?</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    Exportar Trasera
+                                    <span class="help-q-mark" tabindex="0" data-help="Descarga la vista de espalda limpia en formato PNG o WebP comprimido.">?</span>
                                 </button>
                             </div>
 
-                            <!-- Botón único de Enviar a Cotización para revisarlo con los administradores del taller -->
+                            <!-- El siguiente botón registra el diseño actual para su evaluación comercial junto al taller -->
                             <div>
                                 <button type="button" id="btnEnviarACotizacion" class="btn btn-finish-editing-green rounded-pill px-4 py-2">
-                                    📩 Enviar a cotización
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                    Enviar a cotización
                                     <span class="help-q-mark" tabindex="0" data-help="Envía tu diseño 2D directamente al sistema para revisarlo y cotizarlo junto a los administradores del taller.">?</span>
                                 </button>
                             </div>
@@ -726,12 +573,14 @@
                         </div>
 
                         <!-- =================================================
-                             HISTORIAL DE DISEÑOS 2D ENVIADOS (PARA RETOMAR CON 1 CLIC)
+                             HISTORIAL RECIENTE DE DISEÑOS ENVIADOS A COTIZACIÓN
+                             El siguiente bloque lista los diseños registrados para su recarga directa en el lienzo.
                         ================================================== -->
                         <div class="w-100 mt-3 pt-3 border-top">
                             <div class="d-flex justify-content-between align-items-center mb-2">
                                 <strong class="small text-uppercase" style="color: #060407;">
-                                    🗂️ Diseños Enviados a Cotización Recientemente
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+                                    Diseños Enviados a Cotización Recientemente
                                 </strong>
                                 <span class="badge bg-marybet-cafe text-white" id="contadorDisenosGuardados">0 diseños</span>
                             </div>
@@ -742,11 +591,55 @@
                 </div>
 
             </div>
+
+            <!-- El siguiente cuadro modal despliega el selector categorizado de emojis compatibles con Android y Windows -->
+            <div id="modalSelectorEmojis2D" class="custom-modal-backdrop d-none">
+                <div class="custom-modal-card p-3 p-md-4 rounded-4 shadow-lg" style="max-width: 620px; width: 100%;">
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2 pb-2 border-bottom">
+                        <div>
+                            <span class="section-eyebrow" style="font-size: 0.72rem;">Insignias Compatibles Android / Windows</span>
+                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif;">Elegir Emoji para la Prenda</h3>
+                        </div>
+                        <button type="button" id="btnCerrarModalEmojis" class="btn-close" aria-label="Cerrar selector de emojis"></button>
+                    </div>
+
+                    <div class="mb-2">
+                        <input type="text" id="inputBuscarEmoji2D" class="form-control form-control-sm rounded-pill" placeholder="Buscar por categoría o palabra (ej: colegio, deporte, animal, corona, salud, bandera)...">
+                    </div>
+
+                    <div id="pestanasCategoriasEmoji" class="shadcn-tabs-group p-1 rounded-3 d-flex flex-wrap gap-1 mb-2">
+                        <button type="button" class="shadcn-tab-btn rounded-3 active py-1 px-2" data-cat-emoji="todos">Todos</button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 py-1 px-2" data-cat-emoji="colegio">Educación / Escudos</button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 py-1 px-2" data-cat-emoji="deporte">Deportes</button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 py-1 px-2" data-cat-emoji="animales">Mascotas / Animales</button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 py-1 px-2" data-cat-emoji="simbolos">Coronas / Símbolos</button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 py-1 px-2" data-cat-emoji="salud">Salud / Oficios</button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 py-1 px-2" data-cat-emoji="caritas">Expresiones</button>
+                        <button type="button" class="shadcn-tab-btn rounded-3 py-1 px-2" data-cat-emoji="mundo">Naturaleza / Banderas</button>
+                    </div>
+
+                    <div id="grillaEmojisSelector" class="mb-emoji-picker-grid mb-3"></div>
+
+                    <div class="p-2 rounded-3 border bg-light-adaptive">
+                        <label for="inputEmojiNativoTeclado" class="form-label small fw-bold mb-1">
+                            ¿Quieres usar cualquier otro emoji desde el teclado de tu celular Android o Windows (Tecla Win + punto)?
+                        </label>
+                        <div class="d-flex gap-2">
+                            <input type="text" id="inputEmojiNativoTeclado" class="form-control form-control-sm" placeholder="Escribe o pega aquí cualquier emoji de tu teclado..." maxlength="12">
+                            <button type="button" id="btnInsertarEmojiTeclado" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 flex-shrink-0">
+                                Insertar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
 
     <!-- =================================================================
-         3. PIE DE PÁGINA (FOOTER)
+         PIE DE PÁGINA INSTITUCIONAL
+         Esta sección presenta la información de contacto, horarios de atención,
+         ubicación física y canales sociales oficiales de Confecciones Marybet.
     ================================================================== -->
     <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
         <div class="container">
@@ -803,19 +696,154 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS Local -->
+    <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar-rol.js?v=6"></script>
 
     <!-- =================================================================
-         MOTOR GRÁFICO 2D COMPLETO CONECTADO A ../backend/api/previsualizador.php
+         MOTOR GRÁFICO 2D MODULAR Y CONEXIÓN CON API REST
+         El siguiente bloque implementa el renderizador vectorial en doble
+         buffer, la aplicación de texturas WebP/PNG-8 y la gestión de diseños.
     ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const URL_API_2D = '../backend/api/previsualizador.php';
             const canvas = document.getElementById('lienzoPrenda');
-            const ctx = canvas.getContext('2d');
+            // El siguiente contexto desactiva la transparencia del lienzo raíz para reducir el consumo de memoria gráfica
+            const ctxPantalla = canvas.getContext('2d', { alpha: false });
 
-            // Evitar que hacer clic en el signo (?) active botones por accidente
+            // El siguiente lienzo en memoria almacena la prenda base y su textura para evitar recalcular trazos durante el arrastre
+            const lienzoCapaBase = document.createElement('canvas');
+            lienzoCapaBase.width = canvas.width;
+            lienzoCapaBase.height = canvas.height;
+            const ctxCapaBase = lienzoCapaBase.getContext('2d', { alpha: false });
+
+            // Las siguientes variables controlan el contexto de dibujo activo y la planificación de fotogramas
+            let ctx = ctxPantalla;
+            let capaBaseSucia = true;
+            let frameRenderPendiente = 0;
+
+            /**
+             * El siguiente diccionario vincula cada nombre comercial de tela con su archivo
+             * de micro-trama comprimida en formato WebP y respaldo PNG-8 indexado.
+             */
+            const MAPA_TEXTURAS_TELAS = {
+                'Franela Algodón':    'franela',
+                'Taslan Engomada':    'taslan',
+                'Softshell Térmico':  'softshell',
+                'Piqué Algodón':      'pique',
+                'Jersey Deportivo':   'jersey',
+                'Tela Fantasía':      'fantasia',
+                'Tela Panal':         'panal',
+                'Antifluido Clínico': 'antifluido',
+                'Fluido Clínico':     'fluido'
+            };
+
+            const cachePatronesTela = new Map();
+            const promesasCargaTela = new Map();
+            let patronTelaActual = null;
+            let soportaWebP = null;
+
+            function detectarSoporteWebP() {
+                if (soportaWebP !== null) return Promise.resolve(soportaWebP);
+                return new Promise(resolve => {
+                    const imgTest = new Image();
+                    imgTest.onload = () => {
+                        soportaWebP = (imgTest.width === 1 && imgTest.height === 1);
+                        resolve(soportaWebP);
+                    };
+                    imgTest.onerror = () => {
+                        soportaWebP = false;
+                        resolve(false);
+                    };
+                    // La siguiente línea asigna una imagen WebP mínima (1x1 con transparencia VP8L) para verificar compatibilidad nativa.
+                    imgTest.src = 'data:image/webp;base64,UklGRkoAAABXRUJQVlA4WAoAAAAQAAAAAAAAAAAAQUxQSAwAAAARBxAR/Q9ERP8DAABWUDggGAAAABQBAJ0BKgEAAQAAAP4AAA3AAP7mtQAAAA==';
+                });
+            }
+
+            async function cargarPatronTextura(nombreTela) {
+                if (window.location.protocol === 'file:') return null;
+                const claveArchivo = MAPA_TEXTURAS_TELAS[nombreTela] || 'franela';
+
+                if (cachePatronesTela.has(claveArchivo)) {
+                    return cachePatronesTela.get(claveArchivo);
+                }
+                if (promesasCargaTela.has(claveArchivo)) {
+                    return promesasCargaTela.get(claveArchivo);
+                }
+
+                const promesa = (async () => {
+                    const usarWebP = await detectarSoporteWebP();
+                    const extPrimaria = usarWebP ? 'webp' : 'png';
+                    const extRespaldo = usarWebP ? 'png' : 'webp';
+
+                    const cargarImagen = (ext) => new Promise((res, rej) => {
+                        const img = new Image();
+                        img.decoding = 'async';
+                        img.onload = () => res(img);
+                        img.onerror = rej;
+                        img.src = `../assets/img/texturas/${claveArchivo}.${ext}`;
+                    });
+
+                    let imgCargada;
+                    try {
+                        imgCargada = await cargarImagen(extPrimaria);
+                    } catch (_) {
+                        try {
+                            imgCargada = await cargarImagen(extRespaldo);
+                        } catch (__) {
+                            promesasCargaTela.delete(claveArchivo);
+                            return null;
+                        }
+                    }
+
+                    let fuenteTextura = imgCargada;
+                    if (typeof window.createImageBitmap === 'function') {
+                        try {
+                            fuenteTextura = await createImageBitmap(imgCargada);
+                        } catch (_) {}
+                    }
+
+                    const patron = ctxCapaBase.createPattern(fuenteTextura, 'repeat');
+                    cachePatronesTela.set(claveArchivo, patron);
+                    promesasCargaTela.delete(claveArchivo);
+                    return patron;
+                })();
+
+                promesasCargaTela.set(claveArchivo, promesa);
+                return promesa;
+            }
+
+            async function sincronizarTexturaActiva(nombreTela) {
+                const patron = await cargarPatronTextura(nombreTela);
+                if (estado.tela === nombreTela && patron !== patronTelaActual) {
+                    patronTelaActual = patron;
+                    marcarCapaBaseSucia();
+                }
+            }
+
+            function aplicarTexturaTelaEnRutaActual() {
+                if (!patronTelaActual) return;
+                ctx.save();
+                ctx.fillStyle = patronTelaActual;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function liberarMemoriaElemento(el) {
+                if (!el) return;
+                if (el.bitmap && typeof el.bitmap.close === 'function') {
+                    try { el.bitmap.close(); } catch (_) {}
+                }
+                el.bitmap = null;
+                el.img = null;
+                el.dataUrl = null;
+            }
+
+            /**
+             * El siguiente escuchador global impide que la activación de indicadores de ayuda (?)
+             * propague eventos accidentales hacia botones contenedores.
+             */
             document.addEventListener('click', function (e) {
                 if (e.target.classList.contains('help-q-mark')) {
                     e.preventDefault();
@@ -823,26 +851,44 @@
                 }
             });
 
-            function obtenerCabecerasAuth() {
+            const obtenerCabecerasAuth = window.marybetCabecerasAuth || function () {
                 const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
                 const headers = { 'Content-Type': 'application/json' };
                 if (token) headers['Authorization'] = 'Bearer ' + token;
                 return headers;
-            }
+            };
 
+            /**
+             * La siguiente función presenta notificaciones de estado con iconografía vectorial
+             * en la parte superior del área de diseño.
+             */
             function mostrarBanner2D(msg, tipo = 'exito') {
                 const banner = document.getElementById('bannerNotificacion2D');
-                if (!banner) return;
-                banner.textContent = msg;
-                banner.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
-                setTimeout(() => banner.classList.remove('visible'), 4500);
+                if (window.marybetMostrarBanner) {
+                    window.marybetMostrarBanner(banner, msg, tipo, 4500);
+                }
             }
 
-            // 1. MODO OSCURO Y DESPLEGABLE DE COLORES
-            document.getElementById('btnModoOscuro').addEventListener('click', function () {
-                document.body.classList.toggle('dark-mode');
-            });
+            /**
+             * El siguiente mapa convierte claves heredadas de insignias en emojis estándar
+             * compatibles con motores gráficos de Android, Windows e iOS.
+             */
+            const MAPA_CLAVES_A_EMOJI = {
+                graduation: '🎓',
+                shield: '🛡️',
+                star: '⭐',
+                trophy: '🏆',
+                medical: '⚕️',
+                crown: '👑',
+                award: '🏅'
+            };
 
+            function normalizarEmojiElemento(valor) {
+                const limpio = String(valor || '').trim();
+                return MAPA_CLAVES_A_EMOJI[limpio] || limpio || '🛡️';
+            }
+
+            // El siguiente bloque controla el despliegue animado del selector de colores de las piezas textiles
             const btnToggleColores = document.getElementById('btnToggleColores');
             const contenedorColores = document.getElementById('contenedorColoresDesplegable');
             const iconoFlechaColores = document.getElementById('iconoFlechaColores');
@@ -852,7 +898,7 @@
                 iconoFlechaColores.classList.toggle('rotated', abierto);
             });
 
-            // Presets de polerones y chaquetas
+            // El siguiente objeto define las configuraciones base para los modelos de polerones y chaquetas
             const presetsPolerones = {
                 americano: { cuello: 'capucha', frente: 'botones_full', bolsillo: 'laterales', punos: 'dos_franjas', cortePecho: 'ninguno', franjasMangas: false, torso: '#1b2a4a', mangas: '#f5f5f5', gorro: '#1b2a4a', punosColor: '#060407' },
                 canguro: { cuello: 'capucha', frente: 'cerrado', bolsillo: 'canguro', punos: 'liso', cortePecho: 'franja_pecho', franjasMangas: false, torso: '#1b2a4a', mangas: '#1b2a4a', gorro: '#1b2a4a', punosColor: '#1b2a4a' },
@@ -861,9 +907,10 @@
                 polo: { cuello: 'polo', frente: 'botones_polo', bolsillo: 'laterales', punos: 'franja_gruesa', cortePecho: 'doble_franja', franjasMangas: false, torso: '#060407', mangas: '#060407', gorro: '#FBE292', punosColor: '#060407' }
             };
 
+            // El siguiente objeto mantiene el estado reactivo completo de la prenda en edición
             const estado = {
                 vista: 'frente',
-                categoria: 'poleron', // 'poleron', 'polera', 'pantalon', 'delantal'
+                categoria: 'poleron',
                 tipoPoleron: 'americano',
                 tela: 'Franela Algodón',
                 piezas: {
@@ -891,14 +938,14 @@
                     color: '#FBE292'
                 },
                 elementos: [
-                    { id: 1, tipo: 'emoji', vista: 'frente', contenido: '🛡️', x: 382, y: 225, tamano: 42 },
+                    { id: 1, tipo: 'emoji', vista: 'frente', contenido: '🛡️', x: 382, y: 225, tamano: 44 },
                     { id: 2, tipo: 'texto', vista: 'frente', contenido: 'GEN 2026', x: 262, y: 225, tamano: 20, color: '#FBE292', fuente: 'Georgia, serif' },
-                    { id: 3, tipo: 'emoji', vista: 'espalda', contenido: '🎓', x: 325, y: 295, tamano: 65 },
-                    { id: 4, tipo: 'texto', vista: 'espalda', contenido: '4° MEDIO', x: 325, y: 235, tamano: 22, color: '#FBE292', fuente: 'Georgia, serif' }
+                    { id: 3, tipo: 'emoji', vista: 'espalda', contenido: '🎓', x: 325, y: 295, tamano: 64 },
+                    { id: 4, tipo: 'texto', vista: 'espalda', contenido: '4 MEDIO', x: 325, y: 235, tamano: 22, color: '#FBE292', fuente: 'Georgia, serif' }
                 ]
             };
 
-            // 2. PANEL DE COLORES
+            // El siguiente bloque construye dinámicamente los controles de selección cromática por pieza
             const coloresComunes = ['#1b2a4a', '#060407', '#f5f5f5', '#7a1c24', '#1f4d36', '#FBE292', '#2c7da0'];
             const definicionPiezasColor = [
                 { clave: 'torso', nombre: 'Torso / Cuerpo Principal' },
@@ -948,7 +995,7 @@
                     const pieza = this.getAttribute('data-pieza');
                     estado.colores[pieza] = this.getAttribute('data-color');
                     actualizarUIValoresColor();
-                    renderizarLienzo();
+                    marcarCapaBaseSucia();
                 });
             });
 
@@ -957,12 +1004,13 @@
                     const pieza = this.getAttribute('data-pieza');
                     estado.colores[pieza] = e.target.value;
                     document.getElementById('hex_' + pieza).textContent = e.target.value;
-                    renderizarLienzo();
+                    marcarCapaBaseSucia();
                 });
             });
 
             // =========================================================
-            // 3. RENDERIZADO PRINCIPAL DEL LIENZO 2D
+            // La siguiente sección implementa el motor principal de renderizado del lienzo 2D
+            // mediante doble búfer fuera de pantalla y planificación con requestAnimationFrame.
             // =========================================================
             let elementoSeleccionado = null;
             let arrastrando = false;
@@ -970,14 +1018,29 @@
             let distanciaInicialEsquina = 1;
             let tamanoInicialElemento = 20;
             let offsetArrastre = { x: 0, y: 0 };
+            let rectCanvasCache = null;
 
-            function renderizarLienzo(ocultarSeleccion = false) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            function invalidarRectCanvas() {
+                rectCanvasCache = null;
+            }
+            window.addEventListener('resize', invalidarRectCanvas, { passive: true });
+            window.addEventListener('scroll', invalidarRectCanvas, { passive: true });
+
+            function obtenerRectCanvas() {
+                if (!rectCanvasCache) {
+                    rectCanvasCache = canvas.getBoundingClientRect();
+                }
+                return rectCanvasCache;
+            }
+
+            function renderizarCapaBase() {
+                const prevCtx = ctx;
+                ctx = ctxCapaBase;
 
                 ctx.fillStyle = '#fdfbf7';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // Sombra de base
+                // El siguiente bloque proyecta la sombra elíptica inferior que otorga soporte visual al molde textil.
                 ctx.save();
                 ctx.fillStyle = 'rgba(0, 0, 0, 0.07)';
                 ctx.beginPath();
@@ -999,16 +1062,33 @@
                     dibujarSimulacionNombresAlumnos();
                 }
 
+                ctx = prevCtx;
+                capaBaseSucia = false;
+            }
+
+            function renderizarLienzoSincrono(ocultarSeleccion = false) {
+                if (capaBaseSucia) {
+                    renderizarCapaBase();
+                    actualizarBarraEstado();
+                }
+
+                ctx = ctxPantalla;
+                ctx.drawImage(lienzoCapaBase, 0, 0);
+
                 const elementosVista = estado.elementos.filter(el => el.vista === estado.vista);
                 elementosVista.forEach(el => {
                     ctx.save();
-                    if (el.tipo === 'imagen' && el.img) {
-                        ctx.drawImage(el.img, el.x - el.tamano / 2, el.y - el.tamano / 2, el.tamano, el.tamano);
-                    } else if (el.tipo === 'emoji') {
-                        ctx.font = `${el.tamano}px sans-serif`;
+                    const fuenteImg = el.bitmap || el.img;
+                    if (el.tipo === 'imagen' && fuenteImg) {
+                        ctx.drawImage(fuenteImg, el.x - el.tamano / 2, el.y - el.tamano / 2, el.tamano, el.tamano);
+                    } else if (el.tipo === 'emoji' || el.tipo === 'insignia') {
+                        const simboloEmoji = normalizarEmojiElemento(el.contenido);
+                        ctx.font = `${el.tamano}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
-                        ctx.fillText(el.contenido, el.x, el.y);
+                        ctx.shadowColor = 'rgba(6, 4, 7, 0.35)';
+                        ctx.shadowBlur = 3;
+                        ctx.fillText(simboloEmoji, el.x, el.y);
                     } else if (el.tipo === 'texto') {
                         const fuente = el.fuente || 'Georgia, serif';
                         ctx.font = `bold ${el.tamano}px ${fuente}`;
@@ -1025,11 +1105,30 @@
                         dibujarMarcoSeleccion(el);
                     }
                 });
-
-                actualizarBarraEstado();
             }
 
-            // A. MOLDE 1: POLERÓN / CHAQUETA
+            function solicitarRenderizado() {
+                if (frameRenderPendiente) return;
+                frameRenderPendiente = window.requestAnimationFrame(function () {
+                    frameRenderPendiente = 0;
+                    renderizarLienzoSincrono(false);
+                });
+            }
+
+            function marcarCapaBaseSucia() {
+                capaBaseSucia = true;
+                solicitarRenderizado();
+            }
+
+            function renderizarLienzo(ocultarSeleccion = false) {
+                if (ocultarSeleccion) {
+                    renderizarLienzoSincrono(true);
+                    return;
+                }
+                solicitarRenderizado();
+            }
+
+            // La siguiente subsección define las funciones geométricas para el trazado vectorial del molde de polerón o chaqueta.
             function trazarRutaTorso(esFrente) {
                 ctx.beginPath();
                 ctx.moveTo(255, 125);
@@ -1063,6 +1162,7 @@
                     ctx.lineTo(250, 160);
                     ctx.closePath();
                     ctx.fill();
+                    aplicarTexturaTelaEnRutaActual();
                     ctx.stroke();
 
                     ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
@@ -1081,6 +1181,7 @@
                     ctx.lineTo(398, 160);
                     ctx.closePath();
                     ctx.fill();
+                    aplicarTexturaTelaEnRutaActual();
                     ctx.stroke();
                 } else {
                     ctx.fillStyle = c.gorro;
@@ -1091,10 +1192,11 @@
                     ctx.lineTo(400, 158);
                     ctx.closePath();
                     ctx.fill();
+                    aplicarTexturaTelaEnRutaActual();
                     ctx.stroke();
                 }
 
-                // Mangas largas
+                // El siguiente conjunto de bloques traza ambas mangas largas aplicando textura textil y franjas opcionales.
                 ctx.save();
                 ctx.beginPath();
                 ctx.moveTo(215, 132);
@@ -1104,6 +1206,7 @@
                 ctx.closePath();
                 ctx.fillStyle = c.mangas;
                 ctx.fill();
+                aplicarTexturaTelaEnRutaActual();
                 if (p.franjasMangas) {
                     ctx.clip();
                     ctx.fillStyle = c.corte1;
@@ -1123,6 +1226,7 @@
                 ctx.closePath();
                 ctx.fillStyle = c.mangas;
                 ctx.fill();
+                aplicarTexturaTelaEnRutaActual();
                 if (p.franjasMangas) {
                     ctx.clip();
                     ctx.fillStyle = c.corte1;
@@ -1136,13 +1240,17 @@
                 dibujarPunoPersonalizado(96, 415, 156, 430, 88, 452, 148, 466, c.punos, c.botones, p.punos);
                 dibujarPunoPersonalizado(554, 415, 494, 430, 562, 452, 502, 466, c.punos, c.botones, p.punos);
 
-                // Torso
+                // El siguiente bloque dibuja el cuerpo central del torso aplicando cortes geométricos y el patrón de tela activo.
                 ctx.save();
                 trazarRutaTorso(esFrente);
                 ctx.fillStyle = c.torso;
                 ctx.fill();
                 ctx.clip();
                 dibujarCorteTorso(p.cortePecho, c.corte1, c.corte2);
+                if (patronTelaActual) {
+                    ctx.fillStyle = patronTelaActual;
+                    ctx.fillRect(200, 110, 250, 370);
+                }
                 ctx.restore();
 
                 trazarRutaTorso(esFrente);
@@ -1170,7 +1278,7 @@
                     ctx.stroke();
                 }
 
-                // Pretina
+                // El siguiente bloque traza la pretina inferior del molde junto con sus variantes de diseño elástico.
                 ctx.fillStyle = p.punos === 'recto' ? c.torso : c.punos;
                 ctx.beginPath();
                 ctx.moveTo(222, 468);
@@ -1196,7 +1304,7 @@
                 }
 
                 if (esFrente) {
-                    // BOLSILLOS (Incluye corrección de Bolsillos Laterales + Cierre en Pecho)
+                    // El siguiente bloque traza la configuración seleccionada para los bolsillos frontales
                     if (p.bolsillo === 'canguro') {
                         ctx.fillStyle = c.bolsillo;
                         ctx.beginPath();
@@ -1211,27 +1319,27 @@
                         ctx.stroke();
                     } else if (p.bolsillo === 'laterales' || p.bolsillo === 'cierre_pecho') {
                         ctx.fillStyle = c.bolsillo;
-                        // Bolsillo lateral izquierdo
+                        // El siguiente conjunto de líneas traza el bolsillo lateral izquierdo del molde frontal.
                         ctx.beginPath();
                         ctx.moveTo(235, 355); ctx.lineTo(250, 350); ctx.lineTo(268, 430); ctx.lineTo(253, 435); ctx.closePath();
                         ctx.fill(); ctx.stroke();
 
-                        // Bolsillo lateral derecho
+                        // El siguiente conjunto de líneas traza el bolsillo lateral derecho del molde frontal.
                         ctx.beginPath();
                         ctx.moveTo(415, 355); ctx.lineTo(400, 350); ctx.lineTo(382, 430); ctx.lineTo(397, 435); ctx.closePath();
                         ctx.fill(); ctx.stroke();
 
-                        // BOLSILLO DE PECHO CON CIERRE (Visible y detallado cuando se elige 'cierre_pecho')
+                        // El siguiente bloque dibuja el bolsillo superior de pecho con cierre cuando dicha variante se encuentra activa.
                         if (p.bolsillo === 'cierre_pecho') {
                             ctx.save();
-                            // Vivo / Ribete del bolsillo de pecho
+                            // El siguiente conjunto de líneas dibuja el vivo o ribete perimetral del bolsillo de pecho.
                             ctx.fillStyle = c.bolsillo;
                             ctx.lineWidth = 1.8;
                             ctx.strokeStyle = '#1f1f1f';
                             ctx.fillRect(348, 196, 62, 14);
                             ctx.strokeRect(348, 196, 62, 14);
 
-                            // Línea de cierre interior y carro deslizador
+                            // El siguiente conjunto de líneas traza la cremallera interior del bolsillo de pecho.
                             ctx.strokeStyle = c.botones;
                             ctx.lineWidth = 3;
                             ctx.beginPath();
@@ -1239,7 +1347,7 @@
                             ctx.lineTo(406, 203);
                             ctx.stroke();
 
-                            // Tirador del cierre del bolsillo de pecho
+                            // El siguiente conjunto de líneas dibuja el tirador metálico del cierre de pecho.
                             ctx.fillStyle = c.botones;
                             ctx.strokeStyle = '#1f1f1f';
                             ctx.lineWidth = 1.4;
@@ -1249,7 +1357,7 @@
                         }
                     }
 
-                    // DETALLE FRONTAL (Incluye corrección de los 3 botones visibles en 'botones_polo')
+                    // El siguiente bloque dibuja el sistema de abertura frontal (botones, cierre completo o medio cierre)
                     if (p.frente === 'botones_full') {
                         ctx.beginPath();
                         ctx.moveTo(325, 148);
@@ -1289,12 +1397,12 @@
                         ctx.strokeStyle = '#1f1f1f';
                         ctx.lineWidth = 2.2;
                     } else if (p.frente === 'botones_polo') {
-                        // Tapeta de botones cortos
+                        // El siguiente conjunto de líneas dibuja la tapeta superior para la abertura tipo polo.
                         ctx.fillStyle = c.gorro;
                         ctx.fillRect(315, 145, 20, 95);
                         ctx.strokeRect(315, 145, 20, 95);
 
-                        // 3 Botones circulares perfectamente visibles con borde oscuro
+                        // El siguiente ciclo dibuja los tres botones circulares alineados sobre la tapeta frontal.
                         ctx.fillStyle = c.botones;
                         ctx.strokeStyle = '#1f1f1f';
                         ctx.lineWidth = 1.8;
@@ -1328,23 +1436,22 @@
                         ctx.lineWidth = 2.2;
                         ctx.strokeStyle = '#1f1f1f';
                     }
-                } else {
-                    if (p.cuello === 'capucha') {
-                        ctx.fillStyle = c.gorro;
-                        ctx.beginPath();
-                        ctx.moveTo(235, 128);
-                        ctx.bezierCurveTo(220, 68, 430, 68, 415, 128);
-                        ctx.bezierCurveTo(410, 185, 375, 212, 325, 218);
-                        ctx.bezierCurveTo(275, 212, 240, 185, 235, 128);
-                        ctx.closePath();
-                        ctx.fill();
-                        ctx.stroke();
-                    }
+                } else if (p.cuello === 'capucha') {
+                    ctx.fillStyle = c.gorro;
+                    ctx.beginPath();
+                    ctx.moveTo(235, 128);
+                    ctx.bezierCurveTo(220, 68, 430, 68, 415, 128);
+                    ctx.bezierCurveTo(410, 185, 375, 212, 325, 218);
+                    ctx.bezierCurveTo(275, 212, 240, 185, 235, 128);
+                    ctx.closePath();
+                    ctx.fill();
+                    aplicarTexturaTelaEnRutaActual();
+                    ctx.stroke();
                 }
                 ctx.restore();
             }
 
-            // B. MOLDE 2: POLERA PIQUÉ O GIMNASIA MANGA CORTA
+            // La siguiente función dibuja el molde vectorial correspondiente a poleras escolares de piqué o gimnasia manga corta.
             function dibujarPoleraMangaCorta() {
                 const c = estado.colores;
                 const p = estado.piezas;
@@ -1358,11 +1465,11 @@
                 ctx.fillStyle = c.mangas;
                 ctx.beginPath();
                 ctx.moveTo(215, 132); ctx.lineTo(135, 185); ctx.lineTo(162, 245); ctx.lineTo(212, 215); ctx.closePath();
-                ctx.fill(); ctx.stroke();
+                ctx.fill(); aplicarTexturaTelaEnRutaActual(); ctx.stroke();
 
                 ctx.beginPath();
                 ctx.moveTo(435, 132); ctx.lineTo(515, 185); ctx.lineTo(488, 245); ctx.lineTo(438, 215); ctx.closePath();
-                ctx.fill(); ctx.stroke();
+                ctx.fill(); aplicarTexturaTelaEnRutaActual(); ctx.stroke();
 
                 ctx.fillStyle = c.punos;
                 ctx.beginPath();
@@ -1379,6 +1486,10 @@
                 ctx.fill();
                 ctx.clip();
                 dibujarCorteTorso(p.cortePecho, c.corte1, c.corte2);
+                if (patronTelaActual) {
+                    ctx.fillStyle = patronTelaActual;
+                    ctx.fillRect(200, 110, 250, 370);
+                }
                 ctx.restore();
 
                 trazarRutaTorso(esFrente);
@@ -1389,7 +1500,7 @@
                     ctx.fillRect(315, 145, 20, 90);
                     ctx.strokeRect(315, 145, 20, 90);
 
-                    // 3 Botones cortos visibles en la polera
+                    // El siguiente ciclo dibuja los tres botones frontales del cuello tipo polo en la polera escolar.
                     ctx.fillStyle = c.botones;
                     ctx.strokeStyle = '#1f1f1f';
                     ctx.lineWidth = 1.8;
@@ -1422,7 +1533,7 @@
                 ctx.restore();
             }
 
-            // C. MOLDE 3: PANTALÓN ESCOLAR / BUZO
+            // La siguiente función dibuja el molde vectorial correspondiente al pantalón escolar o de buzo deportivo.
             function dibujarPantalonEscolar() {
                 const c = estado.colores;
                 const p = estado.piezas;
@@ -1443,6 +1554,7 @@
                 ctx.lineTo(202, 485);
                 ctx.closePath();
                 ctx.fill();
+                aplicarTexturaTelaEnRutaActual();
                 ctx.stroke();
 
                 if (p.franjasMangas) {
@@ -1475,7 +1587,7 @@
                 ctx.restore();
             }
 
-            // D. MOLDE 4: DELANTAL / TRAJE CLÍNICO
+            // La siguiente función dibuja el molde vectorial correspondiente al delantal o casaca clínica profesional.
             function dibujarDelantalClinico() {
                 const c = estado.colores;
                 const esFrente = estado.vista === 'frente';
@@ -1489,17 +1601,17 @@
                 ctx.fillStyle = c.mangas;
                 ctx.beginPath();
                 ctx.moveTo(215, 132); ctx.bezierCurveTo(165, 155, 130, 240, 110, 365); ctx.lineTo(168, 380); ctx.lineTo(212, 235); ctx.closePath();
-                ctx.fill(); ctx.stroke();
+                ctx.fill(); aplicarTexturaTelaEnRutaActual(); ctx.stroke();
 
                 ctx.beginPath();
                 ctx.moveTo(435, 132); ctx.bezierCurveTo(485, 155, 520, 240, 540, 365); ctx.lineTo(482, 380); ctx.lineTo(438, 235); ctx.closePath();
-                ctx.fill(); ctx.stroke();
+                ctx.fill(); aplicarTexturaTelaEnRutaActual(); ctx.stroke();
 
                 ctx.fillStyle = c.torso;
                 ctx.beginPath();
                 ctx.moveTo(255, 125); ctx.lineTo(395, 125); ctx.lineTo(435, 132); ctx.lineTo(438, 235);
                 ctx.lineTo(442, largo); ctx.lineTo(208, largo); ctx.lineTo(212, 235); ctx.lineTo(215, 132); ctx.closePath();
-                ctx.fill(); ctx.stroke();
+                ctx.fill(); aplicarTexturaTelaEnRutaActual(); ctx.stroke();
 
                 if (esFrente) {
                     ctx.fillStyle = c.gorro;
@@ -1587,11 +1699,14 @@
                 }
             }
 
-            // SIMULACIÓN DE NOMBRES EN ESPALDA (CORREGIDO: DOBLE ARCO ARRIBA Y ABAJO VISIBLES)
+            /**
+             * La siguiente función proyecta la disposición de nombres bordados en la vista trasera
+             * en formato circular, doble arco o columnas laterales alrededor del emblema central.
+             */
             function dibujarSimulacionNombresAlumnos() {
                 const cfg = estado.nombresEspalda;
                 const cantidad = Math.max(6, Math.min(48, parseInt(cfg.cantidad, 10) || 28));
-                const elementosEspalda = estado.elementos.filter(el => el.vista === 'espalda' && (el.tipo === 'imagen' || el.tipo === 'emoji'));
+                const elementosEspalda = estado.elementos.filter(el => el.vista === 'espalda' && (el.tipo === 'imagen' || el.tipo === 'insignia' || el.tipo === 'emoji'));
                 const centroX = elementosEspalda.length > 0 ? Math.min(380, Math.max(270, elementosEspalda[0].x)) : 325;
                 const centroY = elementosEspalda.length > 0 ? Math.min(360, Math.max(250, elementosEspalda[0].y)) : 310;
 
@@ -1620,7 +1735,7 @@
                         restantes -= enEsteAnillo;
                     }
                 } else if (cfg.disposicion === 'arcos') {
-                    // Arco Superior (Arriba del logo)
+                    // El siguiente ciclo distribuye la primera mitad de los nombres en un arco curvo sobre el logotipo central.
                     const mitad = Math.ceil(cantidad / 2);
                     for (let i = 0; i < mitad; i++) {
                         const filaArco = i >= 12 ? 1 : 0;
@@ -1637,7 +1752,7 @@
                         }
                     }
 
-                    // Arco Inferior (Abajo del logo)
+                    // El siguiente ciclo distribuye la mitad restante de los nombres en un arco curvo bajo el logotipo central.
                     const abajo = cantidad - mitad;
                     for (let i = 0; i < abajo; i++) {
                         const filaArco = i >= 12 ? 1 : 0;
@@ -1671,16 +1786,21 @@
             }
 
             // =========================================================
-            // 4. SELECCIÓN EN LIENZO, BANNER AMARILLO FIJO Y TECLA SUPRIMIR
+            // La siguiente sección administra la selección interactiva de elementos sobre el lienzo,
+            // la barra flotante de edición rápida y la eliminación mediante teclado.
             // =========================================================
             function obtenerDimensionesElemento(el) {
                 if (el.tipo === 'texto') {
-                    ctx.save();
                     const fuente = el.fuente || 'Georgia, serif';
-                    ctx.font = `bold ${el.tamano}px ${fuente}`;
-                    const ancho = Math.max(24, ctx.measureText(el.contenido).width + 18);
-                    ctx.restore();
-                    return { ancho: ancho, alto: el.tamano + 16 };
+                    const claveMedida = `${el.tamano}|${fuente}|${el.contenido}`;
+                    if (el._claveMedida !== claveMedida) {
+                        ctxPantalla.save();
+                        ctxPantalla.font = `bold ${el.tamano}px ${fuente}`;
+                        el._anchoCache = Math.max(24, ctxPantalla.measureText(el.contenido).width + 18);
+                        ctxPantalla.restore();
+                        el._claveMedida = claveMedida;
+                    }
+                    return { ancho: el._anchoCache, alto: el.tamano + 16 };
                 }
                 return { ancho: el.tamano + 14, alto: el.tamano + 14 };
             }
@@ -1755,6 +1875,7 @@
 
             function eliminarElementoSeleccionado() {
                 if (!elementoSeleccionado) return;
+                liberarMemoriaElemento(elementoSeleccionado);
                 estado.elementos = estado.elementos.filter(el => el.id !== elementoSeleccionado.id);
                 elementoSeleccionado = null;
                 actualizarControlesSeleccion();
@@ -1763,7 +1884,7 @@
 
             document.getElementById('btnEliminarSeleccionado').addEventListener('click', eliminarElementoSeleccionado);
 
-            // TECLA SUPRIMIR (Delete) O RETROCESO (Backspace) PARA ELIMINAR EL COMPONENTE SELECCIONADO
+            // El siguiente bloque escucha las teclas Suprimir y Retroceso para descartar el elemento activo fuera de campos de texto.
             window.addEventListener('keydown', function (e) {
                 if (!elementoSeleccionado) return;
                 const tag = document.activeElement ? document.activeElement.tagName.toUpperCase() : '';
@@ -1777,7 +1898,8 @@
 
             canvas.addEventListener('mousedown', function (e) {
                 if (e.button !== 0) return;
-                const rect = canvas.getBoundingClientRect();
+                rectCanvasCache = canvas.getBoundingClientRect();
+                const rect = rectCanvasCache;
                 const mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
                 const mouseY = (e.clientY - rect.top) * (canvas.height / rect.height);
 
@@ -1822,7 +1944,12 @@
             });
 
             canvas.addEventListener('mousemove', function (e) {
-                const rect = canvas.getBoundingClientRect();
+                if (!arrastrando && !redimensionando && !elementoSeleccionado) {
+                    if (canvas.style.cursor !== 'grab') canvas.style.cursor = 'grab';
+                    return;
+                }
+
+                const rect = obtenerRectCanvas();
                 const mouseX = (e.clientX - rect.left) * (canvas.width / rect.width);
                 const mouseY = (e.clientY - rect.top) * (canvas.height / rect.height);
 
@@ -1853,8 +1980,95 @@
                 redimensionando = false;
             });
 
+            /**
+             * El siguiente conjunto de escuchadores táctiles (touchstart, touchmove y touchend)
+             * permite seleccionar, arrastrar y redimensionar textos, escudos y logotipos
+             * directamente con el dedo desde la pantalla de teléfonos celulares y tabletas.
+             */
+            canvas.addEventListener('touchstart', function (e) {
+                if (!e.touches || e.touches.length !== 1) return;
+                const toque = e.touches[0];
+                rectCanvasCache = canvas.getBoundingClientRect();
+                const rect = rectCanvasCache;
+                const touchX = (toque.clientX - rect.left) * (canvas.width / rect.width);
+                const touchY = (toque.clientY - rect.top) * (canvas.height / rect.height);
+
+                if (elementoSeleccionado && detectarClicEnEsquina(elementoSeleccionado, touchX, touchY)) {
+                    e.preventDefault();
+                    redimensionando = true;
+                    arrastrando = false;
+                    distanciaInicialEsquina = Math.max(5, Math.hypot(touchX - elementoSeleccionado.x, touchY - elementoSeleccionado.y));
+                    tamanoInicialElemento = elementoSeleccionado.tamano;
+                    return;
+                }
+
+                const elementosVista = estado.elementos.filter(el => el.vista === estado.vista);
+                let encontrado = null;
+                for (let i = elementosVista.length - 1; i >= 0; i--) {
+                    const el = elementosVista[i];
+                    const dim = obtenerDimensionesElemento(el);
+                    if (
+                        touchX >= el.x - dim.ancho / 2 &&
+                        touchX <= el.x + dim.ancho / 2 &&
+                        touchY >= el.y - dim.alto / 2 &&
+                        touchY <= el.y + dim.alto / 2
+                    ) {
+                        encontrado = el;
+                        break;
+                    }
+                }
+
+                elementoSeleccionado = encontrado;
+                if (encontrado) {
+                    e.preventDefault();
+                    if (detectarClicEnEsquina(encontrado, touchX, touchY)) {
+                        redimensionando = true;
+                        distanciaInicialEsquina = Math.max(5, Math.hypot(touchX - encontrado.x, touchY - encontrado.y));
+                        tamanoInicialElemento = encontrado.tamano;
+                    } else {
+                        arrastrando = true;
+                        offsetArrastre.x = touchX - encontrado.x;
+                        offsetArrastre.y = touchY - encontrado.y;
+                    }
+                }
+                actualizarControlesSeleccion();
+                renderizarLienzo();
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', function (e) {
+                if ((!arrastrando && !redimensionando) || !elementoSeleccionado || !e.touches || e.touches.length !== 1) return;
+                e.preventDefault();
+                const toque = e.touches[0];
+                const rect = obtenerRectCanvas();
+                const touchX = (toque.clientX - rect.left) * (canvas.width / rect.width);
+                const touchY = (toque.clientY - rect.top) * (canvas.height / rect.height);
+
+                if (redimensionando) {
+                    const distanciaActual = Math.hypot(touchX - elementoSeleccionado.x, touchY - elementoSeleccionado.y);
+                    const escalaProporcional = distanciaActual / distanciaInicialEsquina;
+                    elementoSeleccionado.tamano = Math.max(8, Math.min(220, Math.round(tamanoInicialElemento * escalaProporcional)));
+                    document.getElementById('badgeTamanoActual').textContent = elementoSeleccionado.tamano;
+                    renderizarLienzo();
+                    return;
+                }
+
+                if (arrastrando) {
+                    elementoSeleccionado.x = touchX - offsetArrastre.x;
+                    elementoSeleccionado.y = touchY - offsetArrastre.y;
+                    renderizarLienzo();
+                }
+            }, { passive: false });
+
+            const finalizarToqueLienzo = () => {
+                arrastrando = false;
+                redimensionando = false;
+            };
+            canvas.addEventListener('touchend', finalizarToqueLienzo);
+            canvas.addEventListener('touchcancel', finalizarToqueLienzo);
+
             // =========================================================
-            // 5. EVENTOS DE VARIANTES Y CONTROLES DEL DISEÑADOR
+            // La siguiente sección vincula los selectores de variantes textiles, tipografías,
+            // insignias vectoriales y carga optimizada de logotipos con el estado del diseñador.
             // =========================================================
             const selectRapidoCierre = document.getElementById('selectRapidoCierre');
             const selectRapidoGorro = document.getElementById('selectRapidoGorro');
@@ -1867,7 +2081,7 @@
                     estado.piezas.frente = 'cierre_full';
                     document.getElementById('selectFrente').value = 'cierre_full';
                 }
-                renderizarLienzo();
+                marcarCapaBaseSucia();
             });
 
             selectRapidoGorro.addEventListener('change', function () {
@@ -1878,7 +2092,7 @@
                     estado.piezas.cuello = 'alto';
                     document.getElementById('selectCuello').value = 'alto';
                 }
-                renderizarLienzo();
+                marcarCapaBaseSucia();
             });
 
             function cambiarVista(nuevaVista) {
@@ -1887,7 +2101,7 @@
                 document.getElementById('btnVistaFrente').classList.toggle('active', nuevaVista === 'frente');
                 document.getElementById('btnVistaEspalda').classList.toggle('active', nuevaVista === 'espalda');
                 actualizarControlesSeleccion();
-                renderizarLienzo();
+                marcarCapaBaseSucia();
             }
 
             document.getElementById('btnVistaFrente').addEventListener('click', () => cambiarVista('frente'));
@@ -1912,7 +2126,8 @@
                     document.getElementById('selectTela').value = 'Franela Algodón';
                 }
 
-                renderizarLienzo();
+                sincronizarTexturaActiva(estado.tela);
+                marcarCapaBaseSucia();
             });
 
             document.getElementById('selectTipoPoleron').addEventListener('change', function (e) {
@@ -1942,7 +2157,7 @@
                     estado.colores.punos = preset.punosColor;
                     actualizarUIValoresColor();
                 }
-                renderizarLienzo();
+                marcarCapaBaseSucia();
             });
 
             ['Cuello', 'Frente', 'Bolsillo', 'Punos', 'CortePecho'].forEach(parte => {
@@ -1955,18 +2170,19 @@
                     if (clave === 'frente') {
                         selectRapidoCierre.value = e.target.value === 'cerrado' ? 'Cerrado' : 'Con cierre';
                     }
-                    renderizarLienzo();
+                    marcarCapaBaseSucia();
                 });
             });
 
             document.getElementById('checkFranjasMangas').addEventListener('change', function (e) {
                 estado.piezas.franjasMangas = e.target.checked;
-                renderizarLienzo();
+                marcarCapaBaseSucia();
             });
 
             document.getElementById('selectTela').addEventListener('change', function (e) {
                 estado.tela = e.target.value;
-                renderizarLienzo();
+                sincronizarTexturaActiva(estado.tela);
+                marcarCapaBaseSucia();
             });
 
             document.getElementById('checkNombresAlumnos').addEventListener('change', function (e) {
@@ -1982,13 +2198,13 @@
             document.getElementById('inputCantidadAlumnos').addEventListener('input', function (e) {
                 estado.nombresEspalda.cantidad = parseInt(e.target.value, 10) || 28;
                 if (estado.vista !== 'espalda') cambiarVista('espalda');
-                else renderizarLienzo();
+                else marcarCapaBaseSucia();
             });
 
             document.getElementById('pickerColorNombres').addEventListener('input', function (e) {
                 estado.nombresEspalda.color = e.target.value;
                 if (estado.vista !== 'espalda') cambiarVista('espalda');
-                else renderizarLienzo();
+                else marcarCapaBaseSucia();
             });
 
             document.getElementById('selectFuenteTexto').addEventListener('change', function (e) {
@@ -2021,37 +2237,182 @@
                 renderizarLienzo();
             });
 
-            document.querySelectorAll('.btn-emoji').forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const nuevo = {
-                        id: Date.now(),
-                        tipo: 'emoji',
-                        vista: estado.vista,
-                        contenido: this.getAttribute('data-emoji'),
-                        x: 325,
-                        y: 280,
-                        tamano: 50
-                    };
-                    estado.elementos.push(nuevo);
-                    elementoSeleccionado = nuevo;
-                    actualizarControlesSeleccion();
+            document.getElementById('colorTextoPicker').addEventListener('input', function (e) {
+                if (elementoSeleccionado && (elementoSeleccionado.tipo === 'texto' || elementoSeleccionado.tipo === 'insignia')) {
+                    elementoSeleccionado.color = e.target.value;
                     renderizarLienzo();
+                }
+            });
+
+            /**
+             * La siguiente función inserta cualquier emoji seleccionado sobre la vista activa del lienzo 2D.
+             */
+            function insertarEmojiEnLienzo(emojiElegido) {
+                const limpio = String(emojiElegido || '').trim();
+                if (!limpio) return;
+                const nuevo = {
+                    id: Date.now(),
+                    tipo: 'emoji',
+                    vista: estado.vista,
+                    contenido: limpio,
+                    x: 325,
+                    y: 280,
+                    tamano: 52
+                };
+                estado.elementos.push(nuevo);
+                elementoSeleccionado = nuevo;
+                actualizarControlesSeleccion();
+                renderizarLienzo();
+            }
+
+            document.querySelectorAll('.btn-insignia').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    insertarEmojiEnLienzo(this.getAttribute('data-emoji') || this.textContent);
                 });
+            });
+
+            /**
+             * El siguiente bloque administra el catálogo completo de emojis compatibles con Android y Windows
+             * dentro del cuadro modal "Elegir emoji", incluyendo búsqueda por etiquetas e ingreso por teclado nativo.
+             */
+            const CATALOGO_EMOJIS_COMPATIBLES = [
+                { cat: 'colegio', tags: 'educacion colegio graduacion estudio escudo premio honor', lista: ['🎓','📚','📖','✏️','🖊️','📐','🔬','🔭','🧪','🎨','🎭','🎼','🛡️','⚔️','⚜️','🏛️','🔔','📜','🏅','🎖️','🥇','🥈','🥉','🏆','📌','💡','🧠','🎒'] },
+                { cat: 'deporte', tags: 'deporte futbol basquetbol voleibol trofeo fuego energia balon', lista: ['⚽','🏀','🏐','🏈','⚾','🎾','🏉','🎱','🏓','🏸','🥊','🥋','⛳','🎯','🏹','🛹','🚴','🏊','🏋️','🤸','🏇','🏄','🔥','⚡','💥','🚀','🏁','🎽'] },
+                { cat: 'animales', tags: 'animales mascotas curso leon tigre lobo aguila dragon oso', lista: ['🦁','🐯','🐺','🦅','🦊','🐻','🐼','🐨','🐉','🦄','🦈','🐬','🦖','🐝','🦋','🦉','🐎','🐗','🐆','🦍','🦂','🐍','🐢','🐾','🦌','🦇','🐙','🦩'] },
+                { cat: 'simbolos', tags: 'corona estrella diamante corazon fuego infinito paz rey reina', lista: ['👑','⭐','🌟','✨','💫','💎','❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','💖','💯','♾️','☮️','☯️','🔱','♠️','♥️','♦️','♣️','🎵','🎶','🎗️'] },
+                { cat: 'salud', tags: 'salud clinico medicina enfermeria doctor dental oficio musica', lista: ['⚕️','🩺','💊','💉','🩹','🧬','🦷','🏥','🚑','🚒','⚙️','🔧','🔨','⚖️','⚓','✈️','💻','📷','🎬','🎤','🎧','🎸','🎺','🎻','🥁','🧭','🔑','🪄'] },
+                { cat: 'caritas', tags: 'caritas expresiones sonrisa lentes fuerza manos aplauso fiesta', lista: ['😀','😎','🤩','🥳','😍','🤗','🤔','🫡','💪','👏','🙌','🤝','✌️','🤞','🫶','👍','👊','🤘','👀','💀','👻','🤖','👽','🤠','🥷','🦸','🧙','👑'] },
+                { cat: 'mundo', tags: 'naturaleza sol luna arcoiris flor arbol bandera chile mundo', lista: ['🌞','🌙','🌈','☁️','❄️','🌊','🌸','🌹','🌻','🌺','🍀','🌴','🌵','🍁','🌍','🌎','🇨🇱','🏔️','🌋','🏝️','🎈','🎉','🎊','🎁','🎀','🕯️','🪐','☄️'] }
+            ];
+
+            const modalEmojis = document.getElementById('modalSelectorEmojis2D');
+            const grillaEmojis = document.getElementById('grillaEmojisSelector');
+            const inputBuscarEmoji = document.getElementById('inputBuscarEmoji2D');
+            const inputEmojiTeclado = document.getElementById('inputEmojiNativoTeclado');
+            let categoriaEmojiActiva = 'todos';
+
+            function renderizarGrillaEmojis() {
+                const filtroTexto = (inputBuscarEmoji.value || '').trim().toLowerCase();
+                const acumulados = [];
+                const vistos = new Set();
+
+                CATALOGO_EMOJIS_COMPATIBLES.forEach(grupo => {
+                    const coincideCat = categoriaEmojiActiva === 'todos' || grupo.cat === categoriaEmojiActiva;
+                    const coincideBusqueda = !filtroTexto || grupo.tags.includes(filtroTexto) || grupo.cat.includes(filtroTexto);
+                    if (coincideCat && coincideBusqueda) {
+                        grupo.lista.forEach(em => {
+                            if (!vistos.has(em)) {
+                                vistos.add(em);
+                                acumulados.push(em);
+                            }
+                        });
+                    }
+                });
+
+                if (acumulados.length === 0) {
+                    grillaEmojis.innerHTML = '<div class="small subtitle-adaptive p-2" style="grid-column: 1 / -1;">Usa la casilla inferior para escribir cualquier emoji desde el teclado de tu dispositivo.</div>';
+                    return;
+                }
+
+                grillaEmojis.innerHTML = acumulados.map(em => `<button type="button" class="mb-emoji-cell" data-em="${em}">${em}</button>`).join('');
+                grillaEmojis.querySelectorAll('.mb-emoji-cell').forEach(celda => {
+                    celda.addEventListener('click', function () {
+                        insertarEmojiEnLienzo(this.getAttribute('data-em'));
+                        modalEmojis.classList.add('d-none');
+                    });
+                });
+            }
+
+            document.getElementById('btnAbrirSelectorEmojis').addEventListener('click', function () {
+                inputBuscarEmoji.value = '';
+                renderizarGrillaEmojis();
+                modalEmojis.classList.remove('d-none');
+            });
+
+            document.getElementById('btnCerrarModalEmojis').addEventListener('click', () => modalEmojis.classList.add('d-none'));
+            modalEmojis.addEventListener('click', function (ev) {
+                if (ev.target === modalEmojis) modalEmojis.classList.add('d-none');
+            });
+
+            inputBuscarEmoji.addEventListener('input', renderizarGrillaEmojis);
+
+            document.querySelectorAll('[data-cat-emoji]').forEach(btnCat => {
+                btnCat.addEventListener('click', function () {
+                    document.querySelectorAll('[data-cat-emoji]').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    categoriaEmojiActiva = this.getAttribute('data-cat-emoji');
+                    renderizarGrillaEmojis();
+                });
+            });
+
+            document.getElementById('btnInsertarEmojiTeclado').addEventListener('click', function () {
+                const val = inputEmojiTeclado.value.trim();
+                if (!val) return;
+                insertarEmojiEnLienzo(val);
+                inputEmojiTeclado.value = '';
+                modalEmojis.classList.add('d-none');
             });
 
             document.getElementById('inputSubirLogo').addEventListener('change', function (e) {
                 const archivo = e.target.files[0];
-                if (!archivo) return;
-                const lector = new FileReader();
-                lector.onload = function (ev) {
-                    const img = new Image();
-                    img.onload = function () {
+                e.target.value = '';
+                if (!archivo || !archivo.type.startsWith('image/')) return;
+
+                // El siguiente bloque decodifica la imagen mediante un ObjectURL temporal y la redimensiona hasta 256x256 píxeles para optimizar el uso de memoria RAM.
+                const urlTemporal = URL.createObjectURL(archivo);
+                const imgOriginal = new Image();
+                imgOriginal.decoding = 'async';
+
+                imgOriginal.onload = async function () {
+                    const MAX_DIM = 256;
+                    const escala = Math.min(1, MAX_DIM / Math.max(imgOriginal.naturalWidth || 1, imgOriginal.naturalHeight || 1));
+                    const anchoOpt = Math.max(1, Math.round((imgOriginal.naturalWidth || MAX_DIM) * escala));
+                    const altoOpt  = Math.max(1, Math.round((imgOriginal.naturalHeight || MAX_DIM) * escala));
+
+                    const canvasTemp = document.createElement('canvas');
+                    canvasTemp.width = anchoOpt;
+                    canvasTemp.height = altoOpt;
+                    const ctxTemp = canvasTemp.getContext('2d');
+                    ctxTemp.imageSmoothingEnabled = true;
+                    ctxTemp.imageSmoothingQuality = 'high';
+                    ctxTemp.drawImage(imgOriginal, 0, 0, anchoOpt, altoOpt);
+
+                    URL.revokeObjectURL(urlTemporal);
+
+                    const usarWebP = await detectarSoporteWebP();
+                    const mimeSalida = usarWebP ? 'image/webp' : 'image/png';
+
+                    canvasTemp.toBlob(async function (blobComprimido) {
+                        // Las siguientes asignaciones liberan de inmediato la superficie temporal de redimensionado.
+                        canvasTemp.width = 0;
+                        canvasTemp.height = 0;
+                        if (!blobComprimido) return;
+
+                        let bitmapLigero = null;
+                        let imgFallback = null;
+
+                        if (typeof window.createImageBitmap === 'function') {
+                            try {
+                                bitmapLigero = await createImageBitmap(blobComprimido);
+                            } catch (_) {}
+                        }
+
+                        if (!bitmapLigero) {
+                            const urlBlob = URL.createObjectURL(blobComprimido);
+                            imgFallback = new Image();
+                            await new Promise(res => {
+                                imgFallback.onload = () => { URL.revokeObjectURL(urlBlob); res(); };
+                                imgFallback.onerror = () => { URL.revokeObjectURL(urlBlob); res(); };
+                                imgFallback.src = urlBlob;
+                            });
+                        }
+
                         const nuevo = {
                             id: Date.now(),
                             tipo: 'imagen',
                             vista: estado.vista,
-                            img: img,
-                            dataUrl: ev.target.result,
+                            bitmap: bitmapLigero,
+                            img: imgFallback,
                             nombreArchivo: archivo.name,
                             x: 325,
                             y: 285,
@@ -2061,14 +2422,20 @@
                         elementoSeleccionado = nuevo;
                         actualizarControlesSeleccion();
                         renderizarLienzo();
-                    };
-                    img.src = ev.target.result;
+                    }, mimeSalida, 0.82);
                 };
-                lector.readAsDataURL(archivo);
-                e.target.value = '';
+
+                imgOriginal.onerror = function () {
+                    URL.revokeObjectURL(urlTemporal);
+                };
+
+                imgOriginal.src = urlTemporal;
             });
 
             document.getElementById('btnLimpiarVista').addEventListener('click', function () {
+                estado.elementos.forEach(el => {
+                    if (el.vista === estado.vista) liberarMemoriaElemento(el);
+                });
                 estado.elementos = estado.elementos.filter(el => el.vista !== estado.vista);
                 elementoSeleccionado = null;
                 actualizarControlesSeleccion();
@@ -2076,28 +2443,58 @@
             });
 
             // =========================================================
-            // 6. EXPORTAR IMAGEN FRONTAL Y TRASERA EN PNG
+            // La siguiente sección gestiona la exportación de las vistas delantera y trasera
+            // generando archivos binarios ligeros en formato PNG o WebP mediante Blob.
             // =========================================================
-            function exportarVistaEspecificaPNG(vistaObjetivo) {
+            function exportarVistaEspecifica(vistaObjetivo) {
                 const vistaOriginal = estado.vista;
+                const cambioVista = vistaOriginal !== vistaObjetivo;
                 estado.vista = vistaObjetivo;
-                renderizarLienzo(true); // Renderiza limpio sin el recuadro punteado
+                if (cambioVista) capaBaseSucia = true;
+                // La siguiente llamada ejecuta un renderizado síncrono omitiendo los controles visuales de selección.
+                renderizarLienzoSincrono(true);
 
-                const enlace = document.createElement('a');
-                enlace.download = `marybet-${estado.categoria}-${vistaObjetivo}.png`;
-                enlace.href = canvas.toDataURL('image/png');
-                enlace.click();
+                const selectFmt = document.getElementById('selectFormatoExportacion');
+                const formatoElegido = (selectFmt && selectFmt.value === 'webp') ? 'webp' : 'png';
+                const mimeExport = formatoElegido === 'webp' ? 'image/webp' : 'image/png';
+                const calidadExport = formatoElegido === 'webp' ? 0.88 : undefined;
+                const nombreDescarga = `marybet-${estado.categoria}-${vistaObjetivo}.${formatoElegido}`;
 
-                estado.vista = vistaOriginal;
-                renderizarLienzo(false);
+                const restaurarVista = () => {
+                    if (cambioVista) {
+                        estado.vista = vistaOriginal;
+                        capaBaseSucia = true;
+                    }
+                    renderizarLienzoSincrono(false);
+                };
+
+                if (typeof canvas.toBlob === 'function') {
+                    canvas.toBlob(function (blob) {
+                        if (blob) {
+                            const urlDescarga = URL.createObjectURL(blob);
+                            const enlace = document.createElement('a');
+                            enlace.download = nombreDescarga;
+                            enlace.href = urlDescarga;
+                            enlace.click();
+                            setTimeout(() => URL.revokeObjectURL(urlDescarga), 1500);
+                        }
+                        restaurarVista();
+                    }, mimeExport, calidadExport);
+                } else {
+                    const enlace = document.createElement('a');
+                    enlace.download = nombreDescarga;
+                    enlace.href = canvas.toDataURL(mimeExport, calidadExport);
+                    enlace.click();
+                    restaurarVista();
+                }
             }
 
             document.getElementById('btnExportarFrontalPNG').addEventListener('click', function () {
-                exportarVistaEspecificaPNG('frente');
+                exportarVistaEspecifica('frente');
             });
 
             document.getElementById('btnExportarTraseraPNG').addEventListener('click', function () {
-                exportarVistaEspecificaPNG('espalda');
+                exportarVistaEspecifica('espalda');
             });
 
             function obtenerNombreModeloActual() {
@@ -2116,7 +2513,8 @@
             }
 
             // =========================================================
-            // 7. ENVIAR A COTIZACIÓN CON LOS ADMINISTRADORES DEL TALLER
+            // La siguiente sección administra el envío de propuestas personalizadas a cotización
+            // y su registro sincronizado con el servidor del taller.
             // =========================================================
             let listaDisenosGuardados = [];
 
@@ -2128,36 +2526,38 @@
                 if (listaDisenosGuardados.length === 0) {
                     contenedor.innerHTML = `
                         <div class="p-2 rounded-3 border bg-white text-center small" style="color: #060407;">
-                            Aún no has enviado diseños a cotización en esta sesión. Presiona <strong>"📩 Enviar a cotización"</strong> cuando termines tu prenda.
+                            Aún no has enviado diseños a cotización en esta sesión. Presiona <strong>"Enviar a cotización"</strong> cuando termines tu prenda.
                         </div>
                     `;
                     return;
                 }
 
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                 listaDisenosGuardados.forEach(d => {
                     const div = document.createElement('div');
                     div.className = 'p-2 px-3 rounded-3 border bg-white d-flex flex-wrap justify-content-between align-items-center gap-2';
                     div.innerHTML = `
                         <div>
                             <strong class="small d-block" style="color: #060407;">
-                                ${d.codigo} • ${d.modeloNombre} (${d.cliente})
+                                ${esc(d.codigo)} • ${esc(d.modeloNombre)} (${esc(d.cliente)})
                             </strong>
                             <small style="color: #5B4A30; font-weight: 600;">
-                                Tela: ${d.tela} • Estado: <strong>Enviado a revisión con el taller</strong>
+                                Tela: ${esc(d.tela)} • Estado: <strong>Enviado a revisión con el taller</strong>
                             </small>
                         </div>
                         <div class="d-flex align-items-center gap-2">
                             <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1 btn-cargar-diseno">
-                                🎨 Cargar en Lienzo
+                                ${window.marybetIcono('palette', 15, 'me-1')} Cargar en Lienzo
                             </button>
-                            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-1 btn-borrar-diseno" title="Eliminar diseño">
-                                🗑️
+                            <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2 py-1 btn-borrar-diseno" title="Eliminar diseño" aria-label="Eliminar diseño">
+                                ${window.marybetIcono('trash', 15)}
                             </button>
                         </div>
                     `;
 
                     div.querySelector('.btn-cargar-diseno').addEventListener('click', function () {
                         if (d.configuracion) {
+                            estado.elementos.forEach(liberarMemoriaElemento);
                             estado.categoria = d.categoria || 'poleron';
                             document.getElementById('selectCategoria').value = estado.categoria;
                             estado.tela = d.tela || 'Franela Algodón';
@@ -2167,12 +2567,17 @@
                             if (d.configuracion.colores) estado.colores = { ...estado.colores, ...d.configuracion.colores };
                             if (d.configuracion.nombresEspalda) estado.nombresEspalda = { ...estado.nombresEspalda, ...d.configuracion.nombresEspalda };
                             if (Array.isArray(d.configuracion.elementos)) {
-                                estado.elementos = d.configuracion.elementos.filter(el => el.tipo !== 'imagen');
+                                estado.elementos = d.configuracion.elementos
+                                    .filter(el => el.tipo !== 'imagen')
+                                    .map(el => (el.tipo === 'insignia' || el.tipo === 'emoji')
+                                        ? { ...el, tipo: 'emoji', contenido: normalizarEmojiElemento(el.contenido) }
+                                        : el);
                             }
 
                             actualizarUIValoresColor();
-                            renderizarLienzo();
-                            mostrarBanner2D(`🎨 Diseño ${d.codigo} cargado nuevamente en el lienzo.`, 'exito');
+                            sincronizarTexturaActiva(estado.tela);
+                            marcarCapaBaseSucia();
+                            mostrarBanner2D(`Diseño ${d.codigo} cargado nuevamente en el lienzo.`, 'exito');
                         }
                     });
 
@@ -2251,7 +2656,7 @@
                     const res = await resp.json();
                     if (res && res.exito) {
                         await cargarDisenosDesdeMySQL();
-                        mostrarBanner2D(`📩 Diseño ${res.codigo} enviado a cotización. Los administradores del taller podrán revisarlo contigo.`, 'exito');
+                        mostrarBanner2D(`Diseño ${res.codigo} enviado a cotización. Los administradores del taller podrán revisarlo contigo.`, 'exito');
                         return;
                     }
                 } catch (err) {}
@@ -2266,13 +2671,21 @@
                     configuracion: payload.configuracion
                 });
                 renderizarListaDisenosGuardados();
-                mostrarBanner2D(`📩 Diseño enviado a cotización correctamente para revisión con los administradores del taller.`, 'exito');
+                mostrarBanner2D('Diseño enviado a cotización correctamente para revisión con los administradores del taller.', 'exito');
             });
 
-            renderizarLienzo();
+            sincronizarTexturaActiva(estado.tela);
+            renderizarLienzoSincrono(false);
             cargarDisenosDesdeMySQL();
+
+            // El siguiente bloque precarga en segundo plano el resto de micro-tramas cuando el procesador se encuentra inactivo
+            const precargarEnReposo = window.requestIdleCallback || (fn => setTimeout(fn, 600));
+            precargarEnReposo(() => {
+                Object.keys(MAPA_TEXTURAS_TELAS).forEach(nombre => {
+                    if (nombre !== estado.tela) cargarPatronTextura(nombre);
+                });
+            });
         });
     </script>
-    <script src="../assets/js/navbar-rol.js"></script>
 </body>
 </html>

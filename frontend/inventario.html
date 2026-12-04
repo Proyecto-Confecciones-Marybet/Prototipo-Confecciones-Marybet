@@ -2,20 +2,27 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060407">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Marybet Taller">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/img/LogoCM.png">
     <title>Confecciones Marybet - Inventario de Taller y Prendas (ERP)</title>
-    <!-- Bootstrap CSS Local -->
+    <!-- El siguiente bloque vincula las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <!-- Hoja de estilos personalizada -->
-    <link rel="stylesheet" href="../assets/css/styles.css?v=3">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
 </head>
 <body class="bg-previsualizador">
 
-    <!-- ==========================================
-         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
-    =========================================== -->
+    <!-- =================================================================
+         1. SISTEMA DE NAVEGACIÓN SUPERIOR DUAL (CLIENTE / ADMINISTRADOR)
+         El siguiente bloque define las barras de navegación pública y
+         administrativa controladas dinámicamente según el rol verificado.
+    ================================================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE -->
+        <!-- La siguiente sección representa la barra de navegación orientada a clientes -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
@@ -44,7 +51,7 @@
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Admin
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Volver a Admin
                         </button>
 
                         <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
@@ -67,7 +74,7 @@
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <!-- La siguiente sección representa la barra de navegación administrativa del taller -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
@@ -75,7 +82,7 @@
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
                     </a>
                     <span class="badge badge-admin-role d-none d-sm-inline-block">
-                        🔒 Modo Taller / Admin
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Modo Taller / Admin
                     </span>
                 </div>
 
@@ -87,34 +94,34 @@
                     <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap active" href="inventario.html">
-                                📦 Inventario (ERP)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>Inventario (ERP)
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
-                                📊 Dashboard Ventas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>Dashboard Ventas
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
-                                👥 Gestión de Clientes
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Gestión de Clientes
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
-                                👕 Previsualizador 2D
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Previsualizador 2D
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
-                                👤 Mi Cuenta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
-                            👁️ Vista Cliente
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Vista Cliente
                         </button>
 
                         <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
@@ -131,9 +138,11 @@
         </nav>
     </header>
 
-    <!-- =====================================================
-         2. CONTENIDO PRINCIPAL DEL ERP DE INVENTARIO
-    ====================================================== -->
+    <!-- =================================================================
+         2. CONTENIDO PRINCIPAL DEL MÓDULO ERP DE BODEGA Y PRENDAS
+         El siguiente bloque integra la administración de materias primas,
+         el control de prendas escolares por talla y el Kardex histórico.
+    ================================================================== -->
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
 
@@ -143,44 +152,44 @@
                 <span class="section-eyebrow">Gestión de Bodega en Tiempo Real (Caso de Uso 6)</span>
                 <h1 class="trabajos-main-title mb-1" id="tituloPrincipalInventario">Inventario de Telas, Hilos y Cierres</h1>
                 <p class="subtitle-adaptive mb-0" id="subtituloPrincipalInventario">
-                    Pasa el cursor sobre el ícono <strong>(?)</strong> de cualquier opción para ver su guía. Presiona <strong>"Ver o ajustar ▸"</strong> en una tarjeta para abrir el panel de edición a la derecha.
+                    Pasa el cursor sobre el ícono <strong>(?)</strong> de cualquier opción para ver su guía. Presiona <strong>"Ver o ajustar"</strong> en una tarjeta para abrir el panel de edición a la derecha.
                 </p>
             </div>
 
-            <!-- BARRA DE ACCIONES CON MEDIDAS EXACTAS -->
+            <!-- El siguiente bloque dispone las pestañas principales de sección, los accesos a modales y las alertas de stock -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
                 <div class="d-flex flex-wrap align-items-center">
                     <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex flex-shrink-0">
                         <button type="button" id="btnTabInsumos" class="shadcn-tab-btn rounded-pill active px-3 py-2">
-                            🧵 Telas, Hilos y Cierres
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M7 5v14"/><path d="M17 5v14"/><ellipse cx="12" cy="19" rx="7" ry="2.5"/><line x1="7" y1="9.5" x2="17" y2="9.5"/><line x1="7" y1="14.5" x2="17" y2="14.5"/></svg>Telas, Hilos y Cierres
                         </button>
                         <button type="button" id="btnTabPrendas" class="shadcn-tab-btn rounded-pill px-3 py-2">
-                            👕 Stock de Prendas
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Stock de Prendas
                         </button>
                     </div>
 
-                    <div class="d-flex flex-wrap align-items-center mt-2 mt-xl-0" style="margin-left: 2cm; gap: 1cm;">
-                        <div id="controlesHeaderInsumos" class="d-flex flex-wrap align-items-center" style="gap: 1cm;">
+                    <div class="mb-toolbar-actions mt-2 mt-xl-0">
+                        <div id="controlesHeaderInsumos" class="d-flex flex-wrap align-items-center gap-2">
                             <button type="button" id="btnAbrirModalAlertas" class="btn btn-marybet-primary rounded-pill px-4 py-2">
-                                ⚙️ Modificar Alertas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Modificar Alertas
                                 <span class="help-q-mark" tabindex="0" data-help="Configura el stock mínimo crítico (en metros o unidades) para cada tela, hilo o cierre.">?</span>
                             </button>
 
                             <button type="button" id="btnAbrirModalNuevaTela" class="btn btn-marybet-primary rounded-pill px-4 py-2">
-                                + Ingresar Insumo
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Ingresar Insumo
                                 <span class="help-q-mark" tabindex="0" data-help="Registra un nuevo rollo de tela (indicando calidad Fluido o Antifluido), conos de hilo o cierres en bodega.">?</span>
                             </button>
                         </div>
 
                         <div id="controlesHeaderPrendas" class="d-none">
                             <button type="button" id="btnAbrirModalNuevaPrenda" class="btn btn-marybet-primary rounded-pill px-4 py-2">
-                                + Agregar Nueva Prenda
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Agregar Nueva Prenda
                                 <span class="help-q-mark" tabindex="0" data-help="Agrega un uniforme escolar deportivo o formal con stock independiente para las tallas S, M, L, XL y XXL.">?</span>
                             </button>
                         </div>
 
                         <button type="button" id="btnAbrirModalHistorial" class="btn btn-marybet-primary rounded-pill px-4 py-2">
-                            📋 Historial de Movimientos
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Historial de Movimientos
                             <span class="help-q-mark" tabindex="0" data-help="Consulta el registro histórico (Kardex) de todos los ingresos de tela, retiros por corte y mermas del taller.">?</span>
                         </button>
                     </div>
@@ -208,7 +217,9 @@
                         <div id="dropdownNotificaciones" class="notifications-dropdown-panel rounded-4 shadow-lg d-none">
                             <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
                                 <div>
-                                    <h3 class="h6 fw-bold mb-0" style="color: #060407;">🔔 Alertas del Taller</h3>
+                                    <h3 class="h6 fw-bold mb-0" style="color: #060407;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alertas del Taller
+                                    </h3>
                                     <small style="color: #5B4A30; font-size: 0.75rem;">Haz clic en una alerta para ir directo al ítem</small>
                                 </div>
                                 <span class="badge bg-danger" id="etiquetaResumenAlertas">0 problemas</span>
@@ -217,7 +228,7 @@
                         </div>
                     </div>
 
-                    <button type="button" id="btnModoOscuro" class="btn-theme-box ms-1" title="Activar / Desactivar Modo Oscuro">
+                    <button type="button" id="btnModoOscuro" class="btn-theme-box ms-1" title="Activar / Desactivar Modo Oscuro" aria-label="Activar o desactivar modo oscuro">
                         <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                             <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
                         </svg>
@@ -226,7 +237,9 @@
             </div>
 
             <!-- =========================================================================
-                 SECCIÓN A: INVENTARIO DE TELAS, HILOS Y CIERRES
+                 SECCIÓN A: GESTIÓN DE MATERIAS PRIMAS (TELAS, HILOS Y CIERRES)
+                 El siguiente bloque estructura el buscador, los filtros de clasificación,
+                 la cuadrícula paginada de bodega y el panel lateral de edición rápida.
             ========================================================================== -->
             <div id="seccionInsumosTaller">
                 <div class="inventory-search-wrapper mb-3">
@@ -235,7 +248,9 @@
                             <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                         </svg>
                         <input type="text" id="inputBuscarTela" class="form-control border-0 bg-transparent search-input-field" placeholder="Buscar tela, hilo o cierre (ej: Piqué, Jersey, Softshell, Fantasía, Franela, Panal, Taslan engomada, Antifluido, Cierre)...">
-                        <button type="button" id="btnLimpiarBusqueda" class="btn btn-sm fw-bold d-none" style="color: #060407;" title="Borrar búsqueda">✕</button>
+                        <button type="button" id="btnLimpiarBusqueda" class="btn btn-sm fw-bold d-none" style="color: #060407;" title="Borrar búsqueda" aria-label="Borrar búsqueda">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
                     </div>
                 </div>
 
@@ -255,11 +270,11 @@
                                     </label>
                                     <select id="filtroTipoTela" class="form-select form-select-sm rounded-pill">
                                         <option value="todos" selected>Telas, Hilos y Cierres (Todos)</option>
-                                        <option value="solo_telas">📦 Solo Telas (Metros)</option>
-                                        <option value="solo_hilos">🧵 Solo Hilos (Unidades)</option>
-                                        <option value="solo_cierres">🧥 Solo Cierres (Unidades)</option>
-                                        <option value="calidad_antifluido">💧 Calidad: Antifluido (Clínico)</option>
-                                        <option value="calidad_fluido">🌊 Calidad: Fluido</option>
+                                        <option value="solo_telas">Solo Telas (Metros)</option>
+                                        <option value="solo_hilos">Solo Hilos (Unidades)</option>
+                                        <option value="solo_cierres">Solo Cierres (Unidades)</option>
+                                        <option value="calidad_antifluido">Calidad: Antifluido (Clínico)</option>
+                                        <option value="calidad_fluido">Calidad: Fluido</option>
                                         <option value="Piqué (Poleras)">Tela: Piqué (Poleras - 80cm)</option>
                                         <option value="Jersey (Poleras Gimnasia)">Tela: Jersey (Gimnasia - 80cm)</option>
                                         <option value="Softshell">Tela: Softshell (Chaquetas / Gimnasia)</option>
@@ -330,7 +345,7 @@
                     </div>
                 </div>
 
-                <!-- GRILLA DE INSUMOS + PANEL LATERAL DERECHO -->
+                <!-- El siguiente contenedor dispone la grilla paginada de materias primas y el panel derecho de edición -->
                 <div class="row g-4 align-items-start">
                     <div class="col-12" id="columnaGrillaInventario">
                         <div class="row g-3" id="contenedorTarjetasTelas"></div>
@@ -345,11 +360,13 @@
                         <div class="fabric-detail-panel p-4 rounded-4 shadow">
                             <div class="editing-alert-banner mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                                 <div>
-                                    <span class="badge bg-dark text-warning">✏️ EDITANDO INSUMO</span>
+                                    <span class="badge bg-dark text-warning">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>EDITANDO INSUMO
+                                    </span>
                                     <small class="fw-bold d-block mt-1">Ajusta stock, categoría o calidad abajo.</small>
                                 </div>
                                 <button type="button" id="btnTerminarEdicionInsumo" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-1">
-                                    ✅ Terminar edición
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Terminar edición
                                 </button>
                             </div>
 
@@ -379,7 +396,7 @@
 
                             <div class="p-3 rounded-3 border bg-white mb-3">
                                 <span class="small fw-bold text-uppercase d-block mb-2" style="color: #060407;">
-                                    🏷️ Clasificación del Trabajo y Calidad Textil
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Clasificación del Trabajo y Calidad Textil
                                     <span class="help-q-mark" tabindex="0" data-help="Cambia el tipo de tejido (Piqué, Jersey, Softshell, Fantasía, Franela, Panal, Taslan) o su propiedad clínica (Fluido / Antifluido).">?</span>
                                 </span>
                                 <div class="row g-2 align-items-end">
@@ -403,25 +420,29 @@
                                         <label for="editarCalidadInsumo" class="small fw-bold mb-1" style="color: #060407;">Calidad (Fluido / Antifluido):</label>
                                         <select id="editarCalidadInsumo" class="form-select form-select-sm">
                                             <option value="Estándar Escolar / Deportiva">Estándar Escolar / Deportiva</option>
-                                            <option value="Antifluido (Trajes Clínicos)">💧 Antifluido (Trajes Clínicos)</option>
-                                            <option value="Fluido">🌊 Fluido</option>
-                                            <option value="Impermeable Engomada">☔ Impermeable Engomada</option>
+                                            <option value="Antifluido (Trajes Clínicos)">Antifluido (Trajes Clínicos)</option>
+                                            <option value="Fluido">Fluido</option>
+                                            <option value="Impermeable Engomada">Impermeable Engomada</option>
                                             <option value="N/A (Hilo o Cierre)">N/A (Hilo o Cierre)</option>
                                         </select>
                                     </div>
                                     <div class="col-12 mt-2">
                                         <button type="button" id="btnGuardarClasificacionInsumo" class="btn btn-sm btn-marybet-primary w-100 rounded-pill py-1">
-                                            💾 Actualizar Categoría y Calidad
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Actualizar Categoría y Calidad
                                         </button>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="mb-3">
-                                <h3 class="h6 fw-bold mb-1" style="color: #060407;">📖 Descripción y Gasto Promedio</h3>
+                                <h3 class="h6 fw-bold mb-1" style="color: #060407;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>Descripción y Gasto Promedio
+                                </h3>
                                 <p class="small mb-2" style="color: #060407;" id="detalleDescripcion"></p>
                                 <div class="p-3 rounded-3 sirve-para-box">
-                                    <strong class="d-block small mb-1" style="color: #060407;">✂️ Este insumo sirve para:</strong>
+                                    <strong class="d-block small mb-1" style="color: #060407;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>Este insumo sirve para:
+                                    </strong>
                                     <ul class="small mb-0 ps-3" style="color: #060407;" id="detalleSirveParaLista"></ul>
                                 </div>
                             </div>
@@ -443,7 +464,7 @@
 
                             <div class="p-3 rounded-3 manual-adjust-box">
                                 <h3 class="h6 fw-bold mb-1" style="color: #060407;">
-                                    ⚡ Ajuste Rápido de Stock (Taller)
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Ajuste Rápido de Stock (Taller)
                                     <span class="help-q-mark" tabindex="0" data-help="Usa los botones rápidos según el gasto estándar de cada prenda (0.80m polera, 1.20m pantalón, 1.80m polerón/chaqueta) o ingresa una cantidad manual.">?</span>
                                 </h3>
 
@@ -495,10 +516,10 @@
 
                             <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
                                 <button type="button" id="btnEliminarTelaCatalogo" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">
-                                    🗑️ Dar de baja
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>Dar de baja
                                 </button>
                                 <button type="button" id="btnTerminarEdicionInsumoAbajo" class="btn btn-sm btn-finish-editing-green rounded-pill px-4 py-1">
-                                    ✅ Terminar edición
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Terminar edición
                                 </button>
                             </div>
                         </div>
@@ -507,7 +528,9 @@
             </div>
 
             <!-- =========================================================================
-                 SECCIÓN B: STOCK DE PRENDAS DE COLEGIOS Y LICEOS
+                 SECCIÓN B: GESTIÓN DE STOCK DE PRENDAS ESCOLARES POR TALLA
+                 El siguiente bloque administra los uniformes confeccionados listos para
+                 entrega inmediata, su visibilidad en catálogo y el registro de mermas.
             ========================================================================== -->
             <div id="seccionPrendasEscolares" class="d-none">
                 <div class="inventory-search-wrapper mb-3">
@@ -516,7 +539,9 @@
                             <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
                         </svg>
                         <input type="text" id="inputBuscarPrenda" class="form-control border-0 bg-transparent search-input-field" placeholder="Buscar prenda escolar por nombre, colegio/liceo o descripción (ej: Polera Piqué, Pantalón, Liceo San Nicolás)...">
-                        <button type="button" id="btnLimpiarBusquedaPrenda" class="btn btn-sm fw-bold d-none" style="color: #060407;" title="Borrar búsqueda">✕</button>
+                        <button type="button" id="btnLimpiarBusquedaPrenda" class="btn btn-sm fw-bold d-none" style="color: #060407;" title="Borrar búsqueda" aria-label="Borrar búsqueda">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
                     </div>
                 </div>
 
@@ -543,8 +568,8 @@
                                     <label for="filtroEstiloPrenda" class="form-label small fw-bold mb-1">Tipo de Prenda</label>
                                     <select id="filtroEstiloPrenda" class="form-select form-select-sm rounded-pill">
                                         <option value="todos" selected>Deportivas y Formales</option>
-                                        <option value="Deportiva">🏃 Deportiva</option>
-                                        <option value="Formal">👔 Formal</option>
+                                        <option value="Deportiva">Deportiva</option>
+                                        <option value="Formal">Formal</option>
                                     </select>
                                 </div>
 
@@ -567,8 +592,8 @@
                                     </label>
                                     <select id="filtroVisibilidadPrenda" class="form-select form-select-sm rounded-pill">
                                         <option value="todos" selected>Activas e Inactivas</option>
-                                        <option value="activas">👁️ Solo Activas</option>
-                                        <option value="inactivas">🚫 Solo Inactivas</option>
+                                        <option value="activas">Solo Activas</option>
+                                        <option value="inactivas">Solo Inactivas</option>
                                     </select>
                                 </div>
 
@@ -588,7 +613,7 @@
                     </div>
                 </div>
 
-                <!-- GRILLA IZQUIERDA + RECUADRO DERECHO DE EDICIÓN -->
+                <!-- El siguiente contenedor organiza la cuadrícula de prendas confeccionadas y su panel lateral de edición -->
                 <div class="row g-4 align-items-start">
                     <div class="col-12" id="columnaGrillaPrendas">
                         <div class="row g-3" id="contenedorTarjetasPrendas"></div>
@@ -598,22 +623,24 @@
                         <div class="fabric-detail-panel p-4 rounded-4 shadow">
                             <div class="editing-alert-banner mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                                 <div>
-                                    <span class="badge bg-dark text-warning">✏️ EDITANDO PRENDA</span>
+                                    <span class="badge bg-dark text-warning">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>EDITANDO PRENDA
+                                    </span>
                                     <small class="fw-bold d-block mt-1">Modifica sus datos o tallas abajo.</small>
                                 </div>
                                 <button type="button" id="btnTerminarEdicionPrendaDerechaArriba" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-1">
-                                    ✅ Terminar edición
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Terminar edición
                                 </button>
                             </div>
 
                             <div class="d-flex justify-content-between align-items-start mb-3 pb-2 border-bottom">
                                 <div>
                                     <div class="d-flex flex-wrap gap-1 mb-1">
-                                        <span class="badge bg-marybet-cafe text-white" id="panelPrendaBadgeEstilo">🏃 Deportiva</span>
+                                        <span class="badge bg-marybet-cafe text-white" id="panelPrendaBadgeEstilo">Deportiva</span>
                                         <span class="badge bg-dark text-warning" id="panelPrendaBadgeTotal">Total: 0 uds.</span>
                                     </div>
                                     <h2 class="h4 fw-bold mb-0" id="panelPrendaTituloVista" style="font-family: Georgia, serif; color: #060407;">Polera Escolar</h2>
-                                    <small class="fw-bold" style="color: #5B4A30;" id="panelPrendaInstitucionVista">🏫 Liceo San Nicolás</small>
+                                    <small class="fw-bold" style="color: #5B4A30;" id="panelPrendaInstitucionVista">Liceo San Nicolás</small>
                                 </div>
                                 <button type="button" id="btnCerrarPanelDerechoPrenda" class="btn-close" aria-label="Cerrar panel"></button>
                             </div>
@@ -621,7 +648,9 @@
                             <div class="garment-img-container rounded-3 mb-3 position-relative" style="height: 165px;">
                                 <img src="../assets/img/polera-deportiva-01.jpg" id="panelPrendaImgPreview" alt="Vista previa prenda" class="garment-stock-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div class="garment-img-placeholder" style="display: none;">
-                                    <span class="fs-2">👕</span>
+                                    <span class="mb-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                                    </span>
                                     <small class="fw-bold">Vista Previa de Imagen</small>
                                 </div>
                             </div>
@@ -629,7 +658,7 @@
                             <div class="form-check form-switch p-2 px-3 rounded-3 sirve-para-box d-flex align-items-center justify-content-between mb-3">
                                 <div>
                                     <label class="form-check-label small fw-bold d-block" for="panelPrendaCheckActiva" style="color: #060407;">
-                                        👁️ Visible a Clientes en Catálogo
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Visible a Clientes en Catálogo
                                         <span class="help-q-mark" tabindex="0" data-help="Si desactivas esta opción, la prenda queda inactiva y no se mostrará a los clientes, pero conservas su registro en inventario.">?</span>
                                     </label>
                                 </div>
@@ -638,7 +667,7 @@
 
                             <div class="p-3 rounded-3 manual-adjust-box mb-3">
                                 <h3 class="h6 fw-bold mb-2" style="color: #060407;">
-                                    📏 Stock Independiente por Talla
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>Stock Independiente por Talla
                                     <span class="help-q-mark" tabindex="0" data-help="Cambia el número de unidades de cualquier talla (S, M, L, XL o XXL). Cada talla guarda su propio stock por separado.">?</span>
                                 </h3>
                                 <div class="row g-2 text-center">
@@ -667,7 +696,7 @@
 
                             <div class="p-3 rounded-3 border bg-white mb-3">
                                 <span class="small fw-bold text-uppercase d-block mb-2" style="color: #060407;">
-                                    ✏️ Modificar Datos e Imagen de la Prenda
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Modificar Datos e Imagen de la Prenda
                                 </span>
                                 <div class="row g-2">
                                     <div class="col-12">
@@ -681,8 +710,8 @@
                                     <div class="col-12">
                                         <label class="small fw-bold mb-1" style="color: #060407;">Categoría (Deportiva / Formal):</label>
                                         <select id="panelPrendaSelectEstilo" class="form-select form-select-sm">
-                                            <option value="Deportiva">🏃 Deportiva</option>
-                                            <option value="Formal">👔 Formal</option>
+                                            <option value="Deportiva">Deportiva</option>
+                                            <option value="Formal">Formal</option>
                                         </select>
                                     </div>
                                     <div class="col-12">
@@ -699,7 +728,7 @@
                                     </div>
                                     <div class="col-12 mt-2">
                                         <button type="button" id="btnGuardarCambiosPanelPrenda" class="btn btn-sm btn-marybet-primary w-100 rounded-pill py-2">
-                                            💾 Guardar Cambios de la Prenda
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar Cambios de la Prenda
                                         </button>
                                     </div>
                                 </div>
@@ -707,7 +736,7 @@
 
                             <div class="p-3 rounded-3 manual-adjust-box mb-3">
                                 <strong class="small text-danger d-block mb-1">
-                                    📉 Mermar Prenda Dañada por Talla
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Mermar Prenda Dañada por Talla
                                     <span class="help-q-mark" tabindex="0" data-help="Descuenta unidades defectuosas de una talla específica y deja registrado el motivo en el historial de movimientos.">?</span>
                                 </strong>
                                 <small class="d-block mb-2" style="color: #5B4A30; font-weight: 600;" id="panelPrendaTextoMerma">Sin mermas recientes.</small>
@@ -738,10 +767,10 @@
 
                             <div class="d-flex justify-content-between align-items-center pt-2 border-top">
                                 <button type="button" id="btnPanelEliminarPrenda" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold">
-                                    🗑️ Eliminar Prenda
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>Eliminar Prenda
                                 </button>
                                 <button type="button" id="btnTerminarEdicionPrendaDerechaAbajo" class="btn btn-sm btn-finish-editing-green rounded-pill px-4 py-1">
-                                    ✅ Terminar edición
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Terminar edición
                                 </button>
                             </div>
                         </div>
@@ -749,12 +778,14 @@
                 </div>
             </div>
 
-            <!-- MODAL 1: INGRESAR NUEVA TELA, HILO O CIERRE -->
+            <!-- El siguiente cuadro modal gestiona el alta de nuevas telas, hilos o cierres en bodega -->
             <div id="modalNuevaTela" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 620px;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                        <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">➕ Registrar Nueva Tela, Hilo o Cierre</h3>
-                        <button type="button" id="btnCerrarModalNueva" class="btn-close"></button>
+                        <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Registrar Nueva Tela, Hilo o Cierre
+                        </h3>
+                        <button type="button" id="btnCerrarModalNueva" class="btn-close" aria-label="Cerrar ventana"></button>
                     </div>
 
                     <form id="formNuevaTela">
@@ -762,9 +793,9 @@
                             <div class="col-12 col-sm-4">
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;">Clase de Insumo</label>
                                 <select id="nuevoClaseInsumo" class="form-select form-select-sm">
-                                    <option value="tela" selected>📦 Tela (Por Metros)</option>
-                                    <option value="hilo">🧵 Hilo (Por Unidades)</option>
-                                    <option value="cierre">🧥 Cierre (Por Unidades)</option>
+                                    <option value="tela" selected>Tela (Por Metros)</option>
+                                    <option value="hilo">Hilo (Por Unidades)</option>
+                                    <option value="cierre">Cierre (Por Unidades)</option>
                                 </select>
                             </div>
                             <div class="col-12 col-sm-4">
@@ -787,9 +818,9 @@
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;">Calidad de Tela</label>
                                 <select id="nuevoCalidadTela" class="form-select form-select-sm">
                                     <option value="Estándar Escolar / Deportiva" selected>Estándar Escolar / Deportiva</option>
-                                    <option value="Antifluido (Trajes Clínicos)">💧 Antifluido (Trajes Clínicos)</option>
-                                    <option value="Fluido">🌊 Fluido</option>
-                                    <option value="Impermeable Engomada">☔ Impermeable Engomada</option>
+                                    <option value="Antifluido (Trajes Clínicos)">Antifluido (Trajes Clínicos)</option>
+                                    <option value="Fluido">Fluido</option>
+                                    <option value="Impermeable Engomada">Impermeable Engomada</option>
                                     <option value="N/A (Hilo o Cierre)">N/A (Hilo o Cierre)</option>
                                 </select>
                             </div>
@@ -831,21 +862,25 @@
 
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
                             <button type="button" id="btnCancelarNuevaTela" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold">Cancelar</button>
-                            <button type="submit" class="btn btn-sm btn-marybet-primary rounded-pill px-4 py-2">💾 Guardar en Inventario</button>
+                            <button type="submit" class="btn btn-sm btn-marybet-primary rounded-pill px-4 py-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar en Inventario
+                            </button>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <!-- MODAL 2: AGREGAR NUEVA PRENDA ESCOLAR AL STOCK -->
+            <!-- El siguiente cuadro modal registra nuevos modelos de uniformes escolares con stock desglosado por talla -->
             <div id="modalGestionPrenda" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg" style="max-height: 92vh; overflow-y: auto;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <div>
                             <span class="section-eyebrow" style="font-size: 0.75rem;">Nuevo Registro de Uniforme Escolar</span>
-                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">👕 Agregar Nueva Prenda al Stock</h3>
+                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Agregar Nueva Prenda al Stock
+                            </h3>
                         </div>
-                        <button type="button" id="btnCerrarModalPrenda" class="btn-close"></button>
+                        <button type="button" id="btnCerrarModalPrenda" class="btn-close" aria-label="Cerrar ventana"></button>
                     </div>
 
                     <form id="formGestionPrenda">
@@ -863,8 +898,8 @@
                             <div class="col-12 col-sm-4">
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;">Categoría (Deportiva / Formal)</label>
                                 <select id="prendaEstilo" class="form-select form-select-sm">
-                                    <option value="Deportiva" selected>🏃 Deportiva</option>
-                                    <option value="Formal">👔 Formal</option>
+                                    <option value="Deportiva" selected>Deportiva</option>
+                                    <option value="Formal">Formal</option>
                                 </select>
                             </div>
 
@@ -886,7 +921,7 @@
                             <div class="col-12 mt-2">
                                 <div class="p-3 rounded-3 border bg-white">
                                     <label class="form-label small fw-bold d-block mb-2" style="color: #060407;">
-                                        📏 Cantidad Inicial de Stock por cada Talla:
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>Cantidad Inicial de Stock por cada Talla:
                                     </label>
                                     <div class="row g-2 text-center">
                                         <div class="col">
@@ -917,7 +952,7 @@
                                 <div class="form-check form-switch p-2 px-3 rounded-3 sirve-para-box d-flex align-items-center justify-content-between">
                                     <div>
                                         <label class="form-check-label small fw-bold d-block" for="checkPrendaActiva" style="color: #060407;">
-                                            👁️ Prenda Activa (Mostrar a los clientes en el catálogo público)
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Prenda Activa (Mostrar a los clientes en el catálogo público)
                                         </label>
                                     </div>
                                     <input class="form-check-input ms-2" type="checkbox" id="checkPrendaActiva" style="width: 2.6em; height: 1.35em; cursor: pointer;" checked>
@@ -928,26 +963,30 @@
                         <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
                             <button type="button" id="btnCancelarModalPrenda" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold">Cancelar</button>
                             <button type="submit" class="btn btn-sm btn-marybet-primary rounded-pill px-4 py-2">
-                                💾 Guardar Prenda en Stock
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>Guardar Prenda en Stock
                             </button>
                         </div>
                     </form>
                 </div>
             </div>
 
-            <!-- MODAL 3: CONFIGURAR ALERTAS DE STOCK -->
+            <!-- El siguiente cuadro modal permite ajustar los umbrales mínimos de reposición por insumo -->
             <div id="modalConfigurarAlertas" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <div>
                             <span class="section-eyebrow" style="font-size: 0.75rem;">Prevención de Quiebres de Stock</span>
-                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">⚙️ Configurar Límites de Alerta de Stock</h3>
+                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Configurar Límites de Alerta de Stock
+                            </h3>
                         </div>
-                        <button type="button" id="btnCerrarModalAlertas" class="btn-close"></button>
+                        <button type="button" id="btnCerrarModalAlertas" class="btn-close" aria-label="Cerrar ventana"></button>
                     </div>
 
                     <div class="p-3 rounded-3 mb-3 sirve-para-box" style="color: #060407;">
-                        <strong class="d-block small mb-1">ℹ️ ¿Qué sucede al modificar estos números?</strong>
+                        <strong class="d-block small mb-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>¿Qué sucede al modificar estos números?
+                        </strong>
                         <p class="small mb-1">
                             El número que configures corresponde al <strong>Umbral de Stock Crítico</strong> de cada tela (en metros) o hilo/cierre (en unidades):
                         </p>
@@ -959,7 +998,7 @@
                     </div>
 
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
-                        <span class="small fw-bold" style="color: #060407;">Usa las flechas (▲/▼) o escribe el mínimo para cada insumo:</span>
+                        <span class="small fw-bold" style="color: #060407;">Ajusta con los controles o escribe el mínimo para cada insumo:</span>
                         <div class="d-flex align-items-center gap-2">
                             <small class="fw-bold" style="color: #5B4A30;">Aplicar a todas las telas:</small>
                             <input type="number" id="inputUmbralGlobalTelas" class="form-control form-control-sm text-center" style="width: 75px;" min="1" max="500" placeholder="20">
@@ -971,20 +1010,24 @@
 
                     <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
                         <button type="button" id="btnCancelarAlertas" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold">Cancelar</button>
-                        <button type="button" id="btnGuardarAlertas" class="btn btn-sm btn-finish-editing-green rounded-pill px-4 py-2">✅ Terminar edición y Guardar</button>
+                        <button type="button" id="btnGuardarAlertas" class="btn btn-sm btn-finish-editing-green rounded-pill px-4 py-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Terminar edición y Guardar
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- MODAL 4: HISTORIAL DE MOVIMIENTOS -->
+            <!-- El siguiente cuadro modal presenta el registro histórico auditable de movimientos de inventario (Kardex) -->
             <div id="modalHistorialMovimientos" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 860px; width: 100%; max-height: 90vh; overflow-y: auto;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <div>
                             <span class="section-eyebrow" style="font-size: 0.75rem;">Trazabilidad y Kardex de Bodega (Tabla `movimientos_inventario`)</span>
-                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">📋 Historial de Movimientos, Ingresos y Mermas</h3>
+                            <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Historial de Movimientos, Ingresos y Mermas
+                            </h3>
                         </div>
-                        <button type="button" id="btnCerrarModalHistorial" class="btn-close"></button>
+                        <button type="button" id="btnCerrarModalHistorial" class="btn-close" aria-label="Cerrar ventana"></button>
                     </div>
 
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
@@ -1081,11 +1124,14 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS Local -->
+    <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar-rol.js?v=6"></script>
 
     <!-- =================================================================
-         LÓGICA COMPLETA Y SINCRONIZADA DEL INVENTARIO (inventario.html)
+         CONTROLADOR DEL SISTEMA ERP DE INVENTARIO, PRENDAS Y KARDEX
+         El siguiente bloque gestiona las existencias de materias primas,
+         el stock de uniformes por talla, las alertas críticas y el Kardex.
     ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -1093,6 +1139,7 @@
             const TALLAS_OFICIALES = ['S', 'M', 'L', 'XL', 'XXL'];
             const URL_API_INVENTARIO = '../backend/api/inventario.php';
 
+            // El siguiente escuchador previene que los indicadores de ayuda (?) activen botones contenedores
             document.addEventListener('click', function (e) {
                 if (e.target.classList.contains('help-q-mark')) {
                     e.preventDefault();
@@ -1100,13 +1147,16 @@
                 }
             });
 
-            function obtenerCabecerasAuth() {
+            const obtenerCabecerasAuth = window.marybetCabecerasAuth || function () {
                 const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
                 const headers = { 'Content-Type': 'application/json' };
                 if (token) headers['Authorization'] = 'Bearer ' + token;
                 return headers;
-            }
+            };
 
+            /**
+             * La siguiente función transmite operaciones transaccionales al endpoint inventario.php.
+             */
             async function enviarPeticionInventario(payload) {
                 try {
                     const resp = await fetch(URL_API_INVENTARIO, {
@@ -1121,15 +1171,19 @@
                 }
             }
 
+            /**
+             * La siguiente función presenta notificaciones operativas de estado en la cabecera del módulo.
+             */
             function mostrarBannerInventario(msg, tipo = 'exito') {
                 const banner = document.getElementById('bannerNotificacionInventario');
-                if (!banner) return;
-                banner.textContent = msg;
-                banner.className = `auth-status-banner visible ${tipo === 'exito' ? 'banner-success' : 'banner-error'}`;
-                setTimeout(() => banner.classList.remove('visible'), 4000);
+                if (window.marybetMostrarBanner) {
+                    window.marybetMostrarBanner(banner, msg, tipo, 4000);
+                }
             }
 
-            // 1. LOGO REALIZADO POR COORDENADAS SVG (VERDE, AMARILLO Y ROJO)
+            /**
+             * La siguiente función genera el pictograma vectorial de cubo de inventario según su nivel de alerta.
+             */
             function iconoStockSVG(nivel) {
                 let colorRelleno = '#2ecc71';
                 let colorBorde = '#0f5132';
@@ -1166,12 +1220,7 @@
                 return 'Polerón: 1.80m (M-L) | Pantalón: 1.20m (Doble ancho)';
             }
 
-            // 2. MODO OSCURO
-            document.getElementById('btnModoOscuro').addEventListener('click', function () {
-                document.body.classList.toggle('dark-mode');
-            });
-
-            // 3. ALTERNAR ENTRE "TELAS, HILOS Y CIERRES" Y "STOCK DE PRENDAS"
+            // La siguiente sección administra la navegación por pestañas entre el inventario de insumos textiles y el stock de prendas escolares.
             const btnTabInsumos = document.getElementById('btnTabInsumos');
             const btnTabPrendas = document.getElementById('btnTabPrendas');
             const seccionInsumos = document.getElementById('seccionInsumosTaller');
@@ -1205,7 +1254,7 @@
             btnTabInsumos.addEventListener('click', () => cambiarSeccionInventario('insumos'));
             btnTabPrendas.addEventListener('click', () => cambiarSeccionInventario('prendas'));
 
-            // 4. CATÁLOGO DE TELAS, CALIDAD FLUIDO / ANTIFLUIDO, HILOS Y CIERRES
+            // El siguiente bloque define el catálogo inicial de respaldo para telas, calidades técnicas, hilos y cierres de confección.
             let catalogoTelas = [
                 {
                     id: 1, clase: 'tela', codigo: 'TEL-001', nombre: 'Franela Algodón Cardado', tipo: 'Franela',
@@ -1316,7 +1365,7 @@
                 });
             }
 
-            // 5. SECCIÓN DE STOCK DE PRENDAS ESCOLARES + SINCRONIZACIÓN REAL
+            // La siguiente sección administra el catálogo de prendas escolares por talla y su sincronización con el servidor MySQL.
             const prendasPorDefecto = [
                 {
                     id: 501,
@@ -1456,10 +1505,13 @@
                 columnaDetallePrenda.classList.remove('d-none');
 
                 const totalUds = calcularTotalPrenda(prenda);
-                document.getElementById('panelPrendaBadgeEstilo').textContent = prenda.estilo === 'Deportiva' ? '🏃 Deportiva' : '👔 Formal';
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                document.getElementById('panelPrendaBadgeEstilo').innerHTML = prenda.estilo === 'Deportiva'
+                    ? `${window.marybetIcono('activity', 13, 'me-1')} Deportiva`
+                    : `${window.marybetIcono('briefcase', 13, 'me-1')} Formal`;
                 document.getElementById('panelPrendaBadgeTotal').textContent = `Total: ${totalUds} uds.`;
                 document.getElementById('panelPrendaTituloVista').textContent = prenda.nombre;
-                document.getElementById('panelPrendaInstitucionVista').textContent = `🏫 ${prenda.institucion}`;
+                document.getElementById('panelPrendaInstitucionVista').innerHTML = `${window.marybetIcono('building', 13, 'me-1')} ${esc(prenda.institucion)}`;
 
                 const imgPreview = document.getElementById('panelPrendaImgPreview');
                 imgPreview.style.display = 'block';
@@ -1485,6 +1537,9 @@
                 document.getElementById('panelPrendaTextoMerma').textContent = prenda.ultimaMerma || 'Sin mermas recientes.';
 
                 renderizarPrendasEscolares();
+                if (window.marybetEnfocarPanelMovil) {
+                    window.marybetEnfocarPanelMovil(columnaDetallePrenda);
+                }
             }
 
             function cerrarPanelDetallePrenda() {
@@ -1564,10 +1619,10 @@
 
                 if (cerrarAlGuardar) {
                     cerrarPanelDetallePrenda();
-                    mostrarBannerInventario(`✅ Edición finalizada para "${prenda.nombre}". Ya está actualizada en el catálogo de clientes.`, 'exito');
+                    mostrarBannerInventario(`Edición finalizada para "${prenda.nombre}". Ya está actualizada en el catálogo de clientes.`, 'exito');
                 } else {
                     abrirPanelDetallePrenda(prenda.id);
-                    mostrarBannerInventario(`💾 Cambios guardados en "${prenda.nombre}".`, 'exito');
+                    mostrarBannerInventario(`Cambios guardados en "${prenda.nombre}".`, 'exito');
                 }
             }
 
@@ -1612,7 +1667,7 @@
                 });
 
                 abrirPanelDetallePrenda(prenda.id);
-                mostrarBannerInventario(`📉 Merma de ${cantM} ud(s) en Talla ${tallaM} registrada.`, 'exito');
+                mostrarBannerInventario(`Merma de ${cantM} ud(s) en Talla ${tallaM} registrada.`, 'exito');
             });
 
             document.getElementById('btnPanelEliminarPrenda').addEventListener('click', async function () {
@@ -1626,7 +1681,7 @@
                     guardarPrendasEnStorage();
                     cerrarPanelDetallePrenda();
                     await enviarPeticionInventario({ accion: 'eliminar_prenda', id: idBorrar });
-                    mostrarBannerInventario(`🗑️ Prenda "${prenda.nombre}" eliminada del inventario.`, 'exito');
+                    mostrarBannerInventario(`Prenda "${prenda.nombre}" eliminada del inventario.`, 'exito');
                 }
             });
 
@@ -1685,39 +1740,47 @@
                     const nivelTalla = stockDeEstaTalla <= 3 ? 'critico' : (stockDeEstaTalla <= 6 ? 'medio' : 'alto');
                     const seleccionada = prendaSeleccionadaId === prenda.id ? 'garment-card-selected' : '';
 
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                    const imgSegura = (window.marybetUrlImagenSegura || (u => u))(prenda.imagen);
+                    const iconoEstiloCard = esDeportiva ? window.marybetIcono('activity', 13, 'me-1') : window.marybetIcono('briefcase', 13, 'me-1');
+                    const iconoPlaceholderCard = esDeportiva ? window.marybetIcono('activity', 36) : window.marybetIcono('shirt', 36);
+                    const iconoVisibilidadCard = prenda.activa
+                        ? `${window.marybetIcono('eye', 13, 'me-1')} Activa`
+                        : `${window.marybetIcono('eye-off', 13, 'me-1')} Inactiva`;
+
                     const col = document.createElement('div');
                     col.className = claseColPrenda;
                     col.innerHTML = `
-                        <div class="shadcn-card garment-stock-card h-100 d-flex flex-column justify-content-between overflow-hidden ${!prenda.activa ? 'garment-card-inactive' : ''} ${seleccionada}" data-id="${prenda.id}">
+                        <div class="shadcn-card garment-stock-card h-100 d-flex flex-column justify-content-between overflow-hidden ${!prenda.activa ? 'garment-card-inactive' : ''} ${seleccionada}" data-id="${Number(prenda.id) || 0}">
                             
                             <div>
                                 <div class="garment-img-container position-relative">
-                                    <img src="${prenda.imagen}" alt="${prenda.nombre}" class="garment-stock-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="${esc(imgSegura)}" alt="${esc(prenda.nombre)}" class="garment-stock-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="garment-img-placeholder" style="display: none;">
-                                        <span class="fs-1 mb-1">${esDeportiva ? '🏃' : '👔'}</span>
-                                        <strong class="small d-block">${prenda.nombre}</strong>
-                                        <small class="text-white-50">${prenda.institucion}</small>
+                                        <span class="mb-1">${iconoPlaceholderCard}</span>
+                                        <strong class="small d-block">${esc(prenda.nombre)}</strong>
+                                        <small class="text-white-50">${esc(prenda.institucion)}</small>
                                     </div>
 
                                     <span class="badge ${esDeportiva ? 'bg-primary' : 'bg-dark text-warning'} position-absolute top-0 start-0 m-2 px-3 py-1 rounded-pill shadow-sm">
-                                        ${esDeportiva ? '🏃 Deportiva' : '👔 Formal'}
+                                        ${iconoEstiloCard} ${esDeportiva ? 'Deportiva' : 'Formal'}
                                     </span>
 
                                     <button type="button" class="btn btn-sm ${prenda.activa ? 'btn-finish-editing-green' : 'btn-secondary'} position-absolute top-0 end-0 m-2 px-2 py-1 rounded-pill shadow-sm fw-bold btn-toggle-visibilidad" style="font-size: 0.72rem;">
-                                        ${prenda.activa ? '👁️ Activa' : '🚫 Inactiva'}
+                                        ${iconoVisibilidadCard}
                                     </button>
                                 </div>
 
                                 <div class="p-3 pb-2">
                                     <div class="d-flex justify-content-between align-items-center mb-1 gap-1">
                                         <span class="small fw-bold text-uppercase text-truncate" style="color: var(--color-cafe);">
-                                            🏫 ${prenda.institucion}
+                                            ${window.marybetIcono('building', 13, 'me-1')} ${esc(prenda.institucion)}
                                         </span>
                                         <span class="badge bg-marybet-cafe text-white flex-shrink-0">Total: ${stockTotalPrenda}</span>
                                     </div>
 
-                                    <h3 class="h6 fw-bold mb-1" style="font-family: Georgia, serif;">${prenda.nombre}</h3>
-                                    <p class="small subtitle-adaptive mb-2" style="font-size: 0.8rem;">${prenda.descripcion}</p>
+                                    <h3 class="h6 fw-bold mb-1" style="font-family: Georgia, serif;">${esc(prenda.nombre)}</h3>
+                                    <p class="small subtitle-adaptive mb-2" style="font-size: 0.8rem;">${esc(prenda.descripcion)}</p>
 
                                     <div class="p-2 rounded-3 bg-white border mb-2">
                                         <div class="d-flex justify-content-between gap-1">
@@ -1758,7 +1821,7 @@
                                 </div>
 
                                 <button type="button" class="btn btn-sm btn-marybet-primary w-100 rounded-pill py-1 btn-modificar-prenda">
-                                    Ver o ajustar ▸
+                                    Ver o ajustar ${window.marybetIcono('chevron-right', 14, 'ms-1')}
                                 </button>
                             </div>
 
@@ -1836,7 +1899,7 @@
                 el.addEventListener('change', renderizarPrendasEscolares);
             });
 
-            // 6. MODAL PARA "+ AGREGAR NUEVA PRENDA"
+            // La siguiente sección controla la ventana modal destinada al registro de nuevas prendas institucionales en el catálogo.
             const modalPrenda = document.getElementById('modalGestionPrenda');
             const formGestionPrenda = document.getElementById('formGestionPrenda');
             let imagenSubidaDataURL = null;
@@ -1898,10 +1961,10 @@
                 await sincronizarPrendaConServidor(nuevaPrenda);
                 renderizarPrendasEscolares();
                 abrirPanelDetallePrenda(nuevaPrenda.id);
-                mostrarBannerInventario('✅ Nueva prenda guardada y sincronizada con el catálogo de clientes.', 'exito');
+                mostrarBannerInventario('Nueva prenda guardada y sincronizada con el catálogo de clientes.', 'exito');
             });
 
-            // 7. MODAL DE HISTORIAL DE MOVIMIENTOS
+            // La siguiente sección gestiona la ventana modal de auditoría e historial cronológico de movimientos de bodega.
             const modalHistorial = document.getElementById('modalHistorialMovimientos');
             let filtroTipoHistorial = 'todos';
 
@@ -1936,12 +1999,13 @@
                     const unidad = m.clase === 'hilo' ? 'hilos' : (m.clase === 'cierre' ? 'cierres' : (m.clase === 'prenda' ? 'uds.' : 'm'));
                     const signoDelta = m.delta > 0 ? `+${m.delta} ${unidad}` : `${m.delta} ${unidad}`;
 
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                     const tr = document.createElement('tr');
                     tr.innerHTML = `
-                        <td class="small text-nowrap">${m.fecha}</td>
+                        <td class="small text-nowrap">${esc(m.fecha)}</td>
                         <td>
-                            <strong class="font-monospace small d-block">${m.codigo}</strong>
-                            <span class="small subtitle-adaptive">${m.insumo}</span>
+                            <strong class="font-monospace small d-block">${esc(m.codigo)}</strong>
+                            <span class="small subtitle-adaptive">${esc(m.insumo)}</span>
                         </td>
                         <td>
                             <span class="badge ${esEntrada ? 'bg-success' : (esMerma ? 'bg-danger' : 'bg-warning text-dark')} d-inline-flex align-items-center">
@@ -1949,10 +2013,10 @@
                             </span>
                         </td>
                         <td class="fw-bold ${esEntrada ? 'text-success' : 'text-danger'}">
-                            ${signoDelta}
+                            ${esc(signoDelta)}
                         </td>
-                        <td class="fw-bold">${m.stockResultante} ${unidad}</td>
-                        <td class="small">${m.motivo}</td>
+                        <td class="fw-bold">${Number(m.stockResultante) || 0} ${unidad}</td>
+                        <td class="small">${esc(m.motivo)}</td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -1974,7 +2038,7 @@
                 });
             });
 
-            // 8. LÓGICA DE TELAS, HILOS, CIERRES, PAGINACIÓN Y NOTIFICACIONES
+            // La siguiente sección implementa el renderizado paginado, filtrado, edición lateral y alertas de existencias para insumos textiles.
             let columnasVista = 4;
             let paginaActual = 1;
             const itemsPorPagina = 8;
@@ -2000,10 +2064,14 @@
                 return corto ? `${item.cantidad} m` : `${item.cantidad} Metros`;
             }
 
-            function obtenerEtiquetaClase(item) {
-                if (item.clase === 'hilo') return '🧵 Hilo';
-                if (item.clase === 'cierre') return '🧥 Cierre';
-                return '📦 Tela';
+            function obtenerEtiquetaClase(item, conIcono = false) {
+                if (item.clase === 'hilo') {
+                    return conIcono ? `${window.marybetIcono('spool', 13, 'me-1')} Hilo` : 'Hilo';
+                }
+                if (item.clase === 'cierre') {
+                    return conIcono ? `${window.marybetIcono('sliders', 13, 'me-1')} Cierre` : 'Cierre';
+                }
+                return conIcono ? `${window.marybetIcono('package', 13, 'me-1')} Tela` : 'Tela';
             }
 
             function obtenerTelasFiltradasYOrdenadas() {
@@ -2104,18 +2172,20 @@
                         ? `Stock crítico en ${tipoPalabra}: ${item.nombre}`
                         : `Stock bajo en ${tipoPalabra}: ${item.nombre}`;
 
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                    const hexSeguro = (window.marybetColorHexSeguro || (h => h))(item.hex);
                     const notifItem = document.createElement('button');
                     notifItem.type = 'button';
                     notifItem.className = `notification-item-btn text-start w-100 p-3 border-bottom d-flex align-items-start gap-3 ${esCritico ? 'notif-critical' : 'notif-warning'}`;
                     notifItem.innerHTML = `
-                        <div class="notif-color-dot flex-shrink-0 mt-1" style="background-color: ${item.hex};"></div>
+                        <div class="notif-color-dot flex-shrink-0 mt-1" style="background-color: ${hexSeguro};"></div>
                         <div class="flex-grow-1">
-                            <strong class="d-block small mb-1">${iconoStockSVG(nivel)} ${tituloAlerta}</strong>
+                            <strong class="d-block small mb-1">${iconoStockSVG(nivel)} ${esc(tituloAlerta)}</strong>
                             <span class="small d-block subtitle-adaptive">
-                                Color: <strong>${item.color}</strong> | Quedan: <strong class="${esCritico ? 'text-danger' : 'text-dark'}">${formatearCantidad(item, true)}</strong> (Mínimo: ${item.minimo})
+                                Color: <strong>${esc(item.color)}</strong> | Quedan: <strong class="${esCritico ? 'text-danger' : 'text-dark'}">${esc(formatearCantidad(item, true))}</strong> (Mínimo: ${Number(item.minimo) || 0})
                             </span>
                             <small class="text-primary fw-bold d-inline-block mt-1" style="font-size: 0.75rem;">
-                                Ver o ajustar stock ➔
+                                Ver o ajustar stock ${window.marybetIcono('chevron-right', 13, 'ms-1')}
                             </small>
                         </div>
                     `;
@@ -2169,22 +2239,24 @@
                             ? `<span class="badge bg-warning text-dark d-inline-flex align-items-center">${iconoStockSVG('medio')} Medio</span>`
                             : `<span class="badge bg-success d-inline-flex align-items-center">${iconoStockSVG('alto')} Óptimo</span>`);
 
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                    const hexSeguro = (window.marybetColorHexSeguro || (h => h))(item.hex);
                     const fila = document.createElement('div');
                     fila.className = 'p-2 px-3 mb-2 rounded-3 border d-flex flex-wrap justify-content-between align-items-center gap-2 bg-white';
                     fila.innerHTML = `
                         <div class="d-flex align-items-center gap-2">
-                            <span class="notif-color-dot" style="background-color: ${item.hex};"></span>
+                            <span class="notif-color-dot" style="background-color: ${hexSeguro};"></span>
                             <div>
-                                <strong class="small d-block" style="color: #060407;">${item.nombre} (${item.color})</strong>
-                                <small style="color: #5B4A30; font-weight: 600;">Stock actual: <strong>${formatearCantidad(item, true)}</strong> ${badgeEstado}</small>
+                                <strong class="small d-block" style="color: #060407;">${esc(item.nombre)} (${esc(item.color)})</strong>
+                                <small style="color: #5B4A30; font-weight: 600;">Stock actual: <strong>${esc(formatearCantidad(item, true))}</strong> ${badgeEstado}</small>
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-2 ms-auto">
                             <label class="small fw-bold mb-0" style="color: #060407;">Mínimo (${unidad}):</label>
                             <div class="input-group input-group-sm" style="width: 130px;">
-                                <button type="button" class="btn btn-marybet-crema btn-step-threshold" data-id="${item.id}" data-step="-1">▼</button>
-                                <input type="number" class="form-control text-center input-umbral-item" data-id="${item.id}" data-clase="${item.clase}" min="1" max="500" value="${item.minimo}">
-                                <button type="button" class="btn btn-marybet-crema btn-step-threshold" data-id="${item.id}" data-step="1">▲</button>
+                                <button type="button" class="btn btn-marybet-crema btn-step-threshold" data-id="${Number(item.id) || 0}" data-step="-1">${window.marybetIcono('minus', 12)}</button>
+                                <input type="number" class="form-control text-center input-umbral-item" data-id="${Number(item.id) || 0}" data-clase="${esc(item.clase)}" min="1" max="500" value="${Number(item.minimo) || 1}">
+                                <button type="button" class="btn btn-marybet-crema btn-step-threshold" data-id="${Number(item.id) || 0}" data-step="1">${window.marybetIcono('plus', 12)}</button>
                             </div>
                         </div>
                     `;
@@ -2227,7 +2299,7 @@
 
                 const umbrales = catalogoTelas.map(item => ({ id: item.id, minimo: item.minimo }));
                 await enviarPeticionInventario({ accion: 'actualizar_umbrales', umbrales: umbrales });
-                mostrarBannerInventario('✅ Límites de alerta de stock actualizados.', 'exito');
+                mostrarBannerInventario('Límites de alerta de stock actualizados.', 'exito');
             });
 
             function obtenerClaseColumnaBootstrap() {
@@ -2264,38 +2336,40 @@
                         const textoEstado = nivel === 'critico' ? 'Stock Crítico' : (nivel === 'medio' ? 'Stock Medio' : 'Disponible');
                         const activa = telaSeleccionadaId === item.id ? 'fabric-card-selected' : '';
                         const esUnidad = item.clase === 'hilo' || item.clase === 'cierre';
-                        const etiquetaClase = obtenerEtiquetaClase(item);
+                        const etiquetaClase = obtenerEtiquetaClase(item, true);
                         const calidadTxt = item.calidad && !item.calidad.startsWith('N/A') ? item.calidad : item.tipo;
 
+                        const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                        const hexSeguro = (window.marybetColorHexSeguro || (h => h))(item.hex);
                         const colDiv = document.createElement('div');
                         colDiv.className = claseCol;
                         colDiv.innerHTML = `
-                            <div class="fabric-item-card p-3 rounded-4 h-100 d-flex flex-column justify-content-between ${activa}" data-id="${item.id}">
+                            <div class="fabric-item-card p-3 rounded-4 h-100 d-flex flex-column justify-content-between ${activa}" data-id="${Number(item.id) || 0}">
                                 <div>
                                     <div class="d-flex justify-content-between align-items-center mb-2">
-                                        <span class="small font-monospace subtitle-adaptive">${etiquetaClase} • ${item.codigo}</span>
+                                        <span class="small font-monospace subtitle-adaptive">${etiquetaClase} • ${esc(item.codigo)}</span>
                                         <span class="badge ${badgeColor} d-inline-flex align-items-center">
                                             ${iconoStockSVG(nivel)} ${textoEstado}
                                         </span>
                                     </div>
                                     <div class="d-flex align-items-center gap-3 my-2">
-                                        <div class="${esUnidad ? 'thread-spool-thumb' : 'fabric-swatch-thumb'} flex-shrink-0" style="background-color: ${item.hex};" title="Color ${item.color}"></div>
+                                        <div class="${esUnidad ? 'thread-spool-thumb' : 'fabric-swatch-thumb'} flex-shrink-0" style="background-color: ${hexSeguro};" title="Color ${esc(item.color)}"></div>
                                         <div style="min-width: 0;">
-                                            <h3 class="h6 fw-bold mb-0 fabric-card-title">${item.nombre}</h3>
-                                            <span class="small subtitle-adaptive d-block">Color: <strong>${item.color}</strong></span>
-                                            <span class="badge bg-white text-dark border border-dark mt-1" style="font-size: 0.7rem;">${calidadTxt}</span>
+                                            <h3 class="h6 fw-bold mb-0 fabric-card-title">${esc(item.nombre)}</h3>
+                                            <span class="small subtitle-adaptive d-block">Color: <strong>${esc(item.color)}</strong></span>
+                                            <span class="badge bg-white text-dark border border-dark mt-1" style="font-size: 0.7rem;">${esc(calidadTxt)}</span>
                                         </div>
                                     </div>
                                     <p class="small subtitle-adaptive mt-2 mb-2" style="font-size: 0.78rem;">
-                                        <strong>Gasto / Uso:</strong> ${item.rendimiento || item.sirvePara[0]}
+                                        <strong>Gasto / Uso:</strong> ${esc(item.rendimiento || (item.sirvePara && item.sirvePara[0]) || '')}
                                     </p>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-2 gap-1">
                                     <div>
-                                        <span class="fs-5 fw-bold">${formatearCantidad(item, true)}</span>
+                                        <span class="fs-5 fw-bold">${esc(formatearCantidad(item, true))}</span>
                                         <small class="d-block subtitle-adaptive" style="font-size: 0.72rem;">${esUnidad ? 'unidades en taller' : 'metros en bodega'}</small>
                                     </div>
-                                    <span class="btn btn-sm btn-marybet-primary rounded-pill px-3 text-nowrap">Ver o ajustar ▸</span>
+                                    <span class="btn btn-sm btn-marybet-primary rounded-pill px-3">Ver o ajustar ${window.marybetIcono('chevron-right', 14, 'ms-1')}</span>
                                 </div>
                             </div>
                         `;
@@ -2429,6 +2503,9 @@
                 }
 
                 renderizarInventario();
+                if (window.marybetEnfocarPanelMovil) {
+                    window.marybetEnfocarPanelMovil(columnaDetalle);
+                }
             }
 
             function cerrarPanelEdicionInsumo() {
@@ -2441,11 +2518,11 @@
             document.getElementById('btnCerrarDetalle').addEventListener('click', cerrarPanelEdicionInsumo);
             document.getElementById('btnTerminarEdicionInsumo').addEventListener('click', function () {
                 cerrarPanelEdicionInsumo();
-                mostrarBannerInventario('✅ Edición finalizada.', 'exito');
+                mostrarBannerInventario('Edición finalizada.', 'exito');
             });
             document.getElementById('btnTerminarEdicionInsumoAbajo').addEventListener('click', function () {
                 cerrarPanelEdicionInsumo();
-                mostrarBannerInventario('✅ Edición finalizada.', 'exito');
+                mostrarBannerInventario('Edición finalizada.', 'exito');
             });
 
             document.getElementById('btnGuardarClasificacionInsumo').addEventListener('click', async function () {
@@ -2468,7 +2545,7 @@
                     tipo: item.tipo,
                     calidad: item.calidad
                 });
-                mostrarBannerInventario('✅ Categoría y calidad textil actualizadas correctamente.', 'exito');
+                mostrarBannerInventario('Categoría y calidad textil actualizadas correctamente.', 'exito');
             });
 
             async function aplicarAjusteStock(delta, motivoTexto) {
@@ -2533,7 +2610,7 @@
                     catalogoTelas = catalogoTelas.filter(t => t.id !== idBorrar);
                     cerrarPanelEdicionInsumo();
                     await enviarPeticionInventario({ accion: 'eliminar_insumo', id: idBorrar });
-                    mostrarBannerInventario(`🗑️ Insumo "${item.nombre}" dado de baja.`, 'exito');
+                    mostrarBannerInventario(`Insumo "${item.nombre}" dado de baja.`, 'exito');
                 }
             });
 
@@ -2651,10 +2728,13 @@
 
                 renderizarInventario();
                 abrirPanelDetalle(nuevoItem.id);
-                mostrarBannerInventario(`✅ Insumo "${nuevoItem.nombre}" agregado correctamente.`, 'exito');
+                mostrarBannerInventario(`Insumo "${nuevoItem.nombre}" agregado correctamente.`, 'exito');
             });
 
-            // 9. CARGA INICIAL SIN CACHÉ DESDE ../backend/api/inventario.php
+            /**
+             * La siguiente función ejecuta la carga inicial de insumos, prendas y Kardex
+             * desde el endpoint inventario.php evitando respuestas en caché.
+             */
             async function cargarInventarioDesdeMySQL() {
                 try {
                     const resp = await fetch(URL_API_INVENTARIO + '?_t=' + Date.now(), {
@@ -2694,6 +2774,5 @@
             cargarInventarioDesdeMySQL();
         });
     </script>
-    <script src="../assets/js/navbar-rol.js"></script>
 </body>
 </html>

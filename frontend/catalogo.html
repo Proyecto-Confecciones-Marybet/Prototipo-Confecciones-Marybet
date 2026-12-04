@@ -2,20 +2,27 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060407">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Marybet Taller">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/img/LogoCM.png">
     <title>Confecciones Marybet - Catálogo de Prendas</title>
-    <!-- Bootstrap CSS Local -->
+    <!-- El siguiente bloque vincula las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <!-- Hoja de estilos personalizada única -->
-    <link rel="stylesheet" href="../assets/css/styles.css?v=4">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
 </head>
 <body class="bg-previsualizador">
 
-    <!-- ==========================================
-         1. BARRA DE NAVEGACIÓN DUAL (CLIENTE / ADMINISTRADOR)
-    =========================================== -->
+    <!-- =================================================================
+         1. SISTEMA DE NAVEGACIÓN SUPERIOR DUAL (CLIENTE / ADMINISTRADOR)
+         El siguiente bloque define las barras de navegación pública y
+         administrativa controladas dinámicamente según el rol verificado.
+    ================================================================== -->
     <header>
-        <!-- A. NAVBAR VISTA CLIENTE -->
+        <!-- La siguiente sección estructura la barra de navegación orientada a clientes y visitantes -->
         <nav id="navVistaCliente" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5" aria-label="Navegación principal cliente">
             <div class="container-fluid">
                 <a class="navbar-brand d-flex align-items-center flex-shrink-0 me-0" href="index.html">
@@ -44,7 +51,7 @@
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnVolverVistaAdmin" class="btn btn-sm btn-switch-view-gold rounded-pill px-3 py-1 text-nowrap d-none" title="Regresar a la barra de administración del taller">
-                            🔒 Volver a Admin
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Volver a Admin
                         </button>
 
                         <a href="login.html" class="text-white icon-link d-flex align-items-center" aria-label="Cuenta de Usuario" title="Cuenta">
@@ -67,7 +74,7 @@
             </div>
         </nav>
 
-        <!-- B. NAVBAR VISTA ADMINISTRADOR -->
+        <!-- La siguiente sección estructura la barra de navegación operativa para administradores del taller -->
         <nav id="navVistaAdmin" class="navbar navbar-expand-lg navbar-dark bg-marybet-black py-3 px-3 px-lg-5 d-none" aria-label="Navegación administrativa">
             <div class="container-fluid">
                 <div class="d-flex align-items-center gap-3 flex-shrink-0">
@@ -75,7 +82,7 @@
                         <img src="../assets/img/LogoCM.png" alt="Confecciones Marybet" height="52">
                     </a>
                     <span class="badge badge-admin-role d-none d-sm-inline-block">
-                        🔒 Modo Taller / Admin
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Modo Taller / Admin
                     </span>
                 </div>
 
@@ -87,34 +94,34 @@
                     <ul class="navbar-nav w-100 justify-content-evenly align-items-center my-3 my-lg-0 mx-lg-4" style="flex: 1 1 auto;">
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="inventario.html">
-                                📦 Inventario (ERP)
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>Inventario (ERP)
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="dashboard.html">
-                                📊 Dashboard Ventas
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg>Dashboard Ventas
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="clientes.html">
-                                👥 Gestión de Clientes
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Gestión de Clientes
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="previsualizador.html">
-                                👕 Previsualizador 2D
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>Previsualizador 2D
                             </a>
                         </li>
                         <li class="nav-item flex-fill text-center px-1">
                             <a class="nav-link admin-nav-pill d-inline-block text-nowrap" href="cuenta.html">
-                                👤 Mi Cuenta
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi Cuenta
                             </a>
                         </li>
                     </ul>
 
                     <div class="d-flex flex-nowrap justify-content-end align-items-center flex-shrink-0" style="gap: 0.5cm;">
                         <button type="button" id="btnCambiarAVistaCliente" class="btn btn-sm btn-switch-view-outline rounded-pill px-3 py-1 text-nowrap" title="Ver la barra de navegación tal como la ve el cliente">
-                            👁️ Vista Cliente
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>Vista Cliente
                         </button>
 
                         <div class="text-end d-none d-xxl-block text-white lh-sm text-nowrap">
@@ -131,17 +138,21 @@
         </nav>
     </header>
 
-    <!-- =====================================================
-         2. CONTENIDO PRINCIPAL: CATÁLOGO DE PRENDAS (VISTA RETAIL)
-    ====================================================== -->
+    <!-- =================================================================
+         2. CONTENIDO PRINCIPAL: VITRINA PÚBLICA DE PRENDAS Y UNIFORMES
+         El siguiente bloque estructura el encabezado comercial, la barra de
+         búsqueda, los filtros multicriterio y la cuadrícula de productos.
+    ================================================================== -->
     <main class="py-4 px-3 px-lg-5">
         <div class="container-fluid">
 
-            <!-- BANNER SUPERIOR DE TIENDA + MODO OSCURO -->
+            <!-- El siguiente bloque presenta el encabezado del catálogo junto con el acceso directo al diseñador 2D -->
             <div class="retail-banner-top p-4 mb-4 shadow-sm">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
                     <div>
-                        <span class="badge bg-warning text-dark fw-bold mb-2">🧵 CONFECCIÓN PROPIA EN LA CALERA</span>
+                        <span class="badge bg-warning text-dark fw-bold mb-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>CONFECCIÓN PROPIA EN LA CALERA
+                        </span>
                         <h1 class="trabajos-main-title text-white mb-1">Catálogo de Prendas y Uniformes Disponibles</h1>
                         <p class="mb-0 text-white-50">
                             Explora nuestras poleras, pantalones, chaquetas y uniformes escolares disponibles por talla (<strong>S a XXL</strong>). Selecciona tu talla para consultar disponibilidad o encargar directo por WhatsApp.
@@ -150,9 +161,9 @@
 
                     <div class="d-flex align-items-center gap-2">
                         <a href="previsualizador.html" class="btn btn-marybet-crema rounded-pill px-4 py-2">
-                            🎨 ¿Buscas un diseño personalizado? Ir al 2D
+                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>¿Buscas un diseño personalizado? Ir al 2D
                         </a>
-                        <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro">
+                        <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro" aria-label="Activar o desactivar modo oscuro">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                                 <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/>
                             </svg>
@@ -161,18 +172,20 @@
                 </div>
             </div>
 
-            <!-- BARRA DE BÚSQUEDA RETAIL CON LUPA -->
+            <!-- El siguiente bloque dispone el campo de búsqueda instantánea por nombre o institución -->
             <div class="inventory-search-wrapper mb-3">
                 <div class="search-pill-box d-flex align-items-center px-4 py-2 shadow-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#060407" class="me-3 flex-shrink-0" viewBox="0 0 16 16">
-                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#060407" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-3 flex-shrink-0" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                     </svg>
                     <input type="text" id="inputBuscarCatalogo" class="form-control border-0 bg-transparent search-input-field" placeholder="Buscar prenda por nombre, colegio o liceo (ej: Polera Piqué, Pantalón, Chaqueta, Liceo San Nicolás)...">
-                    <button type="button" id="btnLimpiarBusquedaCatalogo" class="btn btn-sm fw-bold d-none" style="color: #060407;" title="Borrar búsqueda">✕</button>
+                    <button type="button" id="btnLimpiarBusquedaCatalogo" class="btn btn-sm fw-bold d-none" style="color: #060407;" title="Borrar búsqueda" aria-label="Borrar búsqueda">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
                 </div>
             </div>
 
-            <!-- BARRA DE FILTROS RETAIL, ORDENAMIENTO Y VISTA DE FILAS (2 EN 2, 3 EN 3, 4 EN 4) -->
+            <!-- El siguiente bloque agrupa los controles de filtrado por colegio, línea textil, talla, orden y densidad de columnas -->
             <div class="inventory-toolbar-card p-3 rounded-4 shadow-sm mb-4">
                 <div class="row g-3 align-items-end justify-content-between">
                     
@@ -201,8 +214,8 @@
                                 </label>
                                 <select id="filtroCatalogoCategoria" class="form-select form-select-sm rounded-pill">
                                     <option value="todos" selected>Todas</option>
-                                    <option value="Deportiva">🏃 Deportiva</option>
-                                    <option value="Formal">👔 Formal</option>
+                                    <option value="Deportiva">Deportiva</option>
+                                    <option value="Formal">Formal</option>
                                 </select>
                             </div>
 
@@ -249,18 +262,18 @@
                 </div>
             </div>
 
-            <!-- GRILLA DE PRODUCTOS DEL CATÁLOGO RETAIL -->
+            <!-- El siguiente contenedor aloja las tarjetas de prendas generadas dinámicamente -->
             <div class="row g-4" id="contenedorProductosCatalogo"></div>
 
-            <!-- MODAL DE VISTA RÁPIDA DE PRODUCTO -->
+            <!-- El siguiente bloque define el cuadro modal de inspección detallada de una prenda y su disponibilidad por talla -->
             <div id="modalDetalleProductoRetail" class="custom-modal-backdrop d-none">
                 <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 720px; width: 100%;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <div>
-                            <span class="section-eyebrow" style="font-size: 0.75rem;" id="modalRetailInstitucion">🏫 Institución</span>
+                            <span class="section-eyebrow" style="font-size: 0.75rem;" id="modalRetailInstitucion">Institución</span>
                             <h3 class="h4 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;" id="modalRetailTitulo">Nombre de Prenda</h3>
                         </div>
-                        <button type="button" id="btnCerrarModalRetail" class="btn-close"></button>
+                        <button type="button" id="btnCerrarModalRetail" class="btn-close" aria-label="Cerrar detalle"></button>
                     </div>
 
                     <div class="row g-4 align-items-center">
@@ -268,14 +281,16 @@
                             <div class="retail-img-box rounded-4 border" style="cursor: default;">
                                 <img src="" id="modalRetailImg" alt="Prenda" class="retail-product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div class="retail-img-placeholder" style="display: none;">
-                                    <span class="fs-1 mb-2">👕</span>
+                                    <span class="mb-2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+                                    </span>
                                     <strong class="small">Confecciones Marybet</strong>
                                 </div>
                             </div>
                         </div>
 
                         <div class="col-12 col-md-6">
-                            <span class="badge bg-dark text-warning mb-2 px-3 py-1 rounded-pill" id="modalRetailEstilo">🏃 Deportiva</span>
+                            <span class="badge bg-dark text-warning mb-2 px-3 py-1 rounded-pill" id="modalRetailEstilo">Deportiva</span>
                             <p class="small mb-3" style="color: #060407;" id="modalRetailDescripcion"></p>
 
                             <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
@@ -284,7 +299,7 @@
                             </div>
 
                             <a href="#" id="modalRetailBtnWhatsapp" target="_blank" class="btn btn-whatsapp-ready w-100 rounded-pill py-2 fw-bold">
-                                📲 Consultar / Encargar por WhatsApp
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Consultar / Encargar por WhatsApp
                             </a>
                         </div>
                     </div>
@@ -295,7 +310,9 @@
     </main>
 
     <!-- =================================================================
-         3. PIE DE PÁGINA (FOOTER)
+         3. PIE DE PÁGINA INSTITUCIONAL (FOOTER)
+         El siguiente bloque exhibe la información de contacto, horarios,
+         dirección del taller y enlaces hacia redes sociales.
     ================================================================== -->
     <footer id="contactos" class="footer-marybet py-5 px-3 px-lg-5 mt-5">
         <div class="container">
@@ -352,11 +369,14 @@
         </div>
     </footer>
 
-    <!-- Bootstrap JS Local -->
+    <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/navbar-rol.js?v=6"></script>
 
     <!-- =================================================================
-         MOTOR DEL CATÁLOGO RETAIL SINCRONIZADO EN TIEMPO REAL CON INVENTARIO
+         CONTROLADOR DEL CATÁLOGO PÚBLICO DE PRENDAS ESCOLARES
+         El siguiente bloque gestiona la consulta asíncrona de stock activo,
+         el filtrado multicriterio, la selección de tallas y la vista rápida.
     ================================================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -365,6 +385,7 @@
             const TALLAS_OFICIALES = ['S', 'M', 'L', 'XL', 'XXL'];
             const TELEFONO_TALLER = '56999999999';
 
+            // El siguiente escuchador previene que los indicadores de ayuda (?) activen controles adyacentes
             document.addEventListener('click', function (e) {
                 if (e.target.classList.contains('help-q-mark')) {
                     e.preventDefault();
@@ -372,12 +393,7 @@
                 }
             });
 
-            // 1. MODO OSCURO
-            document.getElementById('btnModoOscuro').addEventListener('click', function () {
-                document.body.classList.toggle('dark-mode');
-            });
-
-            // 2. CATÁLOGO BASE DE RESPALDO
+            // El siguiente arreglo establece el conjunto de prendas semilla para visualización local de respaldo
             const prendasSemillaActivas = [
                 {
                     id: 501,
@@ -428,6 +444,9 @@
             let listaProductosCatalogo = prendasSemillaActivas;
             let columnasVista = 3;
 
+            /**
+             * La siguiente función determina las clases de grilla responsiva según la densidad de columnas elegida.
+             */
             function obtenerClaseColumnaRetail() {
                 if (columnasVista === 2) return 'col-12 col-md-6';
                 if (columnasVista === 3) return 'col-12 col-md-6 col-lg-4';
@@ -443,6 +462,9 @@
                 });
             });
 
+            /**
+             * La siguiente función construye dinámicamente el listado único de establecimientos educacionales disponibles.
+             */
             function poblarFiltroInstituciones() {
                 const selectInst = document.getElementById('filtroCatalogoInstitucion');
                 const valorPrevio = selectInst.value;
@@ -461,11 +483,16 @@
                 }
             }
 
+            /**
+             * La siguiente función suma el inventario total disponible en todas las tallas de una prenda.
+             */
             function calcularStockTotal(producto) {
                 return TALLAS_OFICIALES.reduce((acc, t) => acc + (parseInt(producto.stockPorTalla?.[t], 10) || 0), 0);
             }
 
-            // 3. RENDERIZAR TARJETAS ESTILO RETAIL
+            /**
+             * La siguiente función filtra, ordena y renderiza las tarjetas del catálogo público con iconografía vectorial.
+             */
             function renderizarCatalogoRetail() {
                 poblarFiltroInstituciones();
 
@@ -508,7 +535,7 @@
                                 <p class="fs-5 fw-bold mb-1">No encontramos prendas disponibles con esos filtros</p>
                                 <p class="small subtitle-adaptive mb-3">Intenta seleccionar otra talla o institución, o diseña tu propia prenda en el Previsualizador 2D.</p>
                                 <a href="previsualizador.html" class="btn btn-marybet-primary rounded-pill px-4 py-2">
-                                    🎨 Ir al Previsualizador 2D
+                                    ${window.marybetIcono('palette', 16, 'me-1')} Ir al Previsualizador 2D
                                 </a>
                             </div>
                         </div>
@@ -528,9 +555,17 @@
                     const hayStockEnTalla = stockTalla > 0;
 
                     const msgWa = encodeURIComponent(
-                        `Hola Confecciones Marybet 👋, vi en su catálogo online la prenda "${prod.nombre}" (${prod.institucion}) y me gustaría consultar disponibilidad / encargar en Talla ${tallaElegida}.`
+                        `Hola Confecciones Marybet, vi en su catálogo online la prenda "${prod.nombre}" (${prod.institucion}) y me gustaría consultar disponibilidad o encargar en Talla ${tallaElegida}.`
                     );
                     const linkWa = `https://wa.me/${TELEFONO_TALLER}?text=${msgWa}`;
+
+                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                    const imgSegura = (window.marybetUrlImagenSegura || (u => u))(prod.imagen);
+                    const iconoEstilo = esDeportiva ? window.marybetIcono('activity', 14, 'me-1') : window.marybetIcono('briefcase', 14, 'me-1');
+                    const iconoPlaceholder = esDeportiva ? window.marybetIcono('activity', 42) : window.marybetIcono('shirt', 42);
+                    const badgeDispHtml = hayStockEnTalla
+                        ? `${window.marybetIcono('check-circle', 14, 'me-1')} Disponible (${esc(tallaElegida)}): ${stockTalla} uds.`
+                        : `${window.marybetIcono('clock', 14, 'me-1')} A pedido en Talla ${esc(tallaElegida)}`;
 
                     const col = document.createElement('div');
                     col.className = claseCol;
@@ -538,35 +573,32 @@
                         <div class="retail-product-card h-100 d-flex flex-column justify-content-between shadow-sm">
                             
                             <div>
-                                <!-- Recuadro de imagen con botón "Disponible..." FIJO ARRIBA A LA IZQUIERDA -->
                                 <div class="retail-img-box" title="Haz clic para ver detalles de la prenda">
                                     <span class="badge ${hayStockEnTalla ? 'bg-success' : 'bg-secondary'} badge-disponible-topleft">
-                                        ${hayStockEnTalla ? `✅ Disponible (${tallaElegida}): ${stockTalla} uds.` : `⏳ A pedido en Talla ${tallaElegida}`}
+                                        ${badgeDispHtml}
                                     </span>
 
-                                    <img src="${prod.imagen}" alt="${prod.nombre}" class="retail-product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                    <img src="${esc(imgSegura)}" alt="${esc(prod.nombre)}" class="retail-product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                     <div class="retail-img-placeholder" style="display: none;">
-                                        <span class="fs-1 mb-1">${esDeportiva ? '🏃' : '👔'}</span>
-                                        <strong class="small d-block">${prod.nombre}</strong>
-                                        <small class="text-white-50">${prod.institucion}</small>
+                                        <span class="mb-2">${iconoPlaceholder}</span>
+                                        <strong class="small d-block">${esc(prod.nombre)}</strong>
+                                        <small class="text-white-50">${esc(prod.institucion)}</small>
                                     </div>
                                 </div>
 
-                                <!-- Información del Producto -->
                                 <div class="p-3 p-md-4 pb-2">
                                     <div class="d-flex justify-content-between align-items-center mb-1 gap-2">
                                         <span class="small fw-bold text-uppercase text-truncate" style="color: var(--color-cafe);">
-                                            🏫 ${prod.institucion}
+                                            ${window.marybetIcono('building', 14, 'me-1')} ${esc(prod.institucion)}
                                         </span>
                                         <span class="badge ${esDeportiva ? 'bg-primary' : 'bg-dark text-warning'} rounded-pill flex-shrink-0">
-                                            ${esDeportiva ? '🏃 Deportiva' : '👔 Formal'}
+                                            ${iconoEstilo} ${esDeportiva ? 'Deportiva' : 'Formal'}
                                         </span>
                                     </div>
 
-                                    <h3 class="h5 fw-bold mb-2" style="font-family: Georgia, serif;">${prod.nombre}</h3>
-                                    <p class="small subtitle-adaptive mb-3">${prod.descripcion}</p>
+                                    <h3 class="h5 fw-bold mb-2" style="font-family: Georgia, serif;">${esc(prod.nombre)}</h3>
+                                    <p class="small subtitle-adaptive mb-3">${esc(prod.descripcion)}</p>
 
-                                    <!-- Selector de Tallas Retail (S, M, L, XL, XXL) -->
                                     <div class="mb-2">
                                         <span class="small fw-bold d-block mb-1">Selecciona tu talla:</span>
                                         <div class="d-flex justify-content-between gap-1">
@@ -584,13 +616,12 @@
                                 </div>
                             </div>
 
-                            <!-- Botones de Acción Retail -->
                             <div class="p-3 p-md-4 pt-2 border-top d-flex flex-column gap-2">
                                 <a href="${linkWa}" target="_blank" class="btn btn-sm btn-whatsapp-ready w-100 rounded-pill py-2 fw-bold">
-                                    📲 Encargar / Consultar Talla ${tallaElegida}
+                                    ${window.marybetIcono('message-circle', 15, 'me-1')} Encargar / Consultar Talla ${esc(tallaElegida)}
                                 </a>
                                 <button type="button" class="btn btn-sm btn-marybet-crema w-100 rounded-pill py-1 btn-vista-rapida">
-                                    👁️ Ver detalles de la prenda
+                                    ${window.marybetIcono('eye', 15, 'me-1')} Ver detalles de la prenda
                                 </button>
                             </div>
 
@@ -611,19 +642,24 @@
                 });
             }
 
-            // 4. MODAL DE VISTA RÁPIDA DE PRODUCTO
+            /**
+             * La siguiente función despliega el cuadro modal con el desglose completo de tallas y descripción de una prenda.
+             */
             const modalRetail = document.getElementById('modalDetalleProductoRetail');
 
             function abrirVistaRapidaProducto(prod) {
-                document.getElementById('modalRetailInstitucion').textContent = `🏫 ${prod.institucion}`;
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                document.getElementById('modalRetailInstitucion').innerHTML = `${window.marybetIcono('building', 14, 'me-1')} ${esc(prod.institucion)}`;
                 document.getElementById('modalRetailTitulo').textContent = prod.nombre;
-                document.getElementById('modalRetailEstilo').textContent = prod.estilo === 'Deportiva' ? '🏃 Línea Deportiva' : '👔 Línea Formal';
+                document.getElementById('modalRetailEstilo').innerHTML = prod.estilo === 'Deportiva'
+                    ? `${window.marybetIcono('activity', 14, 'me-1')} Línea Deportiva`
+                    : `${window.marybetIcono('briefcase', 14, 'me-1')} Línea Formal`;
                 document.getElementById('modalRetailDescripcion').textContent = prod.descripcion;
 
                 const imgEl = document.getElementById('modalRetailImg');
                 imgEl.style.display = 'block';
                 imgEl.nextElementSibling.style.display = 'none';
-                imgEl.src = prod.imagen;
+                imgEl.src = (window.marybetUrlImagenSegura || (u => u))(prod.imagen);
 
                 const tablaTallas = document.getElementById('modalRetailTablaTallas');
                 tablaTallas.innerHTML = TALLAS_OFICIALES.map(t => {
@@ -638,7 +674,7 @@
 
                 const tallaElegida = prod.tallaSeleccionada || 'M';
                 const msgWa = encodeURIComponent(
-                    `Hola Confecciones Marybet 👋, me interesa la prenda "${prod.nombre}" (${prod.institucion}) en Talla ${tallaElegida}.`
+                    `Hola Confecciones Marybet, me interesa la prenda "${prod.nombre}" (${prod.institucion}) en Talla ${tallaElegida}.`
                 );
                 document.getElementById('modalRetailBtnWhatsapp').href = `https://wa.me/${TELEFONO_TALLER}?text=${msgWa}`;
 
@@ -657,7 +693,10 @@
                 document.getElementById(id).addEventListener('change', renderizarCatalogoRetail);
             });
 
-            // 5. SINCRONIZAR EN TIEMPO REAL CON INVENTARIO (LOCALSTORAGE + MYSQL SIN CACHÉ)
+            /**
+             * La siguiente función sincroniza el catálogo público con el endpoint inventario.php
+             * filtrando exclusivamente las prendas activas autorizadas para exhibición.
+             */
             async function cargarCatalogoDesdeMySQL() {
                 let prendasLocalesActivas = null;
                 try {
@@ -715,6 +754,5 @@
             cargarCatalogoDesdeMySQL();
         });
     </script>
-    <script src="../assets/js/navbar-rol.js"></script>
 </body>
 </html>

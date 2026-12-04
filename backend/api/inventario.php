@@ -1,34 +1,54 @@
 <?php
 /**
- * Endpoint API REST de Inventario (Telas, Hilos, Cierres, Prendas por Talla e Historial)
+ * Endpoint API REST de Gestión de Inventario Textil, Catálogo de Prendas por Talla y Kardex.
+ *
+ * El presente controlador administra las existencias de insumos de confección (telas, hilos y cierres),
+ * el catálogo institucional de prendas escolares con control de stock desagregado por talla,
+ * la consulta pública filtrada de prendas activas y la trazabilidad transaccional de movimientos.
+ *
  * Ruta: Prototipo/backend/api/inventario.php
  */
 
-// Evitar que el navegador guarde en caché respuestas antiguas al cambiar entre Admin y Cliente
+/**
+ * El siguiente bloque establece directivas HTTP de control de caché para asegurar la entrega
+ * actualizada de existencias y estados de publicación tanto en vistas administrativas como públicas.
+ */
 header("Cache-Control: no-store, no-cache, must-revalidate, max-age=0");
 header("Pragma: no-cache");
 
+/**
+ * El siguiente conjunto de instrucciones incorpora los módulos de configuración de base de datos y seguridad JWT.
+ */
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/jwt_helper.php';
 
+/**
+ * El siguiente bloque instancia la conexión PDO hacia MySQL y captura el método HTTP de la solicitud.
+ */
 $pdo = obtenerConexionPDO();
-$metodo =$_SERVER['REQUEST_METHOD'];
+$metodo = $_SERVER['REQUEST_METHOD'];
 
 /**
- * Asegura que las tablas insumos y prendas_escolares soporten imágenes completas (LONGTEXT),
- * cierres y calidad textil sin truncar datos.
+ * La siguiente función verifica y adecua la estructura de las tablas relacionales de insumos
+ * y prendas escolares, garantizando el soporte de categorías completas, atributos de calidad textil,
+ * almacenamiento gráfico de alta capacidad (LONGTEXT) y carga de registros iniciales de catálogo.
+ *
+ * @param PDO $pdo Instancia activa de conexión a la base de datos.
+ * @return void
  */
 function inicializarTablasInventario(PDO $pdo) {
-    // 1. Ampliar tabla insumos para cierres y calidad de tela
+    // El siguiente bloque asegura que la tabla de insumos admita las clases tela, hilo y cierre, además del atributo de calidad textil.
     try {
         $pdo->exec("ALTER TABLE insumos MODIFY COLUMN clase ENUM('tela', 'hilo', 'cierre') NOT NULL DEFAULT 'tela'");
         $colsInsumos = $pdo->query("SHOW COLUMNS FROM insumos")->fetchAll(PDO::FETCH_COLUMN);
         if (!in_array('calidad_tela', $colsInsumos)) {
             $pdo->exec("ALTER TABLE insumos ADD COLUMN calidad_tela VARCHAR(80) DEFAULT 'Estándar Escolar / Deportiva' AFTER tipo_categoria");
         }
-    } catch (Exception $e) {}
+    } catch (Exception $e) {
+        // Se omite la interrupción del flujo cuando los metadatos estructurales de la tabla insumos ya están aplicados.
+    }
 
-    // 2. Crear tabla prendas_escolares con LONGTEXT en imagen (Soporta fotos subidas desde PC en Base64 y rutas)
+    // Esta sección crea la tabla de prendas escolares con soporte JSON por talla y almacenamiento LONGTEXT para recursos gráficos.
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS prendas_escolares (
             id_prenda_stock INT AUTO_INCREMENT PRIMARY KEY,
@@ -45,11 +65,14 @@ function inicializarTablasInventario(PDO $pdo) {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
 
-    // Convertir columna imagen a LONGTEXT si antes era VARCHAR(255) para evitar el "código raro" cortado
+    // El siguiente bloque garantiza que la columna de imagen posea el tipo LONGTEXT para admitir fotografías codificadas en Base64 sin truncamiento.
     try {
         $pdo->exec("ALTER TABLE prendas_escolares MODIFY COLUMN imagen LONGTEXT");
-    } catch (Exception $e) {}
+    } catch (Exception $e) {
+        // Se controla cualquier excepción no crítica si la definición de la columna ya corresponde a LONGTEXT.
+    }
 
+    // Esta sección comprueba si el catálogo de prendas escolares se encuentra vacío e inserta la dotación inicial institucional.
     $totalPrendas = (int)$pdo->query("SELECT COUNT(*) FROM prendas_escolares")->fetchColumn();
     if ($totalPrendas === 0) {
         $stmtSeed = $pdo->prepare("
@@ -115,14 +138,53 @@ function inicializarTablasInventario(PDO $pdo) {
     }
 }
 
+/**
+ * La siguiente instrucción ejecuta la verificación estructural de las tablas antes de atender la petición.
+ */
 inicializarTablasInventario($pdo);
 
-// =========================================================================
-// 1. MÉTODO GET: CONSULTAR INSUMOS, PRENDAS E HISTORIAL DE MOVIMIENTOS
-// =========================================================================
+/**
+ * Esta sección procesa las solicitudes HTTP GET, diferenciando entre la consulta pública del catálogo
+ * de prendas activas para clientes y la consulta integral protegida de bodega y Kardex para personal interno.
+ */
 if ($metodo === 'GET') {
     $soloActivas = isset($_GET['solo_activas']) && $_GET['solo_activas'] === '1';
 
+    // Cuando se solicita únicamente el catálogo público, este bloque retorna las prendas habilitadas sin exponer datos internos de bodega.
+    if ($soloActivas) {
+        $filasPrendas = $pdo->query("SELECT * FROM prendas_escolares WHERE activa = 1 ORDER BY id_prenda_stock DESC")->fetchAll();
+
+        $prendasPublicas = array_map(function ($row) {
+            $tallas = json_decode($row['stock_tallas_json'] ?? '{}', true);
+            return [
+                'id'                => (int)$row['id_prenda_stock'],
+                'institucion'       => $row['institucion'],
+                'nombre'            => $row['nombre'],
+                'estilo'            => $row['estilo'],
+                'tallaSeleccionada' => $row['talla_seleccionada'] ?: 'M',
+                'stockPorTalla'     => [
+                    'S'   => (int)($tallas['S'] ?? 0),
+                    'M'   => (int)($tallas['M'] ?? 0),
+                    'L'   => (int)($tallas['L'] ?? 0),
+                    'XL'  => (int)($tallas['XL'] ?? 0),
+                    'XXL' => (int)($tallas['XXL'] ?? 0)
+                ],
+                'activa'            => true,
+                'imagen'            => $row['imagen'] ?: '../assets/img/prenda-colegio.jpg',
+                'descripcion'       => $row['descripcion']
+            ];
+        }, $filasPrendas);
+
+        responderJSON([
+            'exito'   => true,
+            'prendas' => $prendasPublicas
+        ]);
+    }
+
+    // El siguiente bloque restringe la consulta completa de inventario y movimientos exclusivamente a roles administrativos y operativos.
+    requerirRol(['admin', 'operario']);
+
+    // Esta sección recupera y formatea el listado completo de insumos textiles y de mercería registrados en bodega.
     $stmtInsumos = $pdo->query("SELECT * FROM insumos ORDER BY id_insumo ASC");
     $filasInsumos = $stmtInsumos->fetchAll();
 
@@ -147,10 +209,8 @@ if ($metodo === 'GET') {
         ];
     }, $filasInsumos);
 
-    $sqlPrendas = $soloActivas
-        ? "SELECT * FROM prendas_escolares WHERE activa = 1 ORDER BY id_prenda_stock DESC"
-        : "SELECT * FROM prendas_escolares ORDER BY id_prenda_stock DESC";
-    $filasPrendas = $pdo->query($sqlPrendas)->fetchAll();
+    // El siguiente conjunto de instrucciones obtiene y estructura la totalidad de las prendas escolares (activas e inactivas).
+    $filasPrendas = $pdo->query("SELECT * FROM prendas_escolares ORDER BY id_prenda_stock DESC")->fetchAll();
 
     $prendasFormateadas = array_map(function ($row) {
         $tallas = json_decode($row['stock_tallas_json'] ?? '{}', true);
@@ -174,6 +234,7 @@ if ($metodo === 'GET') {
         ];
     }, $filasPrendas);
 
+    // Esta sección consulta los cien movimientos más recientes del historial Kardex asociados a los insumos de bodega.
     $sqlMovs = "
         SELECT 
             m.id_movimiento,
@@ -215,20 +276,31 @@ if ($metodo === 'GET') {
     ]);
 }
 
-// =========================================================================
-// 2. MÉTODO POST: OPERACIONES TRANSACCIONALES DE BODEGA Y PRENDAS
-// =========================================================================
+/**
+ * Esta sección procesa las solicitudes HTTP POST destinadas a ejecutar operaciones transaccionales
+ * sobre insumos de bodega, umbrales críticos y prendas confeccionadas, exigiendo rol autorizado.
+ */
 if ($metodo === 'POST') {
+    $usuarioToken = requerirRol(['admin', 'operario']);
+    $idUsuario = (int)$usuarioToken['id_usuario'];
+
+    // El siguiente gancho evalúa al finalizar la transacción si algún insumo cayó bajo el mínimo para notificar al celular.
+    require_once __DIR__ . '/../config/notificador_stock.php';
+    register_shutdown_function(static function () use ($pdo): void {
+        try { evaluarYNotificarFaltaStock($pdo); } catch (Throwable $e) {}
+    });
+
     $entrada = json_decode(file_get_contents("php://input"), true);
-    if (!$entrada || empty($entrada['accion'])) {
+    if (!is_array($entrada) || empty($entrada['accion'])) {
         responderJSON(['exito' => false, 'mensaje' => 'Solicitud JSON inválida.'], 400);
     }
 
     $accion = $entrada['accion'];
-    $usuarioToken = verificarTokenJWT();
-    $idUsuario = $usuarioToken['id_usuario'] ?? 1;
 
-    // A. CREAR NUEVA TELA, HILO O CIERRE
+    /**
+     * Esta subsección registra un nuevo insumo textil, cono de hilo o cierre en el inventario,
+     * asignando su código identificador único e insertando el movimiento inicial de entrada en el Kardex.
+     */
     if ($accion === 'crear_insumo') {
         $claseReq    = $entrada['clase'] ?? 'tela';
         $clase       = in_array($claseReq, ['tela', 'hilo', 'cierre']) ? $claseReq : 'tela';
@@ -236,7 +308,8 @@ if ($metodo === 'POST') {
         $tipo        = trim($entrada['tipo'] ?? 'Franela');
         $calidad     = trim($entrada['calidad'] ?? 'Estándar Escolar / Deportiva');
         $color       = trim($entrada['color'] ?? 'Azul Marino');
-        $hex         = trim($entrada['hex'] ?? '#1b2a4a');
+        $hexRaw      = trim((string)($entrada['hex'] ?? '#1b2a4a'));
+        $hex         = preg_match('/^#[0-9a-fA-F]{3,6}$/', $hexRaw) ? $hexRaw : '#1b2a4a';
         $cantidad    = max(0, (float)($entrada['cantidad'] ?? 10));
         $minimo      = ($clase === 'hilo' || $clase === 'cierre') ? 8 : 15;
         $descripcion = trim($entrada['descripcion'] ?? '');
@@ -246,6 +319,7 @@ if ($metodo === 'POST') {
             responderJSON(['exito' => false, 'mensaje' => 'El nombre del insumo es obligatorio.'], 400);
         }
 
+        // El siguiente bloque determina el prefijo según clase de material y verifica la disponibilidad del código correlativo.
         $prefijo = $clase === 'hilo' ? 'HIL' : ($clase === 'cierre' ? 'CIE' : 'TEL');
         $totalActual = (int)$pdo->query("SELECT COUNT(*) FROM insumos")->fetchColumn();
         $codigo = $prefijo . '-' . str_pad((string)($totalActual + 1), 3, '0', STR_PAD_LEFT);
@@ -259,6 +333,7 @@ if ($metodo === 'POST') {
         $rendimiento = $clase === 'hilo' ? '~40 prendas por cono' : ($clase === 'cierre' ? '1 unidad por prenda con cierre' : '1.80m Polerón/Chaqueta | 0.80m Polera');
         $ultimoMov   = 'Ingreso inicial registrado por Administración.';
 
+        // Esta sección persiste de manera atómica la ficha del insumo y su primer asiento en la tabla de movimientos.
         $pdo->beginTransaction();
         try {
             $stmt = $pdo->prepare("
@@ -286,7 +361,10 @@ if ($metodo === 'POST') {
         }
     }
 
-    // B. AJUSTAR STOCK DE TELA, HILO O CIERRE
+    /**
+     * Esta subsección ejecuta un ajuste cuantitativo positivo o negativo sobre las existencias de un insumo,
+     * clasificando la naturaleza del movimiento y dejando constancia en el Kardex de inventario.
+     */
     if ($accion === 'ajustar_stock_insumo') {
         $idInsumo = (int)($entrada['id'] ?? 0);
         $delta    = (float)($entrada['delta'] ?? 0);
@@ -300,79 +378,101 @@ if ($metodo === 'POST') {
             responderJSON(['exito' => false, 'mensaje' => 'Insumo no encontrado.'], 404);
         }
 
+        // El siguiente bloque calcula el saldo resultante no negativo y compone la glosa descriptiva del movimiento.
         $nuevoStock = max(0, (float)$insumo['cantidad_actual'] + $delta);
         $unidadTxt  = $insumo['clase'] === 'hilo' ? 'hilo(s)' : ($insumo['clase'] === 'cierre' ? 'cierre(s)' : 'm');
-        $signoTxt   = $delta > 0 ? '+' . $delta . ' ' . $unidadTxt : $delta . ' ' .$unidadTxt;
-        $textoMov   = "Ajuste rápido ($signoTxt) —$motivo.";
+        $signoTxt   = $delta > 0 ? '+' . $delta . ' ' . $unidadTxt : $delta . ' ' . $unidadTxt;
+        $textoMov   = "Ajuste rápido ($signoTxt) - $motivo.";
 
         $tipoMov = 'ajuste_manual';
-        if ($delta > 0) {$tipoMov = 'entrada';
-        } elseif (stripos($motivo, 'merma') !== false || stripos($motivo, 'error') !== false) {$tipoMov = 'merma';
+        if ($delta > 0) {
+            $tipoMov = 'entrada';
+        } elseif (stripos($motivo, 'merma') !== false || stripos($motivo, 'error') !== false) {
+            $tipoMov = 'merma';
         }
 
         $pdo->beginTransaction();
         try {
-            $upd =$pdo->prepare("UPDATE insumos SET cantidad_actual = ?, ultimo_movimiento = ? WHERE id_insumo = ?");
-            $upd->execute([$nuevoStock, $textoMov,$idInsumo]);
+            $upd = $pdo->prepare("UPDATE insumos SET cantidad_actual = ?, ultimo_movimiento = ? WHERE id_insumo = ?");
+            $upd->execute([$nuevoStock, $textoMov, $idInsumo]);
 
-            $insMov =$pdo->prepare("
+            $insMov = $pdo->prepare("
                 INSERT INTO movimientos_inventario (id_insumo, id_usuario, tipo_movimiento, cantidad_delta, stock_resultante, motivo)
                 VALUES (?, ?, ?, ?, ?, ?)
             ");
-            $insMov->execute([$idInsumo,$idUsuario, $tipoMov,$delta, $nuevoStock,$motivo]);
+            $insMov->execute([$idInsumo, $idUsuario, $tipoMov, $delta, $nuevoStock, $motivo]);
 
             $pdo->commit();
-            responderJSON(['exito' => true, 'cantidad' => $nuevoStock, 'ultimoMovimiento' =>$textoMov]);
-        } catch (Exception $e) {$pdo->rollBack();
+            responderJSON(['exito' => true, 'cantidad' => $nuevoStock, 'ultimoMovimiento' => $textoMov]);
+        } catch (Exception $e) {
+            $pdo->rollBack();
             responderJSON(['exito' => false, 'mensaje' => 'No se pudo actualizar el stock.'], 500);
         }
     }
 
-    // C. ACTUALIZAR CATEGORÍA Y CALIDAD DE INSUMO
+    /**
+     * Esta subsección actualiza la clasificación tipológica y el nivel de calidad textil de un insumo existente.
+     */
     if ($accion === 'actualizar_clasificacion_insumo') {
         $idInsumo = (int)($entrada['id'] ?? 0);
         $tipo     = trim($entrada['tipo'] ?? 'Franela');
         $calidad  = trim($entrada['calidad'] ?? 'Estándar Escolar / Deportiva');
 
-        $upd =$pdo->prepare("UPDATE insumos SET tipo_categoria = ?, calidad_tela = ? WHERE id_insumo = ?");
-        $upd->execute([$tipo, $calidad,$idInsumo]);
+        $upd = $pdo->prepare("UPDATE insumos SET tipo_categoria = ?, calidad_tela = ? WHERE id_insumo = ?");
+        $upd->execute([$tipo, $calidad, $idInsumo]);
         responderJSON(['exito' => true]);
     }
 
-    // D. ACTUALIZAR UMBRALES DE ALERTA
-    if ($accion === 'actualizar_umbrales') {$umbrales = $entrada['umbrales'] ?? [];$pdo->beginTransaction();
+    /**
+     * Esta subsección actualiza de manera masiva y transaccional los umbrales de stock mínimo de alerta para los insumos.
+     */
+    if ($accion === 'actualizar_umbrales') {
+        $umbrales = $entrada['umbrales'] ?? [];
+        $pdo->beginTransaction();
         try {
-            $upd =$pdo->prepare("UPDATE insumos SET stock_minimo = ? WHERE id_insumo = ?");
-            foreach ($umbrales as$u) {
+            $upd = $pdo->prepare("UPDATE insumos SET stock_minimo = ? WHERE id_insumo = ?");
+            foreach ($umbrales as $u) {
                 $id  = (int)($u['id'] ?? 0);
                 $min = max(1, (float)($u['minimo'] ?? 15));
-                if ($id > 0)$upd->execute([$min,$id]);
+                if ($id > 0) {
+                    $upd->execute([$min, $id]);
+                }
             }
             $pdo->commit();
             responderJSON(['exito' => true]);
-        } catch (Exception $e) {$pdo->rollBack();
+        } catch (Exception $e) {
+            $pdo->rollBack();
             responderJSON(['exito' => false], 500);
         }
     }
 
-    // E. ELIMINAR INSUMO
+    /**
+     * Esta subsección elimina de forma permanente un insumo del catálogo de bodega según su identificador primario.
+     */
     if ($accion === 'eliminar_insumo') {
         $idInsumo = (int)($entrada['id'] ?? 0);
-        $del =$pdo->prepare("DELETE FROM insumos WHERE id_insumo = ?");
+        $del = $pdo->prepare("DELETE FROM insumos WHERE id_insumo = ?");
         $del->execute([$idInsumo]);
         responderJSON(['exito' => true]);
     }
 
-    // F. CREAR O ACTUALIZAR PRENDA ESCOLAR (SOPORTA IMAGEN BASE64 Y SINCRONIZACIÓN DE ID)
+    /**
+     * Esta subsección crea o actualiza un registro en el catálogo de prendas escolares institucionales,
+     * validando el formato seguro de la imagen asociada y normalizando la matriz de existencias por talla.
+     */
     if ($accion === 'guardar_prenda') {
         $idEdicion   = (int)($entrada['id'] ?? 0);
         $institucion = trim($entrada['institucion'] ?? '');
         $nombre      = trim($entrada['nombre'] ?? '');
         $estilo      = ($entrada['estilo'] ?? 'Deportiva') === 'Formal' ? 'Formal' : 'Deportiva';
         $descripcion = trim($entrada['descripcion'] ?? '');
-        $imagen      = trim($entrada['imagen'] ?? '../assets/img/prenda-colegio.jpg');
+        $imagenRaw   = trim((string)($entrada['imagen'] ?? '../assets/img/prenda-colegio.jpg'));
+
+        // El siguiente bloque valida que la fuente gráfica corresponda a una ruta local permitida, URL HTTP/HTTPS o cadena Base64 de imagen.
+        $esImagenValida = preg_match('#^(\.\./assets/img/[a-zA-Z0-9._/\-]+|https?://[^\s"\'<>]+|data:image/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+)$#i', $imagenRaw);
+        $imagen      = $esImagenValida ? $imagenRaw : '../assets/img/prenda-colegio.jpg';
         $activa      = !empty($entrada['activa']) ? 1 : 0;
-        $stockTallas =$entrada['stockPorTalla'] ?? ['S' => 0, 'M' => 0, 'L' => 0, 'XL' => 0, 'XXL' => 0];
+        $stockTallas = $entrada['stockPorTalla'] ?? ['S' => 0, 'M' => 0, 'L' => 0, 'XL' => 0, 'XXL' => 0];
 
         $jsonTallas = json_encode([
             'S'   => max(0, (int)($stockTallas['S'] ?? 0)),
@@ -382,34 +482,37 @@ if ($metodo === 'POST') {
             'XXL' => max(0, (int)($stockTallas['XXL'] ?? 0))
         ]);
 
-        // Verificar si el ID realmente existe en MySQL antes de hacer UPDATE
+        // Esta sección comprueba en la base de datos si el identificador recibido corresponde a una prenda existente.
         $existeEnBD = false;
-        if ($idEdicion > 0 &&$idEdicion < 2147483647) {
-            $stmtExiste =$pdo->prepare("SELECT id_prenda_stock FROM prendas_escolares WHERE id_prenda_stock = ? LIMIT 1");
+        if ($idEdicion > 0 && $idEdicion < 2147483647) {
+            $stmtExiste = $pdo->prepare("SELECT id_prenda_stock FROM prendas_escolares WHERE id_prenda_stock = ? LIMIT 1");
             $stmtExiste->execute([$idEdicion]);
             $existeEnBD = (bool)$stmtExiste->fetchColumn();
         }
 
         if ($existeEnBD) {
-            $upd =$pdo->prepare("
+            $upd = $pdo->prepare("
                 UPDATE prendas_escolares 
                 SET institucion = ?, nombre = ?, estilo = ?, descripcion = ?, imagen = ?, stock_tallas_json = ?, activa = ?
                 WHERE id_prenda_stock = ?
             ");
-            $upd->execute([$institucion,$nombre, $estilo,$descripcion, $imagen,$jsonTallas, $activa,$idEdicion]);
+            $upd->execute([$institucion, $nombre, $estilo, $descripcion, $imagen, $jsonTallas, $activa, $idEdicion]);
             responderJSON(['exito' => true, 'id' => $idEdicion]);
         } else {
-            $ins =$pdo->prepare("
+            $ins = $pdo->prepare("
                 INSERT INTO prendas_escolares 
                 (institucion, nombre, estilo, talla_seleccionada, stock_tallas_json, activa, ultima_merma, imagen, descripcion)
                 VALUES (?, ?, ?, 'M', ?, ?, 'Sin mermas registradas', ?, ?)
             ");
-            $ins->execute([$institucion, $nombre,$estilo, $jsonTallas,$activa, $imagen,$descripcion]);
+            $ins->execute([$institucion, $nombre, $estilo, $jsonTallas, $activa, $imagen, $descripcion]);
             responderJSON(['exito' => true, 'id' => (int)$pdo->lastInsertId()], 201);
         }
     }
 
-    // G. AJUSTAR O MERMAR TALLA DE PRENDA ESCOLAR
+    /**
+     * Esta subsección ajusta la cantidad disponible de una talla específica en una prenda escolar
+     * y registra la glosa justificativa cuando la disminución obedece a una merma operativa.
+     */
     if ($accion === 'ajustar_talla_prenda') {
         $idPrenda = (int)($entrada['id'] ?? 0);
         $talla    = strtoupper(trim($entrada['talla'] ?? 'M'));
@@ -417,38 +520,51 @@ if ($metodo === 'POST') {
         $esMerma  = !empty($entrada['esMerma']);
         $motivo   = trim($entrada['motivo'] ?? '');
 
-        $stmt =$pdo->prepare("SELECT * FROM prendas_escolares WHERE id_prenda_stock = ? LIMIT 1");
+        $stmt = $pdo->prepare("SELECT * FROM prendas_escolares WHERE id_prenda_stock = ? LIMIT 1");
         $stmt->execute([$idPrenda]);
-        $prenda =$stmt->fetch();
+        $prenda = $stmt->fetch();
 
-        if (!$prenda) responderJSON(['exito' => false], 404);
-
-        $tallasActuales = json_decode($prenda['stock_tallas_json'] ?? '{}', true);$nuevoValor = max(0, (int)($tallasActuales[$talla] ?? 0) + $delta);$tallasActuales[$talla] =$nuevoValor;
-
-        $ultimaMerma =$prenda['ultima_merma'];
-        if ($esMerma && $delta < 0) {$cantMerma = abs($delta);$motivoTxt = $motivo !== '' ?$motivo : 'Falla o prenda dañada en taller';
-            $ultimaMerma = "Merma (−{$cantMerma} ud. en Talla {$talla}): {$motivoTxt}";
+        if (!$prenda) {
+            responderJSON(['exito' => false], 404);
         }
 
-        $upd =$pdo->prepare("
+        // El siguiente bloque recalcula la disponibilidad para la talla seleccionada e incorpora el detalle de merma si aplica.
+        $tallasActuales = json_decode($prenda['stock_tallas_json'] ?? '{}', true);
+        $nuevoValor = max(0, (int)($tallasActuales[$talla] ?? 0) + $delta);
+        $tallasActuales[$talla] = $nuevoValor;
+
+        $ultimaMerma = $prenda['ultima_merma'];
+        if ($esMerma && $delta < 0) {
+            $cantMerma = abs($delta);
+            $motivoTxt = $motivo !== '' ? $motivo : 'Falla o prenda dañada en taller';
+            $ultimaMerma = "Merma (-{$cantMerma} ud. en Talla {$talla}): {$motivoTxt}";
+        }
+
+        $upd = $pdo->prepare("
             UPDATE prendas_escolares 
             SET stock_tallas_json = ?, talla_seleccionada = ?, ultima_merma = ?
             WHERE id_prenda_stock = ?
         ");
-        $upd->execute([json_encode($tallasActuales),$talla, $ultimaMerma,$idPrenda]);
+        $upd->execute([json_encode($tallasActuales), $talla, $ultimaMerma, $idPrenda]);
 
-        responderJSON(['exito' => true, 'stockPorTalla' => $tallasActuales, 'ultimaMerma' =>$ultimaMerma]);
+        responderJSON(['exito' => true, 'stockPorTalla' => $tallasActuales, 'ultimaMerma' => $ultimaMerma]);
     }
 
-    // H. ELIMINAR PRENDA ESCOLAR
+    /**
+     * Esta subsección elimina una prenda escolar del catálogo mediante su clave primaria.
+     */
     if ($accion === 'eliminar_prenda') {
         $idPrenda = (int)($entrada['id'] ?? 0);
-        $del =$pdo->prepare("DELETE FROM prendas_escolares WHERE id_prenda_stock = ?");
+        $del = $pdo->prepare("DELETE FROM prendas_escolares WHERE id_prenda_stock = ?");
         $del->execute([$idPrenda]);
         responderJSON(['exito' => true]);
     }
 
+    // El siguiente bloque emite una respuesta HTTP 400 cuando el parámetro de acción no es válido.
     responderJSON(['exito' => false, 'mensaje' => 'Acción no reconocida.'], 400);
 }
 
+/**
+ * La siguiente instrucción finaliza con código HTTP 405 cualquier petición que utilice un método no admitido.
+ */
 responderJSON(['exito' => false, 'mensaje' => 'Método no permitido.'], 405);
