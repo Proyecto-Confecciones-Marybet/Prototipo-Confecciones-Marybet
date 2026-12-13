@@ -8,9 +8,27 @@
     --color-blanco: #FFFFFF;
 }
 
+html {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+/* El siguiente bloque escala globalmente la tipografía raíz en todas las vistas cuando el usuario activa A+ */
+html[data-mb-escala="110"] {
+    font-size: 112% !important;
+}
+
+html[data-mb-escala="120"] {
+    font-size: 124% !important;
+}
+
 body {
     margin: 0;
     padding: 0;
+    overflow-x: clip;
+    max-width: 100%;
+    --bs-body-font-size: 1rem;
+    font-size: 1rem;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background-color: var(--color-crema);
     color: var(--color-negro);
@@ -516,23 +534,6 @@ body {
     background-color: #FFFFFF;
 }
 
-/* Asegura que las diapositivas se deslicen dentro de su marco sin desbordar la página */
-.carousel-inner {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
-
-.carousel-item {
-    display: none;
-    width: 100%;
-    backface-visibility: hidden;
-}
-
-.carousel-item.active {
-    display: block;
-}
-
 /* =========================================================
    FLECHAS EN CÍRCULO SEMITRANSPARENTE (SIN FRANJA LATERAL)
 ========================================================= */
@@ -877,10 +878,10 @@ body.dark-mode .btn-outline-adaptive {
     color: var(--color-crema);
 }
 
-/* El contenedor del lienzo mantiene exactamente sus colores originales */
+/* El siguiente bloque adapta el contenedor del lienzo 2D al modo oscuro del estudio */
 body.dark-mode .canvas-container-box {
-    background-color: #fdfbf7 !important;
-    border-color: var(--color-crema);
+    background-color: #1c1824 !important;
+    border-color: rgba(251, 226, 146, 0.48) !important;
 }
 
 /* =========================================================
@@ -1276,33 +1277,6 @@ body.dark-mode .canvas-container-box {
     width: 100%;
 }
 
-/* Soporte Modo Oscuro para Inventario */
-body.dark-mode .search-pill-box,
-body.dark-mode .inventory-toolbar-card,
-body.dark-mode .fabric-item-card,
-body.dark-mode .fabric-detail-panel,
-body.dark-mode .custom-modal-card {
-    background-color: #141216 !important;
-    color: #f4ebd9 !important;
-    border-color: rgba(251, 226, 146, 0.3);
-}
-
-body.dark-mode .search-input-field {
-    color: #f4ebd9;
-}
-
-body.dark-mode .fabric-sample-banner,
-body.dark-mode .manual-adjust-box,
-body.dark-mode .bg-light-adaptive {
-    background-color: #1f1c22 !important;
-    color: #f4ebd9 !important;
-}
-
-body.dark-mode .sirve-para-box {
-    background-color: rgba(251, 226, 146, 0.12);
-    color: #f4ebd9;
-}
-
 /* Casilla de verificación rápida de stock dentro de Ajuste Rápido */
 .stock-verification-box {
     background-color: #ffffff;
@@ -1594,51 +1568,6 @@ body.dark-mode .notification-item-btn:hover {
     transform: translateY(-2px);
 }
 
-/* Adaptación Modo Oscuro para el Dashboard Shadcn */
-body.dark-mode .shadcn-card {
-    background-color: #141216;
-    border-color: rgba(251, 226, 146, 0.25);
-    color: #f4ebd9;
-}
-
-body.dark-mode .shadcn-metric-value,
-body.dark-mode .shadcn-section-title,
-body.dark-mode .text-dark-adaptive {
-    color: var(--color-crema) !important;
-}
-
-body.dark-mode .shadcn-card-label {
-    color: #d8ccb8;
-}
-
-body.dark-mode .shadcn-tabs-group {
-    background-color: #1f1c22;
-}
-
-body.dark-mode .shadcn-tab-btn {
-    color: #e2d7c5;
-}
-
-body.dark-mode .shadcn-tab-btn.active {
-    background-color: var(--color-crema);
-    color: var(--color-negro);
-}
-
-body.dark-mode .shadcn-table {
-    color: #f4ebd9;
-}
-
-body.dark-mode .shadcn-table thead th {
-    background-color: #1f1c22;
-    color: var(--color-crema);
-}
-
-body.dark-mode .status-select-pill {
-    background-color: #242028;
-    color: #f4ebd9;
-    border-color: var(--color-crema);
-}
-
 /* =========================================================
    12. ESTILOS DE LA GESTIÓN DE CLIENTES (clientes.html)
 ========================================================= */
@@ -1882,7 +1811,7 @@ body.dark-mode .btn-talla-chip.active {
    Paleta: Negro (#060407), Café Taller (#5B4A30), Crema Dorado (#FBE292)
 ========================================================================== */
 
-/* 1. Prevención global de desbordamiento lateral en grillas y paneles */
+/* 1. Prevención global de desbordamiento lateral en grillas, modales y paneles */
 .clientes-layout-row > [class*="col-"],
 .row > [class*="col-"],
 .shadcn-card,
@@ -1891,6 +1820,7 @@ body.dark-mode .btn-talla-chip.active {
 .manual-adjust-box,
 .sirve-para-box,
 .custom-modal-card,
+.mb-lan-modal-card,
 .customizer-sidebar,
 .canvas-workspace-card {
     min-width: 0;
@@ -1898,17 +1828,36 @@ body.dark-mode .btn-talla-chip.active {
     box-sizing: border-box;
 }
 
-/* 2. Casillas y selectores con texto oscuro profundo (#060407) y alto contraste */
+/* 2. Casillas y selectores con texto oscuro profundo (#060407), ancho contenido y sin flechas SVG superpuestas */
+select,
+.form-select {
+    display: block;
+    padding: 0.375rem 0.7rem;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    border-radius: 0.375rem;
+    background-image: none !important;
+}
+
+.form-select-sm {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.86rem;
+    border-radius: 0.3rem;
+}
+
 main .form-control,
 main .form-select,
 .custom-modal-card .form-control,
 .custom-modal-card .form-select,
+.mb-lan-modal-card .form-control,
+.mb-lan-modal-card .form-select,
 .quick-pay-input {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     color: #060407 !important;
     background-color: #ffffff !important;
+    background-image: none !important;
     border: 1.5px solid #5B4A30 !important;
     font-weight: 600 !important;
     text-overflow: ellipsis;
@@ -2338,10 +2287,59 @@ body.dark-mode .accessibility-menu-panel {
     border-color: #060407;
 }
 
+/* El siguiente bloque resalta de forma nítida todos los elementos interactivos tanto en modo claro como en modo oscuro */
 body.acc-highlight-links a,
-body.acc-highlight-links button {
-    outline: 2px dashed #FBE292 !important;
-    outline-offset: 2px;
+body.acc-highlight-links button,
+body.acc-highlight-links .btn,
+body.acc-highlight-links [role="button"],
+body.acc-highlight-links select.form-select,
+body.acc-highlight-links input[type="submit"],
+body.acc-highlight-links input[type="button"],
+body.acc-highlight-links .mb-inst-card-selector {
+    outline: 2.5px dashed #b45309 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 3px rgba(6, 4, 7, 0.2) !important;
+}
+
+body.dark-mode.acc-highlight-links a,
+body.dark-mode.acc-highlight-links button,
+body.dark-mode.acc-highlight-links .btn,
+body.dark-mode.acc-highlight-links [role="button"],
+body.dark-mode.acc-highlight-links select.form-select,
+body.dark-mode.acc-highlight-links input[type="submit"],
+body.dark-mode.acc-highlight-links input[type="button"],
+body.dark-mode.acc-highlight-links .mb-inst-card-selector {
+    outline: 2.5px dashed #FBE292 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 3px rgba(251, 226, 146, 0.28) !important;
+}
+
+/* Botón flotante global de accesibilidad inyectado automáticamente en las vistas internas */
+.mb-floating-acc-universal {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #060407;
+    color: #FBE292;
+    border: 2px solid #FBE292;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    box-shadow: 0 6px 18px rgba(6, 4, 7, 0.38);
+    cursor: pointer;
+    z-index: 1054;
+    transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.mb-floating-acc-universal:hover {
+    transform: scale(1.06);
+    background-color: #5B4A30;
+    color: #ffffff;
 }
 
 .quienes-somos-badge {
@@ -2492,7 +2490,8 @@ main .btn:not(.btn-size-step):not(.btn-accesibilidad),
    Suave (#F6EFE0) para textos/etiquetas y Arena Dorada (#E2C785) para
    metadatos secundarios, evitando cualquier texto negro ilegible.
 ========================================================= */
-body.dark-mode {
+body.dark-mode,
+body.dark-mode.bg-previsualizador {
     background-color: #0b090e !important;
     color: #F6EFE0 !important;
 }
@@ -2507,6 +2506,10 @@ body.dark-mode .features-cream-band {
     border-bottom-color: rgba(251, 226, 146, 0.28) !important;
 }
 
+body.dark-mode .feature-img {
+    filter: brightness(0) saturate(100%) invert(89%) sepia(32%) saturate(642%) hue-rotate(345deg) brightness(101%) contrast(97%);
+}
+
 body.dark-mode .feature-item-text,
 body.dark-mode .feature-icon-box,
 body.dark-mode .section-main-title,
@@ -2514,6 +2517,7 @@ body.dark-mode .trabajos-main-title,
 body.dark-mode .shadcn-section-title,
 body.dark-mode .customizer-section-title,
 body.dark-mode .shadcn-metric-value,
+body.dark-mode .text-dark-adaptive,
 body.dark-mode .login-card-title,
 body.dark-mode .switch-auth-link {
     color: #FBE292 !important;
@@ -2521,8 +2525,11 @@ body.dark-mode .switch-auth-link {
 
 body.dark-mode .section-eyebrow,
 body.dark-mode .subtitle-adaptive,
+body.dark-mode .trabajos-subtitle,
 body.dark-mode .shadcn-card-label,
-body.dark-mode .forgot-password-link {
+body.dark-mode .forgot-password-link,
+body.dark-mode .text-muted,
+body.dark-mode .text-secondary {
     color: #E2C785 !important;
 }
 
@@ -2546,16 +2553,28 @@ body.dark-mode [style*="var(--color-cafe)"] {
     color: #E2C785 !important;
 }
 
-/* Preservación de texto oscuro profundo sobre franjas amarillas de edición y botones crema */
+/* Preservación de texto oscuro profundo sobre franjas amarillas de edición, insignias bg-warning y botones crema */
 body.dark-mode .editing-alert-banner,
+body.dark-mode .editing-alert-banner h1,
+body.dark-mode .editing-alert-banner h2,
 body.dark-mode .editing-alert-banner h3,
+body.dark-mode .editing-alert-banner h4,
+body.dark-mode .editing-alert-banner p,
 body.dark-mode .editing-alert-banner small,
 body.dark-mode .editing-alert-banner strong,
+body.dark-mode .editing-alert-banner span:not(.badge),
 body.dark-mode .editing-alert-banner-overlay,
 body.dark-mode .editing-alert-banner-overlay strong,
+body.dark-mode .editing-alert-banner-overlay span:not(.badge),
 body.dark-mode .quienes-somos-badge,
+body.dark-mode .bg-warning,
+body.dark-mode .bg-warning strong,
+body.dark-mode .bg-warning span,
 body.dark-mode .badge.bg-warning,
+body.dark-mode .mb-proceso-stage-chip.bg-warning,
+body.dark-mode .mb-proceso-stage-chip.bg-warning strong,
 body.dark-mode .btn-marybet-crema,
+body.dark-mode .btn-warning,
 body.dark-mode .sale-row-selected td,
 body.dark-mode .sale-row-selected td strong,
 body.dark-mode .sale-row-selected td small,
@@ -2563,9 +2582,37 @@ body.dark-mode .sale-row-selected td span:not(.badge):not(.badge-ganancia-total)
     color: #060407 !important;
 }
 
+body.dark-mode .mb-proceso-stage-chip.bg-warning {
+    background-color: #FBE292 !important;
+    border-color: #060407 !important;
+}
+
 body.dark-mode .editing-alert-banner .badge.bg-dark,
 body.dark-mode .editing-alert-banner-overlay .badge.bg-dark {
     color: #FBE292 !important;
+}
+
+/* Adaptación integral de paneles internos bg-white (como Variantes Rápidas 2D), secciones blancas y recuadros auxiliares en modo oscuro */
+body.dark-mode .bg-white:not(.mb-qr-frame):not(.badge),
+body.dark-mode .section-white,
+body.dark-mode #boxRecuperarPassword,
+body.dark-mode .bg-back-feature {
+    background-color: #211d29 !important;
+    color: #F6EFE0 !important;
+    border-color: rgba(251, 226, 146, 0.36) !important;
+}
+
+body.dark-mode #bloqueVariantesRápidas,
+body.dark-mode .customizer-sidebar .bg-white,
+body.dark-mode .canvas-workspace-card .bg-white {
+    background-color: #221d2b !important;
+    color: #F6EFE0 !important;
+    border-color: rgba(251, 226, 146, 0.42) !important;
+}
+
+body.dark-mode #bloqueVariantesRápidas .form-label,
+body.dark-mode #bloqueVariantesRápidas label {
+    color: #F6EFE0 !important;
 }
 
 /* Adaptación de etiquetas blancas de prendas (ej: "14x Traje / Delantal Clínico...") en modo oscuro */
@@ -2693,26 +2740,99 @@ body.dark-mode .btn-view-toggle.active {
     border-color: var(--color-crema) !important;
 }
 
+body.dark-mode select,
+body.dark-mode .form-select,
 body.dark-mode main .form-control:not([type="color"]),
 body.dark-mode main .form-select,
 body.dark-mode .custom-modal-card .form-control:not([type="color"]),
 body.dark-mode .custom-modal-card .form-select,
 body.dark-mode .mb-lan-modal-card .form-control,
+body.dark-mode .mb-lan-modal-card .form-select,
+body.dark-mode .fabric-detail-panel .form-control:not([type="color"]),
+body.dark-mode .fabric-detail-panel .form-select,
+body.dark-mode .status-select-pill,
 body.dark-mode .quick-pay-input {
     background-color: #221e28 !important;
+    background-image: none !important;
     color: #F6EFE0 !important;
     border-color: rgba(251, 226, 146, 0.45) !important;
+    color-scheme: dark;
+}
+
+body.dark-mode select:focus,
+body.dark-mode .form-select:focus,
+body.dark-mode main .form-control:not([type="color"]):focus,
+body.dark-mode main .form-select:focus,
+body.dark-mode .custom-modal-card .form-control:not([type="color"]):focus,
+body.dark-mode .custom-modal-card .form-select:focus,
+body.dark-mode .mb-lan-modal-card .form-control:focus,
+body.dark-mode .mb-lan-modal-card .form-select:focus,
+body.dark-mode .fabric-detail-panel .form-control:not([type="color"]):focus,
+body.dark-mode .fabric-detail-panel .form-select:focus {
+    background-color: #292433 !important;
+    background-image: none !important;
+    color: #F6EFE0 !important;
+    border-color: #FBE292 !important;
+    box-shadow: 0 0 0 0.2rem rgba(251, 226, 146, 0.28) !important;
+}
+
+body.dark-mode select option,
+body.dark-mode select optgroup {
+    background-color: #221e28;
+    color: #F6EFE0;
+}
+
+body.dark-mode .search-pill-box {
+    background-color: #1c1824 !important;
+    border-color: rgba(251, 226, 146, 0.48) !important;
+}
+
+body.dark-mode .search-pill-box .search-input-field {
+    color: #F6EFE0 !important;
 }
 
 body.dark-mode main .form-control::placeholder,
 body.dark-mode .custom-modal-card .form-control::placeholder,
-body.dark-mode .mb-lan-modal-card .form-control::placeholder {
+body.dark-mode .mb-lan-modal-card .form-control::placeholder,
+body.dark-mode .search-input-field::placeholder {
     color: #c2b49b !important;
+}
+
+/* Contraste nítido en botones oscuros, paginación y alertas para evitar botones negros sobre fondos negros */
+body.dark-mode .btn-marybet-primary,
+body.dark-mode .btn-cta-dark,
+body.dark-mode .btn-login-submit {
+    background-color: #120f18 !important;
+    color: #FBE292 !important;
+    border: 1.5px solid rgba(251, 226, 146, 0.62) !important;
+}
+
+body.dark-mode .btn-marybet-primary:hover,
+body.dark-mode .btn-cta-dark:hover,
+body.dark-mode .btn-login-submit:hover {
+    background-color: #5B4A30 !important;
+    color: #ffffff !important;
+    border-color: #FBE292 !important;
+}
+
+body.dark-mode .btn-outline-secondary,
+body.dark-mode .shadcn-btn-outline,
+body.dark-mode .pagination .page-link {
+    background-color: #221e28 !important;
+    color: #F6EFE0 !important;
+    border-color: rgba(251, 226, 146, 0.42) !important;
+}
+
+body.dark-mode .pagination .page-item.active .page-link {
+    background-color: var(--color-crema) !important;
+    color: var(--color-negro) !important;
+    border-color: var(--color-crema) !important;
 }
 
 body.dark-mode .form-editing-mode .form-control:not([type="color"]),
 body.dark-mode .form-editing-mode .form-select {
     background-color: #2c2516 !important;
+    background-image: none !important;
     border-color: #ffda3b !important;
     color: #fff6d6 !important;
 }
@@ -2721,12 +2841,42 @@ body.dark-mode .quick-payment-box,
 body.dark-mode .consumption-summary-box,
 body.dark-mode .canvas-default-status-bar,
 body.dark-mode .sirve-para-box,
+body.dark-mode .manual-adjust-box,
+body.dark-mode .fabric-sample-banner,
+body.dark-mode .stock-verification-box,
+body.dark-mode .bg-light-adaptive,
+body.dark-mode .bg-light:not(.badge),
+body.dark-mode .notifications-dropdown-panel,
 body.dark-mode .shadcn-card .bg-white,
 body.dark-mode .custom-modal-card .bg-white,
 body.dark-mode .fabric-detail-panel .bg-white {
     background-color: #211d29 !important;
     color: #F6EFE0 !important;
-    border-color: rgba(251, 226, 146, 0.28) !important;
+    border-color: rgba(251, 226, 146, 0.32) !important;
+}
+
+body.dark-mode .notification-item-btn:hover {
+    background-color: #2a2435 !important;
+}
+
+body.dark-mode .field-error-msg,
+body.dark-mode .banner-error {
+    background-color: #2d161b !important;
+    color: #ffb8c0 !important;
+    border-color: #dc3545 !important;
+}
+
+body.dark-mode .banner-success,
+body.dark-mode .shadcn-badge-positive {
+    background-color: #132a1f !important;
+    color: #7ee2b8 !important;
+    border-color: rgba(47, 179, 117, 0.48) !important;
+}
+
+body.dark-mode .btn-alert-stock {
+    background-color: #2b1a1d !important;
+    color: #ffadb6 !important;
+    border-color: #dc3545 !important;
 }
 
 body.dark-mode .shadcn-card .bg-white span:not(.badge),
@@ -2734,6 +2884,22 @@ body.dark-mode .shadcn-card .bg-white strong,
 body.dark-mode .shadcn-card .bg-white small,
 body.dark-mode .custom-modal-card .bg-white div {
     color: #F6EFE0 !important;
+}
+
+body.dark-mode .table,
+body.dark-mode .shadcn-table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #F6EFE0;
+    --bs-table-border-color: rgba(251, 226, 146, 0.18);
+    --bs-table-striped-bg: rgba(251, 226, 146, 0.04);
+    --bs-table-hover-bg: rgba(251, 226, 146, 0.08);
+    color: #F6EFE0 !important;
+}
+
+body.dark-mode .shadcn-table thead th {
+    background-color: #211d29 !important;
+    color: #FBE292 !important;
+    border-bottom-color: rgba(251, 226, 146, 0.35) !important;
 }
 
 body.dark-mode .shadcn-table tbody tr:not(.sale-row-selected) td,
@@ -2924,6 +3090,30 @@ body.dark-mode .mb-emoji-cell:hover {
     display: none;
 }
 
+.mb-mobile-top-actions {
+    display: none;
+}
+
+/* El siguiente bloque estiliza el menú compacto global de accesibilidad disponible en todas las vistas */
+.mb-acc-global-popover {
+    position: fixed;
+    top: 70px;
+    right: 12px;
+    width: min(275px, calc(100vw - 24px));
+    background-color: #ffffff;
+    color: #060407;
+    border: 2.5px solid var(--color-crema);
+    border-radius: 16px;
+    padding: 0.9rem;
+    box-shadow: 0 14px 32px rgba(6, 4, 7, 0.42);
+    z-index: 1105;
+}
+
+body.dark-mode .mb-acc-global-popover {
+    background-color: #16131c;
+    color: #F6EFE0;
+}
+
 .mb-lan-modal-backdrop {
     position: fixed;
     inset: 0;
@@ -2944,9 +3134,27 @@ body.dark-mode .mb-emoji-cell:hover {
     width: 100%;
     max-width: 560px;
     max-height: 90dvh;
+    overflow-x: hidden;
     overflow-y: auto;
     padding: 1.35rem;
     box-shadow: 0 18px 42px rgba(6, 4, 7, 0.48);
+    box-sizing: border-box;
+}
+
+/* Contención estricta de selectores y botones dentro de la sección de respaldos de BD para evitar desbordes */
+#mbPanelModal_respaldos .p-3,
+#mbPanelModal_respaldos .d-flex {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#mbPanelModal_respaldos .btn,
+.mb-lan-modal-card .btn {
+    max-width: 100%;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
 }
 
 body.dark-mode .mb-lan-modal-card {
@@ -2993,81 +3201,76 @@ body.dark-mode .mb-url-copy-box {
     }
 }
 
-@media (max-width: 991.98px) {
+@media (max-width: 991.98px), (hover: none) and (pointer: coarse) {
     body {
-        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
     }
 
     header .navbar {
-        padding-top: 0.65rem !important;
-        padding-bottom: 0.65rem !important;
+        padding-top: 0.55rem !important;
+        padding-bottom: 0.55rem !important;
+    }
+
+    header .navbar > .container-fluid {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.45rem;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+
+    header .navbar-brand {
+        min-width: 0;
+        margin-right: 0.25rem !important;
     }
 
     header .navbar-brand img {
-        height: 44px !important;
+        height: 40px !important;
     }
 
+    header .logo-text {
+        font-size: 1.08rem !important;
+    }
+
+    /* En modo celular se oculta el botón hamburguesa (3 rayitas) y su colapsable porque la navegación reside fija abajo */
+    header .navbar-toggler,
     header .navbar-collapse {
-        margin-top: 0.75rem;
-        padding-top: 0.75rem;
-        border-top: 1px solid rgba(251, 226, 146, 0.22);
+        display: none !important;
     }
 
-    header .navbar-nav {
-        gap: 0.35rem;
-        margin-top: 0.25rem !important;
-        margin-bottom: 0.75rem !important;
-    }
-
-    header .navbar-nav .nav-item {
-        width: 100%;
-    }
-
-    header .navbar-nav .nav-link,
-    header .admin-nav-pill {
-        display: flex !important;
+    .mb-mobile-top-actions {
+        display: inline-flex !important;
         align-items: center;
-        justify-content: center;
-        width: 100%;
-        min-height: 44px;
-        padding: 0.6rem 1rem !important;
-        border-radius: 12px;
-        background-color: rgba(255, 255, 255, 0.05);
-        white-space: normal !important;
+        justify-content: flex-end;
+        gap: 0.38rem;
+        margin-left: auto;
+        flex-shrink: 0;
     }
 
-    header .admin-nav-pill.active {
-        background-color: var(--color-crema) !important;
-        color: var(--color-negro) !important;
-        font-weight: 700 !important;
+    .mb-mobile-top-actions .btn-navbar-utility {
+        width: 37px;
+        height: 37px;
     }
 
-    .mb-nav-actions {
-        flex-wrap: wrap !important;
-        justify-content: center !important;
-        width: 100%;
-        gap: 0.65rem !important;
-        padding-top: 0.45rem;
-        border-top: 1px dashed rgba(255, 255, 255, 0.18);
-    }
-
-    .mb-nav-actions .btn {
-        white-space: normal !important;
-    }
-
+    /* Panel de navegación inferior permanente y fijo al borde inferior de la pantalla móvil */
     .mb-mobile-bottom-nav {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        z-index: 1045;
-        display: flex;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        z-index: 1088 !important;
+        display: flex !important;
         justify-content: space-around;
         align-items: stretch;
-        background-color: rgba(6, 4, 7, 0.97);
-        border-top: 2px solid rgba(251, 226, 146, 0.45);
-        padding: 0.3rem 0.25rem calc(0.3rem + env(safe-area-inset-bottom, 0px));
-        box-shadow: 0 -6px 20px rgba(6, 4, 7, 0.4);
+        background-color: rgba(6, 4, 7, 0.98);
+        border-top: 2px solid rgba(251, 226, 146, 0.52);
+        padding: 0.32rem 0.25rem calc(0.34rem + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -6px 22px rgba(6, 4, 7, 0.48);
+        transform: translate3d(0, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
     }
 
     .mb-mobile-nav-item {
@@ -3079,13 +3282,13 @@ body.dark-mode .mb-url-copy-box {
         align-items: center;
         justify-content: center;
         gap: 2px;
-        color: rgba(255, 255, 255, 0.84) !important;
+        color: rgba(255, 255, 255, 0.88) !important;
         text-decoration: none !important;
         background: transparent;
         border: none;
         border-radius: 10px;
         padding: 0.25rem 0.15rem;
-        font-size: 0.68rem;
+        font-size: 0.69rem;
         font-weight: 700;
         line-height: 1.1;
         transition: background-color 0.15s ease, color 0.15s ease;
@@ -3105,9 +3308,15 @@ body.dark-mode .mb-url-copy-box {
     }
 
     .accessibility-menu-panel {
-        bottom: 90px !important;
+        bottom: 92px !important;
         right: 12px !important;
         width: min(280px, calc(100vw - 24px)) !important;
+    }
+
+    .floating-accessibility-btn,
+    .mb-floating-acc-universal {
+        bottom: 84px !important;
+        right: 14px !important;
     }
 }
 
@@ -3116,10 +3325,12 @@ body.dark-mode .mb-url-copy-box {
     main .form-select,
     .custom-modal-card .form-control,
     .custom-modal-card .form-select,
+    .mb-lan-modal-card .form-control,
+    .mb-lan-modal-card .form-select,
     .login-input,
     .search-input-field,
     .quick-pay-input {
-        font-size: 16px !important;
+        font-size: max(16px, 1rem) !important;
         min-height: 44px;
     }
 
@@ -3299,4 +3510,196 @@ body.dark-mode .mb-url-copy-box {
     img.retail-product-img {
         max-height: 190px !important;
     }
+}
+
+/* =========================================================
+   FORMATO DE IMPRESIÓN DIRECTA PARA REPORTE EJECUTIVO DE DASHBOARD
+========================================================= */
+@media print {
+    @page {
+        size: landscape;
+        margin: 10mm;
+    }
+
+    html,
+    body {
+        background-color: #ffffff !important;
+        color: #060407 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+    }
+
+    header,
+    footer,
+    .mb-mobile-bottom-nav,
+    .mb-stock-push-toast,
+    .mb-lan-modal-backdrop,
+    .mb-acc-global-popover,
+    .custom-modal-backdrop,
+    .floating-accessibility-btn,
+    .accessibility-menu-panel,
+    .mb-toolbar-actions,
+    .shadcn-tabs-group,
+    .help-q-mark,
+    .search-pill-box,
+    #alertaEdicionActiva {
+        display: none !important;
+    }
+
+    .shadcn-card {
+        background-color: #ffffff !important;
+        color: #060407 !important;
+        border: 1.5px solid #5B4A30 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    #colPanelRegistroVenta {
+        display: none !important;
+    }
+
+    .col-lg-8 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+    }
+}
+
+/* =========================================================
+   MÓDULO DE GESTIÓN DE INSTITUCIONES, NÓMINA GENERACIONAL Y BOCETO 2D
+========================================================= */
+.mb-inst-card-selector {
+    border: 2px solid rgba(91, 74, 48, 0.28);
+    border-radius: 16px;
+    background-color: #ffffff;
+    color: #060407;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mb-inst-card-selector:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-cafe);
+}
+
+.mb-inst-card-selector.active {
+    border-color: #060407;
+    background-color: #fff8df;
+    box-shadow: 0 6px 18px rgba(6, 4, 7, 0.14);
+}
+
+body.dark-mode .mb-inst-card-selector {
+    background-color: #1f1b27;
+    color: #F6EFE0;
+    border-color: rgba(251, 226, 146, 0.28);
+}
+
+body.dark-mode .mb-inst-card-selector.active {
+    background-color: #2b2436;
+    border-color: var(--color-crema);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+.mb-alumno-row-card {
+    border: 1.8px solid rgba(91, 74, 48, 0.26);
+    border-radius: 16px;
+    background-color: #ffffff;
+    padding: 0.9rem 1rem;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.mb-alumno-row-card.estado-entregado {
+    border-color: #198754;
+    background-color: #f6fcf8;
+}
+
+.mb-alumno-row-card.estado-modificacion {
+    border-color: #d97706;
+    background-color: #fffaf0;
+}
+
+body.dark-mode .mb-alumno-row-card {
+    background-color: #1e1a26;
+    border-color: rgba(251, 226, 146, 0.26);
+    color: #F6EFE0;
+}
+
+body.dark-mode .mb-alumno-row-card.estado-entregado {
+    background-color: #172721;
+    border-color: #2fb375;
+}
+
+body.dark-mode .mb-alumno-row-card.estado-modificacion {
+    background-color: #292018;
+    border-color: #f59e0b;
+}
+
+.mb-emoji-preview-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(91, 74, 48, 0.35);
+    background-color: #fdfbf4;
+    color: #060407;
+    font-weight: 700;
+    font-size: 0.82rem;
+}
+
+.mb-emoji-symbol {
+    font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+body.dark-mode .mb-emoji-preview-pill {
+    background-color: #292334;
+    color: #F6EFE0;
+    border-color: rgba(251, 226, 146, 0.4);
+}
+
+.mb-proceso-stage-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.28rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid rgba(91, 74, 48, 0.28);
+    background-color: #f8f3e6;
+    color: #060407;
+}
+
+body.dark-mode .mb-proceso-stage-chip {
+    background-color: #252030;
+    color: #F6EFE0;
+    border-color: rgba(251, 226, 146, 0.3);
+}
+
+.mb-mini-boceto-box {
+    border: 2px solid var(--color-cafe);
+    border-radius: 16px;
+    background-color: #fdfbf7;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+body.dark-mode .mb-mini-boceto-box {
+    background-color: #1c1824;
+    border-color: rgba(251, 226, 146, 0.45);
+}
+
+#canvasMiniBocetoAlumno,
+#canvasMiniBocetoInstitucion {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    touch-action: none;
+    cursor: crosshair;
 }

@@ -53,6 +53,7 @@ function inicializarTablaDisenos2D(PDO $pdo) {
             gasto_unitario_m DECIMAL(6,2) NOT NULL DEFAULT 1.80,
             gasto_total_m DECIMAL(8,2) NOT NULL DEFAULT 1.80,
             monto_total_estimado INT NOT NULL DEFAULT 25000,
+            aprobado_cliente TINYINT(1) NOT NULL DEFAULT 1,
             configuracion_json JSON NOT NULL,
             fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -87,6 +88,14 @@ function inicializarTablaDisenos2D(PDO $pdo) {
     if (!in_array('monto_total_estimado', $columnas)) {
         $pdo->exec("ALTER TABLE disenos_previsualizacion ADD COLUMN monto_total_estimado INT NOT NULL DEFAULT 25000");
     }
+    if (!in_array('aprobado_cliente', $columnas)) {
+        $pdo->exec("ALTER TABLE disenos_previsualizacion ADD COLUMN aprobado_cliente TINYINT(1) NOT NULL DEFAULT 1 AFTER monto_total_estimado");
+    }
+
+    // El siguiente índice compuesto B-Tree acelera la carga (< 1.0 s) de diseños 2D por usuario, modelo de prenda y estado de aprobación.
+    if (function_exists('asegurarIndiceCompuesto')) {
+        asegurarIndiceCompuesto($pdo, 'disenos_previsualizacion', 'idx_diseno_prenda_estado', 'id_usuario, modelo_nombre, aprobado_cliente');
+    }
 }
 
 /**
@@ -104,55 +113,54 @@ if ($metodo === 'GET') {
         responderJSON(['exito' => true, 'disenos' => []]);
     }
 
-    // El siguiente bloque determina el alcance de la consulta según el rol verificado en el token JWT.
+    // El siguiente bloque aprovecha el índice compuesto idx_diseno_prenda_estado (id_usuario, modelo_nombre, aprobado_cliente).
     $esAdmin = in_array($usuarioToken['rol'] ?? '', ['admin', 'operario'], true);
-    if ($esAdmin) {
-        $stmt = $pdo->query("
-            SELECT 
-                id_diseno,
-                codigo_diseno,
-                nombre_cliente_colegio,
-                telefono_contacto,
-                categoria_prenda,
-                modelo_nombre,
-                tela_seleccionada,
-                variante_cierre,
-                variante_gorro,
-                cantidad_prendas,
-                gasto_unitario_m,
-                gasto_total_m,
-                monto_total_estimado,
-                configuracion_json,
-                DATE_FORMAT(fecha_creacion, '%d/%m/%Y %H:%i') AS fecha_formateada
-            FROM disenos_previsualizacion
-            ORDER BY id_diseno DESC
-            LIMIT 30
-        ");
-    } else {
-        $stmt = $pdo->prepare("
-            SELECT 
-                id_diseno,
-                codigo_diseno,
-                nombre_cliente_colegio,
-                telefono_contacto,
-                categoria_prenda,
-                modelo_nombre,
-                tela_seleccionada,
-                variante_cierre,
-                variante_gorro,
-                cantidad_prendas,
-                gasto_unitario_m,
-                gasto_total_m,
-                monto_total_estimado,
-                configuracion_json,
-                DATE_FORMAT(fecha_creacion, '%d/%m/%Y %H:%i') AS fecha_formateada
-            FROM disenos_previsualizacion
-            WHERE id_usuario = ?
-            ORDER BY id_diseno DESC
-            LIMIT 30
-        ");
-        $stmt->execute([(int)$usuarioToken['id_usuario']]);
+    $condiciones = [];
+    $parametros = [];
+
+    if (!$esAdmin) {
+        $condiciones[] = "id_usuario = ?";
+        $parametros[] = (int)$usuarioToken['id_usuario'];
+    } elseif (!empty($_GET['id_usuario'])) {
+        $condiciones[] = "id_usuario = ?";
+        $parametros[] = (int)$_GET['id_usuario'];
     }
+
+    if (!empty($_GET['modelo'])) {
+        $condiciones[] = "modelo_nombre = ?";
+        $parametros[] = trim((string)$_GET['modelo']);
+    }
+
+    if (isset($_GET['aprobado']) && $_GET['aprobado'] !== '') {
+        $condiciones[] = "aprobado_cliente = ?";
+        $parametros[] = ((int)$_GET['aprobado'] === 1) ? 1 : 0;
+    }
+
+    $whereSql = !empty($condiciones) ? ("WHERE " . implode(" AND ", $condiciones)) : "";
+    $stmt = $pdo->prepare("
+        SELECT 
+            id_diseno,
+            codigo_diseno,
+            nombre_cliente_colegio,
+            telefono_contacto,
+            categoria_prenda,
+            modelo_nombre,
+            tela_seleccionada,
+            variante_cierre,
+            variante_gorro,
+            cantidad_prendas,
+            gasto_unitario_m,
+            gasto_total_m,
+            monto_total_estimado,
+            aprobado_cliente,
+            configuracion_json,
+            DATE_FORMAT(fecha_creacion, '%d/%m/%Y %H:%i') AS fecha_formateada
+        FROM disenos_previsualizacion
+        {$whereSql}
+        ORDER BY id_diseno DESC
+        LIMIT 30
+    ");
+    $stmt->execute($parametros);
     $filas = $stmt->fetchAll();
 
     // Esta sección normaliza cada registro recuperado y decodifica su objeto JSON de configuración cromática y gráfica.
@@ -171,6 +179,7 @@ if ($metodo === 'GET') {
             'gastoUnitario'   => (float)$r['gasto_unitario_m'],
             'gastoTotal'      => (float)$r['gasto_total_m'],
             'montoEstimado'   => (int)$r['monto_total_estimado'],
+            'aprobadoCliente' => (int)($r['aprobado_cliente'] ?? 1) === 1,
             'fecha'           => $r['fecha_formateada'],
             'configuracion'   => json_decode($r['configuracion_json'] ?? '{}', true)
         ];
@@ -209,6 +218,7 @@ if ($metodo === 'POST') {
         $gastoUnitario  = max(0.5, (float)($entrada['gastoUnitario'] ?? 1.80));
         $gastoTotal     = round($cantidad * $gastoUnitario, 2);
         $montoEstimado  = max(0, (int)($entrada['montoEstimado'] ?? 25000));
+        $aprobadoCli    = isset($entrada['aprobadoCliente']) ? (!empty($entrada['aprobadoCliente']) ? 1 : 0) : 1;
         $esAdmin        = $usuarioToken && in_array($usuarioToken['rol'] ?? '', ['admin', 'operario'], true);
         $crearOrden     = $esAdmin && !empty($entrada['enviarADashboard']);
         $configJson     = $entrada['configuracion'] ?? [];
@@ -232,8 +242,8 @@ if ($metodo === 'POST') {
             // Esta sección inserta en la base de datos los parámetros técnicos del diseño y la serialización JSON de sus capas.
             $stmtInsert = $pdo->prepare("
                 INSERT INTO disenos_previsualizacion
-                (codigo_diseno, id_usuario, nombre_cliente_colegio, telefono_contacto, categoria_prenda, modelo_nombre, tela_seleccionada, variante_cierre, variante_gorro, cantidad_prendas, gasto_unitario_m, gasto_total_m, monto_total_estimado, configuracion_json)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                (codigo_diseno, id_usuario, nombre_cliente_colegio, telefono_contacto, categoria_prenda, modelo_nombre, tela_seleccionada, variante_cierre, variante_gorro, cantidad_prendas, gasto_unitario_m, gasto_total_m, monto_total_estimado, aprobado_cliente, configuracion_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ");
             $stmtInsert->execute([
                 $codigoDiseno,
@@ -249,6 +259,7 @@ if ($metodo === 'POST') {
                 $gastoUnitario,
                 $gastoTotal,
                 $montoEstimado,
+                $aprobadoCli,
                 json_encode($configJson, JSON_UNESCAPED_UNICODE)
             ]);
             $nuevoIdDiseno = (int)$pdo->lastInsertId();

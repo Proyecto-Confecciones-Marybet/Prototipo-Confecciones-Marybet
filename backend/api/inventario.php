@@ -29,9 +29,85 @@ $pdo = obtenerConexionPDO();
 $metodo = $_SERVER['REQUEST_METHOD'];
 
 /**
+ * La siguiente función infiere un precio base y color sugeridos para prendas históricas
+ * que aún no registraban estructura explícita de precios por talla.
+ *
+ * @param string $nombre      Título de la prenda escolar.
+ * @param string $descripcion Descripción técnica de la prenda.
+ * @return array Valores base sugeridos de precio y color.
+ */
+function inferirBasePrendaStock(string $nombre, string $descripcion = ''): array {
+    $txt = mb_strtolower($nombre . ' ' . $descripcion, 'UTF-8');
+    $precio = 14000;
+    if (mb_strpos($txt, 'chaqueta') !== false || mb_strpos($txt, 'polerón') !== false || mb_strpos($txt, 'poleron') !== false) {
+        $precio = 25000;
+    } elseif (mb_strpos($txt, 'pantalón') !== false || mb_strpos($txt, 'pantalon') !== false) {
+        $precio = 15000;
+    } elseif (mb_strpos($txt, 'piqué') !== false || mb_strpos($txt, 'pique') !== false) {
+        $precio = 14000;
+    } elseif (mb_strpos($txt, 'gimnasia') !== false || mb_strpos($txt, 'jersey') !== false) {
+        $precio = 12500;
+    }
+
+    $color = 'Azul Marino';
+    if (mb_strpos($txt, 'blanco') !== false) {
+        $color = 'Blanco';
+    } elseif (mb_strpos($txt, 'gris') !== false) {
+        $color = 'Gris Escolar';
+    } elseif (mb_strpos($txt, 'burdeo') !== false) {
+        $color = 'Burdeo';
+    } elseif (mb_strpos($txt, 'negro') !== false) {
+        $color = 'Negro';
+    }
+
+    return ['precio' => $precio, 'color' => $color];
+}
+
+/**
+ * La siguiente función normaliza el esquema de precios generales o diferenciados por talla
+ * de una prenda en stock dentro de una estructura JSON única y consistente.
+ *
+ * @param mixed  $raw         Objeto o cadena JSON con configuración de precios.
+ * @param string $nombre      Nombre de la prenda para respaldo semántico.
+ * @param string $descripcion Descripción de la prenda para respaldo semántico.
+ * @return array Estructura normalizada con modo, precioGeneral, porTalla y color.
+ */
+function normalizarPreciosPrendaStock($raw, string $nombre = '', string $descripcion = ''): array {
+    $datos = is_string($raw) ? json_decode($raw, true) : $raw;
+    if (!is_array($datos)) {
+        $datos = [];
+    }
+
+    $sugerido = inferirBasePrendaStock($nombre, $descripcion);
+    $modo = (($datos['modo'] ?? 'unico') === 'por_talla') ? 'por_talla' : 'unico';
+    $precioGeneral = isset($datos['precioGeneral']) ? max(0, (int)$datos['precioGeneral']) : $sugerido['precio'];
+    $color = trim((string)($datos['color'] ?? ''));
+    if ($color === '') {
+        $color = $sugerido['color'];
+    }
+
+    $porTallaRaw = is_array($datos['porTalla'] ?? null) ? $datos['porTalla'] : [];
+    $porTalla = [];
+    foreach (['S', 'M', 'L', 'XL', 'XXL'] as $t) {
+        if ($modo === 'por_talla' && isset($porTallaRaw[$t]) && $porTallaRaw[$t] !== '') {
+            $porTalla[$t] = max(0, (int)$porTallaRaw[$t]);
+        } else {
+            $porTalla[$t] = $precioGeneral;
+        }
+    }
+
+    return [
+        'modo'          => $modo,
+        'precioGeneral' => $precioGeneral,
+        'porTalla'      => $porTalla,
+        'color'         => $color,
+    ];
+}
+
+/**
  * La siguiente función verifica y adecua la estructura de las tablas relacionales de insumos
- * y prendas escolares, garantizando el soporte de categorías completas, atributos de calidad textil,
- * almacenamiento gráfico de alta capacidad (LONGTEXT) y carga de registros iniciales de catálogo.
+ * y prendas escolares, garantizando el soporte de categorías completas, precios por talla
+ * y vinculación relacional con detalles_orden sin agregar tablas adicionales.
  *
  * @param PDO $pdo Instancia activa de conexión a la base de datos.
  * @return void
@@ -48,6 +124,12 @@ function inicializarTablasInventario(PDO $pdo) {
         // Se omite la interrupción del flujo cuando los metadatos estructurales de la tabla insumos ya están aplicados.
     }
 
+    // El siguiente bloque garantiza los índices compuestos B-Tree para filtros de stock crítico y consultas Kardex por rango de fechas.
+    if (function_exists('asegurarIndiceCompuesto')) {
+        asegurarIndiceCompuesto($pdo, 'insumos', 'idx_insumo_clase_stock', 'clase, cantidad_actual, stock_minimo');
+        asegurarIndiceCompuesto($pdo, 'movimientos_inventario', 'idx_mov_insumo_tipo_fecha', 'id_insumo, tipo_movimiento, fecha_movimiento');
+    }
+
     // Esta sección crea la tabla de prendas escolares con soporte JSON por talla y almacenamiento LONGTEXT para recursos gráficos.
     $pdo->exec("
         CREATE TABLE IF NOT EXISTS prendas_escolares (
@@ -57,6 +139,7 @@ function inicializarTablasInventario(PDO $pdo) {
             estilo ENUM('Deportiva', 'Formal') NOT NULL DEFAULT 'Deportiva',
             talla_seleccionada VARCHAR(10) NOT NULL DEFAULT 'M',
             stock_tallas_json JSON NOT NULL,
+            precios_tallas_json JSON DEFAULT NULL,
             activa TINYINT(1) NOT NULL DEFAULT 1,
             ultima_merma VARCHAR(255) DEFAULT 'Sin mermas registradas',
             imagen LONGTEXT,
@@ -65,11 +148,31 @@ function inicializarTablasInventario(PDO $pdo) {
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
 
-    // El siguiente bloque garantiza que la columna de imagen posea el tipo LONGTEXT para admitir fotografías codificadas en Base64 sin truncamiento.
+    // El siguiente bloque garantiza la columna precios_tallas_json en prendas_escolares y la llave foránea opcional en detalles_orden.
     try {
         $pdo->exec("ALTER TABLE prendas_escolares MODIFY COLUMN imagen LONGTEXT");
+        $colsPrendas = $pdo->query("SHOW COLUMNS FROM prendas_escolares")->fetchAll(PDO::FETCH_COLUMN);
+        if (!in_array('precios_tallas_json', $colsPrendas, true)) {
+            $pdo->exec("ALTER TABLE prendas_escolares ADD COLUMN precios_tallas_json JSON DEFAULT NULL AFTER stock_tallas_json");
+            $existentes = $pdo->query("SELECT id_prenda_stock, nombre, descripcion FROM prendas_escolares")->fetchAll();
+            $updPrecioSeed = $pdo->prepare("UPDATE prendas_escolares SET precios_tallas_json = ? WHERE id_prenda_stock = ?");
+            foreach ($existentes as $ex) {
+                $norm = normalizarPreciosPrendaStock(null, (string)$ex['nombre'], (string)$ex['descripcion']);
+                $updPrecioSeed->execute([json_encode($norm, JSON_UNESCAPED_UNICODE), (int)$ex['id_prenda_stock']]);
+            }
+        }
+
+        $existeDet = $pdo->query("SHOW TABLES LIKE 'detalles_orden'")->fetchColumn();
+        if ($existeDet) {
+            $colsDet = $pdo->query("SHOW COLUMNS FROM detalles_orden")->fetchAll(PDO::FETCH_COLUMN);
+            if (!in_array('id_prenda_stock', $colsDet, true)) {
+                $pdo->exec("ALTER TABLE detalles_orden ADD COLUMN id_prenda_stock INT DEFAULT NULL AFTER id_orden");
+                $pdo->exec("ALTER TABLE detalles_orden ADD KEY idx_detalles_prenda_stock (id_prenda_stock)");
+                $pdo->exec("ALTER TABLE detalles_orden ADD CONSTRAINT fk_detalles_prenda_stock FOREIGN KEY (id_prenda_stock) REFERENCES prendas_escolares (id_prenda_stock) ON DELETE SET NULL ON UPDATE CASCADE");
+            }
+        }
     } catch (Exception $e) {
-        // Se controla cualquier excepción no crítica si la definición de la columna ya corresponde a LONGTEXT.
+        // Se controla cualquier excepción no crítica si las columnas o restricciones ya se encuentran vigentes.
     }
 
     // Esta sección comprueba si el catálogo de prendas escolares se encuentra vacío e inserta la dotación inicial institucional.
@@ -156,11 +259,16 @@ if ($metodo === 'GET') {
 
         $prendasPublicas = array_map(function ($row) {
             $tallas = json_decode($row['stock_tallas_json'] ?? '{}', true);
+            $precios = normalizarPreciosPrendaStock($row['precios_tallas_json'] ?? null, (string)$row['nombre'], (string)$row['descripcion']);
             return [
                 'id'                => (int)$row['id_prenda_stock'],
                 'institucion'       => $row['institucion'],
                 'nombre'            => $row['nombre'],
                 'estilo'            => $row['estilo'],
+                'color'             => $precios['color'],
+                'modoPrecio'        => $precios['modo'],
+                'precioGeneral'     => $precios['precioGeneral'],
+                'preciosPorTalla'   => $precios['porTalla'],
                 'tallaSeleccionada' => $row['talla_seleccionada'] ?: 'M',
                 'stockPorTalla'     => [
                     'S'   => (int)($tallas['S'] ?? 0),
@@ -184,8 +292,22 @@ if ($metodo === 'GET') {
     // El siguiente bloque restringe la consulta completa de inventario y movimientos exclusivamente a roles administrativos y operativos.
     requerirRol(['admin', 'operario']);
 
-    // Esta sección recupera y formatea el listado completo de insumos textiles y de mercería registrados en bodega.
-    $stmtInsumos = $pdo->query("SELECT * FROM insumos ORDER BY id_insumo ASC");
+    // Esta sección recupera los insumos aprovechando idx_insumo_clase_stock (clase, cantidad_actual, stock_minimo) cuando se filtra.
+    $condIns = [];
+    $paramIns = [];
+    if (!empty($_GET['clase']) && in_array($_GET['clase'], ['tela', 'hilo', 'cierre'], true)) {
+        $condIns[] = "clase = ?";
+        $paramIns[] = $_GET['clase'];
+    }
+    if (!empty($_GET['solo_criticos'])) {
+        if (empty($condIns)) {
+            $condIns[] = "clase IN ('tela', 'hilo', 'cierre')";
+        }
+        $condIns[] = "cantidad_actual <= stock_minimo";
+    }
+    $whereIns = !empty($condIns) ? ("WHERE " . implode(" AND ", $condIns)) : "";
+    $stmtInsumos = $pdo->prepare("SELECT * FROM insumos {$whereIns} ORDER BY id_insumo ASC");
+    $stmtInsumos->execute($paramIns);
     $filasInsumos = $stmtInsumos->fetchAll();
 
     $insumosFormateados = array_map(function ($row) {
@@ -214,11 +336,16 @@ if ($metodo === 'GET') {
 
     $prendasFormateadas = array_map(function ($row) {
         $tallas = json_decode($row['stock_tallas_json'] ?? '{}', true);
+        $precios = normalizarPreciosPrendaStock($row['precios_tallas_json'] ?? null, (string)$row['nombre'], (string)$row['descripcion']);
         return [
             'id'                => (int)$row['id_prenda_stock'],
             'institucion'       => $row['institucion'],
             'nombre'            => $row['nombre'],
             'estilo'            => $row['estilo'],
+            'color'             => $precios['color'],
+            'modoPrecio'        => $precios['modo'],
+            'precioGeneral'     => $precios['precioGeneral'],
+            'preciosPorTalla'   => $precios['porTalla'],
             'tallaSeleccionada' => $row['talla_seleccionada'] ?: 'M',
             'stockPorTalla'     => [
                 'S'   => (int)($tallas['S'] ?? 0),
@@ -234,7 +361,27 @@ if ($metodo === 'GET') {
         ];
     }, $filasPrendas);
 
-    // Esta sección consulta los cien movimientos más recientes del historial Kardex asociados a los insumos de bodega.
+    // Esta sección consulta el historial Kardex aprovechando idx_mov_insumo_tipo_fecha (id_insumo, tipo_movimiento, fecha_movimiento).
+    $condMov = [];
+    $paramMov = [];
+    if (!empty($_GET['id_insumo'])) {
+        $condMov[] = "m.id_insumo = ?";
+        $paramMov[] = (int)$_GET['id_insumo'];
+    }
+    if (!empty($_GET['tipo']) && in_array($_GET['tipo'], ['entrada', 'salida_orden', 'ajuste_manual', 'merma'], true)) {
+        $condMov[] = "m.tipo_movimiento = ?";
+        $paramMov[] = $_GET['tipo'];
+    }
+    if (!empty($_GET['desde']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$_GET['desde'])) {
+        $condMov[] = "m.fecha_movimiento >= ?";
+        $paramMov[] = $_GET['desde'] . ' 00:00:00';
+    }
+    if (!empty($_GET['hasta']) && preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)$_GET['hasta'])) {
+        $condMov[] = "m.fecha_movimiento <= ?";
+        $paramMov[] = $_GET['hasta'] . ' 23:59:59';
+    }
+    $whereMov = !empty($condMov) ? ("WHERE " . implode(" AND ", $condMov)) : "";
+
     $sqlMovs = "
         SELECT 
             m.id_movimiento,
@@ -249,10 +396,13 @@ if ($metodo === 'GET') {
             i.clase AS clase_insumo
         FROM movimientos_inventario m
         INNER JOIN insumos i ON m.id_insumo = i.id_insumo
-        ORDER BY m.id_movimiento DESC
+        {$whereMov}
+        ORDER BY m.fecha_movimiento DESC, m.id_movimiento DESC
         LIMIT 100
     ";
-    $filasMovs = $pdo->query($sqlMovs)->fetchAll();
+    $stmtMovs = $pdo->prepare($sqlMovs);
+    $stmtMovs->execute($paramMov);
+    $filasMovs = $stmtMovs->fetchAll();
 
     $movimientosFormateados = array_map(function ($m) {
         return [
@@ -482,6 +632,14 @@ if ($metodo === 'POST') {
             'XXL' => max(0, (int)($stockTallas['XXL'] ?? 0))
         ]);
 
+        $preciosConfig = normalizarPreciosPrendaStock([
+            'modo'          => $entrada['modoPrecio'] ?? 'unico',
+            'precioGeneral' => $entrada['precioGeneral'] ?? 14000,
+            'porTalla'      => $entrada['preciosPorTalla'] ?? [],
+            'color'         => $entrada['color'] ?? '',
+        ], $nombre, $descripcion);
+        $jsonPrecios = json_encode($preciosConfig, JSON_UNESCAPED_UNICODE);
+
         // Esta sección comprueba en la base de datos si el identificador recibido corresponde a una prenda existente.
         $existeEnBD = false;
         if ($idEdicion > 0 && $idEdicion < 2147483647) {
@@ -493,19 +651,19 @@ if ($metodo === 'POST') {
         if ($existeEnBD) {
             $upd = $pdo->prepare("
                 UPDATE prendas_escolares 
-                SET institucion = ?, nombre = ?, estilo = ?, descripcion = ?, imagen = ?, stock_tallas_json = ?, activa = ?
+                SET institucion = ?, nombre = ?, estilo = ?, descripcion = ?, imagen = ?, stock_tallas_json = ?, precios_tallas_json = ?, activa = ?
                 WHERE id_prenda_stock = ?
             ");
-            $upd->execute([$institucion, $nombre, $estilo, $descripcion, $imagen, $jsonTallas, $activa, $idEdicion]);
-            responderJSON(['exito' => true, 'id' => $idEdicion]);
+            $upd->execute([$institucion, $nombre, $estilo, $descripcion, $imagen, $jsonTallas, $jsonPrecios, $activa, $idEdicion]);
+            responderJSON(['exito' => true, 'id' => $idEdicion, 'precios' => $preciosConfig]);
         } else {
             $ins = $pdo->prepare("
                 INSERT INTO prendas_escolares 
-                (institucion, nombre, estilo, talla_seleccionada, stock_tallas_json, activa, ultima_merma, imagen, descripcion)
-                VALUES (?, ?, ?, 'M', ?, ?, 'Sin mermas registradas', ?, ?)
+                (institucion, nombre, estilo, talla_seleccionada, stock_tallas_json, precios_tallas_json, activa, ultima_merma, imagen, descripcion)
+                VALUES (?, ?, ?, 'M', ?, ?, ?, 'Sin mermas registradas', ?, ?)
             ");
-            $ins->execute([$institucion, $nombre, $estilo, $jsonTallas, $activa, $imagen, $descripcion]);
-            responderJSON(['exito' => true, 'id' => (int)$pdo->lastInsertId()], 201);
+            $ins->execute([$institucion, $nombre, $estilo, $jsonTallas, $jsonPrecios, $activa, $imagen, $descripcion]);
+            responderJSON(['exito' => true, 'id' => (int)$pdo->lastInsertId(), 'precios' => $preciosConfig], 201);
         }
     }
 

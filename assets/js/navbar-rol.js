@@ -16,10 +16,12 @@
  */
 (function () {
     /**
-     * La siguiente constante define la clave de almacenamiento de sesión utilizada para
-     * conservar el modo visual (oscuro o claro) entre páginas hasta cerrar el sitio web.
+     * Las siguientes constantes definen las claves de almacenamiento de sesión utilizadas
+     * para conservar el modo visual y las preferencias de accesibilidad en todas las vistas.
      */
     const CLAVE_TEMA_SESION = 'marybet_tema_sesion';
+    const CLAVE_ESCALA_SESION = 'marybet_acc_escala';
+    const CLAVE_RESALTAR_SESION = 'marybet_acc_resaltar';
 
     /**
      * El siguiente objeto define el mapa de caracteres especiales HTML que deben
@@ -103,7 +105,10 @@
         'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
         'home': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
         'qr-code': '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/>',
-        'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'
+        'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+        'hard-drive': '<line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/>',
+        'file-text': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>',
+        'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>'
     };
 
     window.MARYBET_ICONOS_SVG = CATALOGO_ICONOS_SVG;
@@ -174,6 +179,21 @@
     };
 
     /**
+     * La siguiente función centraliza el formato monetario en pesos chilenos (CLP) para todas las vistas.
+     */
+    window.marybetFormatearCLP = function (monto) {
+        return '$' + Number(monto || 0).toLocaleString('es-CL');
+    };
+
+    // El siguiente escuchador global impide que los íconos de ayuda contextual (?) activen botones contenedores.
+    document.addEventListener('click', function (e) {
+        if (e.target && e.target.classList && e.target.classList.contains('help-q-mark')) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    });
+
+    /**
      * La siguiente función elimina las credenciales y metadatos de sesión almacenados
      * en el navegador al cerrar la cuenta o detectarse un token inválido.
      */
@@ -209,6 +229,183 @@
     };
 
     /**
+     * La siguiente función consulta el estado completo de accesibilidad vigente
+     * (escala tipográfica, resaltado de enlaces/botones y modo oscuro), priorizando
+     * almacenamiento persistente para conservar los ajustes al cambiar entre todas las vistas.
+     */
+    window.marybetObtenerEstadoAccesibilidad = function () {
+        let escala = 100;
+        let resaltar = false;
+        try {
+            const rawEscala = localStorage.getItem(CLAVE_ESCALA_SESION) || sessionStorage.getItem(CLAVE_ESCALA_SESION) || '100';
+            const guardada = parseInt(rawEscala, 10);
+            if (guardada === 110 || guardada === 120) escala = guardada;
+
+            const rawResaltar = localStorage.getItem(CLAVE_RESALTAR_SESION) ?? sessionStorage.getItem(CLAVE_RESALTAR_SESION);
+            resaltar = (rawResaltar === '1');
+        } catch (_) {}
+        return {
+            escala,
+            resaltar,
+            oscuro: window.marybetObtenerTemaSesion() === 'oscuro'
+        };
+    };
+
+    /**
+     * La siguiente función sincroniza el estado visual activo de los botones de accesibilidad
+     * en todas las barras, paneles flotantes y menús globales del sitio.
+     */
+    function sincronizarControlesAccesibilidadDOM() {
+        const est = window.marybetObtenerEstadoAccesibilidad();
+        const textoEscala = est.escala === 120 ? 'Tamaño de letra (124%)' : (est.escala === 110 ? 'Tamaño de letra (112%)' : 'Aumentar tamaño de texto');
+
+        document.querySelectorAll('#btnAccAumentarTexto, [data-mb-acc-accion="texto"]').forEach(btn => {
+            btn.classList.toggle('active', est.escala > 100);
+            btn.setAttribute('aria-pressed', est.escala > 100 ? 'true' : 'false');
+            const spanEtiqueta = btn.querySelector('[data-mb-acc-label="texto"]');
+            if (spanEtiqueta) {
+                spanEtiqueta.textContent = textoEscala;
+            }
+        });
+
+        document.querySelectorAll('#btnAccModoOscuro, [data-mb-acc-accion="oscuro"]').forEach(btn => {
+            btn.classList.toggle('active', est.oscuro);
+            btn.setAttribute('aria-pressed', est.oscuro ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('#btnAccResaltarBotones, [data-mb-acc-accion="resaltar"]').forEach(btn => {
+            btn.classList.toggle('active', est.resaltar);
+            btn.setAttribute('aria-pressed', est.resaltar ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('[data-mb-toggle-acc="1"], .mb-floating-acc-universal').forEach(btn => {
+            const hayOpcionActiva = (est.escala > 100 || est.resaltar);
+            btn.style.backgroundColor = hayOpcionActiva ? 'var(--color-crema)' : '';
+            btn.style.color = hayOpcionActiva ? 'var(--color-negro)' : '';
+        });
+    }
+
+    /**
+     * La siguiente función aplica en el documento HTML actual todas las opciones de
+     * accesibilidad activas para que se reflejen y mantengan en todas las vistas.
+     */
+    window.marybetAplicarAccesibilidadSesion = function () {
+        const est = window.marybetObtenerEstadoAccesibilidad();
+        if (document.documentElement) {
+            document.documentElement.setAttribute('data-mb-escala', String(est.escala));
+            const pctCss = est.escala === 120 ? '124%' : (est.escala === 110 ? '112%' : '100%');
+            document.documentElement.style.setProperty('font-size', pctCss, 'important');
+        }
+        if (document.body) {
+            document.body.classList.toggle('acc-highlight-links', est.resaltar);
+            document.body.classList.toggle('dark-mode', est.oscuro);
+            sincronizarBotonesTemaDOM(est.oscuro);
+            sincronizarControlesAccesibilidadDOM();
+        }
+        return est;
+    };
+
+    /**
+     * La siguiente función incrementa cíclicamente el tamaño de fuente global (100% -> 112% -> 124% -> 100%)
+     * y lo guarda de forma persistente hasta que el usuario lo desactive o restablezca.
+     */
+    window.marybetCiclarTamanoLetra = function () {
+        const actual = window.marybetObtenerEstadoAccesibilidad().escala;
+        const nueva = actual >= 120 ? 100 : actual + 10;
+        try {
+            localStorage.setItem(CLAVE_ESCALA_SESION, String(nueva));
+            sessionStorage.setItem(CLAVE_ESCALA_SESION, String(nueva));
+        } catch (_) {}
+        window.marybetAplicarAccesibilidadSesion();
+        return nueva;
+    };
+
+    /**
+     * La siguiente función activa o desactiva el resaltado de alto contraste en enlaces,
+     * botones y selectores, conservándolo en todas las páginas hasta que el usuario lo quite.
+     */
+    window.marybetAlternarResaltadoEnlaces = function () {
+        const nuevo = !window.marybetObtenerEstadoAccesibilidad().resaltar;
+        try {
+            const val = nuevo ? '1' : '0';
+            localStorage.setItem(CLAVE_RESALTAR_SESION, val);
+            sessionStorage.setItem(CLAVE_RESALTAR_SESION, val);
+        } catch (_) {}
+        window.marybetAplicarAccesibilidadSesion();
+        return nuevo;
+    };
+
+    /**
+     * La siguiente función restablece todas las preferencias de accesibilidad y tema visual
+     * a sus valores originales en todas las vistas.
+     */
+    window.marybetRestablecerAccesibilidad = function () {
+        try {
+            localStorage.setItem(CLAVE_ESCALA_SESION, '100');
+            sessionStorage.setItem(CLAVE_ESCALA_SESION, '100');
+            localStorage.setItem(CLAVE_RESALTAR_SESION, '0');
+            sessionStorage.setItem(CLAVE_RESALTAR_SESION, '0');
+        } catch (_) {}
+        window.marybetEstablecerTema('claro', true);
+        window.marybetAplicarAccesibilidadSesion();
+    };
+
+    /**
+     * La siguiente función despliega u oculta el menú global de accesibilidad desde
+     * cualquier página de la aplicación para modificar o mantener preferencias visuales.
+     */
+    window.marybetAlternarMenuAccesibilidadGlobal = function (ev) {
+        if (ev) ev.stopPropagation();
+        let pop = document.getElementById('mbPopoverAccesibilidadGlobal');
+        if (!pop) {
+            pop = document.createElement('div');
+            pop.id = 'mbPopoverAccesibilidadGlobal';
+            pop.className = 'mb-acc-global-popover d-none';
+            pop.setAttribute('role', 'dialog');
+            pop.setAttribute('aria-label', 'Opciones de Accesibilidad');
+            pop.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom">
+                    <strong class="small text-uppercase">Accesibilidad Global</strong>
+                    <button type="button" class="btn-close btn-sm" id="mbCerrarAccGlobal" aria-label="Cerrar"></button>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn-acc-option" data-mb-acc-accion="texto">
+                        <span class="fw-bold me-1">A+</span> <span data-mb-acc-label="texto">Aumentar tamaño de texto</span>
+                    </button>
+                    <button type="button" class="btn-acc-option" data-mb-acc-accion="oscuro">
+                        ${window.marybetIcono('moon', 15, 'me-1')} <span>Modo Oscuro / Contraste</span>
+                    </button>
+                    <button type="button" class="btn-acc-option" data-mb-acc-accion="resaltar">
+                        ${window.marybetIcono('search', 15, 'me-1')} <span>Resaltar enlaces y botones</span>
+                    </button>
+                    <button type="button" class="btn-acc-option btn-acc-reset" data-mb-acc-accion="reset">
+                        ${window.marybetIcono('refresh', 15, 'me-1')} <span>Restablecer vista</span>
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(pop);
+
+            pop.querySelector('#mbCerrarAccGlobal').addEventListener('click', () => pop.classList.add('d-none'));
+            pop.querySelector('[data-mb-acc-accion="texto"]').addEventListener('click', () => window.marybetCiclarTamanoLetra());
+            pop.querySelector('[data-mb-acc-accion="oscuro"]').addEventListener('click', () => {
+                window.marybetAlternarTema();
+                sincronizarControlesAccesibilidadDOM();
+            });
+            pop.querySelector('[data-mb-acc-accion="resaltar"]').addEventListener('click', () => window.marybetAlternarResaltadoEnlaces());
+            pop.querySelector('[data-mb-acc-accion="reset"]').addEventListener('click', () => window.marybetRestablecerAccesibilidad());
+
+            document.addEventListener('click', function (e) {
+                if (!pop.classList.contains('d-none') && !pop.contains(e.target) && !e.target.closest('[data-mb-toggle-acc="1"]')) {
+                    pop.classList.add('d-none');
+                }
+            });
+        }
+
+        sincronizarControlesAccesibilidadDOM();
+        pop.classList.toggle('d-none');
+    };
+
+    /**
      * La siguiente función actualiza el ícono y los atributos de accesibilidad de todos
      * los controles conmutadores de tema presentes en la interfaz activa.
      */
@@ -223,10 +420,9 @@
             btn.setAttribute('aria-pressed', esOscuro ? 'true' : 'false');
         });
 
-        const btnAccModoOscuro = document.getElementById('btnAccModoOscuro');
-        if (btnAccModoOscuro) {
-            btnAccModoOscuro.classList.toggle('active', esOscuro);
-        }
+        document.querySelectorAll('#btnAccModoOscuro, [data-mb-acc-accion="oscuro"]').forEach(btn => {
+            btn.classList.toggle('active', esOscuro);
+        });
     }
 
     /**
@@ -263,12 +459,24 @@
     };
 
     /**
-     * La siguiente instrucción restaura de forma síncrona el modo activo apenas carga
-     * este módulo, evitando parpadeos visuales antes de renderizar los scripts de página.
+     * El siguiente bloque restaura de forma síncrona la escala tipográfica y el modo visual
+     * al cargar el script y ante eventos de historial (pageshow) o cambios entre pestañas (storage).
      */
-    if (document.body) {
-        window.marybetEstablecerTema(window.marybetObtenerTemaSesion(), false);
+    if (document.documentElement) {
+        const estInicial = window.marybetObtenerEstadoAccesibilidad();
+        document.documentElement.setAttribute('data-mb-escala', String(estInicial.escala));
+        const pctInicial = estInicial.escala === 120 ? '124%' : (estInicial.escala === 110 ? '112%' : '100%');
+        document.documentElement.style.setProperty('font-size', pctInicial, 'important');
     }
+    if (document.body) {
+        window.marybetAplicarAccesibilidadSesion();
+    }
+    window.addEventListener('pageshow', function () {
+        window.marybetAplicarAccesibilidadSesion();
+    });
+    window.addEventListener('storage', function () {
+        window.marybetAplicarAccesibilidadSesion();
+    });
 
     // =========================================================================
     // MÓDULO 3: GENERADOR VECTORIAL LOCAL DE CÓDIGOS QR (ISO/IEC 18004)
@@ -699,35 +907,76 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     /**
      * El siguiente bloque inyecta en ambas barras superiores los botones modulares de
-     * conexión móvil (código QR / alertas / respaldos) y conmutación global de modo oscuro/claro.
+     * accesibilidad, conexión móvil (QR / alertas / respaldos), modo oscuro y barra compacta
+     * móvil sin botón hamburguesa de tres rayitas.
      */
     function inicializarControlesModularesSuperiores() {
         [navCliente, navAdmin].forEach(nav => {
             if (!nav) return;
             const contenedorAcciones = nav.querySelector('.collapse > div.d-flex:last-child') || nav.querySelector('.mb-nav-actions');
-            if (!contenedorAcciones) return;
+            if (contenedorAcciones) {
+                contenedorAcciones.classList.add('mb-nav-actions');
+                contenedorAcciones.style.removeProperty('gap');
 
-            contenedorAcciones.classList.add('mb-nav-actions');
-            contenedorAcciones.style.removeProperty('gap');
+                if (!contenedorAcciones.querySelector('.btn-abrir-conexion-movil')) {
+                    const btnMovil = document.createElement('button');
+                    btnMovil.type = 'button';
+                    btnMovil.className = 'btn-navbar-utility btn-abrir-conexion-movil position-relative';
+                    btnMovil.setAttribute('title', 'Celular, Alertas de Stock y Respaldo Automático');
+                    btnMovil.setAttribute('aria-label', 'Celular, Alertas de Stock y Respaldo Automático');
+                    btnMovil.innerHTML = window.marybetIcono('smartphone', 19);
+                    btnMovil.addEventListener('click', () => window.marybetAbrirModalMovil());
+                    contenedorAcciones.insertBefore(btnMovil, contenedorAcciones.firstChild);
+                }
 
-            if (!contenedorAcciones.querySelector('.btn-abrir-conexion-movil')) {
-                const btnMovil = document.createElement('button');
-                btnMovil.type = 'button';
-                btnMovil.className = 'btn-navbar-utility btn-abrir-conexion-movil position-relative';
-                btnMovil.setAttribute('title', 'Celular, Alertas de Stock y Respaldo Mensual');
-                btnMovil.setAttribute('aria-label', 'Celular, Alertas de Stock y Respaldo Mensual');
-                btnMovil.innerHTML = window.marybetIcono('smartphone', 19);
-                btnMovil.addEventListener('click', () => window.marybetAbrirModalMovil());
-                contenedorAcciones.insertBefore(btnMovil, contenedorAcciones.firstChild);
+                if (!contenedorAcciones.querySelector('[data-mb-toggle-tema="1"]')) {
+                    const btnTemaNav = document.createElement('button');
+                    btnTemaNav.type = 'button';
+                    btnTemaNav.className = 'btn-navbar-utility';
+                    btnTemaNav.setAttribute('data-mb-toggle-tema', '1');
+                    btnTemaNav.addEventListener('click', () => window.marybetAlternarTema());
+                    contenedorAcciones.insertBefore(btnTemaNav, contenedorAcciones.firstChild);
+                }
+
+                if (!contenedorAcciones.querySelector('[data-mb-toggle-acc="1"]')) {
+                    const btnAccNav = document.createElement('button');
+                    btnAccNav.type = 'button';
+                    btnAccNav.className = 'btn-navbar-utility fw-bold';
+                    btnAccNav.style.fontSize = '0.82rem';
+                    btnAccNav.setAttribute('data-mb-toggle-acc', '1');
+                    btnAccNav.setAttribute('title', 'Opciones de Accesibilidad');
+                    btnAccNav.setAttribute('aria-label', 'Opciones de Accesibilidad');
+                    btnAccNav.textContent = 'A+';
+                    btnAccNav.addEventListener('click', (ev) => window.marybetAlternarMenuAccesibilidadGlobal(ev));
+                    contenedorAcciones.insertBefore(btnAccNav, contenedorAcciones.firstChild);
+                }
             }
 
-            if (!contenedorAcciones.querySelector('[data-mb-toggle-tema="1"]')) {
-                const btnTemaNav = document.createElement('button');
-                btnTemaNav.type = 'button';
-                btnTemaNav.className = 'btn-navbar-utility';
-                btnTemaNav.setAttribute('data-mb-toggle-tema', '1');
-                btnTemaNav.addEventListener('click', () => window.marybetAlternarTema());
-                contenedorAcciones.insertBefore(btnTemaNav, contenedorAcciones.firstChild);
+            // Creación de la botonera superior compacta exclusiva para modo celular (reemplaza las 3 rayitas)
+            const contenedorFluido = nav.querySelector('.container-fluid');
+            if (contenedorFluido && !contenedorFluido.querySelector('.mb-mobile-top-actions')) {
+                const esBarraAdmin = (nav.id === 'navVistaAdmin');
+                const barraMovilSup = document.createElement('div');
+                barraMovilSup.className = 'mb-mobile-top-actions';
+                barraMovilSup.innerHTML = `
+                    <button type="button" class="btn-navbar-utility fw-bold" data-mb-toggle-acc="1" style="font-size: 0.78rem;" title="Accesibilidad" aria-label="Accesibilidad">A+</button>
+                    <button type="button" class="btn-navbar-utility" data-mb-toggle-tema="1" title="Modo oscuro o claro" aria-label="Modo oscuro o claro">${window.marybetIcono('moon', 18)}</button>
+                    <button type="button" class="btn-navbar-utility btn-abrir-conexion-movil position-relative" title="Celular, Alertas y Respaldos" aria-label="Celular, Alertas y Respaldos">${window.marybetIcono('smartphone', 18)}</button>
+                    <button type="button" class="btn-navbar-utility d-none" data-mb-cambiar-vista-movil="${esBarraAdmin ? 'cliente' : 'admin'}" title="${esBarraAdmin ? 'Ver como Cliente' : 'Volver a Modo Admin'}" aria-label="${esBarraAdmin ? 'Ver como Cliente' : 'Volver a Modo Admin'}">${window.marybetIcono(esBarraAdmin ? 'eye' : 'lock', 17)}</button>
+                    <button type="button" class="btn-navbar-utility d-none" data-mb-salir-movil="1" title="Cerrar Sesión" aria-label="Cerrar Sesión" style="border-color: rgba(255, 110, 110, 0.7); color: #ff9c9c;">${window.marybetIcono('log-out', 17)}</button>
+                `;
+                contenedorFluido.appendChild(barraMovilSup);
+
+                barraMovilSup.querySelector('[data-mb-toggle-acc="1"]').addEventListener('click', (ev) => window.marybetAlternarMenuAccesibilidadGlobal(ev));
+                barraMovilSup.querySelector('[data-mb-toggle-tema="1"]').addEventListener('click', () => window.marybetAlternarTema());
+                barraMovilSup.querySelector('.btn-abrir-conexion-movil').addEventListener('click', () => window.marybetAbrirModalMovil());
+                barraMovilSup.querySelector('[data-mb-cambiar-vista-movil]').addEventListener('click', function () {
+                    if (rolVerificado !== 'admin') return;
+                    const destinoVista = this.getAttribute('data-mb-cambiar-vista-movil');
+                    localStorage.setItem('marybet_vista', destinoVista);
+                    aplicarEstadoNavbar();
+                });
+                barraMovilSup.querySelector('[data-mb-salir-movil="1"]').addEventListener('click', cerrarSesionGlobal);
             }
         });
 
@@ -740,12 +989,52 @@ document.addEventListener('DOMContentLoaded', async function () {
             });
         }
 
-        window.marybetEstablecerTema(window.marybetObtenerTemaSesion(), false);
+        // Vinculación centralizada del panel de accesibilidad de portada o inyección del botón flotante en vistas internas
+        const btnAccHero = document.getElementById('btnAccesibilidadFlotante');
+        const panelAccHero = document.getElementById('panelMenuAccesibilidad');
+        if (btnAccHero && panelAccHero && !btnAccHero.hasAttribute('data-mb-acc-bound')) {
+            btnAccHero.setAttribute('data-mb-acc-bound', '1');
+            btnAccHero.addEventListener('click', function (e) {
+                e.stopPropagation();
+                window.marybetAplicarAccesibilidadSesion();
+                panelAccHero.classList.toggle('d-none');
+            });
+            const btnCerrarHero = document.getElementById('btnCerrarAccesibilidad');
+            if (btnCerrarHero) {
+                btnCerrarHero.addEventListener('click', () => panelAccHero.classList.add('d-none'));
+            }
+            document.addEventListener('click', function (e) {
+                if (!panelAccHero.contains(e.target) && !btnAccHero.contains(e.target)) {
+                    panelAccHero.classList.add('d-none');
+                }
+            });
+            const btnTxt = document.getElementById('btnAccAumentarTexto');
+            if (btnTxt) btnTxt.addEventListener('click', () => window.marybetCiclarTamanoLetra());
+            const btnOsc = document.getElementById('btnAccModoOscuro');
+            if (btnOsc) btnOsc.addEventListener('click', () => window.marybetAlternarTema());
+            const btnRes = document.getElementById('btnAccResaltarBotones');
+            if (btnRes) btnRes.addEventListener('click', () => window.marybetAlternarResaltadoEnlaces());
+            const btnRst = document.getElementById('btnAccRestablecer');
+            if (btnRst) btnRst.addEventListener('click', () => window.marybetRestablecerAccesibilidad());
+        } else if (!btnAccHero && !document.getElementById('mbBtnFlotanteAccUniversal')) {
+            const btnFlotante = document.createElement('button');
+            btnFlotante.type = 'button';
+            btnFlotante.id = 'mbBtnFlotanteAccUniversal';
+            btnFlotante.className = 'mb-floating-acc-universal';
+            btnFlotante.setAttribute('data-mb-toggle-acc', '1');
+            btnFlotante.setAttribute('title', 'Opciones de Accesibilidad (Tamaño de texto, Contraste y Resaltado)');
+            btnFlotante.setAttribute('aria-label', 'Opciones de Accesibilidad');
+            btnFlotante.textContent = 'A+';
+            btnFlotante.addEventListener('click', (ev) => window.marybetAlternarMenuAccesibilidadGlobal(ev));
+            document.body.appendChild(btnFlotante);
+        }
+
+        window.marybetAplicarAccesibilidadSesion();
     }
 
     /**
-     * El siguiente bloque construye y actualiza la barra inferior táctil para pantallas
-     * móviles (< 992 px), facilitando a los administradores y clientes cambiar de módulo con una mano.
+     * El siguiente bloque construye y mantiene siempre visible en la parte inferior de la
+     * pantalla móvil el panel de navegación rápida para administradores y clientes.
      */
     function renderizarBarraInferiorMovil() {
         let barra = document.getElementById('mbBarraInferiorMovil');
@@ -766,7 +1055,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                 { etiqueta: 'Clientes', icono: 'users', href: 'clientes.html', activo: paginaActual === 'clientes.html' },
                 { etiqueta: 'Bodega', icono: 'package', href: 'inventario.html', activo: paginaActual === 'inventario.html' },
                 { etiqueta: 'Diseño 2D', icono: 'shirt', href: 'previsualizador.html', activo: paginaActual === 'previsualizador.html' },
-                { etiqueta: 'Celular', icono: 'smartphone', accion: 'movil', activo: false }
+                { etiqueta: 'Cuenta', icono: 'user', href: 'cuenta.html', activo: paginaActual === 'cuenta.html' }
             ]
             : [
                 { etiqueta: 'Inicio', icono: 'home', href: 'index.html', activo: paginaActual === 'index.html' },
@@ -814,7 +1103,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                                 ${window.marybetIcono('wifi', 13, 'me-1')} Centro Móvil y Seguridad del Taller
                             </span>
                             <h2 id="mbTituloModalMovil" class="h5 fw-bold mb-0" style="font-family: Georgia, serif;">
-                                Celular, Alertas y Respaldo Mensual
+                                Celular, Alertas y Respaldo Automático
                             </h2>
                         </div>
                         <button type="button" id="mbCerrarModalMovil" class="btn btn-sm btn-outline-secondary rounded-circle p-2 flex-shrink-0" aria-label="Cerrar ventana">
@@ -926,25 +1215,87 @@ document.addEventListener('DOMContentLoaded', async function () {
                         </div>
                     </div>
 
-                    <!-- SECCIÓN 3: RESPALDO MENSUAL AUTOMÁTICO DE LA BASE DE DATOS -->
+                    <!-- SECCIÓN 3: RESPALDO AUTOMÁTICO CONFIGURABLE (PERIODO + CARPETA O USB) -->
                     <div id="mbPanelModal_respaldos" class="d-none">
-                        <p class="small subtitle-adaptive mb-3">
-                            La base de datos MySQL del taller se guarda de forma <strong>automática cada mes</strong> en la carpeta protegida <code>backend/backups/</code> para evitar cualquier pérdida de información.
+                        <p class="small subtitle-adaptive mb-2">
+                            Programa cada cuánto tiempo se respalda automáticamente la base de datos MySQL y elige dónde guardarla (carpeta local o pendrive <strong>USB</strong> conectado al computador).
                         </p>
 
                         <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
+                            <label class="form-label small fw-bold mb-1">
+                                ${window.marybetIcono('clock', 14, 'me-1')} Periodo de espera del respaldo automático:
+                            </label>
+                            <div class="row g-2 align-items-center mb-3">
+                                <div class="col-auto">
+                                    <span class="small fw-semibold">Cada</span>
+                                </div>
+                                <div class="col-4 col-sm-3">
+                                    <input type="number" id="mbInputCadaCantidad" class="form-control form-control-sm text-center" min="1" max="365" value="1">
+                                </div>
+                                <div class="col">
+                                    <select id="mbSelectUnidadTiempo" class="form-select form-select-sm">
+                                        <option value="horas">Hora(s)</option>
+                                        <option value="dias">Día(s)</option>
+                                        <option value="semanas">Semana(s)</option>
+                                        <option value="meses" selected>Mes(es)</option>
+                                        <option value="anos">Año(s)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <label class="form-label small fw-bold mb-1">
+                                ${window.marybetIcono('hard-drive', 14, 'me-1')} Unidad o USB detectado en el computador:
+                            </label>
+                            <div class="row g-2 mb-2">
+                                <div class="col-12 col-sm-8">
+                                    <select id="mbSelectUnidadUsb" class="form-select form-select-sm">
+                                        <option value="">Carpeta interna por defecto (backend/backups)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <button type="button" id="mbBtnRefrescarUsb" class="btn btn-sm btn-marybet-crema rounded-3 px-2 w-100" title="Volver a detectar pendrives USB conectados">
+                                        ${window.marybetIcono('refresh', 14, 'me-1')} Detectar USB
+                                    </button>
+                                </div>
+                            </div>
+
+                            <label class="form-label small fw-bold mb-1">
+                                ${window.marybetIcono('folder', 14, 'me-1')} Ruta exacta de destino (PC o USB):
+                            </label>
+                            <div class="row g-2 mb-2">
+                                <div class="col-12 col-sm-8">
+                                    <input type="text" id="mbInputRutaRespaldo" class="form-control form-control-sm" placeholder="Vacío = backend/backups | Ej: E:\Respaldos_Marybet">
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <button type="button" id="mbBtnExplorarCarpetaPc" class="btn btn-sm btn-outline-dark rounded-3 px-2 w-100">
+                                        ${window.marybetIcono('folder', 14, 'me-1')} Elegir carpeta
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button type="button" id="mbBtnGuardarConfigRespaldo" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 w-100 mt-1">
+                                ${window.marybetIcono('save', 14, 'me-1')} Guardar periodo y ubicación de respaldo
+                            </button>
+                            <div id="mbMensajeConfigRespaldo" class="small fw-bold mt-2"></div>
+                        </div>
+
+                        <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
                             <div id="mbResumenRespaldoMensual" class="small fw-bold mb-2">Consultando estado de respaldos...</div>
-                            <div class="d-flex flex-wrap gap-2">
-                                <button type="button" id="mbBtnCrearRespaldoAhora" class="btn btn-sm btn-marybet-primary rounded-pill px-3 flex-fill">
-                                    ${window.marybetIcono('save', 14, 'me-1')} Guardar copia ahora
-                                </button>
-                                <button type="button" id="mbBtnDescargarUltimoSql" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 flex-fill">
-                                    ${window.marybetIcono('download', 14, 'me-1')} Descargar último .SQL
-                                </button>
+                            <div class="row g-2">
+                                <div class="col-12 col-sm-6">
+                                    <button type="button" id="mbBtnCrearRespaldoAhora" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 w-100">
+                                        ${window.marybetIcono('save', 14, 'me-1')} Respaldar ahora
+                                    </button>
+                                </div>
+                                <div class="col-12 col-sm-6">
+                                    <button type="button" id="mbBtnDescargarUltimoSql" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-2 w-100">
+                                        ${window.marybetIcono('download', 14, 'me-1')} Descargar último .SQL
+                                    </button>
+                                </div>
                             </div>
                         </div>
 
-                        <div id="mbListaRespaldosSql" class="d-flex flex-column gap-2 mb-2" style="max-height: 170px; overflow-y: auto;"></div>
+                        <div id="mbListaRespaldosSql" class="d-flex flex-column gap-2 mb-2" style="max-height: 165px; overflow-y: auto;"></div>
                     </div>
 
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top small subtitle-adaptive">
@@ -1057,15 +1408,123 @@ document.addEventListener('DOMContentLoaded', async function () {
                 }
             });
 
+            modal.querySelector('#mbSelectUnidadUsb').addEventListener('change', function () {
+                modal.querySelector('#mbInputRutaRespaldo').value = this.value || '';
+            });
+
+            modal.querySelector('#mbBtnRefrescarUsb').addEventListener('click', async function () {
+                this.disabled = true;
+                await cargarDatosRespaldosEnModal(modal, true);
+                this.disabled = false;
+            });
+
+            modal.querySelector('#mbBtnExplorarCarpetaPc').addEventListener('click', async function () {
+                const msgEl = modal.querySelector('#mbMensajeConfigRespaldo');
+                this.disabled = true;
+                msgEl.style.color = '#b58500';
+                msgEl.textContent = 'Abriendo selector de carpetas en el computador anfitrión...';
+                try {
+                    const r = await fetch('../backend/api/respaldos.php', {
+                        method: 'POST',
+                        headers: window.marybetCabecerasAuth(),
+                        body: JSON.stringify({ accion: 'explorar_carpeta_pc' })
+                    });
+                    const j = await r.json();
+                    if (j && j.exito && j.rutaSeleccionada) {
+                        modal.querySelector('#mbInputRutaRespaldo').value = j.rutaSeleccionada;
+                        msgEl.style.color = '#198754';
+                        msgEl.textContent = 'Carpeta seleccionada: ' + j.rutaSeleccionada + ' (pulsa Guardar para aplicarla).';
+                    } else {
+                        msgEl.style.color = '#6c757d';
+                        msgEl.textContent = (j && j.mensaje) ? j.mensaje : 'Selección cancelada o escribe la unidad USB arriba.';
+                    }
+                } catch (_) {
+                    msgEl.style.color = '#dc3545';
+                    msgEl.textContent = 'No fue posible abrir el explorador remoto; elige la unidad USB en la lista o escribe la ruta.';
+                }
+                this.disabled = false;
+            });
+
+            /**
+             * La siguiente función construye la etiqueta legible en español del intervalo de respaldo
+             * a partir del número y la unidad temporal seleccionados en el modal.
+             */
+            const formatearFrecuenciaRespaldoUI = (cantidadRaw, unidadRaw) => {
+                const cant = Math.max(1, parseInt(cantidadRaw, 10) || 1);
+                const mapa = {
+                    horas: cant === 1 ? 'hora' : 'horas',
+                    dias: cant === 1 ? 'día' : 'días',
+                    semanas: cant === 1 ? 'semana' : 'semanas',
+                    meses: cant === 1 ? 'mes' : 'meses',
+                    anos: cant === 1 ? 'año' : 'años'
+                };
+                const palabra = mapa[unidadRaw] || (cant === 1 ? 'mes' : 'meses');
+                return `Cada ${cant} ${palabra}`;
+            };
+
+            const actualizarVistaPreviaFrecuencia = () => {
+                const nodoFrecuencia = modal.querySelector('#mbTextoFrecuenciaActiva');
+                if (!nodoFrecuencia) return;
+                const cant = modal.querySelector('#mbInputCadaCantidad').value;
+                const unid = modal.querySelector('#mbSelectUnidadTiempo').value;
+                nodoFrecuencia.textContent = formatearFrecuenciaRespaldoUI(cant, unid);
+            };
+
+            modal.querySelector('#mbInputCadaCantidad').addEventListener('input', actualizarVistaPreviaFrecuencia);
+            modal.querySelector('#mbSelectUnidadTiempo').addEventListener('change', actualizarVistaPreviaFrecuencia);
+
+            modal.querySelector('#mbBtnGuardarConfigRespaldo').addEventListener('click', async function () {
+                const msgEl = modal.querySelector('#mbMensajeConfigRespaldo');
+                const cadaCantidad = parseInt(modal.querySelector('#mbInputCadaCantidad').value || '1', 10) || 1;
+                const unidadTiempo = modal.querySelector('#mbSelectUnidadTiempo').value || 'meses';
+                const rutaPersonalizada = modal.querySelector('#mbInputRutaRespaldo').value.trim();
+
+                this.disabled = true;
+                msgEl.style.color = '#b58500';
+                msgEl.textContent = 'Validando destino y guardando programación...';
+                try {
+                    const r = await fetch('../backend/api/respaldos.php', {
+                        method: 'POST',
+                        headers: window.marybetCabecerasAuth(),
+                        body: JSON.stringify({
+                            accion: 'guardar_config_respaldo',
+                            cadaCantidad,
+                            unidadTiempo,
+                            rutaPersonalizada,
+                            rutaDestino: rutaPersonalizada
+                        })
+                    });
+                    const j = await r.json();
+                    if (r.ok && j && j.exito) {
+                        msgEl.style.color = '#198754';
+                        msgEl.textContent = j.mensaje || 'Configuración de respaldo actualizada.';
+                        await cargarDatosRespaldosEnModal(modal, true);
+                    } else {
+                        msgEl.style.color = '#dc3545';
+                        msgEl.textContent = (j && (j.error || j.mensaje)) ? (j.error || j.mensaje) : 'No se pudo guardar la ruta indicada.';
+                    }
+                } catch (_) {
+                    msgEl.style.color = '#dc3545';
+                    msgEl.textContent = 'Error de conexión al guardar la configuración.';
+                }
+                this.disabled = false;
+            });
+
             modal.querySelector('#mbBtnCrearRespaldoAhora').addEventListener('click', async function () {
+                const msgEl = modal.querySelector('#mbMensajeConfigRespaldo');
                 this.disabled = true;
                 try {
-                    await fetch('../backend/api/respaldos.php', {
+                    const r = await fetch('../backend/api/respaldos.php', {
                         method: 'POST',
                         headers: window.marybetCabecerasAuth(),
                         body: JSON.stringify({ accion: 'generar_respaldo_ahora' })
                     });
-                    await cargarDatosRespaldosEnModal(modal);
+                    const j = await r.json();
+                    if (j && j.mensaje) {
+                        msgEl.style.color = j.exito ? '#198754' : '#dc3545';
+                        msgEl.textContent = j.mensaje + (j.directorio ? ' (' + j.directorio + ')' : '');
+                    }
+                    await cargarDatosRespaldosEnModal(modal, true);
                 } catch (_) {}
                 this.disabled = false;
             });
@@ -1113,10 +1572,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             } catch (_) {}
         }
 
-        async function cargarDatosRespaldosEnModal(m) {
+        async function cargarDatosRespaldosEnModal(m, sincronizarCampos = true) {
             const resumenEl = m.querySelector('#mbResumenRespaldoMensual');
             const listaEl = m.querySelector('#mbListaRespaldosSql');
             const btnDesc = m.querySelector('#mbBtnDescargarUltimoSql');
+            const selectUsb = m.querySelector('#mbSelectUnidadUsb');
             try {
                 const r = await fetch('../backend/api/respaldos.php?_t=' + Date.now(), {
                     method: 'GET',
@@ -1127,18 +1587,65 @@ document.addEventListener('DOMContentLoaded', async function () {
                 const j = await r.json();
                 if (!j || !j.exito) return;
 
-                resumenEl.innerHTML = `${window.marybetIcono('check-circle', 15, 'me-1 text-success')} Respaldo mensual <strong>${window.marybetEscaparHTML(j.archivoMesActual)}</strong> guardado • Próximo automático: ${window.marybetEscaparHTML(j.proximoRespaldo)}`;
+                if (selectUsb) {
+                    const unidades = Array.isArray(j.unidades) ? j.unidades : [];
+                    const rutaConfig = (j.config && (j.config.rutaPersonalizada || j.config.rutaDestino)) ? String(j.config.rutaPersonalizada || j.config.rutaDestino) : '';
+                    let opcionesHtml = '';
+                    unidades.forEach(u => {
+                        const esInterno = u.tipo === 'interno';
+                        const valorOpt = esInterno ? '' : String(u.rutaSugerida || '');
+                        const textoOpt = u.etiqueta
+                            ? String(u.etiqueta)
+                            : ((u.esUsb || u.tipo === 'usb' ? '[USB Extraíble] ' : '[Disco PC] ') + (u.unidad || valorOpt));
+                        const coincide = esInterno
+                            ? (!j.config?.rutaPersonalizada)
+                            : (rutaConfig && rutaConfig.toLowerCase() === valorOpt.toLowerCase());
+                        const sel = coincide ? ' selected' : '';
+                        opcionesHtml += `<option value="${window.marybetEscaparHTML(valorOpt)}"${sel}>${window.marybetEscaparHTML(textoOpt)}</option>`;
+                    });
+                    if (!opcionesHtml) {
+                        opcionesHtml = '<option value="">Carpeta interna por defecto (backend/backups)</option>';
+                    }
+                    selectUsb.innerHTML = opcionesHtml;
+                }
+
+                if (sincronizarCampos && j.config) {
+                    m.querySelector('#mbInputCadaCantidad').value = Number(j.config.cadaCantidad) || 1;
+                    m.querySelector('#mbSelectUnidadTiempo').value = j.config.unidadTiempo || 'meses';
+                    m.querySelector('#mbInputRutaRespaldo').value = j.config.rutaPersonalizada || '';
+                }
+
+                const iconoEstado = j.enContingencia
+                    ? window.marybetIcono('alert-triangle', 15, 'me-1 text-warning')
+                    : window.marybetIcono('check-circle', 15, 'me-1 text-success');
+
+                const cantCfg = Math.max(1, Number(j.config?.cadaCantidad) || Number(m.querySelector('#mbInputCadaCantidad')?.value) || 1);
+                const unidCfg = j.config?.unidadTiempo || m.querySelector('#mbSelectUnidadTiempo')?.value || 'meses';
+                const mapUnid = {
+                    horas: cantCfg === 1 ? 'hora' : 'horas',
+                    dias: cantCfg === 1 ? 'día' : 'días',
+                    semanas: cantCfg === 1 ? 'semana' : 'semanas',
+                    meses: cantCfg === 1 ? 'mes' : 'meses',
+                    anos: cantCfg === 1 ? 'año' : 'años'
+                };
+                const textoFrecuenciaReal = j.frecuenciaTexto || `Cada ${cantCfg} ${mapUnid[unidCfg] || 'mes'}`;
+
+                resumenEl.innerHTML = `
+                    <div>${iconoEstado} Frecuencia: <strong id="mbTextoFrecuenciaActiva">${window.marybetEscaparHTML(textoFrecuenciaReal)}</strong> • Próximo: ${window.marybetEscaparHTML(j.proximoRespaldo || '-')}</div>
+                    <div class="small subtitle-adaptive mt-1">Destino activo: <code>${window.marybetEscaparHTML(j.destinoEfectivo || 'backend/backups')}</code>${j.enContingencia ? ' (USB desconectado: usando respaldo local seguro)' : ''}</div>
+                `;
 
                 const respaldos = Array.isArray(j.respaldos) ? j.respaldos : [];
                 if (respaldos.length > 0) {
                     btnDesc.setAttribute('data-archivo', respaldos[0].archivo);
-                    listaEl.innerHTML = respaldos.slice(0, 6).map(item => `
+                    listaEl.innerHTML = respaldos.slice(0, 8).map(item => `
                         <div class="d-flex justify-content-between align-items-center gap-2 p-2 rounded-3 border">
-                            <div class="small">
-                                <strong class="d-block font-monospace">${window.marybetEscaparHTML(item.archivo)}</strong>
-                                <span class="subtitle-adaptive">${window.marybetEscaparHTML(item.fecha)} • ${Number(item.tamanoKb) || 0} KB</span>
+                            <div class="small min-w-0">
+                                <strong class="d-block font-monospace text-break">${window.marybetEscaparHTML(item.archivo)}</strong>
+                                <span class="subtitle-adaptive d-block">${window.marybetEscaparHTML(item.fecha)} • ${Number(item.tamanoKb) || 0} KB</span>
+                                <span class="subtitle-adaptive d-block text-break" style="font-size: 0.72rem;">${window.marybetEscaparHTML(item.ubicacion || '')}</span>
                             </div>
-                            <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-2 py-1" data-mb-dl-sql="${window.marybetEscaparHTML(item.archivo)}">
+                            <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-2 py-1 flex-shrink-0" data-mb-dl-sql="${window.marybetEscaparHTML(item.archivo)}" title="Descargar archivo SQL">
                                 ${window.marybetIcono('download', 14)}
                             </button>
                         </div>
@@ -1146,6 +1653,8 @@ document.addEventListener('DOMContentLoaded', async function () {
                     listaEl.querySelectorAll('[data-mb-dl-sql]').forEach(b => {
                         b.onclick = () => descargarArchivoRespaldoSQL(b.getAttribute('data-mb-dl-sql'));
                     });
+                } else {
+                    listaEl.innerHTML = '<div class="small subtitle-adaptive">Aún no hay respaldos registrados en esta ruta.</div>';
                 }
             } catch (_) {}
         }
@@ -1283,6 +1792,13 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
 
         if (!navCliente || !navAdmin) return;
+
+        document.querySelectorAll('[data-mb-cambiar-vista-movil]').forEach(btn => {
+            btn.classList.toggle('d-none', rolVerificado !== 'admin');
+        });
+        document.querySelectorAll('[data-mb-salir-movil="1"]').forEach(btn => {
+            btn.classList.toggle('d-none', !rolVerificado);
+        });
 
         if (rolVerificado === 'admin' && vista === 'admin') {
             navCliente.classList.add('d-none');

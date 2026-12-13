@@ -1,12 +1,11 @@
 {
-    "activoPushExterno": true,
-    "canalNtfy": "marybet-alertas-calera",
+    "activoPushExterno": false,
+    "canalNtfy": "",
     "ultimasFirmasEnviadas": {
+        "INS-TEL-005": 5.6,
         "INS-TEL-006": 9,
-        "INS-TEL-005": 8,
         "INS-HIL-001": 4,
         "INS-CIE-001": 7,
-        "INS-TEL-004": 12,
-        "INS-TEL-001": 16.8
+        "INS-TEL-004": 12
     }
 }

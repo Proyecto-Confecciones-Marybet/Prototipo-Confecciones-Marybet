@@ -1,0 +1,9 @@
+{
+    "activo": true,
+    "cadaCantidad": 1,
+    "unidadTiempo": "semanas",
+    "rutaDestino": "C:\\xampp\\htdocs\\Prototipo\\backend\\backups",
+    "ultimoRespaldoEpoch": 1797002830,
+    "ultimoArchivo": "marybet_db_auto_2026_12_11_162710.sql",
+    "ultimaRutaGuardada": "C:\\xampp\\htdocs\\Prototipo\\backend\\backups\\marybet_db_auto_2026_12_11_162710.sql"
+}

@@ -38,9 +38,13 @@ const PERFILES_VALIDOS = [
  */
 const ESTADOS_TRABAJO_VALIDOS = [
     'Pendiente',
+    'Molde Cortado',
+    'Bordado / Estampado',
     'En Costura',
+    'Confeccionado',
     'Listo para Entrega',
     'Entregado',
+    'Modificación',
 ];
 
 /**
@@ -48,10 +52,14 @@ const ESTADOS_TRABAJO_VALIDOS = [
  * y la etapa equivalente registrada en la tabla de órdenes de confección del taller.
  */
 const MAPA_ESTADO_ORDEN = [
-    'Pendiente'          => 'Pendiente',
-    'En Costura'         => 'Confección',
-    'Listo para Entrega' => 'Terminaciones',
-    'Entregado'          => 'Terminada',
+    'Pendiente'           => 'Pendiente',
+    'Molde Cortado'       => 'En Corte',
+    'Bordado / Estampado' => 'Confección',
+    'En Costura'          => 'Confección',
+    'Confeccionado'       => 'Confección',
+    'Listo para Entrega'  => 'Terminaciones',
+    'Entregado'           => 'Terminada',
+    'Modificación'        => 'Confección',
 ];
 
 /**
@@ -81,7 +89,7 @@ function inicializarTablaClientes(PDO $pdo): void {
             fecha_entrega DATE DEFAULT NULL,
             valor_total INT NOT NULL DEFAULT 0,
             abono_pagado INT NOT NULL DEFAULT 0,
-            estado_trabajo ENUM('Pendiente', 'En Costura', 'Listo para Entrega', 'Entregado') NOT NULL DEFAULT 'Pendiente',
+            estado_trabajo VARCHAR(50) NOT NULL DEFAULT 'Pendiente',
             fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
@@ -89,14 +97,22 @@ function inicializarTablaClientes(PDO $pdo): void {
     // Esta sección inspecciona los metadatos de columnas existentes y asegura la integridad del esquema relacional.
     try {
         $columnas = $pdo->query("SHOW COLUMNS FROM clientes")->fetchAll(PDO::FETCH_COLUMN);
+        if (!in_array('codigo_orden_activa', $columnas, true)) {
+            $pdo->exec("ALTER TABLE clientes ADD COLUMN codigo_orden_activa VARCHAR(30) DEFAULT NULL AFTER codigo_ficha");
+        }
         if (!in_array('total_unidades', $columnas, true)) {
             $pdo->exec("ALTER TABLE clientes ADD COLUMN total_unidades INT NOT NULL DEFAULT 1 AFTER tipo_trabajo");
         }
         if (!in_array('carrito_json', $columnas, true)) {
             $pdo->exec("ALTER TABLE clientes ADD COLUMN carrito_json JSON DEFAULT NULL AFTER total_unidades");
         }
+        if (!in_array('historial_pedidos_json', $columnas, true)) {
+            $pdo->exec("ALTER TABLE clientes ADD COLUMN historial_pedidos_json LONGTEXT DEFAULT NULL AFTER estado_trabajo");
+        }
         $pdo->exec("ALTER TABLE clientes MODIFY COLUMN tipo_trabajo VARCHAR(255) DEFAULT ''");
         $pdo->exec("ALTER TABLE clientes MODIFY COLUMN codigo_ficha VARCHAR(30) NOT NULL");
+        $pdo->exec("ALTER TABLE clientes MODIFY COLUMN estado_trabajo VARCHAR(50) NOT NULL DEFAULT 'Pendiente'");
+        $pdo->exec("UPDATE clientes SET codigo_orden_activa = codigo_ficha WHERE codigo_orden_activa IS NULL OR codigo_orden_activa = ''");
     } catch (Exception $e) {
         // El siguiente bloque captura excepciones no críticas de alteración cuando la definición de columnas ya se encuentra vigente.
     }
@@ -110,28 +126,32 @@ function inicializarTablaClientes(PDO $pdo): void {
  * @return array Estructura de datos formateada con campos tipados y objetos JSON decodificados.
  */
 function formatearCliente(array $row): array {
-    // El siguiente bloque decodifica las estructuras JSON correspondientes al detalle de prendas y medidas antropométricas.
+    // El siguiente bloque decodifica las estructuras JSON correspondientes al carrito activo, medidas e historial de pedidos de la cuenta.
     $carrito = json_decode($row['carrito_json'] ?? '[]', true);
     $medidas = json_decode($row['medidas_json'] ?? '{}', true);
+    $historial = json_decode($row['historial_pedidos_json'] ?? '[]', true);
+    $codigoOrdenActiva = !empty($row['codigo_orden_activa']) ? $row['codigo_orden_activa'] : $row['codigo_ficha'];
 
     return [
-        'id'            => (int)$row['id_cliente'],
-        'ficha'         => $row['codigo_ficha'],
-        'nombre'        => $row['nombre'],
-        'apellido'      => $row['apellido'],
-        'telefono'      => $row['telefono'],
-        'correo'        => $row['correo'] ?? '',
-        'perfil'        => $row['perfil'] ?: 'Particular',
-        'tipoTrabajo'   => $row['tipo_trabajo'] ?? '',
-        'totalUnidades' => max(1, (int)($row['total_unidades'] ?? 1)),
-        'carrito'       => is_array($carrito) ? $carrito : [],
-        'insumo'        => $row['insumo_asociado'] ?? '',
-        'descripcion'   => $row['descripcion_trabajo'] ?? '',
-        'medidas'       => (is_array($medidas) && count($medidas) > 0) ? $medidas : new stdClass(),
-        'fechaEntrega'  => $row['fecha_entrega'] ?: date('Y-m-d'),
-        'total'         => (int)$row['valor_total'],
-        'abono'         => (int)$row['abono_pagado'],
-        'estado'        => $row['estado_trabajo'] ?: 'Pendiente',
+        'id'                => (int)$row['id_cliente'],
+        'ficha'             => $row['codigo_ficha'],
+        'codigoOrdenActiva' => $codigoOrdenActiva,
+        'nombre'            => $row['nombre'],
+        'apellido'          => $row['apellido'],
+        'telefono'          => $row['telefono'],
+        'correo'            => $row['correo'] ?? '',
+        'perfil'            => $row['perfil'] ?: 'Particular',
+        'tipoTrabajo'       => $row['tipo_trabajo'] ?? '',
+        'totalUnidades'     => max(1, (int)($row['total_unidades'] ?? 1)),
+        'carrito'           => is_array($carrito) ? $carrito : [],
+        'insumo'            => $row['insumo_asociado'] ?? '',
+        'descripcion'       => $row['descripcion_trabajo'] ?? '',
+        'medidas'           => (is_array($medidas) && count($medidas) > 0) ? $medidas : new stdClass(),
+        'fechaEntrega'      => $row['fecha_entrega'] ?: date('Y-m-d'),
+        'total'             => (int)$row['valor_total'],
+        'abono'             => (int)$row['abono_pagado'],
+        'estado'            => $row['estado_trabajo'] ?: 'Pendiente',
+        'historialPedidos'  => is_array($historial) ? $historial : [],
     ];
 }
 
@@ -165,12 +185,25 @@ function sanitizarCarrito($carritoRaw): array {
         $precioUnitario = max(0, (int)($item['precioUnitario'] ?? 0));
         $gastoTela = max(0.0, (float)($item['gastoTelaUnitario'] ?? 0));
 
+        $esPrendaStock = !empty($item['esPrendaStock']) && ((int)($item['idPrendaStock'] ?? 0) > 0);
+        if ($esPrendaStock) {
+            $gastoTela = 0.0;
+        }
+
         $items[] = [
             'prenda'            => $prenda,
             'talla'             => $talla,
             'cantidad'          => $cantidad,
             'precioUnitario'    => $precioUnitario,
             'gastoTelaUnitario' => $gastoTela,
+            'esPrendaStock'     => $esPrendaStock,
+            'idPrendaStock'     => $esPrendaStock ? (int)$item['idPrendaStock'] : 0,
+            'imagenMiniatura'   => $esPrendaStock ? mb_substr(trim((string)($item['imagenMiniatura'] ?? '')), 0, 260) : '',
+            'idInsumo'          => max(0, (int)($item['idInsumo'] ?? 0)),
+            'codigoInsumo'      => trim((string)($item['codigoInsumo'] ?? '')),
+            'tipoTela'          => trim((string)($item['tipoTela'] ?? '')),
+            'colorTela'         => trim((string)($item['colorTela'] ?? '')),
+            'hexColor'          => trim((string)($item['hexColor'] ?? '')),
         ];
 
         $unidades += $cantidad;
@@ -233,70 +266,259 @@ function normalizarFechaEntrega(?string $fecha): string {
  * @param int|null $idUsuario      Identificador del operador autenticado que ejecuta la transacción.
  * @return array Resumen asociativo con el metraje descontado, la tela afectada y el indicador de alerta crítica.
  */
-function descontarTelaInventario(
+/**
+ * La siguiente función genera un código correlativo único para un nuevo pedido dentro de la cuenta
+ * de un cliente ya registrado (formato CLI-XXX-P2, CLI-XXX-P3, etc.), preservando sus encargos previos.
+ *
+ * @param PDO    $pdo          Instancia activa de conexión a la base de datos.
+ * @param string $codigoFicha  Código permanente de la cuenta del cliente.
+ * @param int    $numeroPedido Número correlativo sugerido para el nuevo encargo.
+ * @return string Código único para la nueva orden asociada a la cuenta del cliente.
+ */
+function generarCodigoPedidoCuenta(PDO $pdo, string $codigoFicha, int $numeroPedido): string {
+    $n = max(2, $numeroPedido);
+    $stmt = $pdo->prepare("SELECT 1 FROM ordenes_confeccion WHERE codigo_orden = ? LIMIT 1");
+    while (true) {
+        $candidato = "{$codigoFicha}-P{$n}";
+        $stmt->execute([$candidato]);
+        if (!$stmt->fetchColumn()) {
+            return $candidato;
+        }
+        $n++;
+    }
+}
+
+/**
+ * La siguiente función deduce del inventario exactamente los rollos de tela (y cierres cuando aplica)
+ * según el tipo y color seleccionados en cada línea del carrito del cliente, registrando cada salida en Kardex.
+ *
+ * @param PDO      $pdo            Instancia activa de conexión a la base de datos.
+ * @param array    $itemsCarrito   Ítems depurados del carrito con idInsumo, tipoTela y colorTela.
+ * @param string   $insumoAsociado Denominación general de respaldo si una línea no especifica idInsumo.
+ * @param float    $metrosFallback Metraje total de respaldo.
+ * @param string   $codigoOrdenRef Identificador del pedido que origina el descuento.
+ * @param string   $nombreCompleto Nombre completo del cliente titular de la cuenta.
+ * @param int|null $idUsuario      Identificador del operador autenticado.
+ * @return array Resumen con metraje total descontado, detalle de telas/colores afectados e indicador de alerta crítica.
+ */
+function descontarCarritoInventario(
     PDO $pdo,
+    array $itemsCarrito,
     string $insumoAsociado,
-    float $metros,
-    string $codigoFicha,
+    float $metrosFallback,
+    string $codigoOrdenRef,
     string $nombreCompleto,
     ?int $idUsuario
 ): array {
-    if ($metros <= 0) {
-        return ['descontado' => 0.0, 'tela' => null, 'alertaCritica' => false];
+    $consumosPorInsumo = [];
+
+    $stmtPorId = $pdo->prepare("
+        SELECT id_insumo, codigo, clase, nombre, color, cantidad_actual, stock_minimo
+        FROM insumos
+        WHERE id_insumo = ?
+        LIMIT 1
+    ");
+
+    $stmtPorTipoColor = $pdo->prepare("
+        SELECT id_insumo, codigo, clase, nombre, color, cantidad_actual, stock_minimo
+        FROM insumos
+        WHERE clase = 'tela'
+          AND (LOWER(tipo_categoria) LIKE LOWER(?) OR LOWER(nombre) LIKE LOWER(?))
+          AND LOWER(color) = LOWER(?)
+        ORDER BY cantidad_actual DESC
+        LIMIT 1
+    ");
+
+    $stmtPorTipo = $pdo->prepare("
+        SELECT id_insumo, codigo, clase, nombre, color, cantidad_actual, stock_minimo
+        FROM insumos
+        WHERE clase = 'tela'
+          AND (LOWER(tipo_categoria) LIKE LOWER(?) OR LOWER(nombre) LIKE LOWER(?))
+        ORDER BY cantidad_actual DESC
+        LIMIT 1
+    ");
+
+    foreach ($itemsCarrito as $item) {
+        $idIns = (int)($item['idInsumo'] ?? 0);
+        $cant = max(1, (int)($item['cantidad'] ?? 1));
+        $gastoUnit = max(0.0, (float)($item['gastoTelaUnitario'] ?? 0));
+        $metrosLinea = round($cant * $gastoUnit, 2);
+
+        $filaInsumo = null;
+        if ($idIns > 0) {
+            $stmtPorId->execute([$idIns]);
+            $filaInsumo = $stmtPorId->fetch() ?: null;
+        }
+
+        if (!$filaInsumo && $metrosLinea > 0) {
+            $tipo = trim((string)($item['tipoTela'] ?? ''));
+            $color = trim((string)($item['colorTela'] ?? ''));
+            $termino = $tipo !== '' ? $tipo : trim(explode('(', $insumoAsociado)[0]);
+
+            if ($termino !== '' && $color !== '') {
+                $patron = '%' . $termino . '%';
+                $stmtPorTipoColor->execute([$patron, $patron, $color]);
+                $filaInsumo = $stmtPorTipoColor->fetch() ?: null;
+            }
+            if (!$filaInsumo && $termino !== '') {
+                $patron = '%' . $termino . '%';
+                $stmtPorTipo->execute([$patron, $patron]);
+                $filaInsumo = $stmtPorTipo->fetch() ?: null;
+            }
+        }
+
+        if (!$filaInsumo) {
+            continue;
+        }
+
+        $idReal = (int)$filaInsumo['id_insumo'];
+        $esCierre = ($filaInsumo['clase'] === 'cierre') && (mb_strpos(mb_strtolower((string)$item['prenda'], 'UTF-8'), 'cierre') !== false);
+        $delta = $filaInsumo['clase'] === 'tela' ? $metrosLinea : ($esCierre ? (float)$cant : 0.0);
+
+        if ($delta <= 0) {
+            continue;
+        }
+
+        if (!isset($consumosPorInsumo[$idReal])) {
+            $consumosPorInsumo[$idReal] = [
+                'insumo'   => $filaInsumo,
+                'cantidad' => 0.0,
+            ];
+        }
+        $consumosPorInsumo[$idReal]['cantidad'] = round($consumosPorInsumo[$idReal]['cantidad'] + $delta, 2);
     }
 
-    // El siguiente bloque localiza prioritariamente un insumo de clase tela cuyo nombre o categoría coincida con la selección del pedido.
-    $termino = trim(explode('(', $insumoAsociado)[0]);
-    $insumoTela = null;
-
-    if ($termino !== '') {
-        $stmtBuscar = $pdo->prepare("
-            SELECT id_insumo, nombre, color, cantidad_actual, stock_minimo
-            FROM insumos
-            WHERE clase = 'tela'
-              AND (LOWER(tipo_categoria) LIKE LOWER(?) OR LOWER(nombre) LIKE LOWER(?))
-            ORDER BY cantidad_actual DESC
-            LIMIT 1
-        ");
-        $patron = '%' . $termino . '%';
-        $stmtBuscar->execute([$patron, $patron]);
-        $insumoTela = $stmtBuscar->fetch() ?: null;
+    // Respaldo para pedidos antiguos sin desglose de insumos por ítem.
+    if (empty($consumosPorInsumo) && $metrosFallback > 0) {
+        $termino = trim(explode('(', $insumoAsociado)[0]);
+        $filaFallback = null;
+        if ($termino !== '') {
+            $patron = '%' . $termino . '%';
+            $stmtPorTipo->execute([$patron, $patron]);
+            $filaFallback = $stmtPorTipo->fetch() ?: null;
+        }
+        if (!$filaFallback) {
+            $filaFallback = $pdo->query("
+                SELECT id_insumo, codigo, clase, nombre, color, cantidad_actual, stock_minimo
+                FROM insumos
+                WHERE clase = 'tela'
+                ORDER BY cantidad_actual DESC
+                LIMIT 1
+            ")->fetch() ?: null;
+        }
+        if ($filaFallback) {
+            $consumosPorInsumo[(int)$filaFallback['id_insumo']] = [
+                'insumo'   => $filaFallback,
+                'cantidad' => round($metrosFallback, 2),
+            ];
+        }
     }
 
-    // En ausencia de coincidencia nominal exacta, esta sección selecciona el insumo textil con mayor disponibilidad en bodega.
-    if (!$insumoTela) {
-        $insumoTela = $pdo->query("
-            SELECT id_insumo, nombre, color, cantidad_actual, stock_minimo
-            FROM insumos
-            WHERE clase = 'tela'
-            ORDER BY cantidad_actual DESC
-            LIMIT 1
-        ")->fetch() ?: null;
+    $metrosTotalesDescontados = 0.0;
+    $etiquetasDescontadas = [];
+    $alertaCritica = false;
+
+    // Descuento directo de prendas confeccionadas en stock por talla y registro relacional en detalles_orden.
+    $itemsPrendasStock = array_filter($itemsCarrito, static fn($it) => !empty($it['esPrendaStock']) && ((int)($it['idPrendaStock'] ?? 0) > 0));
+    if (!empty($itemsPrendasStock)) {
+        try {
+            $idOrdenRef = null;
+            $stOrd = $pdo->prepare("SELECT id_orden FROM ordenes_confeccion WHERE codigo_orden = ? LIMIT 1");
+            $stOrd->execute([$codigoOrdenRef]);
+            $filaOrd = $stOrd->fetch();
+            if ($filaOrd) {
+                $idOrdenRef = (int)$filaOrd['id_orden'];
+            }
+
+            $colsDet = [];
+            try {
+                $colsDet = $pdo->query("SHOW COLUMNS FROM detalles_orden")->fetchAll(PDO::FETCH_COLUMN);
+            } catch (Exception $e) {}
+            $tieneFkPrendaDet = in_array('id_prenda_stock', $colsDet, true);
+
+            $stPrenda = $pdo->prepare("SELECT id_prenda_stock, nombre, institucion, stock_tallas_json FROM prendas_escolares WHERE id_prenda_stock = ? LIMIT 1");
+            $updPrenda = $pdo->prepare("UPDATE prendas_escolares SET stock_tallas_json = ? WHERE id_prenda_stock = ?");
+
+            foreach ($itemsPrendasStock as $itSt) {
+                $idPr = (int)$itSt['idPrendaStock'];
+                $tallaSt = strtoupper(trim((string)($itSt['talla'] ?? 'M')));
+                if (!in_array($tallaSt, ['S', 'M', 'L', 'XL', 'XXL'], true)) {
+                    $tallaSt = 'M';
+                }
+                $cantSt = max(1, (int)($itSt['cantidad'] ?? 1));
+                $precioSt = max(0, (int)($itSt['precioUnitario'] ?? 0));
+
+                $stPrenda->execute([$idPr]);
+                $filaPr = $stPrenda->fetch();
+                if (!$filaPr) {
+                    continue;
+                }
+
+                $tallasMap = json_decode($filaPr['stock_tallas_json'] ?? '{}', true);
+                if (!is_array($tallasMap)) {
+                    $tallasMap = ['S' => 0, 'M' => 0, 'L' => 0, 'XL' => 0, 'XXL' => 0];
+                }
+                $dispActual = max(0, (int)($tallasMap[$tallaSt] ?? 0));
+                $rebajaReal = min($dispActual, $cantSt);
+                $tallasMap[$tallaSt] = max(0, $dispActual - $cantSt);
+                $updPrenda->execute([json_encode($tallasMap), $idPr]);
+
+                if ($tallasMap[$tallaSt] <= 0) {
+                    $alertaCritica = true;
+                }
+                $etiquetasDescontadas[] = "{$filaPr['nombre']} (Talla {$tallaSt}: -{$rebajaReal} ud. stock)";
+
+                if ($idOrdenRef !== null) {
+                    if ($tieneFkPrendaDet) {
+                        $insDet = $pdo->prepare("INSERT INTO detalles_orden (id_orden, id_prenda_stock, talla, cantidad, precio_unitario) VALUES (?, ?, ?, ?, ?)");
+                        $insDet->execute([$idOrdenRef, $idPr, $tallaSt, $cantSt, $precioSt]);
+                    } else {
+                        $insDet = $pdo->prepare("INSERT INTO detalles_orden (id_orden, talla, cantidad, precio_unitario) VALUES (?, ?, ?, ?)");
+                        $insDet->execute([$idOrdenRef, $tallaSt, $cantSt, $precioSt]);
+                    }
+                }
+            }
+        } catch (Exception $e) {}
     }
 
-    if (!$insumoTela) {
-        return ['descontado' => 0.0, 'tela' => null, 'alertaCritica' => false];
+    if (empty($consumosPorInsumo)) {
+        return [
+            'descontado'    => 0.0,
+            'tela'          => !empty($etiquetasDescontadas) ? implode(' | ', $etiquetasDescontadas) : null,
+            'alertaCritica' => $alertaCritica,
+        ];
     }
 
-    // El siguiente conjunto de instrucciones actualiza el saldo físico del insumo e inserta el asiento de salida en el Kardex.
-    $idInsumo = (int)$insumoTela['id_insumo'];
-    $stockRestante = max(0.0, round((float)$insumoTela['cantidad_actual'] - $metros, 2));
-    $motivo = "Pedido cliente {$codigoFicha} ({$nombreCompleto}) [-{$metros}m]";
-
-    $upd = $pdo->prepare("UPDATE insumos SET cantidad_actual = ?, ultimo_movimiento = ? WHERE id_insumo = ?");
-    $upd->execute([$stockRestante, $motivo, $idInsumo]);
-
+    $updInsumo = $pdo->prepare("UPDATE insumos SET cantidad_actual = ?, ultimo_movimiento = ? WHERE id_insumo = ?");
     $insMov = $pdo->prepare("
         INSERT INTO movimientos_inventario
             (id_insumo, id_usuario, tipo_movimiento, cantidad_delta, stock_resultante, motivo)
         VALUES (?, ?, 'salida_orden', ?, ?, ?)
     ");
-    $insMov->execute([$idInsumo, $idUsuario, -$metros, $stockRestante, $motivo]);
+
+    foreach ($consumosPorInsumo as $idReal => $registro) {
+        $ins = $registro['insumo'];
+        $delta = (float)$registro['cantidad'];
+        $stockRestante = max(0.0, round((float)$ins['cantidad_actual'] - $delta, 2));
+        $unidadTxt = $ins['clase'] === 'tela' ? 'm' : 'ud.';
+        $motivo = "Pedido {$codigoOrdenRef} ({$nombreCompleto}) - {$ins['color']} [-{$delta}{$unidadTxt}]";
+
+        $updInsumo->execute([$stockRestante, $motivo, $idReal]);
+        $insMov->execute([$idReal, $idUsuario, -$delta, $stockRestante, $motivo]);
+
+        if ($ins['clase'] === 'tela') {
+            $metrosTotalesDescontados = round($metrosTotalesDescontados + $delta, 2);
+        }
+        $etiquetasDescontadas[] = "{$ins['nombre']} ({$ins['color']}: -{$delta} {$unidadTxt})";
+        if ($stockRestante <= (float)$ins['stock_minimo']) {
+            $alertaCritica = true;
+        }
+    }
 
     return [
-        'descontado'    => $metros,
-        'tela'          => $insumoTela['nombre'] . ' (' . $insumoTela['color'] . ')',
-        'alertaCritica' => $stockRestante <= (float)$insumoTela['stock_minimo'],
+        'descontado'    => $metrosTotalesDescontados,
+        'tela'          => implode(' | ', $etiquetasDescontadas),
+        'alertaCritica' => $alertaCritica,
     ];
 }
 
@@ -311,69 +533,133 @@ function descontarTelaInventario(
  * @return string|null Código identificador de la orden de confección creada o actualizada.
  */
 function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?string {
-    // El siguiente bloque verifica si ya existe una orden de confección vinculada a la ficha del cliente.
+    $codigoOrdenObjetivo = !empty($datos['codigo_orden']) ? $datos['codigo_orden'] : $datos['codigo_ficha'];
+
+    // El siguiente bloque localiza específicamente la orden por su código único para no sobrescribir pedidos históricos del mismo cliente.
     $stmtExiste = $pdo->prepare("
-        SELECT id_orden, codigo_orden
+        SELECT id_orden, codigo_orden, estado_orden
         FROM ordenes_confeccion
-        WHERE id_cliente = ? OR codigo_orden = ?
+        WHERE codigo_orden = ?
         LIMIT 1
     ");
-    $stmtExiste->execute([$datos['id_cliente'], $datos['codigo_ficha']]);
+    $stmtExiste->execute([$codigoOrdenObjetivo]);
     $orden = $stmtExiste->fetch();
 
     $estadoOrden = MAPA_ESTADO_ORDEN[$datos['estado_trabajo']] ?? 'Pendiente';
+    $tieneColPerfil = false;
+    try {
+        $colsOrd = $pdo->query("SHOW COLUMNS FROM ordenes_confeccion")->fetchAll(PDO::FETCH_COLUMN);
+        $tieneColPerfil = in_array('perfil_venta', $colsOrd, true);
+    } catch (Exception $e) {}
+    $perfilVenta = $datos['perfil'] ?? 'Particular';
 
     // Si el vínculo existe previamente, esta sección actualiza sus importes, cantidades y etapa de confección.
     if ($orden) {
-        $upd = $pdo->prepare("
-            UPDATE ordenes_confeccion
-            SET nombre_cliente_institucion = ?,
-                telefono_contacto = ?,
-                descripcion_prenda = ?,
-                cantidad_prendas = ?,
-                aplica_tarifa_volumen = ?,
-                monto_total = ?,
-                anticipo_pagado = ?,
-                estado_orden = ?
-            WHERE id_orden = ?
-        ");
-        $upd->execute([
-            $datos['nombre_completo'],
-            $datos['telefono'],
-            $datos['tipo_trabajo'],
-            $datos['total_unidades'],
-            $datos['tarifa_volumen'],
-            $datos['valor_total'],
-            $datos['abono_pagado'],
-            $estadoOrden,
-            $orden['id_orden'],
-        ]);
+        $estabaEntregada = in_array((string)$orden['estado_orden'], ['Terminada', 'Entregado'], true);
+        $pasaAEntregada = in_array($estadoOrden, ['Terminada', 'Entregado'], true) && !$estabaEntregada;
+        $clausulaFecha = $pasaAEntregada ? ", fecha_orden = CURRENT_TIMESTAMP" : "";
+
+        if ($tieneColPerfil) {
+            $upd = $pdo->prepare("
+                UPDATE ordenes_confeccion
+                SET nombre_cliente_institucion = ?,
+                    perfil_venta = ?,
+                    telefono_contacto = ?,
+                    descripcion_prenda = ?,
+                    cantidad_prendas = ?,
+                    aplica_tarifa_volumen = ?,
+                    monto_total = ?,
+                    anticipo_pagado = ?,
+                    estado_orden = ?{$clausulaFecha}
+                WHERE id_orden = ?
+            ");
+            $upd->execute([
+                $datos['nombre_completo'],
+                $perfilVenta,
+                $datos['telefono'],
+                $datos['tipo_trabajo'],
+                $datos['total_unidades'],
+                $datos['tarifa_volumen'],
+                $datos['valor_total'],
+                $datos['abono_pagado'],
+                $estadoOrden,
+                $orden['id_orden'],
+            ]);
+        } else {
+            $upd = $pdo->prepare("
+                UPDATE ordenes_confeccion
+                SET nombre_cliente_institucion = ?,
+                    telefono_contacto = ?,
+                    descripcion_prenda = ?,
+                    cantidad_prendas = ?,
+                    aplica_tarifa_volumen = ?,
+                    monto_total = ?,
+                    anticipo_pagado = ?,
+                    estado_orden = ?{$clausulaFecha}
+                WHERE id_orden = ?
+            ");
+            $upd->execute([
+                $datos['nombre_completo'],
+                $datos['telefono'],
+                $datos['tipo_trabajo'],
+                $datos['total_unidades'],
+                $datos['tarifa_volumen'],
+                $datos['valor_total'],
+                $datos['abono_pagado'],
+                $estadoOrden,
+                $orden['id_orden'],
+            ]);
+        }
         return $orden['codigo_orden'];
     }
 
     // En caso de tratarse de una primera vinculación, este bloque inserta la nueva orden de confección asociada.
-    $ins = $pdo->prepare("
-        INSERT INTO ordenes_confeccion
-            (codigo_orden, id_cliente, id_usuario, nombre_cliente_institucion, telefono_contacto,
-             descripcion_prenda, cantidad_prendas, aplica_tarifa_volumen, monto_total, anticipo_pagado,
-             medio_pago, estado_orden)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Transferencia', ?)
-    ");
-    $ins->execute([
-        $datos['codigo_ficha'],
-        $datos['id_cliente'],
-        $idUsuario,
-        $datos['nombre_completo'],
-        $datos['telefono'],
-        $datos['tipo_trabajo'],
-        $datos['total_unidades'],
-        $datos['tarifa_volumen'],
-        $datos['valor_total'],
-        $datos['abono_pagado'],
-        $estadoOrden,
-    ]);
+    if ($tieneColPerfil) {
+        $ins = $pdo->prepare("
+            INSERT INTO ordenes_confeccion
+                (codigo_orden, id_cliente, id_usuario, nombre_cliente_institucion, perfil_venta, telefono_contacto,
+                 descripcion_prenda, cantidad_prendas, aplica_tarifa_volumen, monto_total, anticipo_pagado,
+                 medio_pago, estado_orden)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Transferencia', ?)
+        ");
+            $ins->execute([
+                $codigoOrdenObjetivo,
+                $datos['id_cliente'],
+                $idUsuario,
+                $datos['nombre_completo'],
+                $perfilVenta,
+                $datos['telefono'],
+                $datos['tipo_trabajo'],
+                $datos['total_unidades'],
+                $datos['tarifa_volumen'],
+                $datos['valor_total'],
+                $datos['abono_pagado'],
+                $estadoOrden,
+            ]);
+        } else {
+            $ins = $pdo->prepare("
+                INSERT INTO ordenes_confeccion
+                    (codigo_orden, id_cliente, id_usuario, nombre_cliente_institucion, telefono_contacto,
+                     descripcion_prenda, cantidad_prendas, aplica_tarifa_volumen, monto_total, anticipo_pagado,
+                     medio_pago, estado_orden)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Transferencia', ?)
+            ");
+            $ins->execute([
+                $codigoOrdenObjetivo,
+                $datos['id_cliente'],
+                $idUsuario,
+                $datos['nombre_completo'],
+                $datos['telefono'],
+                $datos['tipo_trabajo'],
+                $datos['total_unidades'],
+                $datos['tarifa_volumen'],
+                $datos['valor_total'],
+                $datos['abono_pagado'],
+                $estadoOrden,
+            ]);
+        }
 
-    return $datos['codigo_ficha'];
+        return $codigoOrdenObjetivo;
 }
 
 /**
@@ -498,10 +784,11 @@ if ($metodo === 'POST') {
         $medidasJson = json_encode($medidas, JSON_UNESCAPED_UNICODE);
         $nombreCompleto = trim("{$nombre} {$apellido}");
 
-        // El siguiente bloque comprueba en la base de datos si el identificador proporcionado corresponde a un registro preexistente.
+        // El siguiente bloque comprueba en la base de datos si el identificador proporcionado corresponde a una cuenta de cliente registrada.
+        $esNuevoPedidoCuenta = !empty($entrada['esNuevoPedidoCuenta']);
         $clienteExistente = null;
         if ($idEdicion > 0 && $idEdicion < 2147483647) {
-            $stmtExiste = $pdo->prepare("SELECT id_cliente, codigo_ficha, estado_trabajo FROM clientes WHERE id_cliente = ? LIMIT 1");
+            $stmtExiste = $pdo->prepare("SELECT * FROM clientes WHERE id_cliente = ? LIMIT 1");
             $stmtExiste->execute([$idEdicion]);
             $clienteExistente = $stmtExiste->fetch() ?: null;
         }
@@ -512,11 +799,141 @@ if ($metodo === 'POST') {
             $codigoOrden = null;
             $resultadoTela = ['descontado' => 0.0, 'tela' => null, 'alertaCritica' => false];
 
-            // Si la ficha ya se encuentra registrada en MySQL, el siguiente bloque actualiza sus datos y su orden asociada.
+            // Caso A: Agregar un NUEVO pedido futuro a la cuenta de un cliente ya registrado, archivando su encargo anterior.
+            if ($clienteExistente && $esNuevoPedidoCuenta) {
+                $codigoFicha = (string)$clienteExistente['codigo_ficha'];
+                $idFinal = (int)$clienteExistente['id_cliente'];
+                $codigoOrdenAnterior = !empty($clienteExistente['codigo_orden_activa'])
+                    ? (string)$clienteExistente['codigo_orden_activa']
+                    : $codigoFicha;
+
+                // Se asegura que el pedido anterior quede respaldado en ordenes_confeccion antes de archivar.
+                if (!empty($clienteExistente['tipo_trabajo']) || (int)$clienteExistente['valor_total'] > 0) {
+                    sincronizarOrdenConfeccion($pdo, [
+                        'id_cliente'      => $idFinal,
+                        'codigo_ficha'    => $codigoFicha,
+                        'codigo_orden'    => $codigoOrdenAnterior,
+                        'nombre_completo' => trim($clienteExistente['nombre'] . ' ' . $clienteExistente['apellido']),
+                        'perfil'          => $clienteExistente['perfil'] ?: 'Particular',
+                        'telefono'        => $clienteExistente['telefono'] ?: '569',
+                        'tipo_trabajo'    => $clienteExistente['tipo_trabajo'] ?: 'Encargo anterior',
+                        'total_unidades'  => max(1, (int)$clienteExistente['total_unidades']),
+                        'tarifa_volumen'  => ((int)$clienteExistente['total_unidades'] >= 15) ? 1 : 0,
+                        'valor_total'     => (int)$clienteExistente['valor_total'],
+                        'abono_pagado'    => (int)$clienteExistente['abono_pagado'],
+                        'estado_trabajo'  => $clienteExistente['estado_trabajo'] ?: 'Entregado',
+                    ], $idUsuario);
+                }
+
+                $historialPrevio = json_decode($clienteExistente['historial_pedidos_json'] ?? '[]', true);
+                if (!is_array($historialPrevio)) {
+                    $historialPrevio = [];
+                }
+
+                // Se archiva el pedido anterior en el historial de la cuenta del cliente evitando duplicados.
+                $carritoPrevio = json_decode($clienteExistente['carrito_json'] ?? '[]', true);
+                $yaArchivado = false;
+                foreach ($historialPrevio as $hp) {
+                    if (($hp['codigoOrden'] ?? '') === $codigoOrdenAnterior) {
+                        $yaArchivado = true;
+                        break;
+                    }
+                }
+                if (!$yaArchivado && (!empty($clienteExistente['tipo_trabajo']) || (int)$clienteExistente['valor_total'] > 0)) {
+                    array_unshift($historialPrevio, [
+                        'codigoOrden'   => $codigoOrdenAnterior,
+                        'fechaEntrega'  => $clienteExistente['fecha_entrega'] ?: date('Y-m-d'),
+                        'tipoTrabajo'   => $clienteExistente['tipo_trabajo'] ?: 'Encargo anterior',
+                        'totalUnidades' => max(1, (int)$clienteExistente['total_unidades']),
+                        'carrito'       => is_array($carritoPrevio) ? $carritoPrevio : [],
+                        'insumo'        => $clienteExistente['insumo_asociado'] ?: '',
+                        'descripcion'   => $clienteExistente['descripcion_trabajo'] ?: '',
+                        'total'         => (int)$clienteExistente['valor_total'],
+                        'abono'         => (int)$clienteExistente['abono_pagado'],
+                        'estado'        => $clienteExistente['estado_trabajo'] ?: 'Entregado',
+                    ]);
+                }
+
+                $nuevoCodigoOrden = generarCodigoPedidoCuenta($pdo, $codigoFicha, count($historialPrevio) + 1);
+                $estadoNuevoPedido = (!empty($entrada['estado']) && in_array($entrada['estado'], ESTADOS_TRABAJO_VALIDOS, true))
+                    ? $entrada['estado']
+                    : 'Pendiente';
+                $historialJson = json_encode($historialPrevio, JSON_UNESCAPED_UNICODE);
+
+                $updNuevoPed = $pdo->prepare("
+                    UPDATE clientes
+                    SET codigo_orden_activa = ?, nombre = ?, apellido = ?, telefono = ?, correo = ?, perfil = ?,
+                        tipo_trabajo = ?, total_unidades = ?, carrito_json = ?, insumo_asociado = ?,
+                        descripcion_trabajo = ?, medidas_json = ?, fecha_entrega = ?,
+                        valor_total = ?, abono_pagado = ?, estado_trabajo = ?, historial_pedidos_json = ?
+                    WHERE id_cliente = ?
+                ");
+                $updNuevoPed->execute([
+                    $nuevoCodigoOrden, $nombre, $apellido, $telefono, $correo, $perfil,
+                    $tipoTrabajo, $totalUnidades, $carritoJson, $insumo,
+                    $descripcion, $medidasJson, $fechaEntrega,
+                    $valorTotal, $abonoPagado, $estadoNuevoPedido, $historialJson,
+                    $idFinal,
+                ]);
+
+                if ($sincronizar) {
+                    $codigoOrden = sincronizarOrdenConfeccion($pdo, [
+                        'id_cliente'      => $idFinal,
+                        'codigo_ficha'    => $codigoFicha,
+                        'codigo_orden'    => $nuevoCodigoOrden,
+                        'nombre_completo' => $nombreCompleto,
+                        'perfil'          => $perfil,
+                        'telefono'        => $telefono,
+                        'tipo_trabajo'    => $tipoTrabajo,
+                        'total_unidades'  => $totalUnidades,
+                        'tarifa_volumen'  => $tarifaVol,
+                        'valor_total'     => $valorTotal,
+                        'abono_pagado'    => $abonoPagado,
+                        'estado_trabajo'  => $estadoNuevoPedido,
+                    ], $idUsuario);
+                }
+
+                // Descuento exacto del inventario según el tipo y color de tela seleccionados en el nuevo pedido.
+                $resultadoTela = descontarCarritoInventario(
+                    $pdo,
+                    $carritoProcesado['items'],
+                    $insumo,
+                    $carritoProcesado['metros'],
+                    $nuevoCodigoOrden,
+                    $nombreCompleto,
+                    $idUsuario
+                );
+
+                registrarAuditoria(
+                    $pdo,
+                    $idUsuario,
+                    'NUEVO_PEDIDO_CUENTA_CLIENTE',
+                    'Clientes',
+                    "Cuenta {$codigoFicha} ({$nombreCompleto}) agregó nuevo pedido {$nuevoCodigoOrden} | {$totalUnidades} uds. | \${$valorTotal}"
+                );
+                $pdo->commit();
+
+                responderJSON([
+                    'exito'              => true,
+                    'id'                 => $idFinal,
+                    'ficha'              => $codigoFicha,
+                    'codigoOrden'        => $nuevoCodigoOrden,
+                    'metrosDescontados'  => $resultadoTela['descontado'],
+                    'telaUtilizada'      => $resultadoTela['tela'],
+                    'alertaStockCritico' => $resultadoTela['alertaCritica'],
+                    'mensaje'            => "Nuevo pedido {$nuevoCodigoOrden} agregado a la cuenta de {$nombreCompleto} ({$codigoFicha}).",
+                ], 201);
+            }
+
+            // Caso B: Edición del pedido activo y datos de un cliente ya registrado.
             if ($clienteExistente) {
                 $estadoTrabajo = (!empty($entrada['estado']) && in_array($entrada['estado'], ESTADOS_TRABAJO_VALIDOS, true))
                     ? $entrada['estado']
                     : $clienteExistente['estado_trabajo'];
+                $codigoFicha = (string)$clienteExistente['codigo_ficha'];
+                $codigoOrdenActiva = !empty($clienteExistente['codigo_orden_activa'])
+                    ? (string)$clienteExistente['codigo_orden_activa']
+                    : $codigoFicha;
 
                 $upd = $pdo->prepare("
                     UPDATE clientes
@@ -534,14 +951,15 @@ if ($metodo === 'POST') {
                     $idEdicion,
                 ]);
 
-                $codigoFicha = $clienteExistente['codigo_ficha'];
                 $idFinal = $idEdicion;
 
                 if ($sincronizar) {
                     $codigoOrden = sincronizarOrdenConfeccion($pdo, [
                         'id_cliente'      => $idFinal,
                         'codigo_ficha'    => $codigoFicha,
+                        'codigo_orden'    => $codigoOrdenActiva,
                         'nombre_completo' => $nombreCompleto,
+                        'perfil'          => $perfil,
                         'telefono'        => $telefono,
                         'tipo_trabajo'    => $tipoTrabajo,
                         'total_unidades'  => $totalUnidades,
@@ -551,18 +969,16 @@ if ($metodo === 'POST') {
                         'estado_trabajo'  => $estadoTrabajo,
                     ], $idUsuario);
                 } else {
-                    // Cuando no se solicita crear una nueva orden, este bloque mantiene sincronizados los montos y estados de la orden existente.
                     $updOrden = $pdo->prepare("
                         UPDATE ordenes_confeccion
                         SET monto_total = ?, anticipo_pagado = ?, estado_orden = ?
-                        WHERE id_cliente = ? OR codigo_orden = ?
+                        WHERE codigo_orden = ?
                     ");
                     $updOrden->execute([
                         $valorTotal,
                         $abonoPagado,
                         MAPA_ESTADO_ORDEN[$estadoTrabajo] ?? 'Pendiente',
-                        $idFinal,
-                        $codigoFicha,
+                        $codigoOrdenActiva,
                     ]);
                 }
 
@@ -573,12 +989,12 @@ if ($metodo === 'POST') {
                     'exito'       => true,
                     'id'          => $idFinal,
                     'ficha'       => $codigoFicha,
-                    'codigoOrden' => $codigoOrden,
+                    'codigoOrden' => $codigoOrdenActiva,
                     'mensaje'     => "Ficha {$codigoFicha} actualizada correctamente.",
                 ]);
             }
 
-            // En ausencia de un registro previo, el siguiente bloque inserta una nueva ficha de cliente con código correlativo único.
+            // Caso C: Alta inicial de una nueva cuenta de cliente y su primer pedido.
             $codigoFicha = generarCodigoFichaUnico($pdo);
             $estadoInicial = (!empty($entrada['estado']) && in_array($entrada['estado'], ESTADOS_TRABAJO_VALIDOS, true))
                 ? $entrada['estado']
@@ -586,24 +1002,25 @@ if ($metodo === 'POST') {
 
             $ins = $pdo->prepare("
                 INSERT INTO clientes
-                    (codigo_ficha, nombre, apellido, telefono, correo, perfil, tipo_trabajo,
+                    (codigo_ficha, codigo_orden_activa, nombre, apellido, telefono, correo, perfil, tipo_trabajo,
                      total_unidades, carrito_json, insumo_asociado, descripcion_trabajo,
-                     medidas_json, fecha_entrega, valor_total, abono_pagado, estado_trabajo)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                     medidas_json, fecha_entrega, valor_total, abono_pagado, estado_trabajo, historial_pedidos_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]')
             ");
             $ins->execute([
-                $codigoFicha, $nombre, $apellido, $telefono, $correo, $perfil, $tipoTrabajo,
+                $codigoFicha, $codigoFicha, $nombre, $apellido, $telefono, $correo, $perfil, $tipoTrabajo,
                 $totalUnidades, $carritoJson, $insumo, $descripcion,
                 $medidasJson, $fechaEntrega, $valorTotal, $abonoPagado, $estadoInicial,
             ]);
             $idFinal = (int)$pdo->lastInsertId();
 
-            // Si se indica vinculación con producción, esta sección registra la orden y ejecuta la deducción de metraje en bodega.
             if ($sincronizar) {
                 $codigoOrden = sincronizarOrdenConfeccion($pdo, [
                     'id_cliente'      => $idFinal,
                     'codigo_ficha'    => $codigoFicha,
+                    'codigo_orden'    => $codigoFicha,
                     'nombre_completo' => $nombreCompleto,
+                    'perfil'          => $perfil,
                     'telefono'        => $telefono,
                     'tipo_trabajo'    => $tipoTrabajo,
                     'total_unidades'  => $totalUnidades,
@@ -612,16 +1029,18 @@ if ($metodo === 'POST') {
                     'abono_pagado'    => $abonoPagado,
                     'estado_trabajo'  => $estadoInicial,
                 ], $idUsuario);
-
-                $resultadoTela = descontarTelaInventario(
-                    $pdo,
-                    $insumo,
-                    $carritoProcesado['metros'],
-                    $codigoFicha,
-                    $nombreCompleto,
-                    $idUsuario
-                );
             }
+
+            // Deducción inmediata en inventario del color y tipo de tela seleccionados al ingresar el cliente.
+            $resultadoTela = descontarCarritoInventario(
+                $pdo,
+                $carritoProcesado['items'],
+                $insumo,
+                $carritoProcesado['metros'],
+                $codigoFicha,
+                $nombreCompleto,
+                $idUsuario
+            );
 
             registrarAuditoria(
                 $pdo,
@@ -665,7 +1084,7 @@ if ($metodo === 'POST') {
             responderJSON(['exito' => false, 'mensaje' => 'ID de cliente o estado de trabajo no válido.'], 400);
         }
 
-        $stmt = $pdo->prepare("SELECT id_cliente, codigo_ficha, nombre, apellido FROM clientes WHERE id_cliente = ? LIMIT 1");
+        $stmt = $pdo->prepare("SELECT * FROM clientes WHERE id_cliente = ? LIMIT 1");
         $stmt->execute([$idCliente]);
         $cli = $stmt->fetch();
 
@@ -675,17 +1094,30 @@ if ($metodo === 'POST') {
 
         $pdo->beginTransaction();
         try {
-            $upd = $pdo->prepare("UPDATE clientes SET estado_trabajo = ? WHERE id_cliente = ?");
-            $upd->execute([$estado, $idCliente]);
+            $abonoEfectivo = ($estado === 'Entregado')
+                ? max((int)$cli['valor_total'], (int)$cli['abono_pagado'])
+                : (int)$cli['abono_pagado'];
 
-            // El siguiente bloque refleja el cambio de etapa en la orden de confección vinculada a la ficha.
-            $estadoOrden = MAPA_ESTADO_ORDEN[$estado] ?? 'Pendiente';
-            $updOrden = $pdo->prepare("
-                UPDATE ordenes_confeccion
-                SET estado_orden = ?
-                WHERE id_cliente = ? OR codigo_orden = ?
-            ");
-            $updOrden->execute([$estadoOrden, $idCliente, $cli['codigo_ficha']]);
+            $upd = $pdo->prepare("UPDATE clientes SET estado_trabajo = ?, abono_pagado = ? WHERE id_cliente = ?");
+            $upd->execute([$estado, $abonoEfectivo, $idCliente]);
+
+            $codigoOrdenActiva = !empty($cli['codigo_orden_activa']) ? $cli['codigo_orden_activa'] : $cli['codigo_ficha'];
+
+            // El siguiente bloque crea o actualiza específicamente la orden activa sin alterar pedidos históricos del cliente.
+            sincronizarOrdenConfeccion($pdo, [
+                'id_cliente'      => $idCliente,
+                'codigo_ficha'    => $cli['codigo_ficha'],
+                'codigo_orden'    => $codigoOrdenActiva,
+                'nombre_completo' => trim($cli['nombre'] . ' ' . $cli['apellido']),
+                'perfil'          => $cli['perfil'] ?: 'Particular',
+                'telefono'        => $cli['telefono'] ?: '569',
+                'tipo_trabajo'    => $cli['tipo_trabajo'] ?: ($cli['descripcion_trabajo'] ?: 'Confección a Pedido'),
+                'total_unidades'  => max(1, (int)$cli['total_unidades']),
+                'tarifa_volumen'  => ((int)$cli['total_unidades'] >= 15) ? 1 : 0,
+                'valor_total'     => (int)$cli['valor_total'],
+                'abono_pagado'    => $abonoEfectivo,
+                'estado_trabajo'  => $estado,
+            ], $idUsuario);
 
             registrarAuditoria(
                 $pdo,
@@ -720,7 +1152,7 @@ if ($metodo === 'POST') {
             responderJSON(['exito' => false, 'mensaje' => 'ID de cliente no válido.'], 400);
         }
 
-        $stmt = $pdo->prepare("SELECT id_cliente, codigo_ficha, valor_total FROM clientes WHERE id_cliente = ? LIMIT 1");
+        $stmt = $pdo->prepare("SELECT id_cliente, codigo_ficha, codigo_orden_activa, valor_total FROM clientes WHERE id_cliente = ? LIMIT 1");
         $stmt->execute([$idCliente]);
         $cli = $stmt->fetch();
 
@@ -729,6 +1161,7 @@ if ($metodo === 'POST') {
         }
 
         $total = isset($entrada['total']) ? max(0, (int)$entrada['total']) : (int)$cli['valor_total'];
+        $codigoOrdenActiva = !empty($cli['codigo_orden_activa']) ? $cli['codigo_orden_activa'] : $cli['codigo_ficha'];
 
         $pdo->beginTransaction();
         try {
@@ -738,9 +1171,9 @@ if ($metodo === 'POST') {
             $updOrden = $pdo->prepare("
                 UPDATE ordenes_confeccion
                 SET monto_total = ?, anticipo_pagado = ?
-                WHERE id_cliente = ? OR codigo_orden = ?
+                WHERE codigo_orden = ?
             ");
-            $updOrden->execute([$total, $abono, $idCliente, $cli['codigo_ficha']]);
+            $updOrden->execute([$total, $abono, $codigoOrdenActiva]);
 
             registrarAuditoria(
                 $pdo,
@@ -762,6 +1195,78 @@ if ($metodo === 'POST') {
         } catch (Exception $e) {
             $pdo->rollBack();
             responderJSON(['exito' => false, 'mensaje' => 'No se pudo actualizar el pago.'], 500);
+        }
+    }
+
+    /**
+     * Esta subsección actualiza el estado operativo de un pedido archivado dentro del historial
+     * de la cuenta de un cliente y propaga el cambio hacia su orden homóloga en el Dashboard.
+     */
+    if ($accion === 'actualizar_pedido_historial') {
+        $idCliente   = (int)($entrada['id'] ?? 0);
+        $codigoOrden = trim((string)($entrada['codigoOrden'] ?? ''));
+        $nuevoEstado = trim((string)($entrada['estado'] ?? ''));
+
+        if ($idCliente <= 0 || $codigoOrden === '' || !in_array($nuevoEstado, ESTADOS_TRABAJO_VALIDOS, true)) {
+            responderJSON(['exito' => false, 'mensaje' => 'Parámetros de pedido histórico inválidos.'], 400);
+        }
+
+        $stmt = $pdo->prepare("SELECT * FROM clientes WHERE id_cliente = ? LIMIT 1");
+        $stmt->execute([$idCliente]);
+        $cli = $stmt->fetch();
+        if (!$cli) {
+            responderJSON(['exito' => false, 'mensaje' => 'Cuenta de cliente no encontrada.'], 404);
+        }
+
+        $historial = json_decode($cli['historial_pedidos_json'] ?? '[]', true);
+        if (!is_array($historial)) {
+            $historial = [];
+        }
+
+        $pedidoObjetivo = null;
+        foreach ($historial as &$itemHist) {
+            if (($itemHist['codigoOrden'] ?? '') === $codigoOrden) {
+                $itemHist['estado'] = $nuevoEstado;
+                if ($nuevoEstado === 'Entregado') {
+                    $itemHist['abono'] = max((int)($itemHist['total'] ?? 0), (int)($itemHist['abono'] ?? 0));
+                }
+                $pedidoObjetivo = $itemHist;
+                break;
+            }
+        }
+        unset($itemHist);
+
+        if (!$pedidoObjetivo) {
+            responderJSON(['exito' => false, 'mensaje' => 'Pedido histórico no encontrado en la cuenta.'], 404);
+        }
+
+        $pdo->beginTransaction();
+        try {
+            $upd = $pdo->prepare("UPDATE clientes SET historial_pedidos_json = ? WHERE id_cliente = ?");
+            $upd->execute([json_encode($historial, JSON_UNESCAPED_UNICODE), $idCliente]);
+
+            sincronizarOrdenConfeccion($pdo, [
+                'id_cliente'      => $idCliente,
+                'codigo_ficha'    => $cli['codigo_ficha'],
+                'codigo_orden'    => $codigoOrden,
+                'nombre_completo' => trim($cli['nombre'] . ' ' . $cli['apellido']),
+                'perfil'          => $cli['perfil'] ?: 'Particular',
+                'telefono'        => $cli['telefono'] ?: '569',
+                'tipo_trabajo'    => $pedidoObjetivo['tipoTrabajo'] ?: 'Encargo histórico',
+                'total_unidades'  => max(1, (int)($pedidoObjetivo['totalUnidades'] ?? 1)),
+                'tarifa_volumen'  => ((int)($pedidoObjetivo['totalUnidades'] ?? 1) >= 15) ? 1 : 0,
+                'valor_total'     => (int)($pedidoObjetivo['total'] ?? 0),
+                'abono_pagado'    => (int)($pedidoObjetivo['abono'] ?? 0),
+                'estado_trabajo'  => $nuevoEstado,
+            ], $idUsuario);
+
+            registrarAuditoria($pdo, $idUsuario, 'ACTUALIZAR_PEDIDO_HISTORIAL', 'Clientes', "Pedido histórico {$codigoOrden} cambió a {$nuevoEstado}");
+            $pdo->commit();
+
+            responderJSON(['exito' => true, 'historialPedidos' => $historial]);
+        } catch (Exception $e) {
+            $pdo->rollBack();
+            responderJSON(['exito' => false, 'mensaje' => 'Error al actualizar el pedido histórico.'], 500);
         }
     }
 

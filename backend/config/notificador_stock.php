@@ -67,10 +67,12 @@ function consultarAlertasCriticasBodega(PDO $pdo): array {
 
     // El siguiente bloque detecta telas, hilos y cierres cuyo stock actual es menor o igual al mínimo configurado.
     try {
+        // Consulta optimizada sobre el índice compuesto B-Tree idx_insumo_clase_stock (clase, cantidad_actual, stock_minimo).
         $stmt = $pdo->query("
             SELECT id_insumo, codigo, clase, nombre, color, cantidad_actual, stock_minimo
             FROM insumos
-            WHERE cantidad_actual <= stock_minimo
+            WHERE clase IN ('tela', 'hilo', 'cierre')
+              AND cantidad_actual <= stock_minimo
             ORDER BY (cantidad_actual / GREATEST(stock_minimo, 1)) ASC, id_insumo ASC
         ");
         foreach ($stmt->fetchAll() as $fila) {

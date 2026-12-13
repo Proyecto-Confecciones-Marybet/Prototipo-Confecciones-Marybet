@@ -80,7 +80,10 @@ function obtenerConexionPDO(): PDO {
         ];
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $opciones);
 
-        // El siguiente bloque verifica de manera silenciosa que exista el respaldo automático del mes en curso.
+        // El siguiente bloque garantiza una única vez la presencia de los índices compuestos B-Tree del esquema InnoDB.
+        asegurarIndicesCompuestosEsquema($pdo);
+
+        // El siguiente bloque verifica de manera silenciosa que exista el respaldo automático del período en curso.
         $rutaMotorRespaldo = __DIR__ . '/respaldo_automatico.php';
         if (is_file($rutaMotorRespaldo)) {
             require_once $rutaMotorRespaldo;
@@ -100,6 +103,96 @@ function obtenerConexionPDO(): PDO {
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
+}
+
+/**
+ * La siguiente función verifica y crea de manera idempotente un índice compuesto B-Tree sobre una tabla InnoDB,
+ * acelerando operaciones de filtrado multicolumna, ordenamiento cronológico y detección de umbrales críticos.
+ *
+ * @param PDO    $pdo          Instancia activa de conexión a la base de datos.
+ * @param string $tabla        Nombre de la tabla física en MySQL.
+ * @param string $nombreIndice Identificador único del índice compuesto B-Tree.
+ * @param string $columnasSql  Lista ordenada de columnas indexadas separadas por coma.
+ * @return void
+ */
+function asegurarIndiceCompuesto(PDO $pdo, string $tabla, string $nombreIndice, string $columnasSql): void {
+    if (!preg_match('/^[a-z0-9_]+$/i', $tabla) || !preg_match('/^[a-z0-9_]+$/i', $nombreIndice)) {
+        return;
+    }
+    try {
+        $stmtTabla = $pdo->prepare("
+            SELECT 1
+            FROM INFORMATION_SCHEMA.TABLES
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?
+            LIMIT 1
+        ");
+        $stmtTabla->execute([$tabla]);
+        if (!$stmtTabla->fetchColumn()) {
+            return;
+        }
+
+        $stmtIdx = $pdo->prepare("
+            SELECT 1
+            FROM INFORMATION_SCHEMA.STATISTICS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND INDEX_NAME = ?
+            LIMIT 1
+        ");
+        $stmtIdx->execute([$tabla, $nombreIndice]);
+        if (!$stmtIdx->fetchColumn()) {
+            $pdo->exec("CREATE INDEX `{$nombreIndice}` ON `{$tabla}` ({$columnasSql})");
+        }
+    } catch (Throwable $e) {
+        // Se preserva la ejecución si una columna aún está pendiente de migración en su controlador específico.
+    }
+}
+
+/**
+ * La siguiente función garantiza la creación de los cuatro índices compuestos B-Tree de alto rendimiento
+ * sobre marybet_db, escribiendo un marcador local únicamente cuando los cuatro índices quedan activos.
+ *
+ * @param PDO $pdo Instancia activa de conexión PDO.
+ * @return void
+ */
+function asegurarIndicesCompuestosEsquema(PDO $pdo): void {
+    $dirBackups = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'backups';
+    $archivoMarca = $dirBackups . DIRECTORY_SEPARATOR . '.indices_compuestos_innodb_v2.ok';
+    if (is_file($archivoMarca)) {
+        return;
+    }
+
+    try {
+        $stmtColsDis = $pdo->query("SHOW COLUMNS FROM disenos_previsualizacion");
+        if ($stmtColsDis) {
+            $colsDis = $stmtColsDis->fetchAll(PDO::FETCH_COLUMN);
+            if (!in_array('aprobado_cliente', $colsDis, true)) {
+                $pdo->exec("ALTER TABLE disenos_previsualizacion ADD COLUMN aprobado_cliente TINYINT(1) NOT NULL DEFAULT 1 AFTER monto_total_estimado");
+            }
+        }
+    } catch (Throwable $e) {}
+
+    asegurarIndiceCompuesto($pdo, 'disenos_previsualizacion', 'idx_diseno_prenda_estado', 'id_usuario, modelo_nombre, aprobado_cliente');
+    asegurarIndiceCompuesto($pdo, 'ordenes_confeccion', 'idx_orden_estado_fecha', 'estado_orden, fecha_orden');
+    asegurarIndiceCompuesto($pdo, 'insumos', 'idx_insumo_clase_stock', 'clase, cantidad_actual, stock_minimo');
+    asegurarIndiceCompuesto($pdo, 'movimientos_inventario', 'idx_mov_insumo_tipo_fecha', 'id_insumo, tipo_movimiento, fecha_movimiento');
+
+    try {
+        $stmtCuenta = $pdo->query("
+            SELECT COUNT(DISTINCT INDEX_NAME)
+            FROM INFORMATION_SCHEMA.STATISTICS
+            WHERE TABLE_SCHEMA = DATABASE()
+              AND INDEX_NAME IN (
+                  'idx_diseno_prenda_estado',
+                  'idx_orden_estado_fecha',
+                  'idx_insumo_clase_stock',
+                  'idx_mov_insumo_tipo_fecha'
+              )
+        ");
+        if ($stmtCuenta && (int)$stmtCuenta->fetchColumn() === 4) {
+            if (is_dir($dirBackups) || @mkdir($dirBackups, 0775, true)) {
+                @file_put_contents($archivoMarca, date('c'));
+            }
+        }
+    } catch (Throwable $e) {}
 }
 
 /**
