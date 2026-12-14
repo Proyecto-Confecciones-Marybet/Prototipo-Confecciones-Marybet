@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Inventario de Taller y Prendas (ERP)</title>
     <!-- El siguiente bloque vincula las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body class="bg-previsualizador">
 
@@ -694,25 +694,80 @@
                                 </div>
                             </div>
 
+                            <div class="p-3 rounded-3 manual-adjust-box mb-3">
+                                <h3 class="h6 fw-bold mb-2 text-dark-adaptive">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Precio de Venta (General o por Talla)
+                                    <span class="help-q-mark" tabindex="0" data-help="Define un solo precio para todas las tallas (S a XXL) o elige precio diferenciado para ajustar el valor de una o varias tallas específicas.">?</span>
+                                </h3>
+                                <div class="row g-2 align-items-end">
+                                    <div class="col-12 col-sm-7">
+                                        <label class="small fw-bold d-block mb-1 text-dark-adaptive">Modalidad de precio:</label>
+                                        <select id="panelPrendaModoPrecio" class="form-select form-select-sm">
+                                            <option value="unico" selected>Mismo precio en todas las tallas</option>
+                                            <option value="por_talla">Precio específico por talla(s)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-12 col-sm-5">
+                                        <label class="small fw-bold d-block mb-1 text-dark-adaptive">Precio Base ($ CLP):</label>
+                                        <input type="number" id="panelPrendaPrecioGeneral" class="form-control form-control-sm" min="0" step="500" value="14000">
+                                    </div>
+                                </div>
+
+                                <div id="panelBloquePreciosPorTalla" class="mt-2 pt-2 border-top d-none">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="fw-bold subtitle-adaptive">Ajusta el precio de la(s) talla(s) que necesites:</small>
+                                        <button type="button" id="btnAplicarPrecioBaseATodasPanel" class="btn btn-link btn-sm p-0 text-decoration-none fw-bold" style="font-size: 0.74rem; color: var(--color-cafe);">
+                                            Copiar base a todas
+                                        </button>
+                                    </div>
+                                    <div class="row g-1 text-center">
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1 text-dark-adaptive">S ($)</label>
+                                            <input type="number" id="panelPrecioTalla_S" class="form-control form-control-sm text-center px-1" min="0" step="500" value="14000">
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1 text-dark-adaptive">M ($)</label>
+                                            <input type="number" id="panelPrecioTalla_M" class="form-control form-control-sm text-center px-1" min="0" step="500" value="14000">
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1 text-dark-adaptive">L ($)</label>
+                                            <input type="number" id="panelPrecioTalla_L" class="form-control form-control-sm text-center px-1" min="0" step="500" value="14000">
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1 text-dark-adaptive">XL ($)</label>
+                                            <input type="number" id="panelPrecioTalla_XL" class="form-control form-control-sm text-center px-1" min="0" step="500" value="14000">
+                                        </div>
+                                        <div class="col">
+                                            <label class="small fw-bold d-block mb-1 text-dark-adaptive">XXL ($)</label>
+                                            <input type="number" id="panelPrecioTalla_XXL" class="form-control form-control-sm text-center px-1" min="0" step="500" value="14000">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="p-3 rounded-3 border bg-white mb-3">
-                                <span class="small fw-bold text-uppercase d-block mb-2" style="color: #060407;">
+                                <span class="small fw-bold text-uppercase d-block mb-2 text-dark-adaptive">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Modificar Datos e Imagen de la Prenda
                                 </span>
                                 <div class="row g-2">
                                     <div class="col-12">
-                                        <label class="small fw-bold mb-1" style="color: #060407;">Institución (Colegio / Liceo):</label>
+                                        <label class="small fw-bold mb-1 text-dark-adaptive">Institución (Colegio / Liceo):</label>
                                         <input type="text" id="panelPrendaInputInstitucion" class="form-control form-control-sm">
                                     </div>
                                     <div class="col-12">
-                                        <label class="small fw-bold mb-1" style="color: #060407;">Título / Nombre de la Prenda:</label>
+                                        <label class="small fw-bold mb-1 text-dark-adaptive">Título / Nombre de la Prenda:</label>
                                         <input type="text" id="panelPrendaInputNombre" class="form-control form-control-sm">
                                     </div>
-                                    <div class="col-12">
-                                        <label class="small fw-bold mb-1" style="color: #060407;">Categoría (Deportiva / Formal):</label>
+                                    <div class="col-6">
+                                        <label class="small fw-bold mb-1 text-dark-adaptive">Categoría:</label>
                                         <select id="panelPrendaSelectEstilo" class="form-select form-select-sm">
                                             <option value="Deportiva">Deportiva</option>
                                             <option value="Formal">Formal</option>
                                         </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="small fw-bold mb-1 text-dark-adaptive">Color Principal:</label>
+                                        <input type="text" id="panelPrendaInputColor" class="form-control form-control-sm" placeholder="Ej: Azul Marino">
                                     </div>
                                     <div class="col-12">
                                         <label class="small fw-bold mb-1" style="color: #060407;">Ruta de Imagen (`assets/img/`):</label>
@@ -895,27 +950,83 @@
                                 <input type="text" id="prendaNombre" class="form-control form-control-sm" placeholder="Ej: Polera Piqué Escolar / Pantalón Buzo" required>
                             </div>
 
-                            <div class="col-12 col-sm-4">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Categoría (Deportiva / Formal)</label>
+                            <div class="col-6 col-sm-3">
+                                <label class="form-label small fw-bold mb-1 text-dark-adaptive">Categoría</label>
                                 <select id="prendaEstilo" class="form-select form-select-sm">
                                     <option value="Deportiva" selected>Deportiva</option>
                                     <option value="Formal">Formal</option>
                                 </select>
                             </div>
 
-                            <div class="col-12 col-sm-4">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Ruta de Imagen (`assets/img/`)</label>
+                            <div class="col-6 col-sm-3">
+                                <label class="form-label small fw-bold mb-1 text-dark-adaptive">Color Principal</label>
+                                <input type="text" id="prendaColor" class="form-control form-control-sm" value="Azul Marino" placeholder="Ej: Azul Marino">
+                            </div>
+
+                            <div class="col-12 col-sm-3">
+                                <label class="form-label small fw-bold mb-1 text-dark-adaptive">Ruta Imagen (`assets/img/`)</label>
                                 <input type="text" id="prendaRutaImagen" class="form-control form-control-sm" value="../assets/img/prenda-colegio.jpg">
                             </div>
 
-                            <div class="col-12 col-sm-4">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">O elegir imagen desde tu PC</label>
+                            <div class="col-12 col-sm-3">
+                                <label class="form-label small fw-bold mb-1 text-dark-adaptive">O subir foto desde PC</label>
                                 <input type="file" id="prendaArchivoImagen" class="form-control form-control-sm" accept="image/*">
                             </div>
 
                             <div class="col-12">
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;">Descripción de la Prenda *</label>
                                 <textarea id="prendaDescripcion" class="form-control form-control-sm" rows="2" placeholder="Detalles de tela, cuello, bordado o costuras..." required></textarea>
+                            </div>
+
+                            <div class="col-12 mt-2">
+                                <div class="p-3 rounded-3 border bg-white">
+                                    <div class="row g-2 align-items-end">
+                                        <div class="col-12 col-sm-7">
+                                            <label class="form-label small fw-bold mb-1 text-dark-adaptive">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Configuración de Precio de Venta:
+                                            </label>
+                                            <select id="prendaModoPrecio" class="form-select form-select-sm">
+                                                <option value="unico" selected>Mismo precio para todas las tallas (S a XXL)</option>
+                                                <option value="por_talla">Precio específico en una o varias tallas</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-sm-5">
+                                            <label class="form-label small fw-bold mb-1 text-dark-adaptive">Precio Base / General ($ CLP) *</label>
+                                            <input type="number" id="prendaPrecioGeneral" class="form-control form-control-sm" min="0" step="500" value="14000" required>
+                                        </div>
+                                    </div>
+
+                                    <div id="modalBloquePreciosPorTalla" class="mt-2 pt-2 border-top d-none">
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <small class="fw-bold subtitle-adaptive">Modifica el precio solo en las tallas que varíen:</small>
+                                            <button type="button" id="btnAplicarPrecioBaseATodasModal" class="btn btn-link btn-sm p-0 text-decoration-none fw-bold" style="font-size: 0.74rem; color: var(--color-cafe);">
+                                                Copiar base a todas
+                                            </button>
+                                        </div>
+                                        <div class="row g-2 text-center">
+                                            <div class="col">
+                                                <label class="small fw-bold d-block mb-1 text-dark-adaptive">S ($)</label>
+                                                <input type="number" id="precioTalla_S" class="form-control form-control-sm text-center" min="0" step="500" value="14000">
+                                            </div>
+                                            <div class="col">
+                                                <label class="small fw-bold d-block mb-1 text-dark-adaptive">M ($)</label>
+                                                <input type="number" id="precioTalla_M" class="form-control form-control-sm text-center" min="0" step="500" value="14000">
+                                            </div>
+                                            <div class="col">
+                                                <label class="small fw-bold d-block mb-1 text-dark-adaptive">L ($)</label>
+                                                <input type="number" id="precioTalla_L" class="form-control form-control-sm text-center" min="0" step="500" value="14000">
+                                            </div>
+                                            <div class="col">
+                                                <label class="small fw-bold d-block mb-1 text-dark-adaptive">XL ($)</label>
+                                                <input type="number" id="precioTalla_XL" class="form-control form-control-sm text-center" min="0" step="500" value="14000">
+                                            </div>
+                                            <div class="col">
+                                                <label class="small fw-bold d-block mb-1 text-dark-adaptive">XXL ($)</label>
+                                                <input type="number" id="precioTalla_XXL" class="form-control form-control-sm text-center" min="0" step="500" value="14000">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="col-12 mt-2">
@@ -1126,7 +1237,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=6"></script>
+    <script src="../assets/js/navbar-rol.js?v=10"></script>
 
     <!-- =================================================================
          CONTROLADOR DEL SISTEMA ERP DE INVENTARIO, PRENDAS Y KARDEX
@@ -1139,20 +1250,8 @@
             const TALLAS_OFICIALES = ['S', 'M', 'L', 'XL', 'XXL'];
             const URL_API_INVENTARIO = '../backend/api/inventario.php';
 
-            // El siguiente escuchador previene que los indicadores de ayuda (?) activen botones contenedores
-            document.addEventListener('click', function (e) {
-                if (e.target.classList.contains('help-q-mark')) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-            });
-
-            const obtenerCabecerasAuth = window.marybetCabecerasAuth || function () {
-                const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
-                const headers = { 'Content-Type': 'application/json' };
-                if (token) headers['Authorization'] = 'Bearer ' + token;
-                return headers;
-            };
+            // Referencia hacia el constructor centralizado de cabeceras JWT en navbar-rol.js
+            const obtenerCabecerasAuth = window.marybetCabecerasAuth;
 
             /**
              * La siguiente función transmite operaciones transaccionales al endpoint inventario.php.
@@ -1438,7 +1537,38 @@
                 } catch (e) {}
             }
 
+            /**
+             * La siguiente función garantiza que cada prenda posea precios válidos generales y por talla.
+             */
+            function asegurarPreciosPrendaLocal(prenda) {
+                const baseDefecto = (prenda.nombre || '').toLowerCase().includes('chaqueta') ? 26000
+                    : ((prenda.nombre || '').toLowerCase().includes('pantalón') ? 15000
+                    : ((prenda.nombre || '').toLowerCase().includes('piqué') ? 14000 : 12500));
+                const base = Math.max(0, parseInt(prenda.precioGeneral, 10) || baseDefecto);
+                prenda.modoPrecio = prenda.modoPrecio === 'por_talla' ? 'por_talla' : 'unico';
+                prenda.precioGeneral = base;
+                if (!prenda.color) {
+                    prenda.color = (prenda.descripcion || '').toLowerCase().includes('blanco') ? 'Blanco' : 'Azul Marino';
+                }
+                const mapa = prenda.preciosPorTalla && typeof prenda.preciosPorTalla === 'object' ? prenda.preciosPorTalla : {};
+                prenda.preciosPorTalla = {};
+                TALLAS_OFICIALES.forEach(t => {
+                    prenda.preciosPorTalla[t] = (prenda.modoPrecio === 'por_talla' && mapa[t] !== undefined)
+                        ? Math.max(0, parseInt(mapa[t], 10) || 0)
+                        : base;
+                });
+                return prenda;
+            }
+
+            function obtenerPrecioTallaPrenda(prenda, talla) {
+                asegurarPreciosPrendaLocal(prenda);
+                return prenda.modoPrecio === 'por_talla'
+                    ? (prenda.preciosPorTalla[talla] ?? prenda.precioGeneral)
+                    : prenda.precioGeneral;
+            }
+
             async function sincronizarPrendaConServidor(prenda) {
+                asegurarPreciosPrendaLocal(prenda);
                 guardarPrendasEnStorage();
                 const res = await enviarPeticionInventario({
                     accion: 'guardar_prenda',
@@ -1446,6 +1576,10 @@
                     institucion: prenda.institucion,
                     nombre: prenda.nombre,
                     estilo: prenda.estilo,
+                    color: prenda.color,
+                    modoPrecio: prenda.modoPrecio,
+                    precioGeneral: prenda.precioGeneral,
+                    preciosPorTalla: prenda.preciosPorTalla,
                     descripcion: prenda.descripcion,
                     imagen: prenda.imagen,
                     activa: prenda.activa,
@@ -1518,10 +1652,18 @@
                 imgPreview.nextElementSibling.style.display = 'none';
                 imgPreview.src = prenda.imagen;
 
+                asegurarPreciosPrendaLocal(prenda);
                 document.getElementById('panelPrendaCheckActiva').checked = prenda.activa !== false;
                 document.getElementById('panelPrendaInputInstitucion').value = prenda.institucion;
                 document.getElementById('panelPrendaInputNombre').value = prenda.nombre;
                 document.getElementById('panelPrendaSelectEstilo').value = prenda.estilo;
+                document.getElementById('panelPrendaInputColor').value = prenda.color || 'Azul Marino';
+                document.getElementById('panelPrendaModoPrecio').value = prenda.modoPrecio || 'unico';
+                document.getElementById('panelPrendaPrecioGeneral').value = prenda.precioGeneral;
+                document.getElementById('panelBloquePreciosPorTalla').classList.toggle('d-none', prenda.modoPrecio !== 'por_talla');
+                TALLAS_OFICIALES.forEach(t => {
+                    document.getElementById(`panelPrecioTalla_${t}`).value = prenda.preciosPorTalla[t] ?? prenda.precioGeneral;
+                });
                 document.getElementById('panelPrendaInputRutaImg').value = (prenda.imagen && prenda.imagen.startsWith('data:')) ? '' : (prenda.imagen || '../assets/img/prenda-colegio.jpg');
                 document.getElementById('panelPrendaInputRutaImg').placeholder = (prenda.imagen && prenda.imagen.startsWith('data:')) ? 'Foto subida desde tu PC (Activa)' : '../assets/img/prenda-colegio.jpg';
                 document.getElementById('panelPrendaInputFileImg').value = '';
@@ -1592,6 +1734,20 @@
                 });
             });
 
+            document.getElementById('panelPrendaModoPrecio').addEventListener('change', function () {
+                const porTalla = this.value === 'por_talla';
+                document.getElementById('panelBloquePreciosPorTalla').classList.toggle('d-none', !porTalla);
+                if (!porTalla) {
+                    const base = Math.max(0, parseInt(document.getElementById('panelPrendaPrecioGeneral').value, 10) || 0);
+                    TALLAS_OFICIALES.forEach(t => { document.getElementById(`panelPrecioTalla_${t}`).value = base; });
+                }
+            });
+
+            document.getElementById('btnAplicarPrecioBaseATodasPanel').addEventListener('click', function () {
+                const base = Math.max(0, parseInt(document.getElementById('panelPrendaPrecioGeneral').value, 10) || 0);
+                TALLAS_OFICIALES.forEach(t => { document.getElementById(`panelPrecioTalla_${t}`).value = base; });
+            });
+
             async function guardarCambiosDesdePanelDerechoPrenda(cerrarAlGuardar = false) {
                 if (!prendaSeleccionadaId) return;
                 const prenda = catalogoPrendasEscolares.find(p => p.id === prendaSeleccionadaId);
@@ -1602,6 +1758,15 @@
                 prenda.institucion = document.getElementById('panelPrendaInputInstitucion').value.trim() || prenda.institucion;
                 prenda.nombre = document.getElementById('panelPrendaInputNombre').value.trim() || prenda.nombre;
                 prenda.estilo = document.getElementById('panelPrendaSelectEstilo').value;
+                prenda.color = document.getElementById('panelPrendaInputColor').value.trim() || 'Azul Marino';
+                prenda.modoPrecio = document.getElementById('panelPrendaModoPrecio').value === 'por_talla' ? 'por_talla' : 'unico';
+                prenda.precioGeneral = Math.max(0, parseInt(document.getElementById('panelPrendaPrecioGeneral').value, 10) || 0);
+                prenda.preciosPorTalla = {};
+                TALLAS_OFICIALES.forEach(t => {
+                    prenda.preciosPorTalla[t] = prenda.modoPrecio === 'por_talla'
+                        ? Math.max(0, parseInt(document.getElementById(`panelPrecioTalla_${t}`).value, 10) || 0)
+                        : prenda.precioGeneral;
+                });
                 prenda.descripcion = document.getElementById('panelPrendaInputDescripcion').value.trim();
                 prenda.activa = document.getElementById('panelPrendaCheckActiva').checked;
 
@@ -1733,8 +1898,11 @@
                     if (tallaFiltro !== 'todas') {
                         prenda.tallaSeleccionada = tallaFiltro;
                     }
+                    asegurarPreciosPrendaLocal(prenda);
                     const tallaActiva = prenda.tallaSeleccionada || 'M';
                     const stockDeEstaTalla = prenda.stockPorTalla[tallaActiva] ?? 0;
+                    const precioDeEstaTalla = obtenerPrecioTallaPrenda(prenda, tallaActiva);
+                    const fmtCLP = window.marybetFormatearCLP || (n => '$' + Number(n || 0).toLocaleString('es-CL'));
                     const stockTotalPrenda = calcularTotalPrenda(prenda);
                     const esDeportiva = prenda.estilo === 'Deportiva';
                     const nivelTalla = stockDeEstaTalla <= 3 ? 'critico' : (stockDeEstaTalla <= 6 ? 'medio' : 'alto');
@@ -1803,7 +1971,7 @@
                                 <div class="d-flex justify-content-between align-items-center mb-2">
                                     <div>
                                         <span class="small fw-bold d-block text-uppercase" style="color: var(--color-cafe); font-size: 0.72rem;">
-                                            Talla ${tallaActiva}:
+                                            Talla ${tallaActiva} • <span class="text-success">${fmtCLP(precioDeEstaTalla)}</span>${prenda.modoPrecio === 'por_talla' ? ' (por talla)' : ''}:
                                         </span>
                                         <span class="fs-5 fw-bold d-inline-flex align-items-center ${nivelTalla === 'critico' ? 'text-danger' : ''}">
                                             ${iconoStockSVG(nivelTalla)} ${stockDeEstaTalla} uds.
@@ -1904,10 +2072,36 @@
             const formGestionPrenda = document.getElementById('formGestionPrenda');
             let imagenSubidaDataURL = null;
 
+            document.getElementById('prendaModoPrecio').addEventListener('change', function () {
+                const porTalla = this.value === 'por_talla';
+                document.getElementById('modalBloquePreciosPorTalla').classList.toggle('d-none', !porTalla);
+                if (!porTalla) {
+                    const base = Math.max(0, parseInt(document.getElementById('prendaPrecioGeneral').value, 10) || 14000);
+                    TALLAS_OFICIALES.forEach(t => { document.getElementById(`precioTalla_${t}`).value = base; });
+                }
+            });
+
+            document.getElementById('prendaPrecioGeneral').addEventListener('input', function () {
+                if (document.getElementById('prendaModoPrecio').value !== 'por_talla') {
+                    const base = Math.max(0, parseInt(this.value, 10) || 0);
+                    TALLAS_OFICIALES.forEach(t => { document.getElementById(`precioTalla_${t}`).value = base; });
+                }
+            });
+
+            document.getElementById('btnAplicarPrecioBaseATodasModal').addEventListener('click', function () {
+                const base = Math.max(0, parseInt(document.getElementById('prendaPrecioGeneral').value, 10) || 0);
+                TALLAS_OFICIALES.forEach(t => { document.getElementById(`precioTalla_${t}`).value = base; });
+            });
+
             document.getElementById('btnAbrirModalNuevaPrenda').addEventListener('click', function () {
                 formGestionPrenda.reset();
                 imagenSubidaDataURL = null;
                 document.getElementById('prendaRutaImagen').value = '../assets/img/prenda-colegio.jpg';
+                document.getElementById('prendaColor').value = 'Azul Marino';
+                document.getElementById('prendaModoPrecio').value = 'unico';
+                document.getElementById('prendaPrecioGeneral').value = 14000;
+                document.getElementById('modalBloquePreciosPorTalla').classList.add('d-none');
+                TALLAS_OFICIALES.forEach(t => { document.getElementById(`precioTalla_${t}`).value = 14000; });
                 document.getElementById('checkPrendaActiva').checked = true;
 
                 document.getElementById('stockTalla_S').value = 5;
@@ -1942,11 +2136,24 @@
                     nuevoStockPorTalla[t] = Math.max(0, parseInt(document.getElementById(`stockTalla_${t}`).value, 10) || 0);
                 });
 
+                const modoPrecioNuevo = document.getElementById('prendaModoPrecio').value === 'por_talla' ? 'por_talla' : 'unico';
+                const precioGenNuevo = Math.max(0, parseInt(document.getElementById('prendaPrecioGeneral').value, 10) || 14000);
+                const preciosTallasNuevos = {};
+                TALLAS_OFICIALES.forEach(t => {
+                    preciosTallasNuevos[t] = modoPrecioNuevo === 'por_talla'
+                        ? Math.max(0, parseInt(document.getElementById(`precioTalla_${t}`).value, 10) || 0)
+                        : precioGenNuevo;
+                });
+
                 const nuevaPrenda = {
                     id: nuevoIdTemporal,
                     institucion: document.getElementById('prendaInstitucion').value.trim(),
                     nombre: document.getElementById('prendaNombre').value.trim(),
                     estilo: document.getElementById('prendaEstilo').value,
+                    color: document.getElementById('prendaColor').value.trim() || 'Azul Marino',
+                    modoPrecio: modoPrecioNuevo,
+                    precioGeneral: precioGenNuevo,
+                    preciosPorTalla: preciosTallasNuevos,
                     tallaSeleccionada: 'M',
                     stockPorTalla: nuevoStockPorTalla,
                     activa: document.getElementById('checkPrendaActiva').checked,

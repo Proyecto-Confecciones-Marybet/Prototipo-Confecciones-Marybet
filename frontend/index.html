@@ -14,7 +14,7 @@
 
     <!-- El siguiente bloque vincula las hojas de estilo locales del marco visual Bootstrap y el sistema de diseño modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body>
 
@@ -236,7 +236,7 @@
             </div>
             <div class="d-flex flex-column gap-2">
                 <button type="button" id="btnAccAumentarTexto" class="btn btn-acc-option">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> Aumentar tamaño de letra (A+)
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> <span data-mb-acc-label="texto">Aumentar tamaño de texto</span>
                 </button>
                 <button type="button" id="btnAccModoOscuro" class="btn btn-acc-option">
                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Alternar Modo Oscuro / Contraste
@@ -566,7 +566,7 @@
     
     <!-- El siguiente bloque importa las bibliotecas de componentes interactivos y el controlador global de sesión e iconografía SVG -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=6"></script>
+    <script src="../assets/js/navbar-rol.js?v=10"></script>
 
     <!-- El siguiente bloque implementa la transición horizontal de carruseles y las utilidades interactivas de accesibilidad -->
     <script>
@@ -646,61 +646,6 @@
                         carousel.dataset.animating = 'false';
                     }, 550);
                 });
-            });
-
-            /**
-             * El siguiente bloque administra la apertura, el cierre y las acciones visuales
-             * del panel flotante de accesibilidad de la página principal.
-             */
-            const btnAccFlotante = document.getElementById('btnAccesibilidadFlotante');
-            const panelAcc = document.getElementById('panelMenuAccesibilidad');
-            let escalaFuente = 100;
-
-            btnAccFlotante.addEventListener('click', function (e) {
-                e.stopPropagation();
-                panelAcc.classList.toggle('d-none');
-            });
-
-            document.getElementById('btnCerrarAccesibilidad').addEventListener('click', function () {
-                panelAcc.classList.add('d-none');
-            });
-
-            document.addEventListener('click', function (e) {
-                if (!panelAcc.contains(e.target) && !btnAccFlotante.contains(e.target)) {
-                    panelAcc.classList.add('d-none');
-                }
-            });
-
-            // El siguiente escuchador incrementa progresivamente la escala tipográfica base del documento
-            document.getElementById('btnAccAumentarTexto').addEventListener('click', function () {
-                escalaFuente = escalaFuente >= 120 ? 100 : escalaFuente + 10;
-                document.documentElement.style.fontSize = escalaFuente + '%';
-                this.classList.toggle('active', escalaFuente > 100);
-            });
-
-            // El siguiente escuchador alterna el modo oscuro persistente de la sesión sincronizando todas las vistas
-            document.getElementById('btnAccModoOscuro').addEventListener('click', function () {
-                const activo = window.marybetAlternarTema ? window.marybetAlternarTema() : document.body.classList.toggle('dark-mode');
-                this.classList.toggle('active', activo);
-            });
-
-            // El siguiente escuchador activa o desactiva la demarcación visual de enlaces y botones interactivos
-            document.getElementById('btnAccResaltarBotones').addEventListener('click', function () {
-                const activo = document.body.classList.toggle('acc-highlight-links');
-                this.classList.toggle('active', activo);
-            });
-
-            // El siguiente escuchador restablece todos los parámetros de visualización a sus valores predeterminados en la sesión
-            document.getElementById('btnAccRestablecer').addEventListener('click', function () {
-                escalaFuente = 100;
-                document.documentElement.style.fontSize = '100%';
-                document.body.classList.remove('acc-highlight-links');
-                if (window.marybetEstablecerTema) {
-                    window.marybetEstablecerTema('claro');
-                } else {
-                    document.body.classList.remove('dark-mode');
-                }
-                document.querySelectorAll('.btn-acc-option').forEach(b => b.classList.remove('active'));
             });
         });
     </script>

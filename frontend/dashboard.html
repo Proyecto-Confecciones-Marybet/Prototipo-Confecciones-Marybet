@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Dashboard e Historial de Ventas</title>
     <!-- El siguiente bloque incorpora las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body class="bg-previsualizador">
 
@@ -155,21 +155,20 @@
                     <span class="section-eyebrow">Inteligencia de Negocios y Finanzas en Tiempo Real (Caso de Uso 5)</span>
                     <h1 class="trabajos-main-title mb-1">Dashboard e Historial de Ventas</h1>
                     <p class="subtitle-adaptive mb-0">
-                        Analiza tus ganancias por <strong>Día, Semana, Meses o Año</strong> y revisa el historial de pedidos entregados sincronizado con <strong>Clientes</strong> e <strong>Inventario</strong>.
+                        Analiza tus ganancias por <strong>Semana, Mes o Año</strong> y revisa el historial de pedidos entregados sincronizado en vivo con <strong>Clientes</strong>, <strong>Instituciones</strong> e <strong>Inventario</strong>.
                     </p>
                 </div>
 
-                <!-- El siguiente conjunto de controles permite alternar períodos, registrar entregas e imprimir reportes -->
+                <!-- El siguiente conjunto de controles permite alternar períodos (Semana, Mes y Año), registrar entregas e imprimir reportes -->
                 <div class="d-flex align-items-center flex-wrap gap-2">
                     
                     <div class="d-flex align-items-center">
                         <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex" role="group" aria-label="Filtro de periodo de ventas">
-                            <button type="button" class="shadcn-tab-btn rounded-pill px-3 py-1" data-periodo="dia">Día</button>
                             <button type="button" class="shadcn-tab-btn rounded-pill px-3 py-1" data-periodo="semana">Semana</button>
-                            <button type="button" class="shadcn-tab-btn rounded-pill px-3 py-1 active" data-periodo="meses">Meses</button>
+                            <button type="button" class="shadcn-tab-btn rounded-pill px-3 py-1 active" data-periodo="meses">Mes</button>
                             <button type="button" class="shadcn-tab-btn rounded-pill px-3 py-1" data-periodo="ano">Año</button>
                         </div>
-                        <span class="help-q-mark" tabindex="0" data-help="Cambia la vista del gráfico y de los indicadores superiores para analizar cómo han ido las ventas a lo largo del Día (por horas), la Semana, los Meses o el Año completo.">?</span>
+                        <span class="help-q-mark" tabindex="0" data-help="Cambia la vista de los gráficos e indicadores financieros para analizar las ventas reales entregadas en la Semana, el Mes o el Año completo.">?</span>
                     </div>
 
                     <button type="button" id="btnAbrirModalVenta" class="btn btn-marybet-primary rounded-pill px-4 py-2">
@@ -177,9 +176,19 @@
                         <span class="help-q-mark" tabindex="0" data-help="Registra un pedido entregado o una venta directa de prendas de colegio, sumando la ganancia al historial y descontando el stock en Inventario.">?</span>
                     </button>
 
-                    <button type="button" id="btnExportarReporte" class="btn btn-marybet-crema rounded-pill px-3 py-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Exportar Reporte
-                        <span class="help-q-mark" tabindex="0" data-help="Genera una versión limpia para imprimir o guardar en PDF el balance de ganancias y el historial de ventas.">?</span>
+                    <button type="button" id="btnExportarDashboardPDF" class="btn btn-marybet-crema rounded-pill px-3 py-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Exportar PDF
+                        <span class="help-q-mark" tabindex="0" data-help="Descarga directamente un archivo PDF ejecutivo con los indicadores, gráficos e historial de ventas entregadas.">?</span>
+                    </button>
+
+                    <button type="button" id="btnExportarDashboardImagen" class="btn btn-marybet-crema rounded-pill px-3 py-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>Exportar Imagen
+                        <span class="help-q-mark" tabindex="0" data-help="Descarga una imagen PNG en alta resolución con el resumen completo del Dashboard para compartir por WhatsApp o correo.">?</span>
+                    </button>
+
+                    <button type="button" id="btnImprimirDashboard" class="btn btn-marybet-crema rounded-pill px-3 py-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir
+                        <span class="help-q-mark" tabindex="0" data-help="Abre el diálogo de impresión directa con formato limpio apaisado para impresora.">?</span>
                     </button>
 
                     <button type="button" id="btnModoOscuro" class="btn-theme-box" title="Activar / Desactivar Modo Oscuro" aria-label="Activar o desactivar modo oscuro">
@@ -210,12 +219,12 @@
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                                 </span>
                             </div>
-                            <div class="shadcn-metric-value text-success" id="kpiGananciaTotal">$3.480.000</div>
-                            <span class="badge shadcn-badge-positive mt-1" id="kpiVentasVariacion">+18.4% en el período seleccionado</span>
+                            <div class="shadcn-metric-value text-success" id="kpiGananciaTotal">$0</div>
+                            <span class="badge shadcn-badge-positive mt-1" id="kpiVentasVariacion">Sincronizando ventas reales...</span>
                         </div>
                         <div class="mt-3 pt-2 border-top d-flex justify-content-between small">
                             <span class="subtitle-adaptive">Prendas entregadas:</span>
-                            <strong id="kpiPrendasVendidasTotal" style="color: #060407;">112 uds.</strong>
+                            <strong id="kpiPrendasVendidasTotal" class="text-dark-adaptive">0 uds.</strong>
                         </div>
                     </div>
                 </div>
@@ -310,18 +319,18 @@
                         <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
                             <div>
                                 <h2 class="shadcn-section-title mb-0" id="tituloGraficoEvolucion">
-                                    Evolución de Ventas y Ganancias (Vista por Meses)
+                                    Evolución de Ventas del Mes (Semanas 1 a 4)
                                 </h2>
                                 <p class="small subtitle-adaptive mb-0" id="subtituloGraficoBarras">
-                                    Comparativa de dinero ganado en pedidos entregados vs. período anterior ($ CLP)
+                                    Comparativa de dinero real ganado en pedidos entregados vs. período anterior ($ CLP)
                                 </p>
                             </div>
                             <div class="d-flex align-items-center gap-3 small">
-                                <span class="d-flex align-items-center gap-1 fw-bold" style="color: #060407;">
-                                    <span class="legend-box" style="background-color: #5B4A30;"></span> Dinero Ganado (Actual)
+                                <span class="d-flex align-items-center gap-1 fw-bold text-dark-adaptive">
+                                    <span class="legend-box" style="background-color: #5B4A30;"></span> Período Actual
                                 </span>
-                                <span class="d-flex align-items-center gap-1 fw-bold" style="color: #060407;">
-                                    <span class="legend-box" style="background-color: #FBE292; border: 1px solid #060407;"></span> Período Anterior / Meta
+                                <span class="d-flex align-items-center gap-1 fw-bold text-dark-adaptive">
+                                    <span class="legend-box" style="background-color: #FBE292; border: 1px solid #060407;"></span> Período Anterior
                                 </span>
                             </div>
                         </div>
@@ -475,9 +484,16 @@
                         <div class="d-flex justify-content-between align-items-start mb-3 pb-2 border-bottom">
                             <div>
                                 <span class="badge bg-marybet-cafe text-white mb-1" id="panelVentaCodigo">VEN-2026-01</span>
-                                <h3 class="h5 fw-bold mb-0" id="panelVentaClienteTitulo" style="font-family: Georgia, serif; color: #060407;">Cliente</h3>
+                                <h3 class="h5 fw-bold mb-0 text-dark-adaptive" id="panelVentaClienteTitulo" style="font-family: Georgia, serif;">Cliente</h3>
                             </div>
                             <button type="button" id="btnCerrarPanelVenta" class="btn-close" aria-label="Cerrar panel"></button>
+                        </div>
+
+                        <div id="avisoVentaInstitucional" class="alert alert-warning py-2 px-3 small mb-3 d-none">
+                            <strong>Entrega vinculada a Gestión de Instituciones:</strong> El monto y las unidades provienen en tiempo real de las chaquetas marcadas como entregadas en la nómina del curso.
+                            <div class="mt-2">
+                                <a href="clientes.html" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1">Gestionar entregas en Instituciones</a>
+                            </div>
                         </div>
 
                         <div class="row g-2">
@@ -562,14 +578,24 @@
                     </div>
 
                     <form id="formNuevaVenta">
+                        <!-- Selector de origen: Confección en taller (descuenta tela) o Prenda en Stock (con miniatura, descuenta talla) -->
+                        <div class="shadcn-tabs-group p-1 rounded-pill d-flex mb-3" role="group" aria-label="Tipo de venta">
+                            <button type="button" id="btnVentaModoConfeccion" class="shadcn-tab-btn rounded-pill py-1 px-3 flex-fill active">
+                                Confección a Pedido (Telas)
+                            </button>
+                            <button type="button" id="btnVentaModoStock" class="shadcn-tab-btn rounded-pill py-1 px-3 flex-fill">
+                                Comprar Prenda en Stock
+                            </button>
+                        </div>
+
                         <div class="row g-2">
                             <div class="col-12 col-sm-7">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Nombre del Cliente o Colegio / Institución *</label>
+                                <label class="form-label small fw-bold mb-1 text-dark-adaptive">Nombre del Cliente o Colegio / Institución *</label>
                                 <input type="text" id="ventaCliente" class="form-control form-control-sm" placeholder="Ej: 4° Medio A - Liceo San Nicolás / Cliente Mostrador" required>
                             </div>
 
                             <div class="col-12 col-sm-5">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Perfil de Venta</label>
+                                <label class="form-label small fw-bold mb-1 text-dark-adaptive">Perfil de Venta</label>
                                 <select id="ventaPerfil" class="form-select form-select-sm">
                                     <option value="Institución / Colegio" selected>Colegio / Curso</option>
                                     <option value="Venta Stock Prendas">Venta Stock Prendas</option>
@@ -578,8 +604,9 @@
                                 </select>
                             </div>
 
-                            <div class="col-12 col-sm-6">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Prenda Entregada (Con Gasto Real de Tela)</label>
+                            <!-- Bloque para confección tradicional con descuento de tela -->
+                            <div class="col-12 col-sm-6" id="bloqueVentaPrendaConfeccion">
+                                <label class="form-label small fw-bold mb-1 text-dark-adaptive">Prenda Entregada (Con Gasto Real de Tela)</label>
                                 <select id="ventaPrenda" class="form-select form-select-sm">
                                     <option value="Polerón Con/Sin Cierre • Con/Sin Gorro (Franela)" data-precio="25000" data-tela="1.80" selected>Polerón Escolar / Generacional ($25.000 • 1.80m)</option>
                                     <option value="Chaqueta Taslan Engomada / Softshell" data-precio="26000" data-tela="1.80">Chaqueta Taslan Engomada / Softshell ($26.000 • 1.80m)</option>
@@ -588,6 +615,38 @@
                                     <option value="Pantalón Escolar / Buzo Doble Ancho" data-precio="15000" data-tela="1.20">Pantalón Escolar / Buzo ($15.000 • 1.20m)</option>
                                     <option value="Traje / Delantal Clínico Antifluido" data-precio="21000" data-tela="1.80">Traje / Delantal Clínico Antifluido ($21.000 • 1.80m)</option>
                                 </select>
+                            </div>
+
+                            <!-- Bloque conectado a Stock de Prendas con miniatura, talla, color opcional y precio por talla -->
+                            <div class="col-12 d-none" id="bloqueVentaPrendaStock">
+                                <div class="p-2 px-3 rounded-3 manual-adjust-box">
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-12">
+                                            <label class="form-label small fw-bold mb-1 text-dark-adaptive">Seleccionar Prenda en Stock:</label>
+                                            <select id="ventaSelectPrendaStock" class="form-select form-select-sm"></select>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <div class="p-2 rounded-3 border bg-white d-flex align-items-center gap-3">
+                                                <img id="ventaImgMiniaturaStock" src="../assets/img/prenda-colegio.jpg" alt="Miniatura prenda stock" class="rounded-3 border flex-shrink-0" style="width: 64px; height: 64px; object-fit: cover;">
+                                                <div class="min-w-0">
+                                                    <strong id="ventaTituloMiniaturaStock" class="small d-block text-dark-adaptive">Prenda en Stock</strong>
+                                                    <small id="ventaInstMiniaturaStock" class="subtitle-adaptive d-block">Institución</small>
+                                                    <span id="ventaBadgeMiniaturaStock" class="badge bg-dark text-warning mt-1">Stock disponible</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold mb-1 text-dark-adaptive">Talla a Comprar</label>
+                                            <select id="ventaTallaStock" class="form-select form-select-sm"></select>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label small fw-bold mb-1 text-dark-adaptive">Color (si requiere)</label>
+                                            <input type="text" id="ventaColorStock" class="form-control form-control-sm" placeholder="Ej: Azul Marino">
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             <div class="col-6 col-sm-3">
@@ -704,7 +763,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=6"></script>
+    <script src="../assets/js/navbar-rol.js?v=10"></script>
 
     <!-- =================================================================
          MOTOR ANALÍTICO DEL DASHBOARD Y SINCRONIZACIÓN TRANSACCIONAL
@@ -714,34 +773,20 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             
-            const URL_API_ORDENES    = '../backend/api/ordenes.php';
-            const URL_API_CLIENTES   = '../backend/api/clientes.php';
-            const URL_API_INVENTARIO = '../backend/api/inventario.php';
+            const URL_API_ORDENES       = '../backend/api/ordenes.php';
+            const URL_API_CLIENTES      = '../backend/api/clientes.php';
+            const URL_API_INSTITUCIONES = '../backend/api/instituciones.php';
+            const URL_API_INVENTARIO    = '../backend/api/inventario.php';
 
             let periodoActual = 'meses';
             let ventaSeleccionadaId = null;
+            let historialVentasEntregadas = [];
+            let catalogoPrendasStockDash = [];
+            let modoVentaPrendaStock = false;
 
-            // El siguiente escuchador previene que los indicadores de ayuda (?) activen botones contenedores
-            document.addEventListener('click', function (e) {
-                if (e.target.classList.contains('help-q-mark')) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-            });
-
-            const obtenerCabecerasAuth = window.marybetCabecerasAuth || function () {
-                const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
-                const headers = { 'Content-Type': 'application/json' };
-                if (token) headers['Authorization'] = 'Bearer ' + token;
-                return headers;
-            };
-
-            /**
-             * La siguiente función formatea valores numéricos bajo el estándar monetario de pesos chilenos (CLP).
-             */
-            function formatearCLP(monto) {
-                return '$' + Number(monto || 0).toLocaleString('es-CL');
-            }
+            // Referencias hacia las utilidades transversales centralizadas en navbar-rol.js
+            const obtenerCabecerasAuth = window.marybetCabecerasAuth;
+            const formatearCLP = window.marybetFormatearCLP;
 
             /**
              * La siguiente función despliega notificaciones operativas en el contenedor superior del panel.
@@ -758,134 +803,218 @@
                 dibujarGraficos(periodoActual);
             });
 
-            // El siguiente objeto estructura las series comparativas de ingresos por horizonte temporal
-            const datosPorPeriodo = {
-                'dia': {
-                    titulo: 'Evolución de Ventas del Día (Por Horas)',
-                    variacion: '+14.2% vs. promedio diario',
-                    etiquetasBarras: ['09:00', '11:00', '13:00', '15:00', '17:00'],
-                    valoresGanado: [45, 120, 85, 190, 140],   // En miles de $ CLP
-                    valoresMeta:   [40, 95, 80, 150, 110],
-                    categorias: [
-                        { nombre: 'Polerones y Chaquetas', porcentaje: 48, color: '#060407' },
-                        { nombre: 'Poleras y Pantalones', porcentaje: 28, color: '#5B4A30' },
-                        { nombre: 'Trajes Clínicos Antifluido', porcentaje: 16, color: '#FBE292' },
-                        { nombre: 'Composturas y Cierres', porcentaje: 8, color: '#a39074' }
-                    ]
-                },
-                'semana': {
-                    titulo: 'Evolución de Ventas de la Semana (Lunes a Sábado)',
-                    variacion: '+15.8% vs. semana anterior',
-                    etiquetasBarras: ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
-                    valoresGanado: [165, 210, 145, 260, 290, 180],
-                    valoresMeta:   [140, 180, 130, 210, 240, 150],
-                    categorias: [
-                        { nombre: 'Polerones y Chaquetas', porcentaje: 54, color: '#060407' },
-                        { nombre: 'Poleras y Pantalones', porcentaje: 25, color: '#5B4A30' },
-                        { nombre: 'Trajes Clínicos Antifluido', porcentaje: 14, color: '#FBE292' },
-                        { nombre: 'Composturas y Cierres', porcentaje: 7, color: '#a39074' }
-                    ]
-                },
-                'meses': {
-                    titulo: 'Evolución de Ventas del Mes (Semanas 1 a 4)',
-                    variacion: '+18.4% vs. mes anterior',
-                    etiquetasBarras: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'],
-                    valoresGanado: [820, 960, 890, 1120],
-                    valoresMeta:   [700, 820, 780, 950],
-                    categorias: [
-                        { nombre: 'Polerones y Chaquetas', porcentaje: 58, color: '#060407' },
-                        { nombre: 'Poleras y Pantalones', porcentaje: 22, color: '#5B4A30' },
-                        { nombre: 'Trajes Clínicos Antifluido', porcentaje: 14, color: '#FBE292' },
-                        { nombre: 'Composturas y Cierres', porcentaje: 6, color: '#a39074' }
-                    ]
-                },
-                'ano': {
-                    titulo: 'Evolución Anual de Ventas (Temporada Escolar y Clínica)',
-                    variacion: '+24.8% Crecimiento Anual',
-                    etiquetasBarras: ['Ene-Feb', 'Mar-Abr', 'May-Jun', 'Jul-Ago', 'Sep-Oct', 'Nov-Dic'],
-                    valoresGanado: [2450, 3100, 1680, 1890, 2750, 3480],
-                    valoresMeta:   [2100, 2600, 1500, 1650, 2300, 2900],
-                    categorias: [
-                        { nombre: 'Polerones y Chaquetas', porcentaje: 62, color: '#060407' },
-                        { nombre: 'Poleras y Pantalones', porcentaje: 23, color: '#5B4A30' },
-                        { nombre: 'Trajes Clínicos Antifluido', porcentaje: 10, color: '#FBE292' },
-                        { nombre: 'Composturas y Cierres', porcentaje: 5, color: '#a39074' }
-                    ]
-                }
-            };
-
-            // =========================================================
-            // El siguiente bloque declara el catálogo de historial de ventas entregadas
-            // y su mecanismo de persistencia local de respaldo.
-            // =========================================================
-            let historialVentasEntregadas = [
-                {
-                    id: 201,
-                    codigo: 'VEN-2026-01',
-                    fecha: '10/11/2026',
-                    cliente: 'Centro Médico Las Cabritas',
-                    perfil: 'Salud / Clínico',
-                    prenda: '14x Traje / Delantal Clínico (Antifluido Celeste + Logo Bordado)',
-                    cantidad: 14,
-                    medioPago: 'Transferencia',
-                    totalGanado: 273000
-                },
-                {
-                    id: 202,
-                    codigo: 'VEN-2026-02',
-                    fecha: '12/11/2026',
-                    cliente: '4° Medio B - Colegio Teresa Brown',
-                    perfil: 'Institución / Colegio',
-                    prenda: '28x Polerón Con cierre • Con gorro (Franela Negro / Corte en V)',
-                    cantidad: 28,
-                    medioPago: 'Transferencia',
-                    totalGanado: 616000
-                },
-                {
-                    id: 203,
-                    codigo: 'VEN-2026-03',
-                    fecha: '13/11/2026',
-                    cliente: 'Colegio Bicentenario Quillota',
-                    perfil: 'Institución / Colegio',
-                    prenda: '35x Chaqueta Taslan Engomada Con Cierre y Gorro',
-                    cantidad: 35,
-                    medioPago: 'Transferencia',
-                    totalGanado: 800800
-                },
-                {
-                    id: 204,
-                    codigo: 'VEN-2026-04',
-                    fecha: '14/11/2026',
-                    cliente: 'Liceo San Nicolás (La Calera)',
-                    perfil: 'Venta Stock Prendas',
-                    prenda: '20x Polera Piqué Escolar + 12x Pantalón Buzo Doble Ancho',
-                    cantidad: 32,
-                    medioPago: 'Terminal POS',
-                    totalGanado: 460000
-                },
-                {
-                    id: 205,
-                    codigo: 'VEN-2026-05',
-                    fecha: '15/11/2026',
-                    cliente: 'Dra. Carolina Muñoz (Particular)',
-                    perfil: 'Salud / Clínico',
-                    prenda: '3x Traje Clínico Completo Antifluido Blanco',
-                    cantidad: 3,
-                    medioPago: 'Efectivo',
-                    totalGanado: 63000
-                }
-            ];
-
-            // El siguiente bloque recupera el respaldo en localStorage cuando existen ventas registradas previamente.
+            // El siguiente bloque restaura temporalmente el último respaldo válido solo para modo sin conexión.
             try {
-                const guardadas = JSON.parse(localStorage.getItem('marybet_historial_ventas'));
-                if (Array.isArray(guardadas) && guardadas.length > 0) {
-                    historialVentasEntregadas = guardadas;
+                const respaldoCache = JSON.parse(localStorage.getItem('marybet_historial_ventas_v2'));
+                if (Array.isArray(respaldoCache)) {
+                    historialVentasEntregadas = respaldoCache;
                 }
             } catch (e) {}
 
             function guardarHistorialEnStorage() {
-                localStorage.setItem('marybet_historial_ventas', JSON.stringify(historialVentasEntregadas));
+                try {
+                    localStorage.setItem('marybet_historial_ventas_v2', JSON.stringify(historialVentasEntregadas));
+                } catch (e) {}
+            }
+
+            /**
+             * La siguiente función interpreta la fecha de un registro de venta (ISO YYYY-MM-DD o DD/MM/YYYY)
+             * devolviendo una instancia Date local para su agrupación semanal, mensual o anual.
+             */
+            function obtenerFechaObjetoVenta(venta) {
+                const iso = String(venta.fechaIso || '').trim();
+                let m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+                if (m) {
+                    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12, 0, 0);
+                }
+                const txt = String(venta.fecha || '').trim();
+                m = txt.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+                if (m) {
+                    return new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]), 12, 0, 0);
+                }
+                return new Date();
+            }
+
+            /**
+             * La siguiente función clasifica cada venta entregada en una de las cuatro familias textiles
+             * representadas en el gráfico circular de proporción de ganancias.
+             */
+            function clasificarFamiliaPrenda(venta) {
+                const texto = `${venta.prenda || ''} ${venta.perfil || ''}`.toLowerCase();
+                if ((venta.perfil === 'Salud / Clínico') || texto.includes('clínic') || texto.includes('clinic') || texto.includes('antifluido') || texto.includes('delantal')) {
+                    return 'Trajes Clínicos Antifluido';
+                }
+                if (texto.includes('compostura') || texto.includes('cambio de cierre') || texto.includes('basta') || texto.includes('arreglo')) {
+                    return 'Composturas y Cierres';
+                }
+                if (texto.includes('polera') || texto.includes('pantalón') || texto.includes('pantalon') || texto.includes('piqué') || texto.includes('pique') || texto.includes('gimnasia') || texto.includes('jersey')) {
+                    return 'Poleras y Pantalones';
+                }
+                return 'Polerones y Chaquetas';
+            }
+
+            /**
+             * La siguiente función calcula en tiempo real las series de barras, comparación contra el período anterior,
+             * distribución porcentual por categoría y KPIs a partir de las ventas reales entregadas.
+             */
+            function construirDatosRealesPeriodo(clavePeriodo) {
+                const periodo = (clavePeriodo === 'semana' || clavePeriodo === 'ano') ? clavePeriodo : 'meses';
+                const hoy = new Date();
+                const anioActual = hoy.getFullYear();
+                const mesActual = hoy.getMonth();
+
+                let titulo = '';
+                let etiquetasBarras = [];
+                let montosActual = [];
+                let montosAnterior = [];
+                let ventasDelPeriodo = [];
+                let totalActualCLP = 0;
+                let totalAnteriorCLP = 0;
+                let unidadesPeriodo = 0;
+
+                if (periodo === 'semana') {
+                    titulo = 'Evolución de Ventas de la Semana (Lunes a Domingo)';
+                    etiquetasBarras = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+                    montosActual = [0, 0, 0, 0, 0, 0, 0];
+                    montosAnterior = [0, 0, 0, 0, 0, 0, 0];
+
+                    const diaSemana = (hoy.getDay() + 6) % 7;
+                    const inicioSemana = new Date(anioActual, mesActual, hoy.getDate() - diaSemana, 0, 0, 0, 0);
+                    const finSemana = new Date(anioActual, mesActual, hoy.getDate() - diaSemana + 6, 23, 59, 59, 999);
+                    const inicioSemAnt = new Date(inicioSemana.getTime() - 7 * 86400000);
+                    const finSemAnt = new Date(inicioSemana.getTime() - 1);
+
+                    historialVentasEntregadas.forEach(v => {
+                        const f = obtenerFechaObjetoVenta(v);
+                        const monto = Number(v.totalGanado) || 0;
+                        const idxDia = (f.getDay() + 6) % 7;
+                        if (f >= inicioSemana && f <= finSemana) {
+                            montosActual[idxDia] += monto;
+                            totalActualCLP += monto;
+                            unidadesPeriodo += Number(v.cantidad) || 0;
+                            ventasDelPeriodo.push(v);
+                        } else if (f >= inicioSemAnt && f <= finSemAnt) {
+                            montosAnterior[idxDia] += monto;
+                            totalAnteriorCLP += monto;
+                        }
+                    });
+                } else if (periodo === 'meses') {
+                    const nombresMeses = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+                    titulo = `Evolución de Ventas del Mes (${nombresMeses[mesActual]} ${anioActual} — Semanas 1 a 4)`;
+                    etiquetasBarras = ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4'];
+                    montosActual = [0, 0, 0, 0];
+                    montosAnterior = [0, 0, 0, 0];
+
+                    const mesAnt = mesActual === 0 ? 11 : mesActual - 1;
+                    const anioMesAnt = mesActual === 0 ? anioActual - 1 : anioActual;
+
+                    historialVentasEntregadas.forEach(v => {
+                        const f = obtenerFechaObjetoVenta(v);
+                        const monto = Number(v.totalGanado) || 0;
+                        const idxSem = Math.min(3, Math.floor((f.getDate() - 1) / 7));
+                        if (f.getFullYear() === anioActual && f.getMonth() === mesActual) {
+                            montosActual[idxSem] += monto;
+                            totalActualCLP += monto;
+                            unidadesPeriodo += Number(v.cantidad) || 0;
+                            ventasDelPeriodo.push(v);
+                        } else if (f.getFullYear() === anioMesAnt && f.getMonth() === mesAnt) {
+                            montosAnterior[idxSem] += monto;
+                            totalAnteriorCLP += monto;
+                        }
+                    });
+                } else {
+                    titulo = `Evolución Anual de Ventas (${anioActual} vs. ${anioActual - 1})`;
+                    etiquetasBarras = ['Ene-Feb', 'Mar-Abr', 'May-Jun', 'Jul-Ago', 'Sep-Oct', 'Nov-Dic'];
+                    montosActual = [0, 0, 0, 0, 0, 0];
+                    montosAnterior = [0, 0, 0, 0, 0, 0];
+
+                    historialVentasEntregadas.forEach(v => {
+                        const f = obtenerFechaObjetoVenta(v);
+                        const monto = Number(v.totalGanado) || 0;
+                        const idxBim = Math.min(5, Math.floor(f.getMonth() / 2));
+                        if (f.getFullYear() === anioActual) {
+                            montosActual[idxBim] += monto;
+                            totalActualCLP += monto;
+                            unidadesPeriodo += Number(v.cantidad) || 0;
+                            ventasDelPeriodo.push(v);
+                        } else if (f.getFullYear() === anioActual - 1) {
+                            montosAnterior[idxBim] += monto;
+                            totalAnteriorCLP += monto;
+                        }
+                    });
+                }
+
+                const aMiles = (m) => (m > 0 ? Math.max(1, Math.round(m / 1000)) : 0);
+                const valoresGanado = montosActual.map(aMiles);
+                const valoresMeta = montosAnterior.map(aMiles);
+
+                const nombreComp = periodo === 'semana' ? 'semana anterior' : (periodo === 'meses' ? 'mes anterior' : 'año anterior');
+                let variacion = '';
+                if (totalAnteriorCLP > 0) {
+                    const pct = (((totalActualCLP - totalAnteriorCLP) / totalAnteriorCLP) * 100).toFixed(1);
+                    const signo = Number(pct) >= 0 ? '+' : '';
+                    variacion = `${signo}${pct}% vs. ${nombreComp} (${formatearCLP(totalAnteriorCLP)})`;
+                } else if (totalActualCLP > 0) {
+                    variacion = `${ventasDelPeriodo.length} entrega(s) registrada(s) en el período`;
+                } else {
+                    variacion = 'Sin entregas registradas en este período';
+                }
+
+                const baseCategorias = ventasDelPeriodo.length > 0 ? ventasDelPeriodo : historialVentasEntregadas;
+                const acumuladorCat = {
+                    'Polerones y Chaquetas': 0,
+                    'Poleras y Pantalones': 0,
+                    'Trajes Clínicos Antifluido': 0,
+                    'Composturas y Cierres': 0
+                };
+                baseCategorias.forEach(v => {
+                    const fam = clasificarFamiliaPrenda(v);
+                    acumuladorCat[fam] = (acumuladorCat[fam] || 0) + (Number(v.totalGanado) || 0);
+                });
+
+                const sumaCat = Object.values(acumuladorCat).reduce((a, b) => a + b, 0);
+                const paletaCat = [
+                    { nombre: 'Polerones y Chaquetas', color: '#060407' },
+                    { nombre: 'Poleras y Pantalones', color: '#5B4A30' },
+                    { nombre: 'Trajes Clínicos Antifluido', color: '#FBE292' },
+                    { nombre: 'Composturas y Cierres', color: '#a39074' }
+                ];
+
+                const categorias = paletaCat.map(c => ({
+                    nombre: c.nombre,
+                    monto: acumuladorCat[c.nombre] || 0,
+                    porcentaje: sumaCat > 0 ? Math.round(((acumuladorCat[c.nombre] || 0) / sumaCat) * 100) : 0,
+                    color: c.color
+                }));
+
+                if (sumaCat > 0) {
+                    const sumaPct = categorias.reduce((acc, c) => acc + c.porcentaje, 0);
+                    let idxMayor = 0;
+                    categorias.forEach((c, i) => {
+                        if (c.monto > categorias[idxMayor].monto) idxMayor = i;
+                    });
+                    categorias[idxMayor].porcentaje = Math.max(0, categorias[idxMayor].porcentaje + (100 - sumaPct));
+                }
+
+                let prendaEstrella = 'Sin ventas registradas';
+                if (sumaCat > 0) {
+                    const lider = categorias.reduce((prev, act) => (act.monto > prev.monto ? act : prev), categorias[0]);
+                    prendaEstrella = `${lider.nombre} (${formatearCLP(lider.monto)})`;
+                }
+
+                return {
+                    periodo,
+                    titulo,
+                    variacion,
+                    etiquetasBarras,
+                    valoresGanado,
+                    valoresMeta,
+                    categorias,
+                    sumaCat,
+                    prendaEstrella,
+                    totalPeriodoCLP: totalActualCLP,
+                    unidadesPeriodo
+                };
             }
 
             // =========================================================
@@ -893,15 +1022,25 @@
             // correspondientes a la evolución financiera (barras) y participación por categoría (dona).
             // =========================================================
             function dibujarGraficos(clavePeriodo) {
-                const datos = datosPorPeriodo[clavePeriodo] || datosPorPeriodo['meses'];
+                const datos = construirDatosRealesPeriodo(clavePeriodo);
                 const esOscuro = document.body.classList.contains('dark-mode');
                 const colorTexto = esOscuro ? '#f4ebd9' : '#060407';
                 const colorGrilla = esOscuro ? 'rgba(251, 226, 146, 0.14)' : 'rgba(91, 74, 48, 0.16)';
 
                 document.getElementById('tituloGraficoEvolucion').textContent = datos.titulo;
                 document.getElementById('kpiVentasVariacion').textContent = datos.variacion;
+                document.getElementById('textoPrendaEstrella').textContent = datos.prendaEstrella;
 
-                // El siguiente bloque dibuja el gráfico de barras comparativo entre ingresos obtenidos y meta del período.
+                // Actualización sincronizada del KPI superior según el período seleccionado (Semana, Mes o Año) y total acumulado.
+                const totalAcumulado = historialVentasEntregadas.reduce((acc, v) => acc + (Number(v.totalGanado) || 0), 0);
+                const unidadesAcumuladas = historialVentasEntregadas.reduce((acc, v) => acc + (Number(v.cantidad) || 0), 0);
+                const etiquetaPer = datos.periodo === 'semana' ? 'esta semana' : (datos.periodo === 'meses' ? 'este mes' : 'este año');
+
+                document.getElementById('kpiGananciaTotal').textContent = formatearCLP(datos.totalPeriodoCLP);
+                document.getElementById('kpiPrendasVendidasTotal').textContent =
+                    `${datos.unidadesPeriodo} uds. ${etiquetaPer} (${unidadesAcumuladas} total • ${formatearCLP(totalAcumulado)})`;
+
+                // El siguiente bloque dibuja el gráfico de barras comparativo entre ingresos reales del período y el período anterior.
                 const canvasBarras = document.getElementById('canvasGraficoBarras');
                 const ctxB = canvasBarras.getContext('2d');
                 ctxB.clearRect(0, 0, canvasBarras.width, canvasBarras.height);
@@ -909,7 +1048,7 @@
                 const padLeft = 68, padRight = 25, padTop = 32, padBottom = 42;
                 const anchoUtil = canvasBarras.width - padLeft - padRight;
                 const altoUtil = canvasBarras.height - padTop - padBottom;
-                const maxVal = Math.max(...datos.valoresGanado, ...datos.valoresMeta) * 1.18;
+                const maxVal = Math.max(10, ...datos.valoresGanado, ...datos.valoresMeta) * 1.18;
 
                 ctxB.font = 'bold 12px system-ui, sans-serif';
                 ctxB.textAlign = 'right';
@@ -917,7 +1056,7 @@
 
                 for (let i = 0; i <= 4; i++) {
                     const y = padTop + altoUtil - (i / 4) * altoUtil;
-                    const valorEje = Math.round((maxVal * (i / 4)));
+                    const valorEje = Math.round(maxVal * (i / 4));
 
                     ctxB.strokeStyle = colorGrilla;
                     ctxB.lineWidth = 1;
@@ -932,49 +1071,57 @@
 
                 const numGrupos = datos.etiquetasBarras.length;
                 const pasoGrupo = anchoUtil / numGrupos;
-                const anchoBarra = Math.min(36, pasoGrupo * 0.32);
+                const anchoBarra = Math.min(34, pasoGrupo * 0.31);
 
                 datos.etiquetasBarras.forEach((etiqueta, idx) => {
                     const centroGrupoX = padLeft + idx * pasoGrupo + pasoGrupo / 2;
 
-                    // El siguiente conjunto de líneas traza la primera barra correspondiente al ingreso obtenido (#5B4A30).
+                    // Primera barra: dinero ganado en el período actual (#5B4A30).
                     const vGanado = datos.valoresGanado[idx];
-                    const hGanado = (vGanado / maxVal) * altoUtil;
+                    const hGanado = Math.max(vGanado > 0 ? 4 : 0, (vGanado / maxVal) * altoUtil);
                     const xGanado = centroGrupoX - anchoBarra - 3;
                     const yGanado = padTop + altoUtil - hGanado;
 
-                    ctxB.fillStyle = '#5B4A30';
-                    dibujarRectanguloRedondeado(ctxB, xGanado, yGanado, anchoBarra, hGanado, 6);
-                    ctxB.fill();
+                    if (hGanado > 0) {
+                        ctxB.fillStyle = '#5B4A30';
+                        dibujarRectanguloRedondeado(ctxB, xGanado, yGanado, anchoBarra, hGanado, 6);
+                        ctxB.fill();
+                    }
 
                     ctxB.fillStyle = colorTexto;
                     ctxB.font = 'bold 11px system-ui, sans-serif';
                     ctxB.textAlign = 'center';
-                    ctxB.fillText(`$${vGanado}k`, xGanado + anchoBarra / 2, yGanado - 10);
+                    if (vGanado > 0) {
+                        ctxB.fillText(`$${vGanado}k`, xGanado + anchoBarra / 2, yGanado - 10);
+                    }
 
-                    // El siguiente conjunto de líneas traza la segunda barra correspondiente a la meta o período anterior (#FBE292).
+                    // Segunda barra: dinero ganado en el período inmediatamente anterior (#FBE292).
                     const vMeta = datos.valoresMeta[idx];
-                    const hMeta = (vMeta / maxVal) * altoUtil;
+                    const hMeta = Math.max(vMeta > 0 ? 4 : 0, (vMeta / maxVal) * altoUtil);
                     const xMeta = centroGrupoX + 3;
                     const yMeta = padTop + altoUtil - hMeta;
 
-                    ctxB.fillStyle = '#FBE292';
-                    dibujarRectanguloRedondeado(ctxB, xMeta, yMeta, anchoBarra, hMeta, 6);
-                    ctxB.fill();
-                    ctxB.strokeStyle = '#060407';
-                    ctxB.lineWidth = 1.3;
-                    ctxB.stroke();
+                    if (hMeta > 0) {
+                        ctxB.fillStyle = '#FBE292';
+                        dibujarRectanguloRedondeado(ctxB, xMeta, yMeta, anchoBarra, hMeta, 6);
+                        ctxB.fill();
+                        ctxB.strokeStyle = '#060407';
+                        ctxB.lineWidth = 1.3;
+                        ctxB.stroke();
+                    }
 
                     ctxB.fillStyle = colorTexto;
                     ctxB.font = '11px system-ui, sans-serif';
-                    ctxB.fillText(`$${vMeta}k`, xMeta + anchoBarra / 2, yMeta - 10);
+                    if (vMeta > 0) {
+                        ctxB.fillText(`$${vMeta}k`, xMeta + anchoBarra / 2, yMeta - 10);
+                    }
 
                     ctxB.fillStyle = colorTexto;
                     ctxB.font = 'bold 12px system-ui, sans-serif';
                     ctxB.fillText(etiqueta, centroGrupoX, canvasBarras.height - 16);
                 });
 
-                // El siguiente bloque dibuja el gráfico de dona con la distribución porcentual de ganancias por categoría.
+                // El siguiente bloque dibuja el gráfico de dona con la distribución porcentual real por categoría.
                 const canvasDona = document.getElementById('canvasGraficoDona');
                 const ctxD = canvasDona.getContext('2d');
                 ctxD.clearRect(0, 0, canvasDona.width, canvasDona.height);
@@ -986,27 +1133,38 @@
                 const contenedorLeyenda = document.getElementById('leyendaDonaCategorias');
                 contenedorLeyenda.innerHTML = '';
 
-                datos.categorias.forEach(cat => {
-                    const anguloPorcion = (cat.porcentaje / 100) * Math.PI * 2;
+                if (datos.sumaCat <= 0) {
                     ctxD.beginPath();
-                    ctxD.arc(cx, cy, radioExt, anguloActual, anguloActual + anguloPorcion);
-                    ctxD.arc(cx, cy, radioInt, anguloActual + anguloPorcion, anguloActual, true);
+                    ctxD.arc(cx, cy, radioExt, 0, Math.PI * 2);
+                    ctxD.arc(cx, cy, radioInt, Math.PI * 2, 0, true);
                     ctxD.closePath();
-
-                    ctxD.fillStyle = cat.color;
+                    ctxD.fillStyle = esOscuro ? 'rgba(251, 226, 146, 0.16)' : 'rgba(91, 74, 48, 0.16)';
                     ctxD.fill();
-                    ctxD.strokeStyle = '#ffffff';
-                    ctxD.lineWidth = 2;
-                    ctxD.stroke();
+                }
 
-                    anguloActual += anguloPorcion;
+                datos.categorias.forEach(cat => {
+                    if (cat.porcentaje > 0) {
+                        const anguloPorcion = (cat.porcentaje / 100) * Math.PI * 2;
+                        ctxD.beginPath();
+                        ctxD.arc(cx, cy, radioExt, anguloActual, anguloActual + anguloPorcion);
+                        ctxD.arc(cx, cy, radioInt, anguloActual + anguloPorcion, anguloActual, true);
+                        ctxD.closePath();
+
+                        ctxD.fillStyle = cat.color;
+                        ctxD.fill();
+                        ctxD.strokeStyle = esOscuro ? '#1b1611' : '#ffffff';
+                        ctxD.lineWidth = 2;
+                        ctxD.stroke();
+
+                        anguloActual += anguloPorcion;
+                    }
 
                     const itemLeyenda = document.createElement('div');
                     itemLeyenda.className = 'd-flex justify-content-between align-items-center p-2 rounded-3 border bg-white';
                     itemLeyenda.innerHTML = `
                         <div class="d-flex align-items-center gap-2">
                             <span class="legend-box flex-shrink-0" style="background-color: ${cat.color}; border: 1px solid #060407;"></span>
-                            <span class="small fw-bold" style="font-size: 0.78rem; color: #060407;">${cat.nombre}</span>
+                            <span class="small fw-bold text-dark-adaptive" style="font-size: 0.78rem;">${cat.nombre}</span>
                         </div>
                         <span class="badge bg-dark text-warning">${cat.porcentaje}%</span>
                     `;
@@ -1017,7 +1175,7 @@
                 ctxD.font = 'bold 17px Georgia, serif';
                 ctxD.textAlign = 'center';
                 ctxD.textBaseline = 'middle';
-                ctxD.fillText('100%', cx, cy - 8);
+                ctxD.fillText(datos.sumaCat > 0 ? '100%' : '0%', cx, cy - 8);
                 ctxD.font = 'bold 11px system-ui, sans-serif';
                 ctxD.fillText('Ganancias', cx, cy + 12);
             }
@@ -1035,7 +1193,7 @@
                 ctx.closePath();
             }
 
-            // El siguiente bloque vincula los botones de período (Día, Semana, Meses y Año) con la actualización gráfica.
+            // El siguiente bloque vincula los botones de período (Semana, Mes y Año) con la actualización gráfica e indicadores.
             document.querySelectorAll('.shadcn-tab-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
                     document.querySelectorAll('.shadcn-tab-btn').forEach(b => b.classList.remove('active'));
@@ -1071,19 +1229,12 @@
                 });
 
                 let sumaDineroGanado = 0;
-                let sumaUnidadesVendidas = 0;
                 filtradas.forEach(v => {
                     sumaDineroGanado += Number(v.totalGanado || 0);
-                    sumaUnidadesVendidas += Number(v.cantidad || 0);
                 });
 
-                // El siguiente bloque actualiza los indicadores superiores de gestión (KPIs) y el resumen financiero filtrado.
-                const totalGlobalGanado = historialVentasEntregadas.reduce((acc, v) => acc + Number(v.totalGanado || 0), 0);
-                const totalGlobalUnidades = historialVentasEntregadas.reduce((acc, v) => acc + Number(v.cantidad || 0), 0);
-
-                document.getElementById('kpiGananciaTotal').textContent = formatearCLP(totalGlobalGanado);
-                document.getElementById('kpiPrendasVendidasTotal').textContent = `${totalGlobalUnidades} uds. entregadas`;
                 document.getElementById('bannerTotalDineroGanado').textContent = formatearCLP(sumaDineroGanado);
+                dibujarGraficos(periodoActual);
 
                 tbody.innerHTML = '';
 
@@ -1101,19 +1252,20 @@
                 const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                 filtradas.forEach(venta => {
                     const activa = ventaSeleccionadaId === venta.id ? 'sale-row-selected' : '';
+                    const etiquetaBoton = venta.editable === false ? 'Ver detalle' : 'Ver o ajustar';
                     const tr = document.createElement('tr');
                     tr.className = activa;
                     tr.innerHTML = `
                         <td>
-                            <strong class="font-monospace d-block" style="color: #060407;">${esc(venta.codigo)}</strong>
-                            <small style="color: #5B4A30; font-weight: 600;">${window.marybetIcono('calendar', 13, 'me-1')}${esc(venta.fecha)}</small>
+                            <strong class="font-monospace d-block text-dark-adaptive">${esc(venta.codigo)}</strong>
+                            <small class="subtitle-adaptive fw-semibold">${window.marybetIcono('calendar', 13, 'me-1')}${esc(venta.fecha)}</small>
                         </td>
                         <td>
-                            <strong class="d-block" style="color: #060407;">${esc(venta.cliente)}</strong>
+                            <strong class="d-block text-dark-adaptive">${esc(venta.cliente)}</strong>
                             <span class="badge bg-marybet-cafe text-white mt-1">${esc(venta.perfil || 'Cliente')}</span>
                         </td>
                         <td>
-                            <span class="small d-block fw-bold" style="color: #060407;">${esc(venta.prenda)}</span>
+                            <span class="small d-block fw-bold text-dark-adaptive">${esc(venta.prenda)}</span>
                         </td>
                         <td>
                             <span class="badge bg-dark text-warning rounded-pill px-3 py-1">${Number(venta.cantidad) || 0} uds.</span>
@@ -1128,7 +1280,7 @@
                         </td>
                         <td class="text-end">
                             <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1 btn-ver-ajustar-venta">
-                                Ver o ajustar ${window.marybetIcono('chevron-right', 14, 'ms-1')}
+                                ${etiquetaBoton} ${window.marybetIcono('chevron-right', 14, 'ms-1')}
                             </button>
                         </td>
                     `;
@@ -1160,6 +1312,19 @@
                 document.getElementById('editVentaMedioPago').value = venta.medioPago || 'Transferencia';
                 document.getElementById('editVentaTotalGanado').value = venta.totalGanado;
 
+                const esSoloLecturaInstitucional = (venta.editable === false);
+                const avisoInst = document.getElementById('avisoVentaInstitucional');
+                if (avisoInst) {
+                    avisoInst.classList.toggle('d-none', !esSoloLecturaInstitucional);
+                }
+                ['editVentaCliente', 'editVentaPerfil', 'editVentaFecha', 'editVentaPrenda', 'editVentaCantidad', 'editVentaMedioPago', 'editVentaTotalGanado'].forEach(idCampo => {
+                    const el = document.getElementById(idCampo);
+                    if (el) el.disabled = esSoloLecturaInstitucional;
+                });
+                document.getElementById('btnTerminarEdicionVentaArriba').classList.toggle('d-none', esSoloLecturaInstitucional);
+                document.getElementById('btnTerminarEdicionVentaAbajo').classList.toggle('d-none', esSoloLecturaInstitucional);
+                document.getElementById('btnEliminarVentaHistorial').classList.toggle('d-none', esSoloLecturaInstitucional);
+
                 renderizarHistorialVentas();
                 if (window.marybetEnfocarPanelMovil) {
                     window.marybetEnfocarPanelMovil(columnaDetalleVenta);
@@ -1176,7 +1341,7 @@
             async function guardarEdicionVentaActual() {
                 if (!ventaSeleccionadaId) return;
                 const venta = historialVentasEntregadas.find(v => v.id === ventaSeleccionadaId);
-                if (!venta) return;
+                if (!venta || venta.editable === false) return;
 
                 venta.cliente = document.getElementById('editVentaCliente').value.trim() || venta.cliente;
                 venta.perfil = document.getElementById('editVentaPerfil').value;
@@ -1193,17 +1358,21 @@
                         body: JSON.stringify({
                             accion: 'editar_venta',
                             id: venta.id,
+                            codigo: venta.codigo,
                             cliente: venta.cliente,
+                            perfil: venta.perfil,
+                            fecha: venta.fecha,
                             prenda: venta.prenda,
                             cantidad: venta.cantidad,
                             medioPago: venta.medioPago,
                             total: venta.totalGanado
                         })
                     });
+                    await sincronizarTodoEnTiempoReal();
                 } catch (e) {}
 
                 cerrarPanelEdicionVenta();
-                mostrarBannerDashboard(`Edición finalizada. Venta ${venta.codigo} actualizada en el historial.`, 'exito');
+                mostrarBannerDashboard(`Edición finalizada. Venta ${venta.codigo} actualizada en MySQL y gráficos.`, 'exito');
             }
 
             document.getElementById('btnCerrarPanelVenta').addEventListener('click', cerrarPanelEdicionVenta);
@@ -1213,20 +1382,22 @@
             document.getElementById('btnEliminarVentaHistorial').addEventListener('click', async function () {
                 if (!ventaSeleccionadaId) return;
                 const venta = historialVentasEntregadas.find(v => v.id === ventaSeleccionadaId);
-                if (!venta) return;
+                if (!venta || venta.editable === false) return;
 
                 if (confirm(`¿Eliminar el registro de venta ${venta.codigo} (${venta.cliente}) del historial?`)) {
                     const idBorrar = venta.id;
+                    const codigoBorrar = venta.codigo;
                     historialVentasEntregadas = historialVentasEntregadas.filter(v => v.id !== idBorrar);
                     cerrarPanelEdicionVenta();
                     try {
                         await fetch(URL_API_ORDENES, {
                             method: 'POST',
                             headers: obtenerCabecerasAuth(),
-                            body: JSON.stringify({ accion: 'eliminar_orden', id: idBorrar })
+                            body: JSON.stringify({ accion: 'eliminar_orden', id: idBorrar, codigo: codigoBorrar })
                         });
+                        await sincronizarTodoEnTiempoReal();
                     } catch (e) {}
-                    mostrarBannerDashboard(`Registro ${venta.codigo} eliminado del historial.`, 'exito');
+                    mostrarBannerDashboard(`Registro ${codigoBorrar} eliminado del historial.`, 'exito');
                 }
             });
 
@@ -1240,16 +1411,148 @@
             // =========================================================
             const modalVenta = document.getElementById('modalNuevaVenta');
             const selectPrenda = document.getElementById('ventaPrenda');
+            const selectPerfilVenta = document.getElementById('ventaPerfil');
+            const btnVentaModoConfeccion = document.getElementById('btnVentaModoConfeccion');
+            const btnVentaModoStock = document.getElementById('btnVentaModoStock');
+            const bloqueVentaConfeccion = document.getElementById('bloqueVentaPrendaConfeccion');
+            const bloqueVentaStock = document.getElementById('bloqueVentaPrendaStock');
+            const ventaSelectPrendaStock = document.getElementById('ventaSelectPrendaStock');
+            const ventaTallaStock = document.getElementById('ventaTallaStock');
+            const ventaColorStock = document.getElementById('ventaColorStock');
             const inputCantidad = document.getElementById('ventaCantidad');
             const checkTarifa = document.getElementById('checkTarifaVolumenVenta');
             const inputMontoGanado = document.getElementById('ventaMontoTotalGanado');
             const textoTelaModal = document.getElementById('modalTelaADescontar');
 
+            function obtenerPrecioPrendaStockDash(prenda, talla) {
+                if (!prenda) return 14000;
+                if (prenda.modoPrecio === 'por_talla' && prenda.preciosPorTalla && prenda.preciosPorTalla[talla] !== undefined) {
+                    return Math.max(0, parseInt(prenda.preciosPorTalla[talla], 10) || 0);
+                }
+                return Math.max(0, parseInt(prenda.precioGeneral, 10) || 14000);
+            }
+
+            function poblarPrendasStockModalVenta(conservarTalla = false) {
+                if (!ventaSelectPrendaStock) return;
+                const previo = ventaSelectPrendaStock.value;
+                ventaSelectPrendaStock.innerHTML = '';
+
+                if (catalogoPrendasStockDash.length === 0) {
+                    const opt = document.createElement('option');
+                    opt.value = '';
+                    opt.textContent = 'Sin prendas activas en Stock de Prendas';
+                    ventaSelectPrendaStock.appendChild(opt);
+                    return;
+                }
+
+                catalogoPrendasStockDash.forEach(p => {
+                    const uds = ['S', 'M', 'L', 'XL', 'XXL'].reduce((a, t) => a + (parseInt(p.stockPorTalla?.[t], 10) || 0), 0);
+                    const opt = document.createElement('option');
+                    opt.value = String(p.id);
+                    opt.textContent = `${p.nombre} — ${p.institucion} (${uds} disp.)`;
+                    if (String(p.id) === String(previo)) opt.selected = true;
+                    ventaSelectPrendaStock.appendChild(opt);
+                });
+
+                actualizarMiniaturaYTallasModalStock(conservarTalla);
+            }
+
+            function actualizarMiniaturaYTallasModalStock(conservarTalla = false) {
+                const idPr = parseInt(ventaSelectPrendaStock.value, 10) || 0;
+                const prenda = catalogoPrendasStockDash.find(p => Number(p.id) === idPr);
+                if (!prenda) return;
+
+                const imgEl = document.getElementById('ventaImgMiniaturaStock');
+                imgEl.src = (window.marybetUrlImagenSegura || (u => u))(prenda.imagen || '../assets/img/prenda-colegio.jpg');
+                imgEl.onerror = function () { this.src = '../assets/img/LogoCM.png'; };
+
+                document.getElementById('ventaTituloMiniaturaStock').textContent = prenda.nombre;
+                document.getElementById('ventaInstMiniaturaStock').textContent = `${prenda.institucion} • ${prenda.estilo}`;
+
+                const tallaPrevia = conservarTalla ? (ventaTallaStock.value || 'M') : (prenda.tallaSeleccionada || 'M');
+                ventaTallaStock.innerHTML = '';
+                let totalPrenda = 0;
+                ['S', 'M', 'L', 'XL', 'XXL'].forEach(t => {
+                    const disp = Math.max(0, parseInt(prenda.stockPorTalla?.[t], 10) || 0);
+                    totalPrenda += disp;
+                    const precioT = obtenerPrecioPrendaStockDash(prenda, t);
+                    const opt = document.createElement('option');
+                    opt.value = t;
+                    opt.textContent = `Talla ${t} — ${disp} disp. (${formatearCLP(precioT)})${disp === 0 ? ' [AGOTADA]' : ''}`;
+                    if (t === tallaPrevia) opt.selected = true;
+                    ventaTallaStock.appendChild(opt);
+                });
+
+                if (!conservarTalla) {
+                    const dispSel = Math.max(0, parseInt(prenda.stockPorTalla?.[ventaTallaStock.value], 10) || 0);
+                    if (dispSel === 0 && totalPrenda > 0) {
+                        const primeraConStock = ['S', 'M', 'L', 'XL', 'XXL'].find(t => (parseInt(prenda.stockPorTalla?.[t], 10) || 0) > 0);
+                        if (primeraConStock) ventaTallaStock.value = primeraConStock;
+                    }
+                    ventaColorStock.value = prenda.color || 'Azul Marino';
+                }
+
+                const tAct = ventaTallaStock.value || 'M';
+                const dispAct = Math.max(0, parseInt(prenda.stockPorTalla?.[tAct], 10) || 0);
+                const badgeEl = document.getElementById('ventaBadgeMiniaturaStock');
+                badgeEl.className = `badge ${dispAct > 0 ? 'bg-dark text-warning' : 'bg-danger text-white'} mt-1`;
+                badgeEl.textContent = `Talla ${tAct}: ${dispAct} disp. (Total: ${totalPrenda} uds.)`;
+
+                recalcularValoresModalVenta();
+            }
+
+            function establecerModoVentaModal(usarStock) {
+                modoVentaPrendaStock = !!usarStock;
+                btnVentaModoConfeccion.classList.toggle('active', !modoVentaPrendaStock);
+                btnVentaModoStock.classList.toggle('active', modoVentaPrendaStock);
+                bloqueVentaConfeccion.classList.toggle('d-none', modoVentaPrendaStock);
+                bloqueVentaStock.classList.toggle('d-none', !modoVentaPrendaStock);
+
+                if (modoVentaPrendaStock) {
+                    selectPerfilVenta.value = 'Venta Stock Prendas';
+                    if ((parseInt(inputCantidad.value, 10) || 1) === 25) {
+                        inputCantidad.value = 1;
+                    }
+                    checkTarifa.checked = false;
+                    poblarPrendasStockModalVenta(false);
+                } else if (selectPerfilVenta.value === 'Venta Stock Prendas') {
+                    selectPerfilVenta.value = 'Institución / Colegio';
+                }
+                recalcularValoresModalVenta();
+            }
+
+            btnVentaModoConfeccion.addEventListener('click', () => establecerModoVentaModal(false));
+            btnVentaModoStock.addEventListener('click', () => establecerModoVentaModal(true));
+            selectPerfilVenta.addEventListener('change', function () {
+                if (this.value === 'Venta Stock Prendas' && !modoVentaPrendaStock) {
+                    establecerModoVentaModal(true);
+                } else if (this.value !== 'Venta Stock Prendas' && modoVentaPrendaStock) {
+                    establecerModoVentaModal(false);
+                }
+            });
+            ventaSelectPrendaStock.addEventListener('change', () => actualizarMiniaturaYTallasModalStock(false));
+            ventaTallaStock.addEventListener('change', () => actualizarMiniaturaYTallasModalStock(true));
+
             function recalcularValoresModalVenta() {
+                const cantidad = Math.max(1, parseInt(inputCantidad.value, 10) || 1);
+
+                if (modoVentaPrendaStock) {
+                    const idPr = parseInt(ventaSelectPrendaStock.value, 10) || 0;
+                    const prenda = catalogoPrendasStockDash.find(p => Number(p.id) === idPr);
+                    const talla = ventaTallaStock.value || 'M';
+                    const precioUnitario = obtenerPrecioPrendaStockDash(prenda, talla);
+                    let subtotal = precioUnitario * cantidad;
+                    if (checkTarifa.checked && cantidad >= 15) {
+                        subtotal = Math.round(subtotal * 0.88);
+                    }
+                    inputMontoGanado.value = subtotal;
+                    textoTelaModal.textContent = `Descuento ERP: -${cantidad} ud(s) en Talla ${talla} de Stock Prendas`;
+                    return;
+                }
+
                 const opt = selectPrenda.options[selectPrenda.selectedIndex];
                 const precioUnitario = parseInt(opt.getAttribute('data-precio'), 10) || 25000;
                 const telaPorPrenda = parseFloat(opt.getAttribute('data-tela')) || 1.80;
-                const cantidad = Math.max(1, parseInt(inputCantidad.value, 10) || 1);
 
                 let subtotal = precioUnitario * cantidad;
                 if (checkTarifa.checked && cantidad >= 15) {
@@ -1267,6 +1570,7 @@
             });
 
             document.getElementById('btnAbrirModalVenta').addEventListener('click', () => {
+                poblarPrendasStockModalVenta(true);
                 recalcularValoresModalVenta();
                 modalVenta.classList.remove('d-none');
             });
@@ -1277,12 +1581,37 @@
                 e.preventDefault();
                 const opt = selectPrenda.options[selectPrenda.selectedIndex];
                 const cantidad = Math.max(1, parseInt(inputCantidad.value, 10) || 1);
-                const telaPorPrenda = parseFloat(opt.getAttribute('data-tela')) || 1.80;
+                let telaPorPrenda = parseFloat(opt.getAttribute('data-tela')) || 1.80;
                 const totalGanado = Math.max(0, parseInt(inputMontoGanado.value, 10) || 0);
                 const cliente = document.getElementById('ventaCliente').value.trim();
                 const perfil = document.getElementById('ventaPerfil').value;
-                const prenda = `${cantidad}x ${selectPrenda.value}`;
+                let prenda = `${cantidad}x ${selectPrenda.value}`;
                 const medioPago = document.getElementById('ventaMedioPago').value;
+
+                let idPrendaStockEnviar = 0;
+                let tallaStockEnviar = '';
+                let colorStockEnviar = '';
+                let precioUnitStockEnviar = 0;
+
+                if (modoVentaPrendaStock) {
+                    const idPr = parseInt(ventaSelectPrendaStock.value, 10) || 0;
+                    const prObj = catalogoPrendasStockDash.find(p => Number(p.id) === idPr);
+                    if (!prObj) {
+                        mostrarBannerDashboard('Selecciona una prenda en stock válida.', 'error');
+                        return;
+                    }
+                    tallaStockEnviar = ventaTallaStock.value || 'M';
+                    const disp = Math.max(0, parseInt(prObj.stockPorTalla?.[tallaStockEnviar], 10) || 0);
+                    if (cantidad > disp) {
+                        mostrarBannerDashboard(`Stock insuficiente en Talla ${tallaStockEnviar}: quedan ${disp} ud(s) de "${prObj.nombre}".`, 'error');
+                        return;
+                    }
+                    idPrendaStockEnviar = prObj.id;
+                    colorStockEnviar = ventaColorStock.value.trim();
+                    precioUnitStockEnviar = obtenerPrecioPrendaStockDash(prObj, tallaStockEnviar);
+                    telaPorPrenda = 0;
+                    prenda = `${cantidad}x ${prObj.nombre} [${prObj.institucion}] (Talla ${tallaStockEnviar}${colorStockEnviar ? ', ' + colorStockEnviar : ''})`;
+                }
 
                 const hoy = new Date().toLocaleDateString('es-CL');
 
@@ -1293,16 +1622,19 @@
                         body: JSON.stringify({
                             accion: 'crear_orden',
                             cliente: cliente,
-                            perfil: perfil,
+                            perfil: modoVentaPrendaStock ? 'Venta Stock Prendas' : perfil,
                             telefono: '56999999999',
                             prenda: prenda,
                             cantidad: cantidad,
                             tarifaVolumen: checkTarifa.checked,
                             total: totalGanado,
-                            // El siguiente atributo establece el anticipo igual al total al tratarse de una venta ya entregada.
                             anticipo: totalGanado,
                             medioPago: medioPago,
                             telaPorPrenda: telaPorPrenda,
+                            idPrendaStock: idPrendaStockEnviar,
+                            tallaStock: tallaStockEnviar,
+                            colorStock: colorStockEnviar,
+                            precioUnitario: precioUnitStockEnviar,
                             estadoInicial: 'Terminada'
                         })
                     });
@@ -1310,6 +1642,7 @@
                     if (res && res.exito) {
                         modalVenta.classList.add('d-none');
                         this.reset();
+                        establecerModoVentaModal(false);
                         await sincronizarTodoEnTiempoReal();
                         mostrarBannerDashboard(`Venta ${res.codigo} registrada en el historial (+${formatearCLP(totalGanado)}) y descontada en Inventario.`, 'exito');
                         return;
@@ -1336,38 +1669,70 @@
             });
 
             // =========================================================
-            // La siguiente función ejecuta la sincronización en tiempo real de indicadores
-            // consultando las APIs de inventario, clientes y órdenes de confección.
+            // La siguiente función ejecuta la sincronización integral en tiempo real de todas las ventas
+            // e indicadores operativos desde MySQL (órdenes, clientes, instituciones e inventario).
             // =========================================================
             async function sincronizarTodoEnTiempoReal() {
-                // El siguiente bloque sincroniza las existencias de prendas escolares desde el respaldo local y el servidor MySQL.
-                try {
-                    const prendasLocal = JSON.parse(localStorage.getItem('marybet_prendas_escolares'));
-                    if (Array.isArray(prendasLocal) && prendasLocal.length > 0) {
-                        let totalUdsStock = 0;
-                        let modelosActivos = 0;
-                        prendasLocal.forEach(p => {
-                            if (p.activa !== false) modelosActivos++;
-                            ['S', 'M', 'L', 'XL', 'XXL'].forEach(t => {
-                                totalUdsStock += parseInt(p.stockPorTalla?.[t], 10) || 0;
-                            });
-                        });
-                        document.getElementById('kpiPrendasStockTotal').textContent = `${totalUdsStock} Unidades`;
-                        document.getElementById('kpiModelosActivosTexto').textContent = `${modelosActivos} modelos activos para clientes`;
-                    }
-                } catch (e) {}
+                const sello = Date.now();
+                const opcionesGet = { method: 'GET', cache: 'no-store', headers: obtenerCabecerasAuth() };
 
                 try {
-                    const respInv = await fetch(URL_API_INVENTARIO, { method: 'GET', headers: obtenerCabecerasAuth() });
-                    const dataInv = await respInv.json();
-                    if (dataInv && dataInv.exito) {
+                    const [resOrd, resInv] = await Promise.allSettled([
+                        fetch(`${URL_API_ORDENES}?_t=${sello}`, opcionesGet).then(r => r.json()),
+                        fetch(`${URL_API_INVENTARIO}?_t=${sello}`, opcionesGet).then(r => r.json())
+                    ]);
+
+                    if (resOrd.status === 'fulfilled' && resOrd.value && resOrd.value.exito) {
+                        const dataOrd = resOrd.value;
+                        if (Array.isArray(dataOrd.ventasEntregadas)) {
+                            historialVentasEntregadas = dataOrd.ventasEntregadas;
+                            guardarHistorialEnStorage();
+                        }
+                        if (dataOrd.kpis) {
+                            const k = dataOrd.kpis;
+                            document.getElementById('kpiClientesEntregados').textContent = `${k.registrosEntregados} Entregados`;
+                            document.getElementById('kpiClientesEnTaller').textContent = k.clientesEnTaller;
+                            document.getElementById('kpiClientesListos').textContent = k.clientesListos;
+                            document.getElementById('kpiAbonosEnCursoTexto').textContent = `Abonos en taller: ${formatearCLP(k.abonosEnTaller)}`;
+                            document.getElementById('kpiAlertasCriticas').textContent = `${k.insumosCriticos} Insumos`;
+                            document.getElementById('kpiPrendasStockTotal').textContent = `${k.prendasStockTotal} Unidades`;
+                            document.getElementById('kpiModelosActivosTexto').textContent = `${k.modelosActivos} modelos activos para clientes`;
+                        }
+                    } else {
+                        // Respaldo cruzado directo contra clientes e instituciones si ordenes.php no retornó ventasEntregadas.
+                        const [resCli, resInst] = await Promise.allSettled([
+                            fetch(`${URL_API_CLIENTES}?_t=${sello}`, opcionesGet).then(r => r.json()),
+                            fetch(`${URL_API_INSTITUCIONES}?_t=${sello}`, opcionesGet).then(r => r.json())
+                        ]);
+                        let enTaller = 0, listos = 0, abonos = 0;
+                        if (resCli.status === 'fulfilled' && resCli.value && Array.isArray(resCli.value.clientes)) {
+                            resCli.value.clientes.forEach(c => {
+                                if (c.estado === 'Listo para Entrega') { listos++; abonos += Number(c.abono || 0); }
+                                else if (c.estado !== 'Entregado') { enTaller++; abonos += Number(c.abono || 0); }
+                            });
+                        }
+                        if (resInst.status === 'fulfilled' && resInst.value && Array.isArray(resInst.value.instituciones)) {
+                            resInst.value.instituciones.forEach(ins => {
+                                if (ins.estadoGeneral !== 'Entregado') {
+                                    enTaller++;
+                                    abonos += Number(ins.abonoPagado || 0);
+                                }
+                            });
+                        }
+                        document.getElementById('kpiClientesEnTaller').textContent = enTaller;
+                        document.getElementById('kpiClientesListos').textContent = listos;
+                        document.getElementById('kpiAbonosEnCursoTexto').textContent = `Abonos en taller: ${formatearCLP(abonos)}`;
+                    }
+
+                    if (resInv.status === 'fulfilled' && resInv.value && resInv.value.exito) {
+                        const dataInv = resInv.value;
                         if (Array.isArray(dataInv.insumos)) {
                             const criticos = dataInv.insumos.filter(i => Number(i.cantidad) <= Number(i.minimo));
                             document.getElementById('kpiAlertasCriticas').textContent = `${criticos.length} Insumos`;
                         }
                         if (Array.isArray(dataInv.prendas)) {
-                            let totalUds = 0;
-                            let activos = 0;
+                            catalogoPrendasStockDash = dataInv.prendas.filter(p => p.activa !== false);
+                            let totalUds = 0, activos = 0;
                             dataInv.prendas.forEach(p => {
                                 if (p.activa) activos++;
                                 ['S', 'M', 'L', 'XL', 'XXL'].forEach(t => {
@@ -1380,71 +1745,342 @@
                     }
                 } catch (e) {}
 
-                // El siguiente bloque consulta las fichas de clientes y órdenes activas para actualizar contadores y ventas entregadas.
-                try {
-                    const respCli = await fetch(URL_API_CLIENTES, { method: 'GET', headers: obtenerCabecerasAuth() });
-                    const dataCli = await respCli.json();
-                    if (dataCli && dataCli.exito && Array.isArray(dataCli.clientes)) {
-                        const clientes = dataCli.clientes;
-                        const enTaller = clientes.filter(c => c.estado === 'Pendiente' || c.estado === 'En Costura').length;
-                        const listos = clientes.filter(c => c.estado === 'Listo para Entrega').length;
-                        const entregados = clientes.filter(c => c.estado === 'Entregado');
-                        const abonosEnTaller = clientes
-                            .filter(c => c.estado !== 'Entregado')
-                            .reduce((acc, c) => acc + Number(c.abono || 0), 0);
-
-                        document.getElementById('kpiClientesEnTaller').textContent = enTaller;
-                        document.getElementById('kpiClientesListos').textContent = listos;
-                        document.getElementById('kpiAbonosEnCursoTexto').textContent = `Abonos en taller: ${formatearCLP(abonosEnTaller)}`;
-
-                        // El siguiente ciclo incorpora al historial financiero toda ficha de cliente con estado Entregado.
-                        entregados.forEach(c => {
-                            const codigoRef = c.ficha || `CLI-${c.id}`;
-                            const yaExiste = historialVentasEntregadas.some(v => v.codigo === codigoRef);
-                            if (!yaExiste) {
-                                historialVentasEntregadas.unshift({
-                                    id: c.id + 10000,
-                                    codigo: codigoRef,
-                                    fecha: c.fechaEntrega || 'Entregado',
-                                    cliente: `${c.nombre} ${c.apellido}`,
-                                    perfil: c.perfil || 'Particular',
-                                    prenda: c.tipoTrabajo || c.descripcion,
-                                    cantidad: c.totalUnidades || 1,
-                                    medioPago: 'Transferencia',
-                                    totalGanado: c.total || c.abono || 0
-                                });
-                            }
-                        });
-                    }
-                } catch (e) {}
-
-                try {
-                    const respOrd = await fetch(URL_API_ORDENES, { method: 'GET', headers: obtenerCabecerasAuth() });
-                    const dataOrd = await respOrd.json();
-                    if (dataOrd && dataOrd.exito && Array.isArray(dataOrd.ordenes)) {
-                        // El siguiente bloque incorpora las órdenes finalizadas provenientes de la base de datos de producción.
-                        const terminadas = dataOrd.ordenes.filter(o => o.estado === 'Terminada' || o.estado === 'Entregado');
-                        terminadas.forEach(o => {
-                            const yaEsta = historialVentasEntregadas.some(v => v.codigo === o.codigo);
-                            if (!yaEsta) {
-                                historialVentasEntregadas.unshift({
-                                    id: o.id,
-                                    codigo: o.codigo,
-                                    fecha: o.fecha,
-                                    cliente: o.cliente,
-                                    perfil: 'Institución / Colegio',
-                                    prenda: o.prenda,
-                                    cantidad: o.cantidad,
-                                    medioPago: o.medioPago || 'Transferencia',
-                                    totalGanado: o.total
-                                });
-                            }
-                        });
-                    }
-                } catch (e) {}
-
                 document.getElementById('kpiClientesEntregados').textContent = `${historialVentasEntregadas.length} Entregados`;
                 renderizarHistorialVentas();
+            }
+
+            /**
+             * La siguiente función auxiliar traza un rectángulo de esquinas redondeadas sobre un contexto 2D.
+             */
+            function trazarCajaReporte(c, x, y, w, h, r, fondo, borde, grosorBorde = 1.5) {
+                c.save();
+                c.beginPath();
+                c.moveTo(x + r, y);
+                c.lineTo(x + w - r, y);
+                c.quadraticCurveTo(x + w, y, x + w, y + r);
+                c.lineTo(x + w, y + h - r);
+                c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                c.lineTo(x + r, y + h);
+                c.quadraticCurveTo(x, y + h, x, y + h - r);
+                c.lineTo(x, y + r);
+                c.quadraticCurveTo(x, y, x + r, y);
+                c.closePath();
+                if (fondo) {
+                    c.fillStyle = fondo;
+                    c.fill();
+                }
+                if (borde) {
+                    c.strokeStyle = borde;
+                    c.lineWidth = grosorBorde;
+                    c.stroke();
+                }
+                c.restore();
+            }
+
+            /**
+             * La siguiente función recorta una cadena de texto con puntos suspensivos cuando supera el ancho máximo permitido.
+             */
+            function truncarTextoCanvas(c, texto, maxAncho) {
+                const limpio = String(texto ?? '').trim();
+                if (c.measureText(limpio).width <= maxAncho) return limpio;
+                let salida = limpio;
+                while (salida.length > 3 && c.measureText(salida + '...').width > maxAncho) {
+                    salida = salida.slice(0, -1);
+                }
+                return salida + '...';
+            }
+
+            /**
+             * La siguiente función compone en memoria un lienzo ejecutivo en alta resolución (1600 px)
+             * con los KPIs, gráficos e historial filtrado del Dashboard para exportarlo a PDF o Imagen PNG.
+             */
+            function generarLienzoReporteEjecutivoDashboard() {
+                const estabaEnOscuro = document.body.classList.contains('dark-mode');
+                if (estabaEnOscuro) {
+                    document.body.classList.remove('dark-mode');
+                    dibujarGraficos(periodoActual);
+                }
+
+                const inputBusq = document.getElementById('inputBuscarVenta');
+                const filtroTexto = (inputBusq ? inputBusq.value : '').trim().toLowerCase();
+                const catFiltro = (document.getElementById('filtroCategoriaVenta') || {}).value || 'todos';
+                const pagoFiltro = (document.getElementById('filtroMedioPagoVenta') || {}).value || 'todos';
+                const filasFiltradas = historialVentasEntregadas.filter(v => {
+                    const bloque = `${v.codigo} ${v.fecha} ${v.cliente} ${v.perfil} ${v.prenda} ${v.medioPago}`.toLowerCase();
+                    const okTexto = !filtroTexto || bloque.includes(filtroTexto);
+                    const okCat = catFiltro === 'todos' || v.perfil === catFiltro;
+                    const okPago = pagoFiltro === 'todos' || v.medioPago === pagoFiltro;
+                    return okTexto && okCat && okPago;
+                });
+                const filasMostrar = filasFiltradas.slice(0, 14);
+
+                const ancho = 1600;
+                const altoTabla = 115 + Math.max(1, filasMostrar.length) * 38;
+                const alto = 760 + altoTabla;
+
+                const lienzo = document.createElement('canvas');
+                lienzo.width = ancho;
+                lienzo.height = alto;
+                const c = lienzo.getContext('2d');
+
+                // Fondo editorial claro de alto contraste para lectura e impresión
+                c.fillStyle = '#FDFBF7';
+                c.fillRect(0, 0, ancho, alto);
+
+                // Encabezado institucional superior
+                c.fillStyle = '#060407';
+                c.fillRect(0, 0, ancho, 112);
+                c.fillStyle = '#FBE292';
+                c.fillRect(0, 108, ancho, 6);
+
+                c.fillStyle = '#FBE292';
+                c.font = 'bold 28px Georgia, serif';
+                c.fillText('CONFECCIONES MARYBET — REPORTE EJECUTIVO DE VENTAS', 44, 48);
+
+                const mapaNombrePeriodo = { semana: 'Vista Semanal', meses: 'Vista Mensual', ano: 'Vista Anual' };
+                const ahora = new Date();
+                const marcaFecha = ahora.toLocaleDateString('es-CL') + ' ' + ahora.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+                c.fillStyle = '#FFFFFF';
+                c.font = '600 16px "Segoe UI", sans-serif';
+                c.fillText(`Período analizado: ${mapaNombrePeriodo[periodoActual] || 'Vista Mensual'}   |   Emitido: ${marcaFecha}   |   La Calera, Chile`, 44, 82);
+
+                // Fila de 4 tarjetas KPI
+                const kpis = [
+                    {
+                        titulo: 'DINERO GANADO (ENTREGADOS)',
+                        valor: (document.getElementById('kpiGananciaTotal') || {}).textContent || '$0',
+                        detalle: 'Prendas entregadas: ' + ((document.getElementById('kpiPrendasVendidasTotal') || {}).textContent || '0 uds.'),
+                        colorValor: '#198754'
+                    },
+                    {
+                        titulo: 'ESTADO DE CLIENTES (EN VIVO)',
+                        valor: (document.getElementById('kpiClientesEntregados') || {}).textContent || '0 Entregados',
+                        detalle: ((document.getElementById('kpiAbonosEnCursoTexto') || {}).textContent || '') +
+                            ` • Taller: ${(document.getElementById('kpiClientesEnTaller') || {}).textContent || '0'}`,
+                        colorValor: '#060407'
+                    },
+                    {
+                        titulo: 'STOCK PRENDAS DE COLEGIO',
+                        valor: (document.getElementById('kpiPrendasStockTotal') || {}).textContent || '0 Unidades',
+                        detalle: (document.getElementById('kpiModelosActivosTexto') || {}).textContent || 'Tallas S a XXL',
+                        colorValor: '#060407'
+                    },
+                    {
+                        titulo: 'ALERTAS DE BODEGA (ERP)',
+                        valor: (document.getElementById('kpiAlertasCriticas') || {}).textContent || '0 Insumos',
+                        detalle: (document.getElementById('kpiDetalleCriticosTexto') || {}).textContent || 'Sincronizado con Kardex',
+                        colorValor: '#dc3545'
+                    }
+                ];
+
+                const margenX = 44;
+                const gapKpi = 22;
+                const anchoKpi = (ancho - margenX * 2 - gapKpi * 3) / 4;
+                kpis.forEach((k, idx) => {
+                    const kx = margenX + idx * (anchoKpi + gapKpi);
+                    const ky = 136;
+                    trazarCajaReporte(c, kx, ky, anchoKpi, 132, 16, '#FFFFFF', '#5B4A30', 2);
+                    c.fillStyle = '#5B4A30';
+                    c.font = 'bold 13px "Segoe UI", sans-serif';
+                    c.fillText(k.titulo, kx + 20, ky + 32);
+
+                    c.fillStyle = k.colorValor;
+                    c.font = 'bold 30px "Segoe UI", sans-serif';
+                    c.fillText(truncarTextoCanvas(c, k.valor, anchoKpi - 40), kx + 20, ky + 76);
+
+                    c.fillStyle = '#4A3F30';
+                    c.font = '600 13px "Segoe UI", sans-serif';
+                    c.fillText(truncarTextoCanvas(c, k.detalle, anchoKpi - 40), kx + 20, ky + 108);
+                });
+
+                // Sección central de gráficos (Barras a la izquierda, Dona + Categorías a la derecha)
+                const yGraf = 292;
+                const hGraf = 385;
+                const wBarras = 910;
+                const wDona = ancho - margenX * 2 - wBarras - 24;
+
+                trazarCajaReporte(c, margenX, yGraf, wBarras, hGraf, 18, '#FFFFFF', '#5B4A30', 2);
+                const infoPer = construirDatosRealesPeriodo(periodoActual);
+                c.fillStyle = '#060407';
+                c.font = 'bold 20px Georgia, serif';
+                c.fillText(infoPer.titulo, margenX + 24, yGraf + 36);
+                c.fillStyle = '#5B4A30';
+                c.font = '600 13px "Segoe UI", sans-serif';
+                c.fillText('Comparativa de dinero ganado en pedidos entregados vs. período anterior ($ CLP)', margenX + 24, yGraf + 58);
+
+                const canvasBarrasDOM = document.getElementById('canvasGraficoBarras');
+                if (canvasBarrasDOM) {
+                    c.drawImage(canvasBarrasDOM, margenX + 24, yGraf + 72, wBarras - 48, 292);
+                }
+
+                const xDona = margenX + wBarras + 24;
+                trazarCajaReporte(c, xDona, yGraf, wDona, hGraf, 18, '#FFFFFF', '#5B4A30', 2);
+                c.fillStyle = '#060407';
+                c.font = 'bold 20px Georgia, serif';
+                c.fillText('Ganancia por Categoría de Prenda', xDona + 24, yGraf + 36);
+                c.fillStyle = '#5B4A30';
+                c.font = '600 13px "Segoe UI", sans-serif';
+                c.fillText('Proporción de ingresos según familia confeccionada', xDona + 24, yGraf + 58);
+
+                const canvasDonaDOM = document.getElementById('canvasGraficoDona');
+                if (canvasDonaDOM) {
+                    c.drawImage(canvasDonaDOM, xDona + 22, yGraf + 88, 220, 220);
+                }
+
+                (infoPer.categorias || []).forEach((cat, idx) => {
+                    const cy = yGraf + 112 + idx * 46;
+                    const cx = xDona + 262;
+                    trazarCajaReporte(c, cx, cy - 14, 18, 18, 4, cat.color, '#060407', 1);
+                    c.fillStyle = '#060407';
+                    c.font = 'bold 14px "Segoe UI", sans-serif';
+                    c.fillText(`${cat.porcentaje}% — ${truncarTextoCanvas(c, cat.nombre, wDona - 300)}`, cx + 28, cy);
+                });
+
+                const prendaEstrella = (document.getElementById('textoPrendaEstrella') || {}).textContent || 'Polerones y Chaquetas';
+                c.fillStyle = '#5B4A30';
+                c.font = 'bold 13px "Segoe UI", sans-serif';
+                c.fillText('Mayor ingreso: ' + truncarTextoCanvas(c, prendaEstrella, wDona - 48), xDona + 24, yGraf + hGraf - 22);
+
+                // Tabla de Historial de Ventas Entregadas
+                const yTabla = 702;
+                const wTabla = ancho - margenX * 2;
+                trazarCajaReporte(c, margenX, yTabla, wTabla, altoTabla, 18, '#FFFFFF', '#5B4A30', 2);
+
+                const sumaTotalFiltrada = filasFiltradas.reduce((acc, v) => acc + (Number(v.totalGanado) || 0), 0);
+                c.fillStyle = '#060407';
+                c.font = 'bold 20px Georgia, serif';
+                c.fillText(`Historial de Ventas Entregadas (${filasFiltradas.length} registros • Total acumulado: ${formatearCLP(sumaTotalFiltrada)})`, margenX + 24, yTabla + 36);
+
+                const yCab = yTabla + 54;
+                c.fillStyle = '#060407';
+                c.fillRect(margenX + 16, yCab, wTabla - 32, 34);
+                c.fillStyle = '#FBE292';
+                c.font = 'bold 13px "Segoe UI", sans-serif';
+                const cols = [
+                    { x: margenX + 30, w: 135, titulo: 'CÓDIGO' },
+                    { x: margenX + 175, w: 115, titulo: 'FECHA' },
+                    { x: margenX + 300, w: 320, titulo: 'CLIENTE / INSTITUCIÓN' },
+                    { x: margenX + 635, w: 465, titulo: 'DETALLE DE PRENDAS ENTREGADAS' },
+                    { x: margenX + 1115, w: 185, titulo: 'MEDIO PAGO' },
+                    { x: margenX + 1315, w: 190, titulo: 'GANANCIA CLP' }
+                ];
+                cols.forEach(col => c.fillText(col.titulo, col.x, yCab + 22));
+
+                if (filasMostrar.length === 0) {
+                    c.fillStyle = '#5B4A30';
+                    c.font = '600 15px "Segoe UI", sans-serif';
+                    c.fillText('No existen ventas registradas con el filtro actual.', margenX + 30, yCab + 64);
+                } else {
+                    filasMostrar.forEach((v, idx) => {
+                        const fy = yCab + 34 + idx * 38;
+                        if (idx % 2 === 1) {
+                            c.fillStyle = '#FAF5E8';
+                            c.fillRect(margenX + 16, fy, wTabla - 32, 38);
+                        }
+                        c.strokeStyle = 'rgba(91, 74, 48, 0.18)';
+                        c.beginPath();
+                        c.moveTo(margenX + 16, fy + 38);
+                        c.lineTo(margenX + wTabla - 16, fy + 38);
+                        c.stroke();
+
+                        c.fillStyle = '#060407';
+                        c.font = 'bold 13px monospace';
+                        c.fillText(truncarTextoCanvas(c, v.codigo, cols[0].w), cols[0].x, fy + 24);
+
+                        c.font = '600 13px "Segoe UI", sans-serif';
+                        c.fillText(truncarTextoCanvas(c, v.fecha, cols[1].w), cols[1].x, fy + 24);
+                        c.fillText(truncarTextoCanvas(c, v.cliente, cols[2].w), cols[2].x, fy + 24);
+                        c.fillText(truncarTextoCanvas(c, `${v.cantidad || 1}x ${v.prenda}`, cols[3].w), cols[3].x, fy + 24);
+                        c.fillText(truncarTextoCanvas(c, v.medioPago || 'Transferencia', cols[4].w), cols[4].x, fy + 24);
+
+                        c.fillStyle = '#198754';
+                        c.font = 'bold 14px "Segoe UI", sans-serif';
+                        c.fillText(formatearCLP(v.totalGanado), cols[5].x, fy + 24);
+                    });
+                }
+
+                if (estabaEnOscuro) {
+                    document.body.classList.add('dark-mode');
+                    dibujarGraficos(periodoActual);
+                }
+
+                return lienzo;
+            }
+
+            /**
+             * La siguiente función empaqueta una imagen JPEG generada por el lienzo ejecutivo
+             * dentro de un documento binario PDF 1.4 estándar sin requerir librerías externas.
+             */
+            function construirBlobPdfDesdeLienzo(lienzo) {
+                const dataUrlJpeg = lienzo.toDataURL('image/jpeg', 0.94);
+                const base64 = dataUrlJpeg.split(',')[1] || '';
+                const binario = atob(base64);
+                const bytesJpeg = new Uint8Array(binario.length);
+                for (let i = 0; i < binario.length; i++) {
+                    bytesJpeg[i] = binario.charCodeAt(i);
+                }
+
+                const anchoPt = 841.89;
+                const altoPt = Number(((lienzo.height / lienzo.width) * anchoPt).toFixed(2));
+                const encoder = new TextEncoder();
+                const partes = [];
+                const offsets = [0];
+                let longitudActual = 0;
+
+                const escribirTexto = (txt) => {
+                    const b = encoder.encode(txt);
+                    partes.push(b);
+                    longitudActual += b.length;
+                };
+                const escribirBytes = (arr) => {
+                    partes.push(arr);
+                    longitudActual += arr.length;
+                };
+
+                escribirTexto('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+                offsets.push(longitudActual);
+                escribirTexto('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+                offsets.push(longitudActual);
+                escribirTexto('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+                offsets.push(longitudActual);
+                escribirTexto(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${anchoPt} ${altoPt}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+                offsets.push(longitudActual);
+                escribirTexto(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${lienzo.width} /Height ${lienzo.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytesJpeg.length} >>\nstream\n`);
+                escribirBytes(bytesJpeg);
+                escribirTexto('\nendstream\nendobj\n');
+
+                const comandoContenido = `q\n${anchoPt} 0 0 ${altoPt} 0 0 cm\n/Im0 Do\nQ\n`;
+                offsets.push(longitudActual);
+                escribirTexto(`5 0 obj\n<< /Length ${comandoContenido.length} >>\nstream\n${comandoContenido}endstream\nendobj\n`);
+
+                const offsetXref = longitudActual;
+                escribirTexto(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+                for (let i = 1; i < offsets.length; i++) {
+                    escribirTexto(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+                }
+                escribirTexto(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${offsetXref}\n%%EOF`);
+
+                return new Blob(partes, { type: 'application/pdf' });
+            }
+
+            /**
+             * La siguiente función dispara la descarga local de un objeto Blob con nombre fechado.
+             */
+            function descargarBlobReporte(blob, extension) {
+                const fechaIso = new Date().toISOString().slice(0, 10);
+                const nombre = `Reporte_Dashboard_Marybet_${fechaIso}.${extension}`;
+                const url = URL.createObjectURL(blob);
+                const enlace = document.createElement('a');
+                enlace.href = url;
+                enlace.download = nombre;
+                document.body.appendChild(enlace);
+                enlace.click();
+                enlace.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1800);
             }
 
             document.getElementById('btnSincronizarEntregados').addEventListener('click', async function () {
@@ -1452,7 +2088,42 @@
                 mostrarBannerDashboard('Historial de ventas, clientes y stock de inventario sincronizados en tiempo real.', 'exito');
             });
 
-            document.getElementById('btnExportarReporte').addEventListener('click', function () {
+            document.getElementById('btnExportarDashboardPDF').addEventListener('click', function () {
+                const lienzoReporte = generarLienzoReporteEjecutivoDashboard();
+                const blobPdf = construirBlobPdfDesdeLienzo(lienzoReporte);
+                descargarBlobReporte(blobPdf, 'pdf');
+                mostrarBannerDashboard('Reporte del Dashboard exportado correctamente en formato PDF.', 'exito');
+            });
+
+            document.getElementById('btnExportarDashboardImagen').addEventListener('click', function () {
+                const lienzoReporte = generarLienzoReporteEjecutivoDashboard();
+                if (typeof lienzoReporte.toBlob === 'function') {
+                    lienzoReporte.toBlob(function (blobPng) {
+                        if (blobPng) {
+                            descargarBlobReporte(blobPng, 'png');
+                            mostrarBannerDashboard('Reporte del Dashboard exportado correctamente como imagen PNG.', 'exito');
+                        }
+                    }, 'image/png');
+                }
+            });
+
+            let restaurarOscuroTrasImpresion = false;
+            window.addEventListener('beforeprint', function () {
+                if (document.body.classList.contains('dark-mode')) {
+                    restaurarOscuroTrasImpresion = true;
+                    document.body.classList.remove('dark-mode');
+                    dibujarGraficos(periodoActual);
+                }
+            });
+            window.addEventListener('afterprint', function () {
+                if (restaurarOscuroTrasImpresion) {
+                    restaurarOscuroTrasImpresion = false;
+                    document.body.classList.add('dark-mode');
+                    dibujarGraficos(periodoActual);
+                }
+            });
+
+            document.getElementById('btnImprimirDashboard').addEventListener('click', function () {
                 window.print();
             });
 

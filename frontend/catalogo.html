@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Catálogo de Prendas</title>
     <!-- El siguiente bloque vincula las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body class="bg-previsualizador">
 
@@ -371,7 +371,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=6"></script>
+    <script src="../assets/js/navbar-rol.js?v=10"></script>
 
     <!-- =================================================================
          CONTROLADOR DEL CATÁLOGO PÚBLICO DE PRENDAS ESCOLARES
@@ -551,6 +551,10 @@
                     }
                     const tallaElegida = prod.tallaSeleccionada || 'M';
                     const stockTalla = prod.stockPorTalla?.[tallaElegida] ?? 0;
+                    const precioTalla = Number(prod.preciosPorTalla?.[tallaElegida] ?? prod.precioGeneral ?? 0);
+                    const textoPrecioTalla = precioTalla > 0
+                        ? (window.marybetFormatearCLP ? window.marybetFormatearCLP(precioTalla) : ('$' + precioTalla.toLocaleString('es-CL')))
+                        : '';
                     const esDeportiva = prod.estilo === 'Deportiva';
                     const hayStockEnTalla = stockTalla > 0;
 
@@ -596,7 +600,10 @@
                                         </span>
                                     </div>
 
-                                    <h3 class="h5 fw-bold mb-2" style="font-family: Georgia, serif;">${esc(prod.nombre)}</h3>
+                                    <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+                                        <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif;">${esc(prod.nombre)}</h3>
+                                        ${textoPrecioTalla ? `<span class="badge bg-warning text-dark fw-bold rounded-pill flex-shrink-0">${esc(textoPrecioTalla)}</span>` : ''}
+                                    </div>
                                     <p class="small subtitle-adaptive mb-3">${esc(prod.descripcion)}</p>
 
                                     <div class="mb-2">
@@ -664,9 +671,14 @@
                 const tablaTallas = document.getElementById('modalRetailTablaTallas');
                 tablaTallas.innerHTML = TALLAS_OFICIALES.map(t => {
                     const cant = prod.stockPorTalla?.[t] ?? 0;
+                    const precioT = Number(prod.preciosPorTalla?.[t] ?? prod.precioGeneral ?? 0);
+                    const txtPrecioT = precioT > 0
+                        ? (window.marybetFormatearCLP ? window.marybetFormatearCLP(precioT) : ('$' + precioT.toLocaleString('es-CL')))
+                        : '';
                     return `
                         <div class="p-2 rounded-3 border bg-white flex-fill">
                             <strong class="d-block small" style="color: #060407;">${t}</strong>
+                            ${txtPrecioT ? `<span class="d-block small fw-bold" style="color: #5B4A30;">${esc(txtPrecioT)}</span>` : ''}
                             <span class="badge ${cant > 0 ? 'bg-success' : 'bg-secondary'} mt-1">${cant > 0 ? cant + ' uds.' : 'A pedido'}</span>
                         </div>
                     `;

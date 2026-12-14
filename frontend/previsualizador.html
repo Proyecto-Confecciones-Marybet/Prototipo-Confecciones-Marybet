@@ -13,14 +13,14 @@
     <!-- El siguiente enlace incorpora la hoja de estilos base de Bootstrap desde almacenamiento local -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <!-- El siguiente enlace carga el sistema de diseño modular, modo oscuro e iconografía institucional -->
-    <link rel="stylesheet" href="../assets/css/styles.css?v=6">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
 </head>
 <body class="bg-previsualizador">
 
     <!-- ==========================================
          ENCABEZADO DE NAVEGACIÓN DUAL POR ROL
          Esta sección estructura la barra pública para clientes y la barra
-         administrativa para el personal del taller, gestionadas por navbar-rol.js?v=6.
+         administrativa para el personal del taller, gestionadas por navbar-rol.js?v=10.
     =========================================== -->
     <header>
         <!-- El siguiente bloque renderiza la barra de navegación pública orientada al cliente -->
@@ -158,6 +158,39 @@
             <!-- El siguiente contenedor despliega notificaciones dinámicas de estado y confirmación -->
             <div id="bannerNotificacion2D" class="auth-status-banner" role="alert"></div>
 
+            <!-- El siguiente bloque aparece automáticamente cuando el Previsualizador 2D se abre conectado desde Gestión de Instituciones -->
+            <div id="bannerConexionInstitucion2D" class="editing-alert-banner mb-3 p-3 rounded-4 d-none">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <span class="badge bg-dark text-warning mb-1" id="badgeModoInstitucion2D">CONECTADO A GESTIÓN DE INSTITUCIONES</span>
+                        <h2 class="h6 fw-bold mb-1" id="tituloConexionInstitucion2D" style="color: #060407;">Cargando boceto institucional...</h2>
+                        <small class="fw-semibold d-block" id="subtituloConexionInstitucion2D" style="color: #060407;">
+                            Personaliza el boceto y guarda los cambios para actualizar directamente la ficha en Gestión de Instituciones.
+                        </small>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button type="button" id="btnGuardarVinculoInstitucion2D" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-2 fw-bold">
+                            Guardar en Institución y Volver
+                        </button>
+                        <a href="clientes.html?seccion=instituciones" id="btnVolverInstitucionSinGuardar" class="btn btn-sm btn-dark rounded-pill px-3 py-2">
+                            Volver a Instituciones
+                        </a>
+                    </div>
+                </div>
+                <div id="barraZonasRapidasAlumno2D" class="mt-2 pt-2 border-top border-dark d-none">
+                    <div class="d-flex flex-wrap align-items-center gap-1">
+                        <strong class="small me-1" style="color: #060407;">Ubicar emoji del alumno en sección:</strong>
+                        <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-2 py-0" data-zona-al="pecho_izq">Pecho Izq.</button>
+                        <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-2 py-0" data-zona-al="pecho_der">Pecho Der.</button>
+                        <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-2 py-0" data-zona-al="manga_izq">Manga Izq.</button>
+                        <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-2 py-0" data-zona-al="manga_der">Manga Der.</button>
+                        <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-2 py-0" data-zona-al="bolsillo_izq">Bolsillo</button>
+                        <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-2 py-0" data-zona-al="espalda_sup">Espalda Sup.</button>
+                        <button type="button" class="btn btn-sm btn-marybet-primary rounded-pill px-2 py-0" data-zona-al="espalda_inf">Espalda Inf.</button>
+                    </div>
+                </div>
+            </div>
+
             <!-- El siguiente bloque presenta el título descriptivo del módulo y el conmutador de modo visual -->
             <div class="d-flex justify-content-between align-items-start mb-3 gap-3">
                 <div>
@@ -237,22 +270,22 @@
                             </div>
 
                             <!-- El siguiente subpanel permite alternar de forma directa la abertura frontal y la presencia de capucha -->
-                            <div id="bloqueVariantesRápidas" class="p-2 rounded-3 border bg-white mt-2">
-                                <span class="small fw-bold d-block mb-1" style="color: #060407;">
+                            <div id="bloqueVariantesRápidas" class="p-2 rounded-3 border bg-light-adaptive mt-2">
+                                <span class="small fw-bold d-block mb-1 customizer-section-title">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                                     Variantes Rápidas (Polerón / Chaqueta)
                                     <span class="help-q-mark" tabindex="0" data-help="Alterna con un clic si el polerón o chaqueta lleva cierre frontal o es cerrado, y si incluye gorro (capucha) o va sin gorro.">?</span>
                                 </span>
                                 <div class="row g-2">
                                     <div class="col-6">
-                                        <label class="small fw-bold d-block mb-1" style="color: #5B4A30;">Abertura Frontal:</label>
+                                        <label class="small fw-bold d-block mb-1 subtitle-adaptive">Abertura Frontal:</label>
                                         <select id="selectRapidoCierre" class="form-select form-select-sm">
                                             <option value="Con cierre" selected>Con Cierre / Botones</option>
                                             <option value="Cerrado">Cerrado (Liso)</option>
                                         </select>
                                     </div>
                                     <div class="col-6">
-                                        <label class="small fw-bold d-block mb-1" style="color: #5B4A30;">Gorro / Capucha:</label>
+                                        <label class="small fw-bold d-block mb-1 subtitle-adaptive">Gorro / Capucha:</label>
                                         <select id="selectRapidoGorro" class="form-select form-select-sm">
                                             <option value="Con gorro" selected>Con Gorro</option>
                                             <option value="Sin gorro">Sin Gorro</option>
@@ -698,7 +731,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=6"></script>
+    <script src="../assets/js/navbar-rol.js?v=10"></script>
 
     <!-- =================================================================
          MOTOR GRÁFICO 2D MODULAR Y CONEXIÓN CON API REST
@@ -840,23 +873,8 @@
                 el.dataUrl = null;
             }
 
-            /**
-             * El siguiente escuchador global impide que la activación de indicadores de ayuda (?)
-             * propague eventos accidentales hacia botones contenedores.
-             */
-            document.addEventListener('click', function (e) {
-                if (e.target.classList.contains('help-q-mark')) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-            });
-
-            const obtenerCabecerasAuth = window.marybetCabecerasAuth || function () {
-                const token = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token') || '';
-                const headers = { 'Content-Type': 'application/json' };
-                if (token) headers['Authorization'] = 'Bearer ' + token;
-                return headers;
-            };
+            // Referencia hacia el constructor centralizado de cabeceras JWT en navbar-rol.js
+            const obtenerCabecerasAuth = window.marybetCabecerasAuth;
 
             /**
              * La siguiente función presenta notificaciones de estado con iconografía vectorial
@@ -1033,20 +1051,51 @@
                 return rectCanvasCache;
             }
 
+            /**
+             * La siguiente variable conserva el identificador del último emoji o imagen
+             * seleccionado en la espalda para que los nombres de alumnos sigan su posición.
+             */
+            let idUltimoEmblemaEspalda = null;
+
+            /**
+             * La siguiente función pinta el fondo del estudio 2D adaptándolo automáticamente
+             * al modo claro u oscuro vigente en la sesión y traza la silueta base de la prenda.
+             */
             function renderizarCapaBase() {
                 const prevCtx = ctx;
                 ctx = ctxCapaBase;
+                const esModoOscuro = document.body.classList.contains('dark-mode');
 
-                ctx.fillStyle = '#fdfbf7';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                if (esModoOscuro) {
+                    const gradienteEstudio = ctx.createRadialGradient(325, 290, 35, 325, 290, 415);
+                    gradienteEstudio.addColorStop(0, '#2e283b');
+                    gradienteEstudio.addColorStop(1, '#191622');
+                    ctx.fillStyle = gradienteEstudio;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                } else {
+                    ctx.fillStyle = '#fdfbf7';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
 
                 // El siguiente bloque proyecta la sombra elíptica inferior que otorga soporte visual al molde textil.
                 ctx.save();
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.07)';
+                ctx.fillStyle = esModoOscuro ? 'rgba(6, 4, 7, 0.46)' : 'rgba(0, 0, 0, 0.07)';
                 ctx.beginPath();
                 ctx.ellipse(325, 540, 140, 13, 0, 0, Math.PI * 2);
                 ctx.fill();
+                if (esModoOscuro) {
+                    ctx.strokeStyle = 'rgba(251, 226, 146, 0.16)';
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+                }
                 ctx.restore();
+
+                // En modo oscuro se aplica un halo cálido sutil detrás de la prenda para destacar incluso telas negras.
+                ctx.save();
+                if (esModoOscuro) {
+                    ctx.shadowColor = 'rgba(251, 226, 146, 0.20)';
+                    ctx.shadowBlur = 12;
+                }
 
                 if (estado.categoria === 'poleron') {
                     dibujarPoleronModular();
@@ -1057,10 +1106,7 @@
                 } else {
                     dibujarDelantalClinico();
                 }
-
-                if (estado.vista === 'espalda' && estado.nombresEspalda.activo && estado.categoria !== 'pantalon') {
-                    dibujarSimulacionNombresAlumnos();
-                }
+                ctx.restore();
 
                 ctx = prevCtx;
                 capaBaseSucia = false;
@@ -1074,6 +1120,11 @@
 
                 ctx = ctxPantalla;
                 ctx.drawImage(lienzoCapaBase, 0, 0);
+
+                // Los nombres bordados de alumnos se proyectan en tiempo real siguiendo al emoji o imagen de espalda.
+                if (estado.vista === 'espalda' && estado.nombresEspalda.activo && estado.categoria !== 'pantalon') {
+                    dibujarSimulacionNombresAlumnos();
+                }
 
                 const elementosVista = estado.elementos.filter(el => el.vista === estado.vista);
                 elementosVista.forEach(el => {
@@ -1701,41 +1752,78 @@
 
             /**
              * La siguiente función proyecta la disposición de nombres bordados en la vista trasera
-             * en formato circular, doble arco o columnas laterales alrededor del emblema central.
+             * moviéndolos dinámicamente en tiempo real junto con el emoji o imagen de la espalda.
              */
             function dibujarSimulacionNombresAlumnos() {
                 const cfg = estado.nombresEspalda;
                 const cantidad = Math.max(6, Math.min(48, parseInt(cfg.cantidad, 10) || 28));
-                const elementosEspalda = estado.elementos.filter(el => el.vista === 'espalda' && (el.tipo === 'imagen' || el.tipo === 'insignia' || el.tipo === 'emoji'));
-                const centroX = elementosEspalda.length > 0 ? Math.min(380, Math.max(270, elementosEspalda[0].x)) : 325;
-                const centroY = elementosEspalda.length > 0 ? Math.min(360, Math.max(250, elementosEspalda[0].y)) : 310;
+                const elementosEspalda = estado.elementos.filter(
+                    el => el.vista === 'espalda' && (el.tipo === 'imagen' || el.tipo === 'insignia' || el.tipo === 'emoji')
+                );
+
+                let emblemaAncla = null;
+                if (
+                    elementoSeleccionado &&
+                    elementoSeleccionado.vista === 'espalda' &&
+                    (elementoSeleccionado.tipo === 'imagen' || elementoSeleccionado.tipo === 'insignia' || elementoSeleccionado.tipo === 'emoji')
+                ) {
+                    emblemaAncla = elementoSeleccionado;
+                } else if (idUltimoEmblemaEspalda !== null) {
+                    emblemaAncla = elementosEspalda.find(el => el.id === idUltimoEmblemaEspalda) || null;
+                }
+                if (!emblemaAncla && elementosEspalda.length > 0) {
+                    emblemaAncla = elementosEspalda[elementosEspalda.length - 1];
+                }
+
+                const centroX = emblemaAncla ? Math.min(432, Math.max(218, emblemaAncla.x)) : 325;
+                const centroY = emblemaAncla ? Math.min(458, Math.max(158, emblemaAncla.y)) : 310;
+                const tamanoEmblema = emblemaAncla ? Math.max(28, Number(emblemaAncla.tamano) || 64) : 64;
+                const holguraBase = Math.max(54, Math.round(tamanoEmblema * 0.62) + 24);
 
                 ctx.save();
+                // Recorte geométrico al dorso de la prenda para que los nombres bordados permanezcan dentro de la tela
+                if (estado.categoria === 'delantal') {
+                    ctx.beginPath();
+                    ctx.moveTo(255, 125);
+                    ctx.lineTo(395, 125);
+                    ctx.lineTo(435, 132);
+                    ctx.lineTo(438, 235);
+                    ctx.lineTo(442, 505);
+                    ctx.lineTo(208, 505);
+                    ctx.lineTo(212, 235);
+                    ctx.lineTo(215, 132);
+                    ctx.closePath();
+                    ctx.clip();
+                } else {
+                    trazarRutaTorso(false);
+                    ctx.clip();
+                }
+
                 ctx.fillStyle = cfg.color;
                 ctx.font = 'bold 13px monospace';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
 
                 if (cfg.disposicion === 'circular') {
-                    const radioInterior = 72;
+                    const radioInterior = holguraBase;
                     const maxPorAnillo = 18;
                     const anillos = Math.ceil(cantidad / maxPorAnillo);
                     let restantes = cantidad;
                     for (let a = 0; a < anillos; a++) {
                         const enEsteAnillo = Math.min(restantes, maxPorAnillo + a * 6);
-                        const radio = radioInterior + a * 26;
+                        const radio = radioInterior + a * 24;
                         for (let i = 0; i < enEsteAnillo; i++) {
                             const angulo = (i / enEsteAnillo) * Math.PI * 2 - Math.PI / 2;
                             const nx = centroX + Math.cos(angulo) * (radio * 1.12);
                             const ny = centroY + Math.sin(angulo) * radio;
-                            if (nx > 224 && nx < 426 && ny > 190 && ny < 458) {
-                                ctx.fillText('---', nx, ny);
-                            }
+                            ctx.fillText('---', nx, ny);
                         }
                         restantes -= enEsteAnillo;
                     }
                 } else if (cfg.disposicion === 'arcos') {
-                    // El siguiente ciclo distribuye la primera mitad de los nombres en un arco curvo sobre el logotipo central.
+                    // El siguiente ciclo distribuye la primera mitad de los nombres en un arco curvo sobre el emblema móvil.
+                    const rxBase = Math.max(74, holguraBase + 14);
+                    const ryBase = Math.max(54, holguraBase - 6);
                     const mitad = Math.ceil(cantidad / 2);
                     for (let i = 0; i < mitad; i++) {
                         const filaArco = i >= 12 ? 1 : 0;
@@ -1743,16 +1831,14 @@
                         const idxEnFila = filaArco === 1 ? (i - 12) : i;
                         const t = totalEnFila > 1 ? idxEnFila / (totalEnFila - 1) : 0.5;
                         const anguloArr = Math.PI * 1.15 + t * Math.PI * 0.7;
-                        const rx = 86 + filaArco * 20;
-                        const ry = 64 + filaArco * 18;
+                        const rx = rxBase + filaArco * 20;
+                        const ry = ryBase + filaArco * 18;
                         const nx = centroX + Math.cos(anguloArr) * rx;
                         const ny = centroY + Math.sin(anguloArr) * ry;
-                        if (nx > 222 && nx < 428 && ny > 175 && ny < 462) {
-                            ctx.fillText('---', nx, ny);
-                        }
+                        ctx.fillText('---', nx, ny);
                     }
 
-                    // El siguiente ciclo distribuye la mitad restante de los nombres en un arco curvo bajo el logotipo central.
+                    // El siguiente ciclo distribuye la mitad restante de los nombres en un arco curvo bajo el emblema móvil.
                     const abajo = cantidad - mitad;
                     for (let i = 0; i < abajo; i++) {
                         const filaArco = i >= 12 ? 1 : 0;
@@ -1760,26 +1846,23 @@
                         const idxEnFila = filaArco === 1 ? (i - 12) : i;
                         const t = totalEnFila > 1 ? idxEnFila / (totalEnFila - 1) : 0.5;
                         const anguloAbj = Math.PI * 0.15 + t * Math.PI * 0.7;
-                        const rx = 86 + filaArco * 20;
-                        const ry = 68 + filaArco * 18;
+                        const rx = rxBase + filaArco * 20;
+                        const ry = (ryBase + 4) + filaArco * 18;
                         const nx = centroX + Math.cos(anguloAbj) * rx;
                         const ny = centroY + Math.sin(anguloAbj) * ry;
-                        if (nx > 222 && nx < 428 && ny > 175 && ny < 462) {
-                            ctx.fillText('---', nx, ny);
-                        }
+                        ctx.fillText('---', nx, ny);
                     }
                 } else {
+                    const separacionColumna = Math.max(64, holguraBase + 6);
                     const porColumna = Math.ceil(cantidad / 2);
                     const espaciadoY = Math.min(18, 190 / porColumna);
                     const inicioY = centroY - ((porColumna - 1) * espaciadoY) / 2;
                     for (let i = 0; i < cantidad; i++) {
                         const esIzq = i < porColumna;
                         const fila = esIzq ? i : i - porColumna;
-                        const colX = esIzq ? centroX - 74 : centroX + 74;
+                        const colX = esIzq ? centroX - separacionColumna : centroX + separacionColumna;
                         const colY = inicioY + fila * espaciadoY;
-                        if (colY > 190 && colY < 458) {
-                            ctx.fillText('----', colX, colY);
-                        }
+                        ctx.fillText('----', colX, colY);
                     }
                 }
                 ctx.restore();
@@ -1823,13 +1906,15 @@
                 const y = el.y - dim.alto / 2;
 
                 ctx.save();
-                ctx.strokeStyle = '#060407';
+                const esOscuroSel = document.body.classList.contains('dark-mode');
+                ctx.strokeStyle = esOscuroSel ? '#FBE292' : '#060407';
                 ctx.lineWidth = 2;
                 ctx.setLineDash([5, 4]);
                 ctx.strokeRect(x, y, dim.ancho, dim.alto);
 
                 ctx.setLineDash([]);
                 ctx.fillStyle = '#ffda3b';
+                ctx.strokeStyle = '#060407';
                 obtenerEsquinasElemento(el).forEach(esq => {
                     ctx.fillRect(esq.x - 6, esq.y - 6, 12, 12);
                     ctx.strokeRect(esq.x - 6, esq.y - 6, 12, 12);
@@ -1848,6 +1933,12 @@
                 const selectFuente = document.getElementById('selectFuenteTexto');
 
                 if (elementoSeleccionado) {
+                    if (
+                        elementoSeleccionado.vista === 'espalda' &&
+                        (elementoSeleccionado.tipo === 'imagen' || elementoSeleccionado.tipo === 'emoji' || elementoSeleccionado.tipo === 'insignia')
+                    ) {
+                        idUltimoEmblemaEspalda = elementoSeleccionado.id;
+                    }
                     bannerAmarillo.classList.add('active');
                     badgeTamano.textContent = Math.round(elementoSeleccionado.tamano);
                     if (elementoSeleccionado.tipo === 'texto' && elementoSeleccionado.fuente) {
@@ -2245,11 +2336,35 @@
             });
 
             /**
+             * El siguiente objeto conserva la vinculación activa cuando el diseñador 2D es abierto
+             * desde el módulo de Gestión de Instituciones (boceto grupal o modificación de un alumno).
+             */
+            let contextoInstitucionActiva = null;
+
+            /**
              * La siguiente función inserta cualquier emoji seleccionado sobre la vista activa del lienzo 2D.
+             * Cuando se está editando la chaqueta de un alumno institucional, reemplaza su emoji personal en su ubicación activa.
              */
             function insertarEmojiEnLienzo(emojiElegido) {
                 const limpio = String(emojiElegido || '').trim();
                 if (!limpio) return;
+
+                if (contextoInstitucionActiva && contextoInstitucionActiva.idAlumno > 0) {
+                    if (elementoSeleccionado && (elementoSeleccionado.tipo === 'emoji' || elementoSeleccionado.tipo === 'insignia')) {
+                        elementoSeleccionado.contenido = limpio;
+                        renderizarLienzo();
+                        return;
+                    }
+                    const emojiAlumnoExistente = estado.elementos.find(el => el.esEmojiAlumno);
+                    if (emojiAlumnoExistente && estado.vista === emojiAlumnoExistente.vista) {
+                        emojiAlumnoExistente.contenido = limpio;
+                        elementoSeleccionado = emojiAlumnoExistente;
+                        actualizarControlesSeleccion();
+                        renderizarLienzo();
+                        return;
+                    }
+                }
+
                 const nuevo = {
                     id: Date.now(),
                     tipo: 'emoji',
@@ -2257,7 +2372,8 @@
                     contenido: limpio,
                     x: 325,
                     y: 280,
-                    tamano: 52
+                    tamano: 52,
+                    esEmojiAlumno: Boolean(contextoInstitucionActiva && contextoInstitucionActiva.idAlumno > 0 && estado.vista === 'frente')
                 };
                 estado.elementos.push(nuevo);
                 elementoSeleccionado = nuevo;
@@ -2525,7 +2641,7 @@
 
                 if (listaDisenosGuardados.length === 0) {
                     contenedor.innerHTML = `
-                        <div class="p-2 rounded-3 border bg-white text-center small" style="color: #060407;">
+                        <div class="p-2 rounded-3 border bg-light-adaptive text-center small">
                             Aún no has enviado diseños a cotización en esta sesión. Presiona <strong>"Enviar a cotización"</strong> cuando termines tu prenda.
                         </div>
                     `;
@@ -2535,7 +2651,7 @@
                 const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                 listaDisenosGuardados.forEach(d => {
                     const div = document.createElement('div');
-                    div.className = 'p-2 px-3 rounded-3 border bg-white d-flex flex-wrap justify-content-between align-items-center gap-2';
+                    div.className = 'p-2 px-3 rounded-3 border bg-light-adaptive d-flex flex-wrap justify-content-between align-items-center gap-2';
                     div.innerHTML = `
                         <div>
                             <strong class="small d-block" style="color: #060407;">
@@ -2674,9 +2790,303 @@
                 mostrarBanner2D('Diseño enviado a cotización correctamente para revisión con los administradores del taller.', 'exito');
             });
 
+            // El siguiente escuchador repinta automáticamente el fondo del lienzo al alternar entre modo oscuro y claro
+            window.addEventListener('marybet:tema-cambiado', function () {
+                marcarCapaBaseSucia();
+            });
+
+            /**
+             * El siguiente bloque conecta bidireccionalmente el Previsualizador 2D con Gestión de Instituciones,
+             * permitiendo diseñar el boceto base del curso o ubicar el emoji individual que desea un alumno.
+             */
+            const URL_API_INSTITUCIONES = '../backend/api/instituciones.php';
+            const MAPA_ZONAS_ALUMNO_2D = {
+                pecho_izq:    { vista: 'frente',  x: 368, y: 215 },
+                pecho_der:    { vista: 'frente',  x: 282, y: 215 },
+                manga_izq:    { vista: 'frente',  x: 495, y: 275 },
+                manga_der:    { vista: 'frente',  x: 155, y: 275 },
+                bolsillo_izq: { vista: 'frente',  x: 375, y: 395 },
+                espalda_sup:  { vista: 'espalda', x: 325, y: 195 },
+                espalda_inf:  { vista: 'espalda', x: 325, y: 425 }
+            };
+
+            function aplicarConfiguracionBocetoEnLienzo(cfgBoceto, instRef, alumnoRef) {
+                if (!cfgBoceto) return;
+                estado.elementos.forEach(liberarMemoriaElemento);
+                estado.categoria = cfgBoceto.categoria || 'poleron';
+                document.getElementById('selectCategoria').value = estado.categoria;
+
+                if (cfgBoceto.tela) {
+                    estado.tela = cfgBoceto.tela;
+                    const selTela = document.getElementById('selectTela');
+                    if (Array.from(selTela.options).some(o => o.value === cfgBoceto.tela)) {
+                        selTela.value = cfgBoceto.tela;
+                    }
+                }
+
+                if (cfgBoceto.piezas) {
+                    estado.piezas = { ...estado.piezas, ...cfgBoceto.piezas };
+                    if (document.getElementById('selectCuello')) document.getElementById('selectCuello').value = estado.piezas.cuello || 'capucha';
+                    if (document.getElementById('selectFrente')) document.getElementById('selectFrente').value = estado.piezas.frente || 'botones_full';
+                    if (document.getElementById('selectBolsillo')) document.getElementById('selectBolsillo').value = estado.piezas.bolsillo || 'laterales';
+                    if (document.getElementById('selectPunos')) document.getElementById('selectPunos').value = estado.piezas.punos || 'dos_franjas';
+                    if (document.getElementById('selectCortePecho')) document.getElementById('selectCortePecho').value = estado.piezas.cortePecho || 'ninguno';
+                    if (document.getElementById('checkFranjasMangas')) document.getElementById('checkFranjasMangas').checked = !!estado.piezas.franjasMangas;
+                    selectRapidoCierre.value = (estado.piezas.frente === 'cerrado') ? 'Cerrado' : 'Con cierre';
+                    selectRapidoGorro.value = (estado.piezas.cuello === 'capucha') ? 'Con gorro' : 'Sin gorro';
+                }
+
+                if (cfgBoceto.colores) {
+                    estado.colores = { ...estado.colores, ...cfgBoceto.colores };
+                }
+                if (cfgBoceto.nombresEspalda) {
+                    estado.nombresEspalda = { ...estado.nombresEspalda, ...cfgBoceto.nombresEspalda };
+                    const chkNom = document.getElementById('checkNombresEspalda');
+                    if (chkNom) chkNom.checked = !!estado.nombresEspalda.activo;
+                }
+
+                const elementosBase = Array.isArray(cfgBoceto.elementos)
+                    ? cfgBoceto.elementos
+                        .filter(el => el.tipo !== 'imagen')
+                        .map(el => ({
+                            ...el,
+                            tipo: (el.tipo === 'insignia' || el.tipo === 'emoji') ? 'emoji' : el.tipo,
+                            contenido: (el.tipo === 'insignia' || el.tipo === 'emoji') ? normalizarEmojiElemento(el.contenido) : el.contenido
+                        }))
+                    : [];
+
+                // Garantiza que el logo grupal de espalda esté presente salvo que el alumno gestione uno distinto
+                const logoComunCurso = (instRef && instRef.logoEspaldaComun) ? instRef.logoEspaldaComun : '\u{1F393}';
+                const logoEspaldaEfectivo = (alumnoRef && alumnoRef.usarLogoEspaldaComun === false && alumnoRef.logoEspaldaPersonalizado)
+                    ? alumnoRef.logoEspaldaPersonalizado
+                    : logoComunCurso;
+
+                let tieneLogoEspalda = false;
+                elementosBase.forEach(el => {
+                    if (el.vista === 'espalda' && (el.esLogoEspaldaComun || el.tipo === 'emoji')) {
+                        el.contenido = logoEspaldaEfectivo;
+                        el.esLogoEspaldaComun = true;
+                        tieneLogoEspalda = true;
+                    }
+                });
+                if (!tieneLogoEspalda) {
+                    elementosBase.push({
+                        id: 9001,
+                        tipo: 'emoji',
+                        vista: 'espalda',
+                        contenido: logoEspaldaEfectivo,
+                        x: 325,
+                        y: 310,
+                        tamano: 70,
+                        esLogoEspaldaComun: true
+                    });
+                }
+
+                estado.elementos = elementosBase;
+
+                if (alumnoRef) {
+                    // Elimina emojis previos marcados como individuales y posiciona el emoji elegido por este alumno
+                    estado.elementos = estado.elementos.filter(el => !el.esEmojiAlumno);
+                    const elEmojiAlumno = {
+                        id: 9500 + (Number(alumnoRef.idAlumno) || 1),
+                        tipo: 'emoji',
+                        vista: alumnoRef.vistaEmoji === 'espalda' ? 'espalda' : 'frente',
+                        contenido: alumnoRef.emoji || '\u{1F393}',
+                        x: Number(alumnoRef.emojiX) || 368,
+                        y: Number(alumnoRef.emojiY) || 215,
+                        tamano: Number(alumnoRef.emojiTamano) || 42,
+                        esEmojiAlumno: true
+                    };
+                    estado.elementos.push(elEmojiAlumno);
+                    cambiarVista(elEmojiAlumno.vista);
+                    elementoSeleccionado = elEmojiAlumno;
+                    actualizarControlesSeleccion();
+                }
+
+                actualizarUIValoresColor();
+                sincronizarTexturaActiva(estado.tela);
+                marcarCapaBaseSucia();
+            }
+
+            async function inicializarVinculoInstitucionDesdeURL() {
+                const params = new URLSearchParams(window.location.search);
+                const instId = parseInt(params.get('inst_id') || '0', 10);
+                if (!instId) return;
+
+                const alumnoId = parseInt(params.get('alumno_id') || '0', 10);
+                try {
+                    const resp = await fetch(`${URL_API_INSTITUCIONES}?id=${instId}&_t=${Date.now()}`, {
+                        method: 'GET',
+                        headers: obtenerCabecerasAuth(),
+                        cache: 'no-store'
+                    });
+                    if (!resp.ok) return;
+                    const data = await resp.json();
+                    if (!data || !data.exito || !data.institucion) return;
+
+                    const inst = data.institucion;
+                    const alumno = alumnoId > 0
+                        ? (inst.alumnos || []).find(a => Number(a.idAlumno) === alumnoId) || null
+                        : null;
+
+                    contextoInstitucionActiva = {
+                        idInstitucion: inst.id,
+                        idAlumno: alumno ? Number(alumno.idAlumno) : 0,
+                        institucion: inst,
+                        alumno: alumno
+                    };
+
+                    const bannerVinc = document.getElementById('bannerConexionInstitucion2D');
+                    const tituloVinc = document.getElementById('tituloConexionInstitucion2D');
+                    const subVinc = document.getElementById('subtituloConexionInstitucion2D');
+                    const btnGuardarVinc = document.getElementById('btnGuardarVinculoInstitucion2D');
+                    const btnVolverVinc = document.getElementById('btnVolverInstitucionSinGuardar');
+                    const barraZonas = document.getElementById('barraZonasRapidasAlumno2D');
+
+                    btnVolverVinc.href = `clientes.html?seccion=instituciones&inst_id=${inst.id}`;
+                    bannerVinc.classList.remove('d-none');
+
+                    if (alumno) {
+                        document.getElementById('badgeModoInstitucion2D').textContent = 'PERSONALIZANDO CHAQUETA DE ALUMNO';
+                        tituloVinc.textContent = `Alumno: ${alumno.nombreAlumno} (Talla ${alumno.talla}) • ${inst.nombreInstitucion} - ${inst.curso}`;
+                        subVinc.textContent = 'Mismo boceto base del curso cargado. Elige el emoji del alumno y arrástralo o usa los botones inferiores para colocarlo en la sección que desee (el logo grupal en Vista Espalda se conserva o puedes gestionarlo allí).';
+                        btnGuardarVinc.innerHTML = `${window.marybetIcono('save', 15, 'me-1')} Guardar Emoji y Boceto en Alumno`;
+                        barraZonas.classList.remove('d-none');
+
+                        const bocetoCombinado = {
+                            ...(inst.bocetoBase || {}),
+                            ...(alumno.bocetoPersonalizado || {}),
+                            colores: (inst.bocetoBase && inst.bocetoBase.colores) ? inst.bocetoBase.colores : {},
+                            piezas: (alumno.bocetoPersonalizado && alumno.bocetoPersonalizado.piezas)
+                                ? alumno.bocetoPersonalizado.piezas
+                                : ((inst.bocetoBase && inst.bocetoBase.piezas) || {})
+                        };
+                        aplicarConfiguracionBocetoEnLienzo(bocetoCombinado, inst, alumno);
+                    } else {
+                        document.getElementById('badgeModoInstitucion2D').textContent = 'DISEÑANDO BOCETO BASE DE INSTITUCIÓN';
+                        tituloVinc.textContent = `${inst.nombreInstitucion} — Curso ${inst.curso} (${inst.cantidadAlumnos} alumnos)`;
+                        subVinc.textContent = 'Configura colores, modelo, tela y el logo común en Vista Espalda que compartirán todas las chaquetas del curso.';
+                        btnGuardarVinc.innerHTML = `${window.marybetIcono('save', 15, 'me-1')} Guardar Boceto Base en Institución`;
+                        barraZonas.classList.add('d-none');
+                        aplicarConfiguracionBocetoEnLienzo(inst.bocetoBase, inst, null);
+                    }
+                } catch (_) {}
+            }
+
+            document.querySelectorAll('[data-zona-al]').forEach(btnZona => {
+                btnZona.addEventListener('click', function () {
+                    const claveZona = this.getAttribute('data-zona-al');
+                    const coord = MAPA_ZONAS_ALUMNO_2D[claveZona];
+                    if (!coord) return;
+                    let elAl = estado.elementos.find(el => el.esEmojiAlumno);
+                    if (!elAl) {
+                        elAl = {
+                            id: Date.now(),
+                            tipo: 'emoji',
+                            vista: coord.vista,
+                            contenido: (contextoInstitucionActiva && contextoInstitucionActiva.alumno && contextoInstitucionActiva.alumno.emoji) || '\u{2B50}',
+                            x: coord.x,
+                            y: coord.y,
+                            tamano: 42,
+                            esEmojiAlumno: true
+                        };
+                        estado.elementos.push(elAl);
+                    } else {
+                        elAl.vista = coord.vista;
+                        elAl.x = coord.x;
+                        elAl.y = coord.y;
+                    }
+                    elAl.zonaSeleccionada = claveZona;
+                    cambiarVista(coord.vista);
+                    elementoSeleccionado = elAl;
+                    actualizarControlesSeleccion();
+                    renderizarLienzo();
+                });
+            });
+
+            document.getElementById('btnGuardarVinculoInstitucion2D').addEventListener('click', async function () {
+                if (!contextoInstitucionActiva) return;
+                this.disabled = true;
+
+                const bocetoSerializado = {
+                    categoria: estado.categoria,
+                    modeloNombre: obtenerNombreModeloActual(),
+                    tela: estado.tela,
+                    piezas: estado.piezas,
+                    colores: estado.colores,
+                    nombresEspalda: estado.nombresEspalda,
+                    elementos: estado.elementos
+                        .filter(el => !el.esEmojiAlumno)
+                        .map(el => ({
+                            id: el.id,
+                            tipo: el.tipo,
+                            vista: el.vista,
+                            contenido: el.contenido || el.nombreArchivo || 'Logo',
+                            x: Math.round(el.x),
+                            y: Math.round(el.y),
+                            tamano: el.tamano,
+                            color: el.color || '#FBE292',
+                            fuente: el.fuente || 'Georgia, serif',
+                            esLogoEspaldaComun: !!el.esLogoEspaldaComun
+                        }))
+                };
+
+                const emblemaEspalda = estado.elementos.find(el => el.vista === 'espalda' && !el.esEmojiAlumno && (el.esLogoEspaldaComun || el.tipo === 'emoji'));
+                const logoEspaldaDetectado = emblemaEspalda ? emblemaEspalda.contenido : ((contextoInstitucionActiva.institucion && contextoInstitucionActiva.institucion.logoEspaldaComun) || '\u{1F393}');
+
+                const cuerpo = {
+                    accion: 'vincular_boceto_2d',
+                    idInstitucion: contextoInstitucionActiva.idInstitucion,
+                    idAlumno: contextoInstitucionActiva.idAlumno,
+                    boceto: bocetoSerializado,
+                    modeloNombre: obtenerNombreModeloActual(),
+                    tela: estado.tela,
+                    varianteCierre: selectRapidoCierre.value,
+                    varianteGorro: selectRapidoGorro.value,
+                    logoEspaldaComun: logoEspaldaDetectado
+                };
+
+                if (contextoInstitucionActiva.idAlumno > 0) {
+                    const elAl = estado.elementos.find(el => el.esEmojiAlumno) || estado.elementos.find(el => el.vista === 'frente' && el.tipo === 'emoji');
+                    if (elAl) {
+                        cuerpo.emojiAlumno = elAl.contenido;
+                        cuerpo.emojiX = Math.round(elAl.x);
+                        cuerpo.emojiY = Math.round(elAl.y);
+                        cuerpo.vistaEmoji = elAl.vista;
+                        cuerpo.emojiTamano = elAl.tamano;
+                        cuerpo.seccionEmoji = elAl.zonaSeleccionada || 'personalizado';
+                    }
+                    const logoOriginalCurso = (contextoInstitucionActiva.institucion && contextoInstitucionActiva.institucion.logoEspaldaComun) || '\u{1F393}';
+                    if (logoEspaldaDetectado !== logoOriginalCurso) {
+                        cuerpo.usarLogoEspaldaComun = false;
+                        cuerpo.logoEspaldaPersonalizado = logoEspaldaDetectado;
+                    } else {
+                        cuerpo.usarLogoEspaldaComun = true;
+                        cuerpo.logoEspaldaPersonalizado = '';
+                    }
+                }
+
+                try {
+                    const r = await fetch(URL_API_INSTITUCIONES, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify(cuerpo)
+                    });
+                    const j = await r.json();
+                    if (j && j.exito) {
+                        window.location.href = `clientes.html?seccion=instituciones&inst_id=${contextoInstitucionActiva.idInstitucion}`;
+                        return;
+                    }
+                } catch (_) {}
+
+                this.disabled = false;
+                mostrarBanner2D('No fue posible guardar el vínculo con la institución. Verifica tu sesión de administrador.', 'error');
+            });
+
             sincronizarTexturaActiva(estado.tela);
             renderizarLienzoSincrono(false);
             cargarDisenosDesdeMySQL();
+            inicializarVinculoInstitucionDesdeURL();
 
             // El siguiente bloque precarga en segundo plano el resto de micro-tramas cuando el procesador se encuentra inactivo
             const precargarEnReposo = window.requestIdleCallback || (fn => setTimeout(fn, 600));
