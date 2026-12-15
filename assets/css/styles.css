@@ -74,15 +74,27 @@ body {
 
 /* =========================================================
    2. PORTADA (HERO) CON SISTEMA DE 4 CAPAS (Z-INDEX)
+   Bloque: Extensión del primer pantallazo completo sin corte a blanco
 ========================================================= */
+.hero-fold-wrapper {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-crema);
+}
+
 .hero-section {
-    height: 75vh;
-    min-height: 500px;
+    flex: 1 1 auto;
+    min-height: 78vh;
+    display: flex;
+    flex-direction: column;
     position: relative;
     background-color: var(--color-cafe);
 }
 
 .hero-slide {
+    flex: 1 1 auto;
+    min-height: 78vh;
     overflow: hidden; /* Evita que la imagen recortada se salga por los lados */
 }
 
@@ -3702,4 +3714,185 @@ body.dark-mode .mb-mini-boceto-box {
     border-radius: 10px;
     touch-action: none;
     cursor: crosshair;
+}
+
+/* =========================================================================
+   Bloque: Consistencia global de espaciados (gap), tablas compactas centradas,
+   controles paso a paso (- / +), paleta cromática y paneles desplegables
+========================================================================= */
+.gap-1 { gap: 0.35rem !important; }
+.gap-2 { gap: 0.65rem !important; }
+.gap-3 { gap: 1rem !important; }
+.gap-4 { gap: 1.5rem !important; }
+
+.mb-toolbar-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: 0.75rem;
+}
+
+#controlesHeaderInsumos {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem !important;
+}
+
+.mb-dashboard-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem !important;
+}
+
+/* Bloque: Tabla centrada y compacta para límites de alerta de stock en Inventario */
+.modal-alertas-compact {
+    width: fit-content !important;
+    max-width: min(95vw, 700px) !important;
+    margin: 0 auto !important;
+}
+
+.mb-tabla-alertas-wrap {
+    max-height: 330px;
+    overflow-y: auto;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+}
+
+.mb-tabla-alertas-compacta {
+    margin: 0 auto;
+    width: auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1.5px solid rgba(91, 74, 48, 0.28);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mb-tabla-alertas-compacta th,
+.mb-tabla-alertas-compacta td {
+    padding: 0.5rem 0.85rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(91, 74, 48, 0.16);
+    white-space: nowrap;
+}
+
+.mb-tabla-alertas-compacta thead th {
+    background-color: #f8f1dc;
+    color: #060407;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-weight: 800;
+}
+
+.mb-tabla-alertas-compacta tbody tr:last-child td {
+    border-bottom: none;
+}
+
+body.dark-mode .mb-tabla-alertas-compacta {
+    background-color: #191521;
+    border-color: rgba(251, 226, 146, 0.35);
+}
+
+body.dark-mode .mb-tabla-alertas-compacta thead th {
+    background-color: #262031;
+    color: #FBE292;
+    border-bottom-color: rgba(251, 226, 146, 0.28);
+}
+
+body.dark-mode .mb-tabla-alertas-compacta td {
+    color: #F6EFE0;
+    border-bottom-color: rgba(251, 226, 146, 0.14);
+}
+
+/* Bloque: Control numérico compacto con signo (-) a la izquierda y (+) a la derecha */
+.mb-stepper-minimo {
+    display: inline-flex;
+    align-items: center;
+    border: 1.5px solid var(--color-cafe);
+    border-radius: 999px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.mb-stepper-minimo .mb-stepper-btn {
+    width: 32px;
+    height: 30px;
+    border: none;
+    background-color: var(--color-crema);
+    color: #060407;
+    font-weight: 800;
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s ease;
+}
+
+.mb-stepper-minimo .mb-stepper-btn:hover {
+    background-color: #efd175;
+}
+
+.mb-stepper-minimo .input-umbral-item {
+    width: 58px !important;
+    height: 30px;
+    border: none !important;
+    border-left: 1px solid rgba(91, 74, 48, 0.25) !important;
+    border-right: 1px solid rgba(91, 74, 48, 0.25) !important;
+    border-radius: 0 !important;
+    text-align: center;
+    font-weight: 700;
+    padding: 0 0.25rem;
+    box-shadow: none !important;
+}
+
+body.dark-mode .mb-stepper-minimo {
+    background-color: #211d29;
+    border-color: rgba(251, 226, 146, 0.45);
+}
+
+body.dark-mode .mb-stepper-minimo .input-umbral-item {
+    background-color: #16131c;
+    color: #FBE292;
+}
+
+/* Bloque: Paleta rápida de muestras cromáticas para creación dinámica de colores */
+.mb-color-swatch-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid #060407;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+.mb-color-swatch-btn:hover {
+    transform: scale(1.15);
+}
+
+body.dark-mode .mb-color-swatch-btn {
+    border-color: #FBE292;
+}
+
+/* Bloque: Encabezado interactivo para paneles desplegables */
+.mb-collapsible-header-btn {
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.15s ease;
+}
+
+.mb-collapsible-header-btn:hover {
+    background-color: rgba(251, 226, 146, 0.18);
+}
+
+body.dark-mode .mb-collapsible-header-btn:hover {
+    background-color: rgba(251, 226, 146, 0.08);
 }

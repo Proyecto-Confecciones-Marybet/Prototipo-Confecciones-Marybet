@@ -14,7 +14,7 @@
 
     <!-- El siguiente bloque vincula las hojas de estilo locales del marco visual Bootstrap y el sistema de diseño modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
 </head>
 <body>
 
@@ -150,139 +150,97 @@
     </header>
 
     <main>
-        <!-- La siguiente sección estructura el carrusel principal de bienvenida mediante capas visuales superpuestas -->
-        <section id="heroCarousel" class="carousel slide hero-section" data-bs-interval="false">
-            <div class="carousel-inner h-100">
-                
-                <!-- El siguiente bloque define la primera diapositiva promocional con llamada a cotización y catálogo -->
-                <div class="carousel-item active h-100">
-                    <div class="hero-slide position-relative w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
-                        <img src="../assets/img/fondo-sala.png" alt="Fondo Confecciones Marybet" class="hero-bg-img">
+        <!-- Bloque: Portada principal extendida sin carrusel para cubrir el primer pantallazo completo -->
+        <div class="hero-fold-wrapper">
+            <section id="heroPrincipal" class="hero-section">
+                <div class="hero-slide position-relative w-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
+                    <img src="../assets/img/fondo-sala.png" alt="Fondo Confecciones Marybet" class="hero-bg-img">
 
-                        <div class="hero-layer-text mt-4 mt-md-5 pt-3">
-                            <h1 class="hero-title">Sobre la calidad y el oficio</h1>
-                            <p class="hero-subtitle">
-                                Confección que dura,<br>detalle que se nota.
-                            </p>
-                        </div>
+                    <div class="hero-layer-text mt-4 mt-md-5 pt-3">
+                        <h1 class="hero-title">Sobre la calidad y el oficio</h1>
+                        <p class="hero-subtitle">
+                            Confección que dura,<br>detalle que se nota.
+                        </p>
+                    </div>
 
-                        <img src="../assets/img/estudiantes.png" alt="Estudiantes uniformados" class="hero-center-bottom-img">
+                    <img src="../assets/img/estudiantes.png" alt="Estudiantes uniformados" class="hero-center-bottom-img">
 
-                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
-                            <a href="https://wa.me/56999999999" target="_blank" class="btn btn-cta-dark rounded-pill">
-                                Cotizar por Whatsapp
-                            </a>
-                            <a href="catalogo.html" class="btn btn-cta-cream rounded-pill">
-                                Ver catálogo de prendas
-                            </a>
-                        </div>
+                    <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
+                        <a href="https://wa.me/56999999999" target="_blank" class="btn btn-cta-dark rounded-pill">
+                            Cotizar por Whatsapp
+                        </a>
+                        <a href="catalogo.html" class="btn btn-cta-cream rounded-pill">
+                            Ver catálogo de prendas
+                        </a>
                     </div>
                 </div>
 
-                <!-- El siguiente bloque define la segunda diapositiva promocional orientada al diseño personalizado en 2D -->
-                <div class="carousel-item h-100">
-                    <div class="hero-slide position-relative w-100 h-100 d-flex flex-column justify-content-between align-items-center text-center px-3">
-                        <img src="../assets/img/fondo-sala.png" alt="Segunda portada" class="hero-bg-img">
+                <!-- Botón flotante para desplegar las opciones de accesibilidad visual -->
+                <button id="btnAccesibilidadFlotante" class="btn-accesibilidad" type="button" aria-label="Opciones de accesibilidad" title="Opciones de Accesibilidad">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="white" viewBox="0 0 16 16">
+                        <path d="M8 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M2.5 6.5A.5.5 0 0 1 3 6h10a.5.5 0 0 1 0 1H9.5v7a.5.5 0 0 1-1 0v-4h-1v4a.5.5 0 0 1-1 0V7H3a.5.5 0 0 1-.5-.5"/>
+                    </svg>
+                </button>
+            </section>
 
-                        <div class="hero-layer-text mt-4 mt-md-5 pt-3">
-                            <h2 class="hero-title">Diseños para tu generación</h2>
-                            <p class="hero-subtitle">
-                                Chaquetas generacionales y uniformes<br>personalizados a tu medida.
-                            </p>
+            <!-- Bloque: Menú flotante con herramientas de escala tipográfica, contraste y resaltado de controles -->
+            <div id="panelMenuAccesibilidad" class="accessibility-menu-panel d-none" role="dialog" aria-label="Herramientas de accesibilidad">
+                <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+                    <strong class="small text-uppercase">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Accesibilidad
+                    </strong>
+                    <button type="button" id="btnCerrarAccesibilidad" class="btn-close btn-sm" aria-label="Cerrar menú accesibilidad"></button>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <button type="button" id="btnAccAumentarTexto" class="btn btn-acc-option">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> <span data-mb-acc-label="texto">Aumentar tamaño de texto</span>
+                    </button>
+                    <button type="button" id="btnAccModoOscuro" class="btn btn-acc-option">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Alternar Modo Oscuro / Contraste
+                    </button>
+                    <button type="button" id="btnAccResaltarBotones" class="btn btn-acc-option">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Resaltar enlaces y botones
+                    </button>
+                    <button type="button" id="btnAccRestablecer" class="btn btn-sm btn-outline-secondary rounded-pill mt-1 fw-bold">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Restablecer vista normal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bloque: Franja horizontal superior con los tres atributos diferenciales del taller -->
+            <section class="features-cream-band position-relative py-4 px-3 px-lg-5">
+                <div class="container py-2">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="feature-icon-box">
+                                    <img src="../assets/img/icono/Polera.png" alt="Confección a tu medida" class="feature-img">
+                                </div>
+                                <span class="feature-item-text">Confección a tu medida</span>
+                            </div>
                         </div>
 
-                        <img src="../assets/img/estudiantes.png" alt="Segunda imagen central" class="hero-center-bottom-img">
+                        <div class="col-12 col-md-4 d-flex justify-content-center">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="feature-icon-box">
+                                    <img src="../assets/img/icono/Cara.png" alt="Personalizado con tu logo" class="feature-img">
+                                </div>
+                                <span class="feature-item-text">Personalizado con tu logo</span>
+                            </div>
+                        </div>
 
-                        <div class="hero-layer-buttons d-flex flex-column flex-sm-row gap-3 gap-sm-4 mb-4 pb-2">
-                            <a href="previsualizador.html" class="btn btn-cta-dark rounded-pill">
-                                Personalizar en 2D
-                            </a>
-                            <a href="#seccion-carrusel-tarjetas" class="btn btn-cta-cream rounded-pill">
-                                Ver trabajos
-                            </a>
+                        <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="feature-icon-box">
+                                    <img src="../assets/img/icono/Like.png" alt="Calidad que se nota" class="feature-img">
+                                </div>
+                                <span class="feature-item-text">Calidad que se nota</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-            </div>
-
-            <!-- El siguiente par de controles gestiona el desplazamiento lateral entre las diapositivas de la portada -->
-            <button class="carousel-control-prev custom-arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Anterior">
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0"/>
-                </svg>
-            </button>
-            <button class="carousel-control-next custom-arrow" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Siguiente">
-                <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" viewBox="0 0 16 16">
-                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/>
-                </svg>
-            </button>
-
-            <!-- El siguiente botón flotante permite desplegar el cuadro de diálogo con ajustes de accesibilidad visual -->
-            <button id="btnAccesibilidadFlotante" class="btn-accesibilidad" type="button" aria-label="Opciones de accesibilidad" title="Opciones de Accesibilidad">
-                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="white" viewBox="0 0 16 16">
-                    <path d="M8 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M2.5 6.5A.5.5 0 0 1 3 6h10a.5.5 0 0 1 0 1H9.5v7a.5.5 0 0 1-1 0v-4h-1v4a.5.5 0 0 1-1 0V7H3a.5.5 0 0 1-.5-.5"/>
-                </svg>
-            </button>
-        </section>
-
-        <!-- El siguiente bloque define el menú flotante con herramientas de escala tipográfica, contraste y resaltado de controles -->
-        <div id="panelMenuAccesibilidad" class="accessibility-menu-panel d-none" role="dialog" aria-label="Herramientas de accesibilidad">
-            <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
-                <strong class="small text-uppercase">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> Accesibilidad
-                </strong>
-                <button type="button" id="btnCerrarAccesibilidad" class="btn-close btn-sm" aria-label="Cerrar menú accesibilidad"></button>
-            </div>
-            <div class="d-flex flex-column gap-2">
-                <button type="button" id="btnAccAumentarTexto" class="btn btn-acc-option">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> <span data-mb-acc-label="texto">Aumentar tamaño de texto</span>
-                </button>
-                <button type="button" id="btnAccModoOscuro" class="btn btn-acc-option">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg> Alternar Modo Oscuro / Contraste
-                </button>
-                <button type="button" id="btnAccResaltarBotones" class="btn btn-acc-option">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Resaltar enlaces y botones
-                </button>
-                <button type="button" id="btnAccRestablecer" class="btn btn-sm btn-outline-secondary rounded-pill mt-1 fw-bold">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon mb-icon-sm me-1" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg> Restablecer vista normal
-                </button>
-            </div>
-        </div>
-
-        <!-- La siguiente sección estructura la franja horizontal con los tres atributos diferenciales del taller -->
-        <section class="features-cream-band position-relative py-4 px-3 px-lg-5">
-            <div class="container py-2">
-                <div class="row g-4 align-items-center">
-                    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-start">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="feature-icon-box">
-                                <img src="../assets/img/icono/Polera.png" alt="Confección a tu medida" class="feature-img">
-                            </div>
-                            <span class="feature-item-text">Confección a tu medida</span>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-4 d-flex justify-content-center">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="feature-icon-box">
-                                <img src="../assets/img/icono/Cara.png" alt="Personalizado con tu logo" class="feature-img">
-                            </div>
-                            <span class="feature-item-text">Personalizado con tu logo</span>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-md-4 d-flex justify-content-center justify-content-md-end">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="feature-icon-box">
-                                <img src="../assets/img/icono/Like.png" alt="Calidad que se nota" class="feature-img">
-                            </div>
-                            <span class="feature-item-text">Calidad que se nota</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section> 
+            </section>
+        </div> 
 
         <!-- La siguiente sección presenta la reseña institucional del taller, sus líneas textiles y especialidades operativas -->
         <section id="quienes-somos" class="py-5 px-3 px-lg-5 section-white border-bottom">
@@ -566,7 +524,7 @@
     
     <!-- El siguiente bloque importa las bibliotecas de componentes interactivos y el controlador global de sesión e iconografía SVG -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=10"></script>
+    <script src="../assets/js/navbar-rol.js?v=11"></script>
 
     <!-- El siguiente bloque implementa la transición horizontal de carruseles y las utilidades interactivas de accesibilidad -->
     <script>

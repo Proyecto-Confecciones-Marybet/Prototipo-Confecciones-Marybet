@@ -33,6 +33,12 @@ const PERFILES_VALIDOS = [
     'Institución / Colegio',
 ];
 
+const MEDIOS_PAGO_VALIDOS = [
+    'Transferencia',
+    'Efectivo',
+    'Terminal POS',
+];
+
 /**
  * La siguiente constante enumera los estados operativos válidos dentro del flujo de confección y entrega al cliente.
  */
@@ -109,6 +115,9 @@ function inicializarTablaClientes(PDO $pdo): void {
         if (!in_array('historial_pedidos_json', $columnas, true)) {
             $pdo->exec("ALTER TABLE clientes ADD COLUMN historial_pedidos_json LONGTEXT DEFAULT NULL AFTER estado_trabajo");
         }
+        if (!in_array('medio_pago', $columnas, true)) {
+            $pdo->exec("ALTER TABLE clientes ADD COLUMN medio_pago ENUM('Transferencia', 'Efectivo', 'Terminal POS') NOT NULL DEFAULT 'Transferencia' AFTER abono_pagado");
+        }
         $pdo->exec("ALTER TABLE clientes MODIFY COLUMN tipo_trabajo VARCHAR(255) DEFAULT ''");
         $pdo->exec("ALTER TABLE clientes MODIFY COLUMN codigo_ficha VARCHAR(30) NOT NULL");
         $pdo->exec("ALTER TABLE clientes MODIFY COLUMN estado_trabajo VARCHAR(50) NOT NULL DEFAULT 'Pendiente'");
@@ -150,6 +159,7 @@ function formatearCliente(array $row): array {
         'fechaEntrega'      => $row['fecha_entrega'] ?: date('Y-m-d'),
         'total'             => (int)$row['valor_total'],
         'abono'             => (int)$row['abono_pagado'],
+        'medioPago'         => in_array(($row['medio_pago'] ?? ''), MEDIOS_PAGO_VALIDOS, true) ? $row['medio_pago'] : 'Transferencia',
         'estado'            => $row['estado_trabajo'] ?: 'Pendiente',
         'historialPedidos'  => is_array($historial) ? $historial : [],
     ];
@@ -532,8 +542,48 @@ function descontarCarritoInventario(
  * @param int|null $idUsuario Identificador del usuario autenticado que origina la operación.
  * @return string|null Código identificador de la orden de confección creada o actualizada.
  */
+/**
+ * Bloque: Sincronización de abonos y pagos con la tabla relacional transacciones_pago
+ */
+function sincronizarTransaccionPagoCliente(PDO $pdo, int $idOrden, int $montoTotal, int $abonoPagado, string $medioPago): void {
+    if ($idOrden <= 0 || $abonoPagado <= 0) {
+        return;
+    }
+    $medioValido = in_array($medioPago, MEDIOS_PAGO_VALIDOS, true) ? $medioPago : 'Transferencia';
+    try {
+        $stmtSuma = $pdo->prepare("SELECT COALESCE(SUM(monto), 0) FROM transacciones_pago WHERE id_orden = ?");
+        $stmtSuma->execute([$idOrden]);
+        $sumaRegistrada = (int)$stmtSuma->fetchColumn();
+
+        if ($abonoPagado > $sumaRegistrada) {
+            $diferencia = $abonoPagado - $sumaRegistrada;
+            $tipoPago = ($montoTotal > 0 && $abonoPagado >= $montoTotal)
+                ? 'Pago Completo'
+                : ($sumaRegistrada === 0 ? 'Anticipo' : 'Abono');
+
+            $insPago = $pdo->prepare("
+                INSERT INTO transacciones_pago (id_orden, monto, tipo_pago, medio_pago)
+                VALUES (?, ?, ?, ?)
+            ");
+            $insPago->execute([$idOrden, $diferencia, $tipoPago, $medioValido]);
+        } else {
+            $updMedio = $pdo->prepare("
+                UPDATE transacciones_pago
+                SET medio_pago = ?
+                WHERE id_orden = ?
+                ORDER BY id_transaccion DESC
+                LIMIT 1
+            ");
+            $updMedio->execute([$medioValido, $idOrden]);
+        }
+    } catch (Exception $e) {}
+}
+
 function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?string {
     $codigoOrdenObjetivo = !empty($datos['codigo_orden']) ? $datos['codigo_orden'] : $datos['codigo_ficha'];
+    $medioPagoOrden = in_array(($datos['medio_pago'] ?? ''), MEDIOS_PAGO_VALIDOS, true)
+        ? $datos['medio_pago']
+        : 'Transferencia';
 
     // El siguiente bloque localiza específicamente la orden por su código único para no sobrescribir pedidos históricos del mismo cliente.
     $stmtExiste = $pdo->prepare("
@@ -553,7 +603,7 @@ function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?s
     } catch (Exception $e) {}
     $perfilVenta = $datos['perfil'] ?? 'Particular';
 
-    // Si el vínculo existe previamente, esta sección actualiza sus importes, cantidades y etapa de confección.
+    // Si el vínculo existe previamente, esta sección actualiza sus importes, medio de pago, cantidades y etapa de confección.
     if ($orden) {
         $estabaEntregada = in_array((string)$orden['estado_orden'], ['Terminada', 'Entregado'], true);
         $pasaAEntregada = in_array($estadoOrden, ['Terminada', 'Entregado'], true) && !$estabaEntregada;
@@ -570,6 +620,7 @@ function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?s
                     aplica_tarifa_volumen = ?,
                     monto_total = ?,
                     anticipo_pagado = ?,
+                    medio_pago = ?,
                     estado_orden = ?{$clausulaFecha}
                 WHERE id_orden = ?
             ");
@@ -582,6 +633,7 @@ function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?s
                 $datos['tarifa_volumen'],
                 $datos['valor_total'],
                 $datos['abono_pagado'],
+                $medioPagoOrden,
                 $estadoOrden,
                 $orden['id_orden'],
             ]);
@@ -595,6 +647,7 @@ function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?s
                     aplica_tarifa_volumen = ?,
                     monto_total = ?,
                     anticipo_pagado = ?,
+                    medio_pago = ?,
                     estado_orden = ?{$clausulaFecha}
                 WHERE id_orden = ?
             ");
@@ -606,10 +659,12 @@ function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?s
                 $datos['tarifa_volumen'],
                 $datos['valor_total'],
                 $datos['abono_pagado'],
+                $medioPagoOrden,
                 $estadoOrden,
                 $orden['id_orden'],
             ]);
         }
+        sincronizarTransaccionPagoCliente($pdo, (int)$orden['id_orden'], (int)$datos['valor_total'], (int)$datos['abono_pagado'], $medioPagoOrden);
         return $orden['codigo_orden'];
     }
 
@@ -620,46 +675,51 @@ function sincronizarOrdenConfeccion(PDO $pdo, array $datos, ?int $idUsuario): ?s
                 (codigo_orden, id_cliente, id_usuario, nombre_cliente_institucion, perfil_venta, telefono_contacto,
                  descripcion_prenda, cantidad_prendas, aplica_tarifa_volumen, monto_total, anticipo_pagado,
                  medio_pago, estado_orden)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Transferencia', ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
-            $ins->execute([
-                $codigoOrdenObjetivo,
-                $datos['id_cliente'],
-                $idUsuario,
-                $datos['nombre_completo'],
-                $perfilVenta,
-                $datos['telefono'],
-                $datos['tipo_trabajo'],
-                $datos['total_unidades'],
-                $datos['tarifa_volumen'],
-                $datos['valor_total'],
-                $datos['abono_pagado'],
-                $estadoOrden,
-            ]);
-        } else {
-            $ins = $pdo->prepare("
-                INSERT INTO ordenes_confeccion
-                    (codigo_orden, id_cliente, id_usuario, nombre_cliente_institucion, telefono_contacto,
-                     descripcion_prenda, cantidad_prendas, aplica_tarifa_volumen, monto_total, anticipo_pagado,
-                     medio_pago, estado_orden)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Transferencia', ?)
-            ");
-            $ins->execute([
-                $codigoOrdenObjetivo,
-                $datos['id_cliente'],
-                $idUsuario,
-                $datos['nombre_completo'],
-                $datos['telefono'],
-                $datos['tipo_trabajo'],
-                $datos['total_unidades'],
-                $datos['tarifa_volumen'],
-                $datos['valor_total'],
-                $datos['abono_pagado'],
-                $estadoOrden,
-            ]);
-        }
+        $ins->execute([
+            $codigoOrdenObjetivo,
+            $datos['id_cliente'],
+            $idUsuario,
+            $datos['nombre_completo'],
+            $perfilVenta,
+            $datos['telefono'],
+            $datos['tipo_trabajo'],
+            $datos['total_unidades'],
+            $datos['tarifa_volumen'],
+            $datos['valor_total'],
+            $datos['abono_pagado'],
+            $medioPagoOrden,
+            $estadoOrden,
+        ]);
+    } else {
+        $ins = $pdo->prepare("
+            INSERT INTO ordenes_confeccion
+                (codigo_orden, id_cliente, id_usuario, nombre_cliente_institucion, telefono_contacto,
+                 descripcion_prenda, cantidad_prendas, aplica_tarifa_volumen, monto_total, anticipo_pagado,
+                 medio_pago, estado_orden)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ");
+        $ins->execute([
+            $codigoOrdenObjetivo,
+            $datos['id_cliente'],
+            $idUsuario,
+            $datos['nombre_completo'],
+            $datos['telefono'],
+            $datos['tipo_trabajo'],
+            $datos['total_unidades'],
+            $datos['tarifa_volumen'],
+            $datos['valor_total'],
+            $datos['abono_pagado'],
+            $medioPagoOrden,
+            $estadoOrden,
+        ]);
+    }
 
-        return $codigoOrdenObjetivo;
+    $nuevoIdOrden = (int)$pdo->lastInsertId();
+    sincronizarTransaccionPagoCliente($pdo, $nuevoIdOrden, (int)$datos['valor_total'], (int)$datos['abono_pagado'], $medioPagoOrden);
+
+    return $codigoOrdenObjetivo;
 }
 
 /**
@@ -757,6 +817,8 @@ if ($metodo === 'POST') {
         $fechaEntrega = normalizarFechaEntrega($entrada['fechaEntrega'] ?? null);
         $valorTotal   = max(0, (int)($entrada['total'] ?? 0));
         $abonoPagado  = max(0, (int)($entrada['abono'] ?? 0));
+        $medioPagoRaw = trim((string)($entrada['medioPago'] ?? 'Transferencia'));
+        $medioPago    = in_array($medioPagoRaw, MEDIOS_PAGO_VALIDOS, true) ? $medioPagoRaw : 'Transferencia';
         $sincronizar  = !empty($entrada['sincronizarDashboard']);
         $tarifaVol    = !empty($entrada['tarifaVolumen']) ? 1 : 0;
 
@@ -821,6 +883,7 @@ if ($metodo === 'POST') {
                         'tarifa_volumen'  => ((int)$clienteExistente['total_unidades'] >= 15) ? 1 : 0,
                         'valor_total'     => (int)$clienteExistente['valor_total'],
                         'abono_pagado'    => (int)$clienteExistente['abono_pagado'],
+                        'medio_pago'      => $clienteExistente['medio_pago'] ?? 'Transferencia',
                         'estado_trabajo'  => $clienteExistente['estado_trabajo'] ?: 'Entregado',
                     ], $idUsuario);
                 }
@@ -865,14 +928,14 @@ if ($metodo === 'POST') {
                     SET codigo_orden_activa = ?, nombre = ?, apellido = ?, telefono = ?, correo = ?, perfil = ?,
                         tipo_trabajo = ?, total_unidades = ?, carrito_json = ?, insumo_asociado = ?,
                         descripcion_trabajo = ?, medidas_json = ?, fecha_entrega = ?,
-                        valor_total = ?, abono_pagado = ?, estado_trabajo = ?, historial_pedidos_json = ?
+                        valor_total = ?, abono_pagado = ?, medio_pago = ?, estado_trabajo = ?, historial_pedidos_json = ?
                     WHERE id_cliente = ?
                 ");
                 $updNuevoPed->execute([
                     $nuevoCodigoOrden, $nombre, $apellido, $telefono, $correo, $perfil,
                     $tipoTrabajo, $totalUnidades, $carritoJson, $insumo,
                     $descripcion, $medidasJson, $fechaEntrega,
-                    $valorTotal, $abonoPagado, $estadoNuevoPedido, $historialJson,
+                    $valorTotal, $abonoPagado, $medioPago, $estadoNuevoPedido, $historialJson,
                     $idFinal,
                 ]);
 
@@ -889,6 +952,7 @@ if ($metodo === 'POST') {
                         'tarifa_volumen'  => $tarifaVol,
                         'valor_total'     => $valorTotal,
                         'abono_pagado'    => $abonoPagado,
+                        'medio_pago'      => $medioPago,
                         'estado_trabajo'  => $estadoNuevoPedido,
                     ], $idUsuario);
                 }
@@ -940,14 +1004,14 @@ if ($metodo === 'POST') {
                     SET nombre = ?, apellido = ?, telefono = ?, correo = ?, perfil = ?,
                         tipo_trabajo = ?, total_unidades = ?, carrito_json = ?, insumo_asociado = ?,
                         descripcion_trabajo = ?, medidas_json = ?, fecha_entrega = ?,
-                        valor_total = ?, abono_pagado = ?, estado_trabajo = ?
+                        valor_total = ?, abono_pagado = ?, medio_pago = ?, estado_trabajo = ?
                     WHERE id_cliente = ?
                 ");
                 $upd->execute([
                     $nombre, $apellido, $telefono, $correo, $perfil,
                     $tipoTrabajo, $totalUnidades, $carritoJson, $insumo,
                     $descripcion, $medidasJson, $fechaEntrega,
-                    $valorTotal, $abonoPagado, $estadoTrabajo,
+                    $valorTotal, $abonoPagado, $medioPago, $estadoTrabajo,
                     $idEdicion,
                 ]);
 
@@ -966,20 +1030,28 @@ if ($metodo === 'POST') {
                         'tarifa_volumen'  => $tarifaVol,
                         'valor_total'     => $valorTotal,
                         'abono_pagado'    => $abonoPagado,
+                        'medio_pago'      => $medioPago,
                         'estado_trabajo'  => $estadoTrabajo,
                     ], $idUsuario);
                 } else {
                     $updOrden = $pdo->prepare("
                         UPDATE ordenes_confeccion
-                        SET monto_total = ?, anticipo_pagado = ?, estado_orden = ?
+                        SET monto_total = ?, anticipo_pagado = ?, medio_pago = ?, estado_orden = ?
                         WHERE codigo_orden = ?
                     ");
                     $updOrden->execute([
                         $valorTotal,
                         $abonoPagado,
+                        $medioPago,
                         MAPA_ESTADO_ORDEN[$estadoTrabajo] ?? 'Pendiente',
                         $codigoOrdenActiva,
                     ]);
+                    $stmtOrdId = $pdo->prepare("SELECT id_orden FROM ordenes_confeccion WHERE codigo_orden = ? LIMIT 1");
+                    $stmtOrdId->execute([$codigoOrdenActiva]);
+                    $idOrdExist = (int)$stmtOrdId->fetchColumn();
+                    if ($idOrdExist > 0) {
+                        sincronizarTransaccionPagoCliente($pdo, $idOrdExist, $valorTotal, $abonoPagado, $medioPago);
+                    }
                 }
 
                 registrarAuditoria($pdo, $idUsuario, 'ACTUALIZAR_CLIENTE', 'Clientes', "Ficha {$codigoFicha} ({$nombreCompleto}) actualizada.");
@@ -1004,13 +1076,13 @@ if ($metodo === 'POST') {
                 INSERT INTO clientes
                     (codigo_ficha, codigo_orden_activa, nombre, apellido, telefono, correo, perfil, tipo_trabajo,
                      total_unidades, carrito_json, insumo_asociado, descripcion_trabajo,
-                     medidas_json, fecha_entrega, valor_total, abono_pagado, estado_trabajo, historial_pedidos_json)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]')
+                     medidas_json, fecha_entrega, valor_total, abono_pagado, medio_pago, estado_trabajo, historial_pedidos_json)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '[]')
             ");
             $ins->execute([
                 $codigoFicha, $codigoFicha, $nombre, $apellido, $telefono, $correo, $perfil, $tipoTrabajo,
                 $totalUnidades, $carritoJson, $insumo, $descripcion,
-                $medidasJson, $fechaEntrega, $valorTotal, $abonoPagado, $estadoInicial,
+                $medidasJson, $fechaEntrega, $valorTotal, $abonoPagado, $medioPago, $estadoInicial,
             ]);
             $idFinal = (int)$pdo->lastInsertId();
 
@@ -1027,6 +1099,7 @@ if ($metodo === 'POST') {
                     'tarifa_volumen'  => $tarifaVol,
                     'valor_total'     => $valorTotal,
                     'abono_pagado'    => $abonoPagado,
+                    'medio_pago'      => $medioPago,
                     'estado_trabajo'  => $estadoInicial,
                 ], $idUsuario);
             }
@@ -1116,6 +1189,7 @@ if ($metodo === 'POST') {
                 'tarifa_volumen'  => ((int)$cli['total_unidades'] >= 15) ? 1 : 0,
                 'valor_total'     => (int)$cli['valor_total'],
                 'abono_pagado'    => $abonoEfectivo,
+                'medio_pago'      => $cli['medio_pago'] ?? 'Transferencia',
                 'estado_trabajo'  => $estado,
             ], $idUsuario);
 
@@ -1152,7 +1226,7 @@ if ($metodo === 'POST') {
             responderJSON(['exito' => false, 'mensaje' => 'ID de cliente no válido.'], 400);
         }
 
-        $stmt = $pdo->prepare("SELECT id_cliente, codigo_ficha, codigo_orden_activa, valor_total FROM clientes WHERE id_cliente = ? LIMIT 1");
+        $stmt = $pdo->prepare("SELECT id_cliente, codigo_ficha, codigo_orden_activa, valor_total, medio_pago FROM clientes WHERE id_cliente = ? LIMIT 1");
         $stmt->execute([$idCliente]);
         $cli = $stmt->fetch();
 
@@ -1161,19 +1235,28 @@ if ($metodo === 'POST') {
         }
 
         $total = isset($entrada['total']) ? max(0, (int)$entrada['total']) : (int)$cli['valor_total'];
+        $medioPagoReq = trim((string)($entrada['medioPago'] ?? ($cli['medio_pago'] ?? 'Transferencia')));
+        $medioPago = in_array($medioPagoReq, MEDIOS_PAGO_VALIDOS, true) ? $medioPagoReq : 'Transferencia';
         $codigoOrdenActiva = !empty($cli['codigo_orden_activa']) ? $cli['codigo_orden_activa'] : $cli['codigo_ficha'];
 
         $pdo->beginTransaction();
         try {
-            $upd = $pdo->prepare("UPDATE clientes SET valor_total = ?, abono_pagado = ? WHERE id_cliente = ?");
-            $upd->execute([$total, $abono, $idCliente]);
+            $upd = $pdo->prepare("UPDATE clientes SET valor_total = ?, abono_pagado = ?, medio_pago = ? WHERE id_cliente = ?");
+            $upd->execute([$total, $abono, $medioPago, $idCliente]);
 
             $updOrden = $pdo->prepare("
                 UPDATE ordenes_confeccion
-                SET monto_total = ?, anticipo_pagado = ?
+                SET monto_total = ?, anticipo_pagado = ?, medio_pago = ?
                 WHERE codigo_orden = ?
             ");
-            $updOrden->execute([$total, $abono, $codigoOrdenActiva]);
+            $updOrden->execute([$total, $abono, $medioPago, $codigoOrdenActiva]);
+
+            $stmtOrdId = $pdo->prepare("SELECT id_orden FROM ordenes_confeccion WHERE codigo_orden = ? LIMIT 1");
+            $stmtOrdId->execute([$codigoOrdenActiva]);
+            $idOrdenPago = (int)$stmtOrdId->fetchColumn();
+            if ($idOrdenPago > 0) {
+                sincronizarTransaccionPagoCliente($pdo, $idOrdenPago, $total, $abono, $medioPago);
+            }
 
             registrarAuditoria(
                 $pdo,

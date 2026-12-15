@@ -568,8 +568,16 @@ if ($metodo === 'POST') {
         $tipo     = trim($entrada['tipo'] ?? 'Franela');
         $calidad  = trim($entrada['calidad'] ?? 'Estándar Escolar / Deportiva');
 
-        $upd = $pdo->prepare("UPDATE insumos SET tipo_categoria = ?, calidad_tela = ? WHERE id_insumo = ?");
-        $upd->execute([$tipo, $calidad, $idInsumo]);
+        if (!empty($entrada['color'])) {
+            $color  = trim((string)$entrada['color']);
+            $hexRaw = trim((string)($entrada['hex'] ?? '#1b2a4a'));
+            $hex    = preg_match('/^#[0-9a-fA-F]{3,6}$/', $hexRaw) ? $hexRaw : '#1b2a4a';
+            $upd = $pdo->prepare("UPDATE insumos SET tipo_categoria = ?, calidad_tela = ?, color = ?, hex_color = ? WHERE id_insumo = ?");
+            $upd->execute([$tipo, $calidad, $color, $hex, $idInsumo]);
+        } else {
+            $upd = $pdo->prepare("UPDATE insumos SET tipo_categoria = ?, calidad_tela = ? WHERE id_insumo = ?");
+            $upd->execute([$tipo, $calidad, $idInsumo]);
+        }
         responderJSON(['exito' => true]);
     }
 

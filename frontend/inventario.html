@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Inventario de Taller y Prendas (ERP)</title>
     <!-- El siguiente bloque vincula las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
 </head>
 <body class="bg-previsualizador">
 
@@ -158,7 +158,7 @@
 
             <!-- El siguiente bloque dispone las pestañas principales de sección, los accesos a modales y las alertas de stock -->
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-                <div class="d-flex flex-wrap align-items-center">
+                <div class="d-flex flex-wrap align-items-center gap-3">
                     <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex flex-shrink-0">
                         <button type="button" id="btnTabInsumos" class="shadcn-tab-btn rounded-pill active px-3 py-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M7 5v14"/><path d="M17 5v14"/><ellipse cx="12" cy="19" rx="7" ry="2.5"/><line x1="7" y1="9.5" x2="17" y2="9.5"/><line x1="7" y1="14.5" x2="17" y2="14.5"/></svg>Telas, Hilos y Cierres
@@ -169,7 +169,7 @@
                     </div>
 
                     <div class="mb-toolbar-actions mt-2 mt-xl-0">
-                        <div id="controlesHeaderInsumos" class="d-flex flex-wrap align-items-center gap-2">
+                        <div id="controlesHeaderInsumos" class="d-flex flex-wrap align-items-center gap-3">
                             <button type="button" id="btnAbrirModalAlertas" class="btn btn-marybet-primary rounded-pill px-4 py-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>Modificar Alertas
                                 <span class="help-q-mark" tabindex="0" data-help="Configura el stock mínimo crítico (en metros o unidades) para cada tela, hilo o cierre.">?</span>
@@ -417,7 +417,12 @@
                                         </select>
                                     </div>
                                     <div class="col-12">
-                                        <label for="editarCalidadInsumo" class="small fw-bold mb-1" style="color: #060407;">Calidad (Fluido / Antifluido):</label>
+                                        <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <label for="editarCalidadInsumo" class="small fw-bold mb-0" style="color: #060407;">Calidad de Tela:</label>
+                                            <button type="button" id="btnToggleNuevaCalidadPanel" class="btn btn-link btn-sm p-0 text-decoration-none fw-bold" style="font-size: 0.74rem; color: var(--color-cafe);">
+                                                + Agregar calidad
+                                            </button>
+                                        </div>
                                         <select id="editarCalidadInsumo" class="form-select form-select-sm">
                                             <option value="Estándar Escolar / Deportiva">Estándar Escolar / Deportiva</option>
                                             <option value="Antifluido (Trajes Clínicos)">Antifluido (Trajes Clínicos)</option>
@@ -425,6 +430,12 @@
                                             <option value="Impermeable Engomada">Impermeable Engomada</option>
                                             <option value="N/A (Hilo o Cierre)">N/A (Hilo o Cierre)</option>
                                         </select>
+                                        <div id="boxAgregarCalidadPanel" class="mt-2 p-2 rounded-3 border bg-light d-none">
+                                            <div class="d-flex align-items-center gap-1">
+                                                <input type="text" id="inputNuevaCalidadPanel" class="form-control form-control-sm" placeholder="Ej: Polar Térmico / Algodón Peinado">
+                                                <button type="button" id="btnConfirmarCalidadPanel" class="btn btn-sm btn-marybet-crema rounded-pill px-3 fw-bold">Agregar</button>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="col-12 mt-2">
                                         <button type="button" id="btnGuardarClasificacionInsumo" class="btn btn-sm btn-marybet-primary w-100 rounded-pill py-1">
@@ -870,7 +881,12 @@
                                 </select>
                             </div>
                             <div class="col-12 col-sm-4">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Calidad de Tela</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label small fw-bold mb-0" style="color: #060407;">Calidad de Tela</label>
+                                    <button type="button" id="btnToggleNuevaCalidadModal" class="btn btn-link btn-sm p-0 text-decoration-none fw-bold" style="font-size: 0.73rem; color: var(--color-cafe);">
+                                        + Calidad
+                                    </button>
+                                </div>
                                 <select id="nuevoCalidadTela" class="form-select form-select-sm">
                                     <option value="Estándar Escolar / Deportiva" selected>Estándar Escolar / Deportiva</option>
                                     <option value="Antifluido (Trajes Clínicos)">Antifluido (Trajes Clínicos)</option>
@@ -879,31 +895,67 @@
                                     <option value="N/A (Hilo o Cierre)">N/A (Hilo o Cierre)</option>
                                 </select>
                             </div>
+                            <div id="boxAgregarCalidadModal" class="col-12 d-none">
+                                <div class="p-2 rounded-3 border sirve-para-box d-flex flex-wrap align-items-center gap-2">
+                                    <span class="small fw-bold text-dark-adaptive">Nueva calidad de tela:</span>
+                                    <input type="text" id="inputNuevaCalidadModal" class="form-control form-control-sm flex-grow-1" style="min-width: 180px;" placeholder="Ej: Gabardina Escolar / Polar Antipeeling">
+                                    <button type="button" id="btnConfirmarCalidadModal" class="btn btn-sm btn-marybet-primary rounded-pill px-3">Agregar calidad</button>
+                                </div>
+                            </div>
                             <div class="col-12">
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;">Nombre Específico del Insumo</label>
-                                <input type="text" id="nuevoNombreTela" class="form-control form-control-sm" placeholder="Ej: Taslan Engomada Impermeable / Piqué Algodón / Cierre 65cm" required>
+                                <input type="text" id="nuevoNombreTela" class="form-control form-control-sm" placeholder="Ej: Taslan Engomada Impermeable / Piqué Algodón / Cierre 65cm / Botón Escolar" required>
                             </div>
                             <div class="col-6 col-sm-5">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Nombre del Color</label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label small fw-bold mb-0" style="color: #060407;">Nombre del Color</label>
+                                    <button type="button" id="btnToggleNuevoColorModal" class="btn btn-link btn-sm p-0 text-decoration-none fw-bold" style="font-size: 0.73rem; color: var(--color-cafe);">
+                                        + Nuevo color
+                                    </button>
+                                </div>
                                 <select id="nuevoNombreColor" class="form-select form-select-sm">
-                                    <option value="Azul Marino">Azul Marino</option>
-                                    <option value="Negro">Negro</option>
-                                    <option value="Blanco">Blanco</option>
-                                    <option value="Burdeo">Burdeo</option>
-                                    <option value="Verde Botella">Verde Botella</option>
-                                    <option value="Celeste Clínico">Celeste Clínico</option>
-                                    <option value="Amarillo Crema">Amarillo Crema / Dorado</option>
-                                    <option value="Gris Melange">Gris Melange / Plata</option>
-                                    <option value="Rojo Institucional">Rojo Institucional</option>
+                                    <option value="Azul Marino" data-hex="#1b2a4a">Azul Marino</option>
+                                    <option value="Negro" data-hex="#121214">Negro</option>
+                                    <option value="Blanco" data-hex="#f8f9fa">Blanco</option>
+                                    <option value="Burdeo" data-hex="#6b1529">Burdeo</option>
+                                    <option value="Verde Botella" data-hex="#154734">Verde Botella</option>
+                                    <option value="Celeste Clínico" data-hex="#5aa9e6">Celeste Clínico</option>
+                                    <option value="Amarillo Crema" data-hex="#fbe292">Amarillo Crema / Dorado</option>
+                                    <option value="Gris Melange" data-hex="#8d949e">Gris Melange / Plata</option>
+                                    <option value="Rojo Institucional" data-hex="#c1121f">Rojo Institucional</option>
                                 </select>
                             </div>
                             <div class="col-6 col-sm-3">
-                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Color Visual</label>
-                                <input type="color" id="nuevoHexColor" value="#1b2a4a" class="form-control form-control-color w-100">
+                                <label class="form-label small fw-bold mb-1" style="color: #060407;">Paleta Color</label>
+                                <input type="color" id="nuevoHexColor" value="#1b2a4a" class="form-control form-control-color w-100" title="Selecciona el tono exacto en la paleta">
                             </div>
                             <div class="col-12 col-sm-4">
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;" id="labelCantidadModal">Metros Iniciales</label>
                                 <input type="number" id="nuevoMetros" class="form-control form-control-sm" min="1" value="50" required>
+                            </div>
+                            <!-- Bloque: Creación dinámica de nuevos colores con nombre textual y paleta cromática -->
+                            <div id="boxAgregarColorModal" class="col-12 d-none">
+                                <div class="p-2 px-3 rounded-3 border sirve-para-box">
+                                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                        <span class="small fw-bold text-dark-adaptive">Agregar nuevo color:</span>
+                                        <input type="text" id="inputNuevoColorTextoModal" class="form-control form-control-sm flex-grow-1" style="min-width: 150px;" placeholder="Nombre (ej: Azul Rey, Terracota, Lila)">
+                                        <input type="color" id="inputNuevoColorHexModal" value="#2563eb" class="form-control form-control-color" style="width: 44px; height: 32px;" title="Abrir selector de paleta de colores">
+                                        <button type="button" id="btnConfirmarNuevoColorModal" class="btn btn-sm btn-marybet-primary rounded-pill px-3">Agregar a colores</button>
+                                    </div>
+                                    <div class="d-flex flex-wrap align-items-center gap-1">
+                                        <small class="fw-bold me-1 subtitle-adaptive">Paleta rápida:</small>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#1d4ed8" data-swatch-nombre="Azul Rey" style="background-color:#1d4ed8;" title="Azul Rey"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#0f766e" data-swatch-nombre="Verde Petróleo" style="background-color:#0f766e;" title="Verde Petróleo"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#15803d" data-swatch-nombre="Verde Esmeralda" style="background-color:#15803d;" title="Verde Esmeralda"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#ca8a04" data-swatch-nombre="Mostaza Dorado" style="background-color:#ca8a04;" title="Mostaza Dorado"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#ea580c" data-swatch-nombre="Terracota / Naranjo" style="background-color:#ea580c;" title="Terracota / Naranjo"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#be185d" data-swatch-nombre="Fucsia / Rosado" style="background-color:#be185d;" title="Fucsia / Rosado"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#6d28d9" data-swatch-nombre="Morado / Lila" style="background-color:#6d28d9;" title="Morado / Lila"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#57534e" data-swatch-nombre="Gris Marengo" style="background-color:#57534e;" title="Gris Marengo"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#78350f" data-swatch-nombre="Café Chocolate" style="background-color:#78350f;" title="Café Chocolate"></button>
+                                        <button type="button" class="mb-color-swatch-btn" data-swatch-hex="#d6c7a9" data-swatch-nombre="Beige Arena" style="background-color:#d6c7a9;" title="Beige Arena"></button>
+                                    </div>
+                                </div>
                             </div>
                             <div class="col-12">
                                 <label class="form-label small fw-bold mb-1" style="color: #060407;">Descripción y Gasto Promedio</label>
@@ -1081,10 +1133,10 @@
                 </div>
             </div>
 
-            <!-- El siguiente cuadro modal permite ajustar los umbrales mínimos de reposición por insumo -->
+            <!-- Bloque: Modal compacto y centrado para configurar límites de alerta de stock con buscador de insumos -->
             <div id="modalConfigurarAlertas" class="custom-modal-backdrop d-none">
-                <div class="custom-modal-card modal-alertas-size p-4 rounded-4 shadow-lg">
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                <div class="custom-modal-card modal-alertas-size modal-alertas-compact p-4 rounded-4 shadow-lg">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom gap-3">
                         <div>
                             <span class="section-eyebrow" style="font-size: 0.75rem;">Prevención de Quiebres de Stock</span>
                             <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif; color: #060407;">
@@ -1094,30 +1146,25 @@
                         <button type="button" id="btnCerrarModalAlertas" class="btn-close" aria-label="Cerrar ventana"></button>
                     </div>
 
-                    <div class="p-3 rounded-3 mb-3 sirve-para-box" style="color: #060407;">
-                        <strong class="d-block small mb-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>¿Qué sucede al modificar estos números?
-                        </strong>
-                        <p class="small mb-1">
-                            El número que configures corresponde al <strong>Umbral de Stock Crítico</strong> de cada tela (en metros) o hilo/cierre (en unidades):
-                        </p>
-                        <ul class="small mb-0 ps-3">
-                            <li><strong>Alerta Roja (Stock Crítico):</strong> Se activará cuando la cantidad disponible sea <strong>igual o menor</strong> al número que indiques.</li>
-                            <li><strong>Alerta Amarilla (Stock Medio):</strong> Se activará preventivamente cuando el stock esté entre el mínimo y el <strong>doble</strong> de ese número.</li>
-                            <li><strong>Estado Óptimo (Verde):</strong> Cuando el stock supere el doble del mínimo configurado.</li>
-                        </ul>
+                    <div class="p-2 px-3 rounded-3 mb-3 sirve-para-box small" style="color: #060407;">
+                        <strong>Umbral crítico:</strong> Alerta Roja cuando el stock sea igual o menor al mínimo; Amarilla hasta el doble del mínimo; Verde sobre ese valor.
                     </div>
 
-                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
-                        <span class="small fw-bold" style="color: #060407;">Ajusta con los controles o escribe el mínimo para cada insumo:</span>
+                    <!-- Bloque: Buscador de tela, hilo, botón o cierre específico y aplicación global opcional -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <div class="search-pill-box d-flex align-items-center px-3 py-1 flex-grow-1" style="max-width: 340px;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-2 flex-shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="inputBuscarUmbralInsumo" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Buscar tela, hilo, botón o cierre...">
+                        </div>
+
                         <div class="d-flex align-items-center gap-2">
-                            <small class="fw-bold" style="color: #5B4A30;">Aplicar a todas las telas:</small>
-                            <input type="number" id="inputUmbralGlobalTelas" class="form-control form-control-sm text-center" style="width: 75px;" min="1" max="500" placeholder="20">
+                            <small class="fw-bold text-nowrap" style="color: #5B4A30;">Todas las telas:</small>
+                            <input type="number" id="inputUmbralGlobalTelas" class="form-control form-control-sm text-center" style="width: 68px;" min="1" max="500" placeholder="20">
                             <button type="button" id="btnAplicarGlobalTelas" class="btn btn-sm btn-marybet-crema rounded-pill px-3">Aplicar</button>
                         </div>
                     </div>
 
-                    <div id="listaInputsUmbrales" class="alert-thresholds-scroll pe-1"></div>
+                    <div id="listaInputsUmbrales" class="mb-tabla-alertas-wrap"></div>
 
                     <div class="d-flex justify-content-end gap-2 mt-4 pt-2 border-top">
                         <button type="button" id="btnCancelarAlertas" class="btn btn-sm btn-outline-secondary rounded-pill px-3 fw-bold">Cancelar</button>
@@ -1237,7 +1284,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=10"></script>
+    <script src="../assets/js/navbar-rol.js?v=11"></script>
 
     <!-- =================================================================
          CONTROLADOR DEL SISTEMA ERP DE INVENTARIO, PRENDAS Y KARDEX
@@ -2306,6 +2353,7 @@
                     else if (tipoFiltro === 'solo_cierres') coincideTipo = t.clase === 'cierre';
                     else if (tipoFiltro === 'calidad_antifluido') coincideTipo = calidadItem.includes('antifluido');
                     else if (tipoFiltro === 'calidad_fluido') coincideTipo = calidadItem === 'fluido';
+                    else if (tipoFiltro.startsWith('calidad_custom:')) coincideTipo = calidadItem === tipoFiltro.slice('calidad_custom:'.length).toLowerCase();
                     else if (tipoFiltro !== 'todos') coincideTipo = t.tipo === tipoFiltro;
 
                     const coincideColor = colorFiltro === 'todos' || t.color === colorFiltro;
@@ -2431,44 +2479,99 @@
                 }, 100);
             }
 
+            // Bloque: Renderizado de tabla centrada y compacta de umbrales mínimos con buscador y controles (- / +)
             const modalAlertas = document.getElementById('modalConfigurarAlertas');
             const listaInputsUmbrales = document.getElementById('listaInputsUmbrales');
+            const inputBuscarUmbralInsumo = document.getElementById('inputBuscarUmbralInsumo');
+
+            function filtrarFilasTablaUmbrales() {
+                if (!listaInputsUmbrales) return;
+                const termino = (inputBuscarUmbralInsumo ? inputBuscarUmbralInsumo.value : '').trim().toLowerCase();
+                let visibles = 0;
+                listaInputsUmbrales.querySelectorAll('tr[data-busqueda-umbral]').forEach(tr => {
+                    const texto = tr.getAttribute('data-busqueda-umbral') || '';
+                    const coincide = termino === '' || texto.includes(termino);
+                    tr.classList.toggle('d-none', !coincide);
+                    if (coincide) visibles++;
+                });
+                const filaVacia = listaInputsUmbrales.querySelector('#filaSinCoincidenciaUmbral');
+                if (filaVacia) {
+                    filaVacia.classList.toggle('d-none', visibles > 0);
+                }
+            }
+
+            if (inputBuscarUmbralInsumo) {
+                inputBuscarUmbralInsumo.addEventListener('input', filtrarFilasTablaUmbrales);
+            }
 
             function abrirModalConfiguracionAlertas() {
                 listaInputsUmbrales.innerHTML = '';
+                if (inputBuscarUmbralInsumo) inputBuscarUmbralInsumo.value = '';
+
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                const tabla = document.createElement('table');
+                tabla.className = 'mb-tabla-alertas-compacta';
+                tabla.innerHTML = `
+                    <thead>
+                        <tr>
+                            <th>Insumo / Color</th>
+                            <th class="text-center">Stock Actual</th>
+                            <th class="text-center">Mínimo Alerta</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                `;
+                const tbody = tabla.querySelector('tbody');
 
                 catalogoTelas.forEach(item => {
-                    const unidad = item.clase === 'hilo' ? 'hilos' : (item.clase === 'cierre' ? 'cierres' : 'metros');
+                    const unidad = item.clase === 'hilo' ? 'uds.' : (item.clase === 'cierre' ? 'uds.' : 'm');
                     const nivelActual = obtenerEstadoStock(item);
                     const badgeEstado = nivelActual === 'critico'
-                        ? `<span class="badge bg-danger d-inline-flex align-items-center">${iconoStockSVG('critico')} Crítico</span>`
+                        ? `<span class="badge bg-danger ms-1">Crítico</span>`
                         : (nivelActual === 'medio'
-                            ? `<span class="badge bg-warning text-dark d-inline-flex align-items-center">${iconoStockSVG('medio')} Medio</span>`
-                            : `<span class="badge bg-success d-inline-flex align-items-center">${iconoStockSVG('alto')} Óptimo</span>`);
+                            ? `<span class="badge bg-warning text-dark ms-1">Medio</span>`
+                            : `<span class="badge bg-success ms-1">Óptimo</span>`);
 
-                    const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
                     const hexSeguro = (window.marybetColorHexSeguro || (h => h))(item.hex);
-                    const fila = document.createElement('div');
-                    fila.className = 'p-2 px-3 mb-2 rounded-3 border d-flex flex-wrap justify-content-between align-items-center gap-2 bg-white';
-                    fila.innerHTML = `
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="notif-color-dot" style="background-color: ${hexSeguro};"></span>
-                            <div>
-                                <strong class="small d-block" style="color: #060407;">${esc(item.nombre)} (${esc(item.color)})</strong>
-                                <small style="color: #5B4A30; font-weight: 600;">Stock actual: <strong>${esc(formatearCantidad(item, true))}</strong> ${badgeEstado}</small>
+                    const claveBusqueda = `${item.nombre} ${item.color} ${item.tipo} ${item.codigo} ${item.clase} ${item.calidad || ''}`.toLowerCase();
+
+                    const tr = document.createElement('tr');
+                    tr.setAttribute('data-busqueda-umbral', claveBusqueda);
+                    tr.innerHTML = `
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="notif-color-dot flex-shrink-0" style="background-color: ${hexSeguro};"></span>
+                                <div>
+                                    <strong class="small d-block">${esc(item.nombre)}</strong>
+                                    <small class="subtitle-adaptive">${esc(item.color)} • ${esc(item.codigo)}</small>
+                                </div>
                             </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 ms-auto">
-                            <label class="small fw-bold mb-0" style="color: #060407;">Mínimo (${unidad}):</label>
-                            <div class="input-group input-group-sm" style="width: 130px;">
-                                <button type="button" class="btn btn-marybet-crema btn-step-threshold" data-id="${Number(item.id) || 0}" data-step="-1">${window.marybetIcono('minus', 12)}</button>
-                                <input type="number" class="form-control text-center input-umbral-item" data-id="${Number(item.id) || 0}" data-clase="${esc(item.clase)}" min="1" max="500" value="${Number(item.minimo) || 1}">
-                                <button type="button" class="btn btn-marybet-crema btn-step-threshold" data-id="${Number(item.id) || 0}" data-step="1">${window.marybetIcono('plus', 12)}</button>
+                        </td>
+                        <td class="text-center">
+                            <span class="small fw-bold">${esc(formatearCantidad(item, true))}</span>
+                            ${badgeEstado}
+                        </td>
+                        <td class="text-center">
+                            <div class="d-inline-flex align-items-center gap-1">
+                                <div class="mb-stepper-minimo">
+                                    <button type="button" class="mb-stepper-btn btn-step-threshold" data-id="${Number(item.id) || 0}" data-step="-1" aria-label="Disminuir mínimo">−</button>
+                                    <input type="number" class="form-control form-control-sm input-umbral-item" data-id="${Number(item.id) || 0}" data-clase="${esc(item.clase)}" min="1" max="500" value="${Number(item.minimo) || 1}">
+                                    <button type="button" class="mb-stepper-btn btn-step-threshold" data-id="${Number(item.id) || 0}" data-step="1" aria-label="Aumentar mínimo">+</button>
+                                </div>
+                                <small class="fw-bold subtitle-adaptive">${unidad}</small>
                             </div>
-                        </div>
+                        </td>
                     `;
-                    listaInputsUmbrales.appendChild(fila);
+                    tbody.appendChild(tr);
                 });
+
+                const trVacio = document.createElement('tr');
+                trVacio.id = 'filaSinCoincidenciaUmbral';
+                trVacio.className = 'd-none';
+                trVacio.innerHTML = `<td colspan="3" class="text-center py-3 small subtitle-adaptive">No se encontraron insumos con ese término de búsqueda.</td>`;
+                tbody.appendChild(trVacio);
+
+                listaInputsUmbrales.appendChild(tabla);
 
                 listaInputsUmbrales.querySelectorAll('.btn-step-threshold').forEach(btn => {
                     btn.addEventListener('click', function () {
@@ -2638,8 +2741,10 @@
 
                 const selectEditarCat = document.getElementById('editarCategoriaInsumo');
                 const selectEditarCal = document.getElementById('editarCalidadInsumo');
+                const calObjetivo = item.calidad || (esUnidad ? 'N/A (Hilo o Cierre)' : 'Estándar Escolar / Deportiva');
+                asegurarOpcionCalidadEnSelectores(calObjetivo);
                 selectEditarCat.value = item.tipo;
-                selectEditarCal.value = item.calidad || (esUnidad ? 'N/A (Hilo o Cierre)' : 'Estándar Escolar / Deportiva');
+                selectEditarCal.value = calObjetivo;
 
                 if (esUnidad) {
                     const nombreUnidad = esCierre ? 'cierres' : 'hilos';
@@ -2853,6 +2958,191 @@
             const selectClaseInsumo = document.getElementById('nuevoClaseInsumo');
             const labelCantidadModal = document.getElementById('labelCantidadModal');
 
+            // =========================================================================
+            // Bloque: Gestión dinámica y persistente de Colores (con paleta) y Calidades de Tela
+            // =========================================================================
+            const CLAVE_COLORES_CUSTOM = 'marybet_colores_custom_v1';
+            const CLAVE_CALIDADES_CUSTOM = 'marybet_calidades_custom_v1';
+
+            function leerListaStorage(clave) {
+                try {
+                    const arr = JSON.parse(localStorage.getItem(clave) || '[]');
+                    return Array.isArray(arr) ? arr : [];
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function asegurarOpcionColorEnSelectores(nombreColor, hexColor = '#1b2a4a', seleccionarEnModal = false) {
+                const nombre = String(nombreColor || '').trim();
+                if (!nombre) return;
+                const hex = (window.marybetColorHexSeguro || (h => h))(hexColor, '#1b2a4a');
+
+                ['nuevoNombreColor', 'filtroColor'].forEach(idSel => {
+                    const sel = document.getElementById(idSel);
+                    if (!sel) return;
+                    let optExistente = Array.from(sel.options).find(o => o.value.toLowerCase() === nombre.toLowerCase());
+                    if (!optExistente) {
+                        optExistente = document.createElement('option');
+                        optExistente.value = nombre;
+                        optExistente.textContent = nombre;
+                        sel.appendChild(optExistente);
+                    }
+                    if (idSel === 'nuevoNombreColor') {
+                        optExistente.setAttribute('data-hex', hex);
+                        if (seleccionarEnModal) {
+                            sel.value = optExistente.value;
+                            const inpHex = document.getElementById('nuevoHexColor');
+                            if (inpHex) inpHex.value = hex;
+                        }
+                    }
+                });
+            }
+
+            function asegurarOpcionCalidadEnSelectores(nombreCalidad, idSelectorSeleccionar = '') {
+                const calidad = String(nombreCalidad || '').trim();
+                if (!calidad) return;
+
+                ['nuevoCalidadTela', 'editarCalidadInsumo'].forEach(idSel => {
+                    const sel = document.getElementById(idSel);
+                    if (!sel) return;
+                    let opt = Array.from(sel.options).find(o => o.value.toLowerCase() === calidad.toLowerCase());
+                    if (!opt) {
+                        opt = document.createElement('option');
+                        opt.value = calidad;
+                        opt.textContent = calidad;
+                        sel.appendChild(opt);
+                    }
+                    if (idSelectorSeleccionar === idSel) {
+                        sel.value = opt.value;
+                    }
+                });
+
+                const filtroTipo = document.getElementById('filtroTipoTela');
+                if (filtroTipo && !calidad.startsWith('N/A')) {
+                    const valFiltro = 'calidad_custom:' + calidad;
+                    const yaEsta = Array.from(filtroTipo.options).some(o =>
+                        o.value.toLowerCase() === valFiltro.toLowerCase() ||
+                        (calidad.toLowerCase().includes('antifluido') && o.value === 'calidad_antifluido') ||
+                        (calidad.toLowerCase() === 'fluido' && o.value === 'calidad_fluido')
+                    );
+                    if (!yaEsta) {
+                        const optF = document.createElement('option');
+                        optF.value = valFiltro;
+                        optF.textContent = 'Calidad: ' + calidad;
+                        filtroTipo.appendChild(optF);
+                    }
+                }
+            }
+
+            function sincronizarOpcionesDinamicasInventario() {
+                leerListaStorage(CLAVE_COLORES_CUSTOM).forEach(c => {
+                    if (c && c.nombre) asegurarOpcionColorEnSelectores(c.nombre, c.hex || '#1b2a4a', false);
+                });
+                leerListaStorage(CLAVE_CALIDADES_CUSTOM).forEach(cal => {
+                    asegurarOpcionCalidadEnSelectores(cal);
+                });
+                catalogoTelas.forEach(ins => {
+                    if (ins.color) asegurarOpcionColorEnSelectores(ins.color, ins.hex || '#1b2a4a', false);
+                    if (ins.calidad) asegurarOpcionCalidadEnSelectores(ins.calidad);
+                });
+            }
+
+            document.getElementById('nuevoNombreColor').addEventListener('change', function () {
+                const opt = this.options[this.selectedIndex];
+                const hex = opt ? opt.getAttribute('data-hex') : '';
+                if (hex) {
+                    document.getElementById('nuevoHexColor').value = hex;
+                }
+            });
+
+            document.getElementById('btnToggleNuevoColorModal').addEventListener('click', function () {
+                const box = document.getElementById('boxAgregarColorModal');
+                box.classList.toggle('d-none');
+                if (!box.classList.contains('d-none')) {
+                    document.getElementById('inputNuevoColorTextoModal').focus();
+                }
+            });
+
+            document.querySelectorAll('.mb-color-swatch-btn').forEach(btnSw => {
+                btnSw.addEventListener('click', function () {
+                    const hexSw = this.getAttribute('data-swatch-hex') || '#1b2a4a';
+                    const nomSw = this.getAttribute('data-swatch-nombre') || '';
+                    document.getElementById('inputNuevoColorHexModal').value = hexSw;
+                    const inpNom = document.getElementById('inputNuevoColorTextoModal');
+                    if (!inpNom.value.trim()) inpNom.value = nomSw;
+                });
+            });
+
+            document.getElementById('btnConfirmarNuevoColorModal').addEventListener('click', function () {
+                const inpNom = document.getElementById('inputNuevoColorTextoModal');
+                const inpHex = document.getElementById('inputNuevoColorHexModal');
+                const nombreNuevo = inpNom.value.trim();
+                const hexNuevo = inpHex.value || '#1b2a4a';
+                if (!nombreNuevo) {
+                    inpNom.focus();
+                    return;
+                }
+                asegurarOpcionColorEnSelectores(nombreNuevo, hexNuevo, true);
+                const guardados = leerListaStorage(CLAVE_COLORES_CUSTOM).filter(c => (c.nombre || '').toLowerCase() !== nombreNuevo.toLowerCase());
+                guardados.push({ nombre: nombreNuevo, hex: hexNuevo });
+                localStorage.setItem(CLAVE_COLORES_CUSTOM, JSON.stringify(guardados));
+
+                inpNom.value = '';
+                document.getElementById('boxAgregarColorModal').classList.add('d-none');
+                mostrarBannerInventario(`Color "${nombreNuevo}" agregado a la lista de colores.`, 'exito');
+            });
+
+            document.getElementById('btnToggleNuevaCalidadModal').addEventListener('click', function () {
+                const box = document.getElementById('boxAgregarCalidadModal');
+                box.classList.toggle('d-none');
+                if (!box.classList.contains('d-none')) {
+                    document.getElementById('inputNuevaCalidadModal').focus();
+                }
+            });
+
+            document.getElementById('btnConfirmarCalidadModal').addEventListener('click', function () {
+                const inp = document.getElementById('inputNuevaCalidadModal');
+                const nuevaCal = inp.value.trim();
+                if (!nuevaCal) {
+                    inp.focus();
+                    return;
+                }
+                asegurarOpcionCalidadEnSelectores(nuevaCal, 'nuevoCalidadTela');
+                const guardadas = leerListaStorage(CLAVE_CALIDADES_CUSTOM).filter(c => String(c).toLowerCase() !== nuevaCal.toLowerCase());
+                guardadas.push(nuevaCal);
+                localStorage.setItem(CLAVE_CALIDADES_CUSTOM, JSON.stringify(guardadas));
+
+                inp.value = '';
+                document.getElementById('boxAgregarCalidadModal').classList.add('d-none');
+                mostrarBannerInventario(`Calidad de tela "${nuevaCal}" agregada correctamente.`, 'exito');
+            });
+
+            document.getElementById('btnToggleNuevaCalidadPanel').addEventListener('click', function () {
+                const box = document.getElementById('boxAgregarCalidadPanel');
+                box.classList.toggle('d-none');
+                if (!box.classList.contains('d-none')) {
+                    document.getElementById('inputNuevaCalidadPanel').focus();
+                }
+            });
+
+            document.getElementById('btnConfirmarCalidadPanel').addEventListener('click', function () {
+                const inp = document.getElementById('inputNuevaCalidadPanel');
+                const nuevaCal = inp.value.trim();
+                if (!nuevaCal) {
+                    inp.focus();
+                    return;
+                }
+                asegurarOpcionCalidadEnSelectores(nuevaCal, 'editarCalidadInsumo');
+                const guardadas = leerListaStorage(CLAVE_CALIDADES_CUSTOM).filter(c => String(c).toLowerCase() !== nuevaCal.toLowerCase());
+                guardadas.push(nuevaCal);
+                localStorage.setItem(CLAVE_CALIDADES_CUSTOM, JSON.stringify(guardadas));
+
+                inp.value = '';
+                document.getElementById('boxAgregarCalidadPanel').classList.add('d-none');
+                mostrarBannerInventario(`Calidad de tela "${nuevaCal}" disponible y seleccionada.`, 'exito');
+            });
+
             selectClaseInsumo.addEventListener('change', function () {
                 if (this.value === 'hilo') {
                     labelCantidadModal.textContent = 'Cantidad de Hilos';
@@ -2971,12 +3261,14 @@
                         if (Array.isArray(data.movimientos) && data.movimientos.length > 0) {
                             historialMovimientos = data.movimientos;
                         }
+                        sincronizarOpcionesDinamicasInventario();
                         renderizarInventario();
                         renderizarPrendasEscolares();
                     }
                 } catch (err) {}
             }
 
+            sincronizarOpcionesDinamicasInventario();
             renderizarInventario();
             cargarInventarioDesdeMySQL();
         });

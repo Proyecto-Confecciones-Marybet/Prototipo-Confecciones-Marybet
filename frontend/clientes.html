@@ -14,7 +14,7 @@
 
     <!-- El siguiente bloque enlaza la hoja de estilos local de Bootstrap y el sistema de diseño modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
 </head>
 <body class="bg-previsualizador">
 
@@ -259,17 +259,24 @@
                             </div>
                         </div>
 
-                        <!-- El siguiente bloque define el encabezado descriptivo del formulario de ingreso o actualización -->
-                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                        <!-- Bloque: Encabezado desplegable de Registrar Nuevo Cliente y Pedido para reducir carga visual -->
+                        <div id="btnToggleFormularioCliente" class="d-flex justify-content-between align-items-center p-2 rounded-3 mb-collapsible-header-btn" role="button" tabindex="0" aria-expanded="false" aria-controls="cuerpoDesplegableFormCliente">
                             <div>
                                 <h2 class="shadcn-section-title mb-0" id="tituloFormularioCliente">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                                     Registrar Nuevo Cliente y Pedido
                                 </h2>
-                                <small class="subtitle-adaptive" id="subtituloFormularioCliente">Completa los datos o elige un cliente ya registrado para sumarle un nuevo pedido</small>
+                                <small class="subtitle-adaptive" id="subtituloFormularioCliente">Haz clic para desplegar el formulario o registrar un pedido nuevo</small>
                             </div>
+                            <span class="badge bg-dark text-warning px-3 py-2 rounded-pill d-inline-flex align-items-center gap-1 flex-shrink-0" id="chipEstadoDespliegueFormCli">
+                                <span id="lblEstadoDespliegueFormCli">Desplegar</span>
+                                <span id="iconoFlechaFormCli">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                </span>
+                            </span>
                         </div>
 
+                        <div id="cuerpoDesplegableFormCliente" class="mt-3 pt-3 border-top d-none">
                         <form id="formRegistroCliente" novalidate>
                             <input type="hidden" id="clienteIdEdicion" value="">
                             <input type="hidden" id="modoNuevoPedidoCuenta" value="0">
@@ -289,13 +296,21 @@
                                 </div>
 
                                 <div class="row g-2 align-items-center">
-                                    <div class="col-6">
-                                        <label for="inputPrecioTotal" class="small fw-bold d-block mb-1" style="color: #060407;">Valor Total Pedido ($):</label>
-                                        <input type="number" id="inputPrecioTotal" class="form-control form-control-sm" min="0" step="500" value="0" required>
+                                    <div class="col-6 col-sm-4">
+                                        <label for="inputPrecioTotal" class="small fw-bold d-block mb-1" style="color: #060407;">Valor Total ($):</label>
+                                        <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="inputPrecioTotal" class="form-control form-control-sm" value="0" required>
                                     </div>
-                                    <div class="col-6">
-                                        <label for="inputAbonoCliente" class="small fw-bold d-block mb-1" style="color: #060407;">Monto Pagado / Abono ($):</label>
-                                        <input type="number" id="inputAbonoCliente" class="form-control form-control-sm" min="0" step="500" value="0" required>
+                                    <div class="col-6 col-sm-4">
+                                        <label for="inputAbonoCliente" class="small fw-bold d-block mb-1" style="color: #060407;">Monto Abonado ($):</label>
+                                        <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="inputAbonoCliente" class="form-control form-control-sm" value="0" required>
+                                    </div>
+                                    <div class="col-12 col-sm-4">
+                                        <label for="selectMedioPagoCliente" class="small fw-bold d-block mb-1" style="color: #060407;">Medio de Pago:</label>
+                                        <select id="selectMedioPagoCliente" class="form-select form-select-sm">
+                                            <option value="Transferencia" selected>Transferencia</option>
+                                            <option value="Efectivo">Efectivo</option>
+                                            <option value="Terminal POS">Terminal POS</option>
+                                        </select>
                                     </div>
 
                                     <!-- El siguiente conjunto de botones aplica porcentajes predefinidos de anticipo o liquidación completa del pedido -->
@@ -340,7 +355,7 @@
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <label for="inputTelefonoCliente" class="form-label small fw-bold mb-1" style="color: #060407;">WhatsApp *</label>
-                                    <input type="tel" id="inputTelefonoCliente" class="form-control form-control-sm" placeholder="56999999999" value="569" required>
+                                    <input type="tel" id="inputTelefonoCliente" class="form-control form-control-sm" placeholder="+56 9 1234 5678" value="+56 9 " required>
                                 </div>
                                 <div class="col-12 col-sm-6">
                                     <label for="inputFechaEntrega" class="form-label small fw-bold mb-1" style="color: #060407;">Fecha Entrega *</label>
@@ -498,7 +513,7 @@
 
                                     <div class="col-4">
                                         <label for="inputPrecioUnitarioCarrito" class="form-label small fw-bold mb-1" style="color: #060407;">Unitario ($)</label>
-                                        <input type="number" id="inputPrecioUnitarioCarrito" class="form-control form-control-sm" min="0" step="500" value="25000">
+                                        <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="25000" id="inputPrecioUnitarioCarrito" class="form-control form-control-sm" value="25.000">
                                     </div>
 
                                     <!-- El siguiente botón incorpora el ítem configurado a la lista acumulada del pedido -->
@@ -556,7 +571,7 @@
 
                                     <div class="col-4">
                                         <label for="inputPrecioUnitStockCliente" class="form-label small fw-bold mb-1 text-dark-adaptive">Unitario ($)</label>
-                                        <input type="number" id="inputPrecioUnitStockCliente" class="form-control form-control-sm" min="0" step="500" value="14000">
+                                        <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="14000" id="inputPrecioUnitStockCliente" class="form-control form-control-sm" value="14.000">
                                     </div>
 
                                     <div class="col-4">
@@ -750,27 +765,34 @@
                                 <span class="help-q-mark" tabindex="0" data-help="Guarda la ficha del cliente, su carrito de prendas y el estado de su pago en el sistema.">?</span>
                             </button>
                         </form>
+                        </div>
                     </div>
                 </div>
 
                 <!-- La siguiente columna derecha presenta el directorio filtrable de clientes registrados con actualización directa de estados y abonos -->
                 <div class="col-12 col-lg-7 col-xl-7">
 
-                    <!-- El siguiente bloque contiene la barra de búsqueda textual y los selectores de filtrado por estado operativo y perfil -->
+                    <!-- Bloque: Buscador compacto de clientes por nombre junto a Pedidos a entregar y filtros de estado/perfil -->
                     <div class="shadcn-card p-3 mb-3">
-                        <div class="row g-2 align-items-center">
-                            <div class="col-12 col-md-6">
-                                <div class="search-pill-box d-flex align-items-center px-3 py-1">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <div class="search-pill-box d-flex align-items-center px-3 py-1" style="width: 225px; max-width: 100%;">
                                     <span class="me-2 d-inline-flex align-items-center">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                                     </span>
-                                    <input type="text" id="inputBuscarCliente" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Buscar por cliente, colegio, prenda o teléfono...">
+                                    <input type="text" id="inputBuscarCliente" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Buscar por nombre...">
                                 </div>
+
+                                <button type="button" id="btnFiltroPedidosAEntregar" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1 fw-bold d-inline-flex align-items-center gap-1" title="Ver pedidos pendientes o listos por entregar">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                    <span>Pedidos a entregar: <strong id="badgePedidosAEntregar">0</strong></span>
+                                </button>
                             </div>
 
-                            <div class="col-6 col-md-3">
-                                <select id="filtroEstadoTrabajo" class="form-select form-select-sm custom-input rounded-pill">
+                            <div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 justify-content-md-end">
+                                <select id="filtroEstadoTrabajo" class="form-select form-select-sm custom-input rounded-pill" style="width: auto; min-width: 155px;">
                                     <option value="todos" selected>Todos los procesos</option>
+                                    <option value="por_entregar">Pedidos a entregar</option>
                                     <option value="Pendiente">Pendientes</option>
                                     <option value="Molde Cortado">Molde Cortado</option>
                                     <option value="Bordado / Estampado">Bordado / Estampado</option>
@@ -780,10 +802,8 @@
                                     <option value="Entregado">Entregados</option>
                                     <option value="Modificación">En Modificación</option>
                                 </select>
-                            </div>
 
-                            <div class="col-6 col-md-3">
-                                <select id="filtroCategoriaTrabajo" class="form-select form-select-sm custom-input rounded-pill">
+                                <select id="filtroCategoriaTrabajo" class="form-select form-select-sm custom-input rounded-pill" style="width: auto; min-width: 150px;">
                                     <option value="todos" selected>Todos los perfiles</option>
                                     <option value="Institución / Colegio">Colegios / Cursos</option>
                                     <option value="Salud / Clínico">Salud / Clínico</option>
@@ -856,14 +876,20 @@
 
                                 <div class="col-6 col-md-3">
                                     <label for="inputTelefonoInst" class="form-label small fw-bold mb-1">WhatsApp Contacto</label>
-                                    <input type="tel" id="inputTelefonoInst" class="form-control form-control-sm" value="569" placeholder="56999999999">
+                                    <input type="tel" id="inputTelefonoInst" class="form-control form-control-sm" value="+56 9 " placeholder="+56 9 1234 5678">
                                 </div>
                                 <div class="col-6 col-md-3">
-                                    <label for="inputFechaEntregaInst" class="form-label small fw-bold mb-1">Fecha Entrega Estimada</label>
-                                    <input type="date" id="inputFechaEntregaInst" class="form-control form-control-sm">
+                                    <label for="inputFechaEntregaInst" class="form-label small fw-bold mb-1">Fecha Entrega Estimada *</label>
+                                    <input type="date" id="inputFechaEntregaInst" class="form-control form-control-sm" required>
                                 </div>
                                 <div class="col-12 col-md-6">
-                                    <label for="selectModeloChaquetaInst" class="form-label small fw-bold mb-1">Chaquetas a Realizar (Modelo Base)</label>
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-1 gap-1">
+                                        <label for="selectModeloChaquetaInst" class="form-label small fw-bold mb-0">Chaquetas a Realizar (Modelo Base)</label>
+                                        <button type="button" id="btnNoRequiereChaquetasInst" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-0 fw-bold" style="font-size: 0.75rem;">
+                                            No requiere chaquetas
+                                        </button>
+                                    </div>
+                                    <input type="hidden" id="inputNoRequiereChaquetasInst" value="0">
                                     <select id="selectModeloChaquetaInst" class="form-select form-select-sm">
                                         <option value="Polerón / Chaqueta Americana (Varsity)" selected>Polerón / Chaqueta Americana (Varsity)</option>
                                         <option value="Chaqueta con Cierre Completo">Chaqueta con Cierre Completo</option>
@@ -871,6 +897,7 @@
                                         <option value="Polerón Canguro Clásico">Polerón Canguro Clásico</option>
                                         <option value="Polerón Cerrado Sin Gorro (Cuello Redondo)">Polerón Cerrado Sin Gorro (Cuello Redondo)</option>
                                         <option value="Modelo Cuello Polo con Solapa">Modelo Cuello Polo con Solapa</option>
+                                        <option value="No requiere chaquetas">No requiere chaquetas (Solo compra institucional)</option>
                                     </select>
                                 </div>
 
@@ -897,8 +924,8 @@
                                     </select>
                                 </div>
                                 <div class="col-6 col-md-3">
-                                    <label for="inputPrecioInicialInst" class="form-label small fw-bold mb-1">Precio Base Total Chaquetas ($)</label>
-                                    <input type="number" id="inputPrecioInicialInst" class="form-control form-control-sm" min="0" step="1000" value="572000">
+                                    <label for="inputPrecioInicialInst" class="form-label small fw-bold mb-1">Precio Base Total ($)</label>
+                                    <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="inputPrecioInicialInst" class="form-control form-control-sm" value="572.000">
                                 </div>
 
                                 <div class="col-12 col-md-6">
@@ -992,8 +1019,8 @@
                                     <a href="previsualizador.html" id="btnAbrirBocetoCursoEn2D" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 flex-fill fw-bold">
                                         Diseñar / Modificar Boceto del Curso en Previsualizador 2D
                                     </a>
-                                    <a href="#" target="_blank" id="btnWhatsappProfesorInst" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 py-2">
-                                        WhatsApp Profesor
+                                    <a href="#" target="_blank" id="btnWhatsappProfesorInst" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 py-2 fw-bold">
+                                        WhatsApp Encargado
                                     </a>
                                 </div>
                             </div>
@@ -1006,36 +1033,79 @@
                                     Control de Precio Total de las Chaquetas y Avance de Procesos
                                 </h3>
 
-                                <!-- Sección para modificar directamente el precio base total de todas las chaquetas y el abono -->
+                                <!-- Bloque: Gestión de Abonos con descuento progresivo sobre el precio restante y monto base original de referencia -->
                                 <div class="quick-payment-box mb-3">
+                                    <div class="row g-2 align-items-center mb-2">
+                                        <div class="col-12 col-sm-6">
+                                            <div class="p-2 px-3 rounded-3 border bg-white d-flex justify-content-between align-items-center">
+                                                <div>
+                                                    <small class="fw-bold d-block text-uppercase" style="color: #5B4A30; font-size: 0.7rem;">Precio / Saldo Restante por Pagar</small>
+                                                    <strong class="fs-5" style="color: #060407;" id="lblPrecioRestanteInst">$0</strong>
+                                                </div>
+                                                <span id="badgeSaldoPendienteInst" class="badge-pago-pendiente">Falta: $0</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-6">
+                                            <div class="p-2 px-3 rounded-3 border bg-white d-flex justify-content-between align-items-center gap-2">
+                                                <div>
+                                                    <small class="fw-bold d-block text-uppercase" style="color: #5B4A30; font-size: 0.7rem;">Monto Base Original</small>
+                                                    <strong class="small" style="color: #060407;" id="lblResumenBaseInst">$0</strong>
+                                                    <small class="d-block text-success fw-bold" style="font-size: 0.73rem;">Abonado: <span id="lblAbonoAcumuladoInst">$0</span></small>
+                                                </div>
+                                                <button type="button" id="btnToggleEditarBaseOriginalInst" class="btn btn-sm btn-marybet-crema rounded-pill px-2 py-1" style="font-size: 0.73rem;">
+                                                    Ajustar base
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Panel opcional para corregir el monto base original del contrato -->
+                                    <div id="boxEditarPrecioBaseInst" class="p-2 rounded-3 border bg-white mb-2 d-none">
+                                        <div class="d-flex flex-wrap align-items-center gap-2">
+                                            <label for="inputPrecioBaseTotalInst" class="small fw-bold mb-0" style="color: #060407;">Modificar Monto Base Original ($):</label>
+                                            <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="inputPrecioBaseTotalInst" class="form-control form-control-sm flex-grow-1" style="max-width: 170px;" value="0">
+                                            <button type="button" id="btnConfirmarNuevoBaseOriginalInst" class="btn btn-sm btn-marybet-primary rounded-pill px-3">Actualizar Base</button>
+                                        </div>
+                                    </div>
+
                                     <div class="row g-2 align-items-end">
-                                        <div class="col-12 col-sm-4">
-                                            <label for="inputPrecioBaseTotalInst" class="small fw-bold d-block mb-1" style="color: #060407;">
-                                                Precio Base Total Chaquetas ($):
-                                            </label>
-                                            <input type="number" id="inputPrecioBaseTotalInst" class="form-control form-control-sm" min="0" step="1000" value="0">
-                                        </div>
-                                        <div class="col-12 col-sm-4">
+                                        <div class="col-12 col-sm-7">
                                             <label for="inputAbonoTotalInst" class="small fw-bold d-block mb-1" style="color: #060407;">
-                                                Monto Abonado / Pagado ($):
+                                                Monto Abonado Hoy ($) — Se descontará del precio restante:
                                             </label>
-                                            <input type="number" id="inputAbonoTotalInst" class="form-control form-control-sm" min="0" step="1000" value="0">
+                                            <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="inputAbonoTotalInst" class="form-control form-control-sm" value="0" placeholder="Ej: 50.000">
                                         </div>
-                                        <div class="col-12 col-sm-4 d-flex gap-1">
+                                        <div class="col-12 col-sm-5 d-flex gap-2">
                                             <button type="button" id="btnGuardarPrecioTotalInst" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 flex-fill fw-bold">
-                                                Guardar Precio Total
+                                                Aceptar
                                             </button>
-                                            <button type="button" id="btnLiquidarTotalInst" class="btn btn-sm btn-finish-editing-green rounded-pill px-2 py-2" title="Marcar 100% pagado">
+                                            <button type="button" id="btnLiquidarTotalInst" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-2 fw-bold" title="Completar el 100% del monto restante">
                                                 100%
                                             </button>
                                         </div>
                                     </div>
 
                                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 pt-2 border-top small" style="color: #060407;">
-                                        <span>Base chaquetas: <strong id="lblResumenBaseInst">$0</strong></span>
-                                        <span>+ Recargos por cambios de alumnos: <strong class="text-danger" id="lblResumenRecargosInst">+$0</strong></span>
-                                        <span>= Total Final Curso: <strong class="fs-6" id="lblResumenFinalInst">$0</strong></span>
-                                        <span id="badgeSaldoPendienteInst" class="badge-pago-pendiente">Falta: $0</span>
+                                        <span>Recargos por cambios de alumnos: <strong class="text-danger" id="lblResumenRecargosInst">+$0</strong></span>
+                                        <span>Total Original + Cambios: <strong id="lblResumenFinalInst">$0</strong></span>
+                                    </div>
+
+                                    <!-- Bloque: Acciones habilitadas automáticamente al completar el 100% del monto base -->
+                                    <div id="bloqueAccionesPagoCompletadoInst" class="mt-2 pt-2 border-top d-none">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                            <span class="small fw-bold text-success">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                                Monto completado al 100%:
+                                            </span>
+                                            <div class="d-flex flex-wrap gap-2">
+                                                <button type="button" id="btnInstMarcarComoPagado" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1 fw-bold">
+                                                    Marcar como pagado
+                                                </button>
+                                                <button type="button" id="btnInstMarcarComoEntregado" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-1 fw-bold">
+                                                    Marcar como entregado
+                                                </button>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -1062,15 +1132,15 @@
 
                     </div>
 
-                    <!-- Módulo directo en Gestión de Instituciones para comprar o agregar órdenes de Prendas en Stock con miniatura -->
+                    <!-- Bloque: Selector de compra de Prendas en Stock para sumar al Carrito de Compras de la Institución -->
                     <div class="shadcn-card p-3 p-md-4 mb-4">
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                             <div>
                                 <h3 class="shadcn-section-title mb-0">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
-                                    Agregar Orden de Prendas en Stock a esta Institución
+                                    Comprar Prendas en Stock para esta Institución
                                 </h3>
-                                <small class="subtitle-adaptive">Permite que el colegio o curso compre uniformes listos desde Stock de Prendas (descontando tallas y registrando la venta en el Dashboard).</small>
+                                <small class="subtitle-adaptive">Selecciona prenda, talla y cantidad para acumularlas en el <strong>Carrito Institución</strong> ubicado abajo junto a Lista de Alumnos.</small>
                             </div>
                             <button type="button" id="btnToggleOrdenStockInst" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 fw-bold">
                                 Comprar Prendas en Stock
@@ -1078,25 +1148,22 @@
                         </div>
 
                         <div id="panelOrdenStockInstitucion" class="mt-3 pt-3 border-top d-none">
-                            <div class="row g-3 align-items-start">
-                                <div class="col-12 col-lg-7">
-                                    <div class="row g-2">
-                                        <div class="col-12">
-                                            <label for="instSelectPrendaStock" class="form-label small fw-bold mb-1 text-dark-adaptive">Prenda en Stock a Comprar:</label>
-                                            <select id="instSelectPrendaStock" class="form-select form-select-sm"></select>
+                            <div class="row g-3 align-items-end">
+                                <div class="col-12 col-md-5">
+                                    <label for="instSelectPrendaStock" class="form-label small fw-bold mb-1 text-dark-adaptive">Prenda en Stock a Comprar:</label>
+                                    <select id="instSelectPrendaStock" class="form-select form-select-sm mb-2"></select>
+                                    <div class="p-2 rounded-3 border bg-white d-flex align-items-center gap-3">
+                                        <img id="instImgMiniaturaStock" src="../assets/img/prenda-colegio.jpg" alt="Miniatura prenda stock" class="rounded-3 border flex-shrink-0" style="width: 64px; height: 64px; object-fit: cover;">
+                                        <div class="min-w-0">
+                                            <strong id="instTituloMiniaturaStock" class="small d-block text-dark-adaptive">Prenda en Stock</strong>
+                                            <small id="instColegioMiniaturaStock" class="subtitle-adaptive d-block">Institución</small>
+                                            <span id="instBadgeStockMiniatura" class="badge bg-dark text-warning mt-1">Disponible</span>
                                         </div>
+                                    </div>
+                                </div>
 
-                                        <div class="col-12">
-                                            <div class="p-2 rounded-3 border bg-white d-flex align-items-center gap-3">
-                                                <img id="instImgMiniaturaStock" src="../assets/img/prenda-colegio.jpg" alt="Miniatura prenda stock" class="rounded-3 border flex-shrink-0" style="width: 66px; height: 66px; object-fit: cover;">
-                                                <div class="min-w-0">
-                                                    <strong id="instTituloMiniaturaStock" class="small d-block text-dark-adaptive">Prenda en Stock</strong>
-                                                    <small id="instColegioMiniaturaStock" class="subtitle-adaptive d-block">Institución</small>
-                                                    <span id="instBadgeStockMiniatura" class="badge bg-dark text-warning mt-1">Disponible</span>
-                                                </div>
-                                            </div>
-                                        </div>
-
+                                <div class="col-12 col-md-7">
+                                    <div class="row g-2 align-items-end">
                                         <div class="col-6 col-sm-3">
                                             <label for="instSelectTallaStock" class="form-label small fw-bold mb-1 text-dark-adaptive">Talla</label>
                                             <select id="instSelectTallaStock" class="form-select form-select-sm"></select>
@@ -1111,73 +1178,100 @@
                                         </div>
                                         <div class="col-4 col-sm-2">
                                             <label for="instInputPrecioUnitStock" class="form-label small fw-bold mb-1 text-dark-adaptive">Unit. ($)</label>
-                                            <input type="number" id="instInputPrecioUnitStock" class="form-control form-control-sm" min="0" step="500" value="14000">
+                                            <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="14000" id="instInputPrecioUnitStock" class="form-control form-control-sm" value="14.000">
                                         </div>
                                         <div class="col-4 col-sm-2">
-                                            <label class="form-label small fw-bold mb-1 text-dark-adaptive">Total Línea</label>
+                                            <label class="form-label small fw-bold mb-1 text-dark-adaptive">Total</label>
                                             <div id="instLblSubtotalStock" class="form-control form-control-sm fw-bold text-success text-center">$14.000</div>
                                         </div>
-
-                                        <div class="col-12">
-                                            <button type="button" id="btnInstSumarLineaStock" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-2 fw-bold w-100">
-                                                + Sumar Prenda / Talla a la Orden Institucional
+                                        <div class="col-12 mt-2">
+                                            <button type="button" id="btnInstSumarLineaStock" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-2 fw-bold w-100">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                                + Agregar Prendas al Carrito Institución
                                             </button>
                                         </div>
-                                    </div>
-                                </div>
-
-                                <div class="col-12 col-lg-5">
-                                    <div class="p-3 rounded-3 sirve-para-box h-100">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
-                                            <strong class="small text-uppercase text-dark-adaptive">Resumen Orden de Stock:</strong>
-                                            <strong id="instTotalOrdenStockCLP" class="text-success fs-6">$0</strong>
-                                        </div>
-                                        <div id="instListaCarritoStock" class="d-flex flex-column gap-2 mb-3" style="max-height: 170px; overflow-y: auto;">
-                                            <small class="subtitle-adaptive">Aún no has sumado prendas de stock a esta orden.</small>
-                                        </div>
-                                        <div class="row g-2 mb-2">
-                                            <div class="col-6">
-                                                <label class="small fw-bold mb-1 text-dark-adaptive">Estado Entrega:</label>
-                                                <select id="instEstadoOrdenStock" class="form-select form-select-sm">
-                                                    <option value="Entregado" selected>Entregado (Venta lista)</option>
-                                                    <option value="Pendiente">Pendiente de retiro</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-6">
-                                                <label class="small fw-bold mb-1 text-dark-adaptive">Medio Pago:</label>
-                                                <select id="instMedioPagoStock" class="form-select form-select-sm">
-                                                    <option value="Transferencia" selected>Transferencia</option>
-                                                    <option value="Efectivo">Efectivo</option>
-                                                    <option value="Terminal POS">Terminal POS</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <button type="button" id="btnConfirmarOrdenStockInst" class="btn btn-sm btn-finish-editing-green rounded-pill py-2 w-100 fw-bold">
-                                            Confirmar Compra de Stock para la Institución
-                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Nómina interactiva de alumnos del curso con medidas, chaqueta deseada, emoji, proceso, entrega reversible y recargos -->
+                    <!-- Bloque: Barra desplegable de Lista de Alumnos, botón Carrito Institución y buscador por nombre -->
                     <div class="shadcn-card p-3 p-md-4">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom">
-                            <div>
-                                <h3 class="shadcn-section-title mb-0">
-                                    Nómina de Alumnos: Medidas, Chaqueta, Emoji, Procesos y Cambios
-                                </h3>
-                                <small class="subtitle-adaptive">
-                                    Puedes cambiar el proceso de cada chaqueta, desmarcar una chaqueta entregada si el alumno solicita modificación, sumar recargo al precio y personalizar su emoji sobre el boceto 2D del curso.
-                                </small>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 border-bottom">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <button type="button" id="btnToggleListaAlumnosInst" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                                    <span>Lista de alumnos</span>
+                                    <span class="badge bg-warning text-dark" id="badgeTotalListaAlumnosInst">0</span>
+                                    <span id="iconoFlechaListaAlumnosInst">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+                                    </span>
+                                </button>
+
+                                <button type="button" id="btnToggleCarritoInstitucion" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-2 fw-bold d-inline-flex align-items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                    <span>Carrito Institución</span>
+                                    <span class="badge bg-dark text-warning" id="badgeContadorCarritoInst">0</span>
+                                </button>
                             </div>
-                            <div style="min-width: 240px;">
-                                <input type="text" id="inputBuscarAlumnoInst" class="form-control form-control-sm rounded-pill" placeholder="Buscar alumno, talla o proceso...">
+
+                            <div class="search-pill-box d-flex align-items-center px-3 py-1" style="width: 255px; max-width: 100%;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-2 flex-shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" id="inputBuscarAlumnoInst" class="form-control form-control-sm border-0 bg-transparent search-input-field" placeholder="Buscar alumno por nombre...">
                             </div>
                         </div>
 
-                        <div id="contenedorNominaAlumnosInst" class="d-flex flex-column gap-3"></div>
+                        <!-- Panel desplegable del Carrito de Compras de la Institución y Proceso de Venta -->
+                        <div id="panelCarritoComprasInstitucion" class="mt-3 p-3 rounded-3 sirve-para-box d-none">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                <div>
+                                    <strong class="small text-uppercase text-dark-adaptive">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                        Carrito de Compras y Proceso de Venta Institucional
+                                    </strong>
+                                    <small class="subtitle-adaptive d-block">Prendas acumuladas para esta institución y gestión de entrega/pago.</small>
+                                </div>
+                                <strong id="instTotalOrdenStockCLP" class="text-success fs-5">$0</strong>
+                            </div>
+
+                            <div id="instListaCarritoStock" class="d-flex flex-column gap-2 mb-3" style="max-height: 220px; overflow-y: auto;">
+                                <small class="subtitle-adaptive">El carrito de la institución está vacío. Usa "Comprar Prendas en Stock" arriba para agregar uniformes.</small>
+                            </div>
+
+                            <div class="row g-2 align-items-end pt-2 border-top">
+                                <div class="col-12 col-sm-4">
+                                    <label class="small fw-bold mb-1 text-dark-adaptive">Proceso / Estado de Venta:</label>
+                                    <select id="instEstadoOrdenStock" class="form-select form-select-sm">
+                                        <option value="Entregado" selected>Entregado (Venta completada)</option>
+                                        <option value="Pendiente">En preparación / Pendiente de retiro</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <label class="small fw-bold mb-1 text-dark-adaptive">Medio de Pago:</label>
+                                    <select id="instMedioPagoStock" class="form-select form-select-sm">
+                                        <option value="Transferencia" selected>Transferencia</option>
+                                        <option value="Efectivo">Efectivo</option>
+                                        <option value="Terminal POS">Terminal POS</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-4">
+                                    <button type="button" id="btnConfirmarOrdenStockInst" class="btn btn-sm btn-finish-editing-green rounded-pill py-2 w-100 fw-bold">
+                                        Confirmar Venta del Carrito
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div id="bloqueHistorialVentasStockInst" class="mt-3 pt-2 border-top d-none">
+                                <strong class="small text-uppercase d-block mb-2 text-dark-adaptive">Prendas Compradas Anteriormente por esta Institución:</strong>
+                                <div id="listaHistorialVentasStockInst" class="d-flex flex-column gap-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Panel desplegable de Lista de Alumnos -->
+                        <div id="bloqueDesplegableListaAlumnosInst" class="mt-3">
+                            <div id="contenedorNominaAlumnosInst" class="d-flex flex-column gap-3"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -1302,7 +1396,7 @@
                                     <div class="row g-2">
                                         <div class="col-12 col-sm-4">
                                             <label for="modalAlumnoRecargo" class="small fw-bold">Recargo acumulado ($)</label>
-                                            <input type="number" id="modalAlumnoRecargo" class="form-control form-control-sm" min="0" step="500" value="0">
+                                            <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="modalAlumnoRecargo" class="form-control form-control-sm" value="0">
                                         </div>
                                         <div class="col-12 col-sm-8">
                                             <label for="modalAlumnoMotivoCambio" class="small fw-bold">Motivo del cambio</label>
@@ -1477,7 +1571,7 @@
 
     <!-- El siguiente bloque carga las dependencias locales de Bootstrap y el módulo global de iconografía SVG, seguridad XSS y navegación por rol -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=10"></script>
+    <script src="../assets/js/navbar-rol.js?v=11"></script>
 
     <!-- El siguiente script implementa la lógica integral del módulo de gestión de clientes, carrito de confección, control de abonos y sincronización con el servidor -->
     <script>
@@ -1499,6 +1593,51 @@
             // Referencias hacia las utilidades transversales centralizadas en navbar-rol.js
             const obtenerCabecerasAuth = window.marybetCabecerasAuth;
             const formatearCLP = window.marybetFormatearCLP;
+            const leerMontoInput = window.marybetDesformatearMiles || (v => parseInt(String(v && v.value !== undefined ? v.value : v).replace(/\D/g, ''), 10) || 0);
+            const asignarMontoInput = window.marybetAsignarMontoInput || ((el, m) => {
+                const nodo = typeof el === 'string' ? document.getElementById(el) : el;
+                if (nodo) nodo.value = String(Math.max(0, Math.round(Number(m) || 0)));
+            });
+            const formatearTel = window.marybetFormatearTelefono || (t => String(t || '+56 9 '));
+
+            function obtenerHoyLocalISO() {
+                const ahora = new Date();
+                const yyyy = ahora.getFullYear();
+                const mm = String(ahora.getMonth() + 1).padStart(2, '0');
+                const dd = String(ahora.getDate()).padStart(2, '0');
+                return `${yyyy}-${mm}-${dd}`;
+            }
+
+            // Bloque: Control del panel desplegable de Registrar Nuevo Cliente y Pedido
+            const btnToggleFormCli = document.getElementById('btnToggleFormularioCliente');
+            const cuerpoFormCli = document.getElementById('cuerpoDesplegableFormCliente');
+            const lblDespliegueFormCli = document.getElementById('lblEstadoDespliegueFormCli');
+            const iconoFlechaFormCli = document.getElementById('iconoFlechaFormCli');
+
+            function establecerDespliegueFormularioCliente(abierto) {
+                if (!cuerpoFormCli || !btnToggleFormCli) return;
+                cuerpoFormCli.classList.toggle('d-none', !abierto);
+                btnToggleFormCli.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+                if (lblDespliegueFormCli) lblDespliegueFormCli.textContent = abierto ? 'Ocultar' : 'Desplegar';
+                if (iconoFlechaFormCli) iconoFlechaFormCli.innerHTML = window.marybetIcono(abierto ? 'chevron-up' : 'chevron-down', 14);
+            }
+
+            if (btnToggleFormCli) {
+                btnToggleFormCli.addEventListener('click', function () {
+                    const estaOculto = cuerpoFormCli.classList.contains('d-none');
+                    establecerDespliegueFormularioCliente(estaOculto);
+                });
+                btnToggleFormCli.addEventListener('keydown', function (ev) {
+                    if (ev.key === 'Enter' || ev.key === ' ') {
+                        ev.preventDefault();
+                        btnToggleFormCli.click();
+                    }
+                });
+            }
+
+            document.querySelectorAll('a[href="#tarjetaFormularioCliente"]').forEach(enlace => {
+                enlace.addEventListener('click', () => establecerDespliegueFormularioCliente(true));
+            });
 
             /**
              * La siguiente función despliega un mensaje informativo o de error en el banner superior
@@ -1537,6 +1676,8 @@
             });
 
             const inputFecha = document.getElementById('inputFechaEntrega');
+            const hoyLocalISO = obtenerHoyLocalISO();
+            inputFecha.min = hoyLocalISO;
             const fechaSugerida = new Date();
             fechaSugerida.setDate(fechaSugerida.getDate() + 5);
             inputFecha.value = fechaSugerida.toISOString().split('T')[0];
@@ -1547,6 +1688,7 @@
              */
             const inputPrecioTotal = document.getElementById('inputPrecioTotal');
             const inputAbonoCliente = document.getElementById('inputAbonoCliente');
+            const selectMedioPagoCliente = document.getElementById('selectMedioPagoCliente');
             const badgeEstadoPagoForm = document.getElementById('badgeEstadoPagoFormulario');
 
             /**
@@ -1554,8 +1696,8 @@
              * para actualizar la insignia visual de estado financiero del formulario.
              */
             function actualizarEstadoVisualPagoFormulario() {
-                const total = Math.max(0, parseInt(inputPrecioTotal.value, 10) || 0);
-                const abono = Math.max(0, parseInt(inputAbonoCliente.value, 10) || 0);
+                const total = Math.max(0, leerMontoInput(inputPrecioTotal));
+                const abono = Math.max(0, leerMontoInput(inputAbonoCliente));
                 const falta = Math.max(0, total - abono);
                 const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
 
@@ -1572,14 +1714,14 @@
             inputAbonoCliente.addEventListener('input', actualizarEstadoVisualPagoFormulario);
 
             document.getElementById('btnRapidoAbono50').addEventListener('click', function () {
-                const total = Math.max(0, parseInt(inputPrecioTotal.value, 10) || 0);
-                inputAbonoCliente.value = Math.round(total * 0.5);
+                const total = Math.max(0, leerMontoInput(inputPrecioTotal));
+                asignarMontoInput(inputAbonoCliente, Math.round(total * 0.5));
                 actualizarEstadoVisualPagoFormulario();
             });
 
             document.getElementById('btnRapidoPagoTotal').addEventListener('click', function () {
-                const total = Math.max(0, parseInt(inputPrecioTotal.value, 10) || 0);
-                inputAbonoCliente.value = total;
+                const total = Math.max(0, leerMontoInput(inputPrecioTotal));
+                asignarMontoInput(inputAbonoCliente, total);
                 actualizarEstadoVisualPagoFormulario();
             });
 
@@ -1952,7 +2094,7 @@
                 }
 
                 if (!conservarPrecioManual) {
-                    if (inpPrecio) inpPrecio.value = obtenerPrecioUnitarioPrendaStock(prenda, tallaActiva);
+                    if (inpPrecio) asignarMontoInput(inpPrecio, obtenerPrecioUnitarioPrendaStock(prenda, tallaActiva));
                     if (inpColor && (!inpColor.dataset.editadoManual || inpColor.dataset.idPrenda !== String(prenda.id))) {
                         inpColor.value = prenda.color || 'Azul Marino';
                         inpColor.dataset.idPrenda = String(prenda.id);
@@ -1961,7 +2103,7 @@
                 }
 
                 const cant = Math.max(1, parseInt(inpCant?.value, 10) || 1);
-                const unit = Math.max(0, parseInt(inpPrecio?.value, 10) || 0);
+                const unit = Math.max(0, leerMontoInput(inpPrecio));
                 if (lblTotal) lblTotal.textContent = formatearCLP(cant * unit);
             }
 
@@ -2043,7 +2185,7 @@
                 const idPr = parseInt(document.getElementById('selectPrendaStockCliente').value, 10) || 0;
                 const pr = catalogoPrendasStock.find(p => Number(p.id) === idPr);
                 if (pr) {
-                    document.getElementById('inputPrecioUnitStockCliente').value = obtenerPrecioUnitarioPrendaStock(pr, this.value);
+                    asignarMontoInput('inputPrecioUnitStockCliente', obtenerPrecioUnitarioPrendaStock(pr, this.value));
                 }
                 actualizarWidgetPrendaStock(CFG_WIDGET_STOCK_CLIENTE, true);
             });
@@ -2072,7 +2214,7 @@
                 }
 
                 const colorTxt = document.getElementById('inputColorStockCliente').value.trim();
-                const precioUnit = Math.max(0, parseInt(document.getElementById('inputPrecioUnitStockCliente').value, 10) || 0);
+                const precioUnit = Math.max(0, leerMontoInput('inputPrecioUnitStockCliente'));
                 const nombreFinal = `${prenda.nombre} [${prenda.institucion}]${colorTxt ? ' (' + colorTxt + ')' : ''}`;
                 const miniaturaGuardar = (prenda.imagen && !String(prenda.imagen).startsWith('data:')) ? prenda.imagen : '';
 
@@ -2109,7 +2251,7 @@
                 const insumoSugerido = opt.getAttribute('data-insumo') || 'Franela';
                 const admiteVariantes = opt.getAttribute('data-admite-variantes') === 'si';
 
-                inputPrecioUnitarioCarrito.value = precioSugerido;
+                asignarMontoInput(inputPrecioUnitarioCarrito, precioSugerido);
 
                 Array.from(selectTelaEspecificaCarrito.options).forEach(o => {
                     if (normalizarTextoBusqueda(o.value).includes(normalizarTextoBusqueda(insumoSugerido))) {
@@ -2146,8 +2288,8 @@
                 document.getElementById('badgeGastoTelaCarrito').textContent = `Tela: ${totalMetros.toFixed(2)} m`;
 
                 if (!conservarAbonoEnEdicion) {
-                    inputPrecioTotal.value = subtotalDinero;
-                    inputAbonoCliente.value = Math.round(subtotalDinero * 0.5);
+                    asignarMontoInput(inputPrecioTotal, subtotalDinero);
+                    asignarMontoInput(inputAbonoCliente, Math.round(subtotalDinero * 0.5));
                 }
                 actualizarEstadoVisualPagoFormulario();
             }
@@ -2246,7 +2388,7 @@
 
                 const talla = selectTallaCarrito.value;
                 const cantidad = Math.max(1, parseInt(inputCantidadCarrito.value, 10) || 1);
-                const precioUnitario = Math.max(0, parseInt(inputPrecioUnitarioCarrito.value, 10) || 0);
+                const precioUnitario = Math.max(0, leerMontoInput(inputPrecioUnitarioCarrito));
 
                 const existente = carritoActual.find(i => i.prenda === nombrePrendaFinal && i.talla === talla && Number(i.idInsumo || 0) === idInsumoSel);
                 if (existente) {
@@ -2419,11 +2561,15 @@
                 });
                 document.getElementById('contadorTrabajosPendientes').textContent = enTaller;
                 document.getElementById('contadorTrabajosListos').textContent = listos;
+                const badgePorEntregar = document.getElementById('badgePedidosAEntregar');
+                if (badgePorEntregar) {
+                    badgePorEntregar.textContent = String(enTaller + listos);
+                }
             }
 
             /**
              * La siguiente función asíncrona envía la actualización individual de una ficha de cliente
-             * hacia el endpoint PHP/MySQL tras registrar cambios directos de abono en su tarjeta.
+             * hacia el endpoint PHP/MySQL tras registrar cambios directos de abono o medio de pago en su tarjeta.
              */
             async function sincronizarClienteIndividualConMySQL(c) {
                 try {
@@ -2431,23 +2577,11 @@
                         method: 'POST',
                         headers: obtenerCabecerasAuth(),
                         body: JSON.stringify({
-                            accion: 'guardar_cliente',
+                            accion: 'actualizar_pago',
                             id: c.id,
-                            nombre: c.nombre,
-                            apellido: c.apellido,
-                            telefono: c.telefono,
-                            correo: c.correo,
-                            perfil: c.perfil,
-                            tipoTrabajo: c.tipoTrabajo,
-                            totalUnidades: c.totalUnidades || 1,
-                            carrito: c.carrito || [],
-                            insumo: c.insumo,
-                            descripcion: c.descripcion,
-                            medidas: c.medidas || {},
-                            fechaEntrega: c.fechaEntrega,
                             total: c.total,
                             abono: c.abono,
-                            sincronizarDashboard: false
+                            medioPago: c.medioPago || 'Transferencia'
                         })
                     });
                 } catch (err) {}
@@ -2474,7 +2608,9 @@
                         (c.descripcion || '').toLowerCase().includes(busqueda) ||
                         textoCarrito.includes(busqueda);
 
-                    const coincideEstado = filtroEstado === 'todos' || c.estado === filtroEstado;
+                    const coincideEstado = filtroEstado === 'todos'
+                        || (filtroEstado === 'por_entregar' && c.estado !== 'Entregado')
+                        || c.estado === filtroEstado;
                     const coincidePerfil = filtroCat === 'todos' || c.perfil === filtroCat;
                     return coincideTexto && coincideEstado && coincidePerfil;
                 });
@@ -2592,7 +2728,7 @@
                                             ${totalPedidosCuenta > 1 ? `<span class="badge border border-dark bg-white text-dark">${totalPedidosCuenta} compras registradas</span>` : ''}
                                         </div>
                                         <div class="small mt-1 subtitle-adaptive fw-semibold">
-                                            ${window.marybetIcono('phone', 14, 'me-1')}<strong>+${esc(c.telefono)}</strong> • ${window.marybetIcono('calendar', 14, 'me-1')}Entrega pedido actual: <strong>${esc(c.fechaEntrega)}</strong>
+                                            ${window.marybetIcono('phone', 14, 'me-1')}<strong>${esc(formatearTel(c.telefono))}</strong> • ${window.marybetIcono('calendar', 14, 'me-1')}Entrega pedido actual: <strong>${esc(c.fechaEntrega)}</strong>
                                         </div>
                                     </div>
                                 </div>
@@ -2643,11 +2779,16 @@
                                 <div class="col-12 col-md-5">
                                     <div class="quick-payment-box h-100 d-flex flex-column justify-content-between">
                                         <div>
-                                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                            <div class="d-flex justify-content-between align-items-center mb-1 gap-1">
                                                 <span class="small fw-bold" style="color: #060407;">
                                                     ${window.marybetIcono('credit-card', 15, 'me-1')}Estado del Pago
-                                                    <span class="help-q-mark" tabindex="0" data-help="Edición rápida: confirma si pagó el abono, el total, o escribe cuánto dinero entregó y presiona Aceptar.">?</span>
+                                                    <span class="help-q-mark" tabindex="0" data-help="Edición rápida: confirma el medio de pago, si pagó el abono, el total, o escribe cuánto dinero entregó y presiona Aceptar.">?</span>
                                                 </span>
+                                                <select class="form-select form-select-sm py-0 px-2 select-medio-pago-cliente-card" style="width: auto; font-size: 0.74rem; font-weight: 700;">
+                                                    <option value="Transferencia" ${(c.medioPago || 'Transferencia') === 'Transferencia' ? 'selected' : ''}>Transferencia</option>
+                                                    <option value="Efectivo" ${c.medioPago === 'Efectivo' ? 'selected' : ''}>Efectivo</option>
+                                                    <option value="Terminal POS" ${c.medioPago === 'Terminal POS' ? 'selected' : ''}>Terminal POS</option>
+                                                </select>
                                             </div>
 
                                             <div class="d-flex justify-content-between small mb-1" style="color: #060407;">
@@ -2677,7 +2818,7 @@
                                             </div>
 
                                             <div class="input-group input-group-sm">
-                                                <input type="number" class="form-control quick-pay-input input-monto-directo" placeholder="Monto pagado $" value="${c.abono}" min="0" step="500">
+                                                <input type="text" inputmode="numeric" data-mb-moneda="1" class="form-control quick-pay-input input-monto-directo" placeholder="Monto pagado $" value="${(window.marybetFormatearMiles ? window.marybetFormatearMiles(c.abono) : c.abono)}">
                                                 <button type="button" class="btn btn-marybet-primary btn-aceptar-pago-directo px-3">
                                                     Aceptar
                                                 </button>
@@ -2761,11 +2902,27 @@
                         </div>
                     `;
 
+                    if (window.marybetVincularInputsMoneda) {
+                        window.marybetVincularInputsMoneda(col);
+                    }
+
+                    const selMedioCard = col.querySelector('.select-medio-pago-cliente-card');
+                    if (selMedioCard) {
+                        selMedioCard.addEventListener('change', async function () {
+                            c.medioPago = this.value;
+                            if (clienteEditandoId === c.id && selectMedioPagoCliente) {
+                                selectMedioPagoCliente.value = c.medioPago;
+                            }
+                            await sincronizarClienteIndividualConMySQL(c);
+                            mostrarBannerClientes(`Medio de pago de ${c.nombre} actualizado a "${c.medioPago}".`, 'exito');
+                        });
+                    }
+
                     // El siguiente escuchador aplica un anticipo automático equivalente al 50% del total directamente desde la tarjeta
                     col.querySelector('.btn-card-abono50').addEventListener('click', async function () {
                         c.abono = Math.round(c.total * 0.5);
                         if (clienteEditandoId === c.id) {
-                            inputAbonoCliente.value = c.abono;
+                            asignarMontoInput(inputAbonoCliente, c.abono);
                             actualizarEstadoVisualPagoFormulario();
                         }
                         renderizarClientes();
@@ -2777,7 +2934,7 @@
                     col.querySelector('.btn-card-pagototal').addEventListener('click', async function () {
                         c.abono = c.total;
                         if (clienteEditandoId === c.id) {
-                            inputAbonoCliente.value = c.abono;
+                            asignarMontoInput(inputAbonoCliente, c.abono);
                             actualizarEstadoVisualPagoFormulario();
                         }
                         renderizarClientes();
@@ -2788,11 +2945,11 @@
                     // El siguiente escuchador registra el monto personalizado digitado en el campo rápido de la tarjeta
                     col.querySelector('.btn-aceptar-pago-directo').addEventListener('click', async function () {
                         const inputDirecto = col.querySelector('.input-monto-directo');
-                        const montoIngresado = Math.max(0, parseInt(inputDirecto.value, 10) || 0);
+                        const montoIngresado = Math.max(0, leerMontoInput(inputDirecto));
                         c.abono = montoIngresado;
 
                         if (clienteEditandoId === c.id) {
-                            inputAbonoCliente.value = c.abono;
+                            asignarMontoInput(inputAbonoCliente, c.abono);
                             actualizarEstadoVisualPagoFormulario();
                         }
                         renderizarClientes();
@@ -2937,12 +3094,14 @@
                 btnGuardarCliente.className = 'btn btn-finish-editing-green w-100 rounded-pill py-2';
                 textoBtnGuardarCliente.innerHTML = `${window.marybetIcono('save', 16, 'me-1')}Guardar Nuevo Pedido en Cuenta de ${esc(c.nombre)}`;
 
+                establecerDespliegueFormularioCliente(true);
                 // Precarga los datos permanentes de la cuenta y sus medidas físicas guardadas
                 document.getElementById('inputNombreCliente').value = c.nombre;
                 document.getElementById('inputApellidoCliente').value = c.apellido;
-                document.getElementById('inputTelefonoCliente').value = c.telefono;
+                document.getElementById('inputTelefonoCliente').value = formatearTel(c.telefono);
                 document.getElementById('inputCorreoCliente').value = c.correo || '';
                 document.getElementById('selectTipoCliente').value = c.perfil || 'Particular';
+                if (selectMedioPagoCliente) selectMedioPagoCliente.value = c.medioPago || 'Transferencia';
                 document.getElementById('textareaLoQueHayQueHacer').value = '';
 
                 const nuevaEntrega = new Date();
@@ -2986,12 +3145,14 @@
                 btnGuardarCliente.className = 'btn btn-finish-editing-green w-100 rounded-pill py-2';
                 textoBtnGuardarCliente.innerHTML = `${window.marybetIcono('check-circle', 16, 'me-1')}Terminar edición`;
 
+                establecerDespliegueFormularioCliente(true);
                 document.getElementById('clienteIdEdicion').value = c.id;
                 document.getElementById('inputNombreCliente').value = c.nombre;
                 document.getElementById('inputApellidoCliente').value = c.apellido;
-                document.getElementById('inputTelefonoCliente').value = c.telefono;
+                document.getElementById('inputTelefonoCliente').value = formatearTel(c.telefono);
                 document.getElementById('inputCorreoCliente').value = c.correo || '';
                 document.getElementById('selectTipoCliente').value = c.perfil;
+                if (selectMedioPagoCliente) selectMedioPagoCliente.value = c.medioPago || 'Transferencia';
                 if (c.insumo) {
                     const selIns = document.getElementById('selectInsumoAsociado');
                     if (!Array.from(selIns.options).some(o => o.value === c.insumo)) {
@@ -3005,8 +3166,8 @@
                 document.getElementById('textareaLoQueHayQueHacer').value = c.descripcion;
 
                 document.getElementById('inputFechaEntrega').value = c.fechaEntrega;
-                inputPrecioTotal.value = c.total;
-                inputAbonoCliente.value = c.abono;
+                asignarMontoInput(inputPrecioTotal, c.total);
+                asignarMontoInput(inputAbonoCliente, c.abono);
 
                 carritoActual = Array.isArray(c.carrito) ? JSON.parse(JSON.stringify(c.carrito)) : [];
                 renderizarCarritoFormulario(true);
@@ -3048,7 +3209,8 @@
                 const selCuenta = document.getElementById('selectCuentaClienteExistente');
                 if (selCuenta) selCuenta.value = '';
 
-                document.getElementById('inputTelefonoCliente').value = '569';
+                document.getElementById('inputTelefonoCliente').value = '+56 9 ';
+                if (selectMedioPagoCliente) selectMedioPagoCliente.value = 'Transferencia';
                 inputFecha.value = fechaSugerida.toISOString().split('T')[0];
 
                 document.getElementById('tituloFormularioCliente').innerHTML = `${window.marybetIcono('plus', 18, 'me-1')}Registrar Nuevo Cliente y Pedido`;
@@ -3126,8 +3288,9 @@
                     descripcion: descripcion,
                     medidas: obtenerObjetoMedidasActual(),
                     fechaEntrega: document.getElementById('inputFechaEntrega').value,
-                    total: parseInt(inputPrecioTotal.value, 10) || 0,
-                    abono: parseInt(inputAbonoCliente.value, 10) || 0,
+                    total: leerMontoInput(inputPrecioTotal),
+                    abono: leerMontoInput(inputAbonoCliente),
+                    medioPago: selectMedioPagoCliente ? selectMedioPagoCliente.value : 'Transferencia',
                     sincronizarDashboard: document.getElementById('selectSincronizarDashboard').value === 'si',
                     tarifaVolumen: checkDescuentoVolumen.checked
                 };
@@ -3198,8 +3361,21 @@
              * e inicia la carga inicial de clientes y colores de inventario del módulo.
              */
             document.getElementById('inputBuscarCliente').addEventListener('input', renderizarClientes);
-            document.getElementById('filtroEstadoTrabajo').addEventListener('change', renderizarClientes);
+            document.getElementById('filtroEstadoTrabajo').addEventListener('change', function () {
+                const btnPed = document.getElementById('btnFiltroPedidosAEntregar');
+                if (btnPed) btnPed.classList.toggle('btn-marybet-primary', this.value === 'por_entregar');
+                if (btnPed) btnPed.classList.toggle('btn-marybet-crema', this.value !== 'por_entregar');
+                renderizarClientes();
+            });
             document.getElementById('filtroCategoriaTrabajo').addEventListener('change', renderizarClientes);
+            const btnFiltroPedidosEntregar = document.getElementById('btnFiltroPedidosAEntregar');
+            if (btnFiltroPedidosEntregar) {
+                btnFiltroPedidosEntregar.addEventListener('click', function () {
+                    const selEst = document.getElementById('filtroEstadoTrabajo');
+                    selEst.value = (selEst.value === 'por_entregar') ? 'todos' : 'por_entregar';
+                    selEst.dispatchEvent(new Event('change'));
+                });
+            }
 
             renderizarCarritoFormulario(false);
             cargarInsumosDesdeInventario();
@@ -3706,35 +3882,55 @@
 
                 document.getElementById('instActivaCodigo').textContent = inst.codigo;
                 document.getElementById('instActivaTitulo').textContent = `${inst.nombreInstitucion} — ${inst.curso}`;
-                document.getElementById('instActivaSubtitulo').textContent = `Profesor encargado: ${inst.nombreProfesor || 'Por definir'} • ${inst.cantidadAlumnos} alumnos • Entrega: ${inst.fechaEntrega}`;
-                document.getElementById('instActivaChaquetaTexto').textContent = `${inst.chaquetaModelo} • ${inst.varianteCierre} • ${inst.varianteGorro} (${inst.telaBase})`;
+                const esSinChaquetas = String(inst.chaquetaModelo || '').toLowerCase().includes('no requiere chaquetas');
+                const textoCantChaq = esSinChaquetas ? 'Modalidad: Compra sin chaquetas' : `${inst.cantidadAlumnos} alumnos`;
+                document.getElementById('instActivaSubtitulo').textContent = `Encargado: ${inst.nombreProfesor || 'Por definir'} • ${textoCantChaq} • Entrega: ${inst.fechaEntrega}`;
+                document.getElementById('instActivaChaquetaTexto').textContent = esSinChaquetas
+                    ? 'No requiere chaquetas (Solo compras institucionales de stock)'
+                    : `${inst.chaquetaModelo} • ${inst.varianteCierre} • ${inst.varianteGorro} (${inst.telaBase})`;
                 document.getElementById('instActivaLogoEspaldaVista').textContent = inst.logoEspaldaComun || EMOJI_GRADUACION_DEFAULT;
                 document.getElementById('btnAbrirBocetoCursoEn2D').href = `previsualizador.html?inst_id=${inst.id}`;
 
-                const msgProf = encodeURIComponent(`Hola ${inst.nombreProfesor || ''}, le escribimos de Confecciones Marybet sobre el curso ${inst.curso} de ${inst.nombreInstitucion} (${inst.cantidadAlumnos} chaquetas generacionales).`);
+                const msgProf = encodeURIComponent(`Hola ${inst.nombreProfesor || ''}, le escribimos de Confecciones Marybet sobre ${inst.curso} de ${inst.nombreInstitucion}.`);
                 document.getElementById('btnWhatsappProfesorInst').href = `https://wa.me/${String(inst.telefono || '').replace(/\D/g, '')}?text=${msgProf}`;
 
                 dibujarMiniBoceto2D(document.getElementById('canvasMiniBocetoInstitucion'), inst.bocetoBase, 'frente', null, inst.logoEspaldaComun);
 
-                // Actualización financiera del curso
-                document.getElementById('inputPrecioBaseTotalInst').value = inst.precioBaseTotal;
-                document.getElementById('inputAbonoTotalInst').value = inst.abonoPagado;
+                // Bloque: Actualización financiera con descuento progresivo sobre el precio restante y referencia del monto base original
+                const saldoInst = Math.max(0, (Number(inst.valorFinalTotal) || 0) - (Number(inst.abonoPagado) || 0));
+                asignarMontoInput('inputPrecioBaseTotalInst', inst.precioBaseTotal);
+                asignarMontoInput('inputAbonoTotalInst', 0);
+                document.getElementById('lblPrecioRestanteInst').textContent = formatearCLP(saldoInst);
                 document.getElementById('lblResumenBaseInst').textContent = formatearCLP(inst.precioBaseTotal);
+                const lblAbonoAcum = document.getElementById('lblAbonoAcumuladoInst');
+                if (lblAbonoAcum) lblAbonoAcum.textContent = formatearCLP(inst.abonoPagado);
                 document.getElementById('lblResumenRecargosInst').textContent = '+' + formatearCLP(inst.recargosCambiosTotal);
                 document.getElementById('lblResumenFinalInst').textContent = formatearCLP(inst.valorFinalTotal);
 
-                const saldoInst = Math.max(0, inst.valorFinalTotal - inst.abonoPagado);
+                const pagoCienCompletado = (Number(inst.valorFinalTotal) > 0 && saldoInst === 0);
                 const badgeSaldo = document.getElementById('badgeSaldoPendienteInst');
-                if (inst.valorFinalTotal > 0 && saldoInst === 0) {
+                if (pagoCienCompletado) {
                     badgeSaldo.className = 'badge-pago-listo';
-                    badgeSaldo.textContent = 'PAGO LISTO ($0)';
+                    badgeSaldo.textContent = inst.estadoGeneral === 'Pagado'
+                        ? 'PAGADO 100%'
+                        : (inst.estadoGeneral === 'Entregado' ? 'PAGADO Y ENTREGADO' : '100% COMPLETADO ($0)');
                 } else {
                     badgeSaldo.className = 'badge-pago-pendiente';
                     badgeSaldo.textContent = `Falta: ${formatearCLP(saldoInst)}`;
                 }
 
+                const bloqueAcciones100 = document.getElementById('bloqueAccionesPagoCompletadoInst');
+                if (bloqueAcciones100) {
+                    bloqueAcciones100.classList.toggle('d-none', !pagoCienCompletado);
+                }
+
+                // Sincroniza el carrito institucional propio del curso activo
+                cargarCarritoStockDeInstitucionActiva();
+
                 // Contadores por etapa de desarrollo de las chaquetas
                 const alumnos = Array.isArray(inst.alumnos) ? inst.alumnos : [];
+                const badgeListaAl = document.getElementById('badgeTotalListaAlumnosInst');
+                if (badgeListaAl) badgeListaAl.textContent = String(alumnos.length);
                 const conteosPorProceso = {};
                 PROCESOS_CHAQUETA.forEach(p => { conteosPorProceso[p] = 0; });
                 alumnos.forEach(a => {
@@ -3773,6 +3969,11 @@
                     const texto = `${a.nombreAlumno} ${a.talla} ${a.proceso} ${a.chaquetaDeseada} ${a.motivoCambio || ''}`.toLowerCase();
                     return coincideProc && (!q || texto.includes(q));
                 });
+
+                if (alumnos.length === 0) {
+                    cont.innerHTML = '<div class="p-4 text-center small subtitle-adaptive border rounded-3">Esta institución está configurada como <strong>No requiere chaquetas</strong> (compra directa mediante Carrito Institución).</div>';
+                    return;
+                }
 
                 if (filtrados.length === 0) {
                     cont.innerHTML = '<div class="p-4 text-center small subtitle-adaptive border rounded-3">No hay alumnos que coincidan con el filtro seleccionado.</div>';
@@ -3960,20 +4161,96 @@
             }
 
             document.getElementById('inputBuscarAlumnoInst').addEventListener('input', function () {
+                const bloqueLista = document.getElementById('bloqueDesplegableListaAlumnosInst');
+                if (bloqueLista && bloqueLista.classList.contains('d-none')) {
+                    bloqueLista.classList.remove('d-none');
+                    document.getElementById('iconoFlechaListaAlumnosInst').innerHTML = window.marybetIcono('chevron-up', 14);
+                }
                 const inst = obtenerInstitucionActiva();
                 if (inst) renderizarNominaAlumnos(inst);
             });
 
-            // Alta y edición de datos generales de la institución
+            // Bloque: Despliegue de Lista de alumnos y botón Carrito Institución
+            document.getElementById('btnToggleListaAlumnosInst').addEventListener('click', function () {
+                const bloqueLista = document.getElementById('bloqueDesplegableListaAlumnosInst');
+                const oculto = bloqueLista.classList.toggle('d-none');
+                document.getElementById('iconoFlechaListaAlumnosInst').innerHTML = window.marybetIcono(oculto ? 'chevron-down' : 'chevron-up', 14);
+            });
+
+            document.getElementById('btnToggleCarritoInstitucion').addEventListener('click', function () {
+                const panelCarrito = document.getElementById('panelCarritoComprasInstitucion');
+                panelCarrito.classList.toggle('d-none');
+                renderizarCarritoStockInstitucion();
+            });
+
+            // Bloque: Alta y edición de institución con validación de fecha mínima hoy y opción No requiere chaquetas
             const panelFormInst = document.getElementById('panelFormularioInstitucion');
+            const inputFechaEntregaInstEl = document.getElementById('inputFechaEntregaInst');
+            if (inputFechaEntregaInstEl) {
+                inputFechaEntregaInstEl.min = hoyLocalISO;
+            }
+
+            function aplicarEstadoNoRequiereChaquetas(sinChaquetas) {
+                const inpFlag = document.getElementById('inputNoRequiereChaquetasInst');
+                const btnSinChaq = document.getElementById('btnNoRequiereChaquetasInst');
+                const selModelo = document.getElementById('selectModeloChaquetaInst');
+                const inpCantAl = document.getElementById('inputCantidadAlumnosInst');
+
+                if (inpFlag) inpFlag.value = sinChaquetas ? '1' : '0';
+                if (btnSinChaq) {
+                    btnSinChaq.className = sinChaquetas
+                        ? 'btn btn-sm btn-marybet-primary rounded-pill px-3 py-0 fw-bold'
+                        : 'btn btn-sm btn-marybet-crema rounded-pill px-3 py-0 fw-bold';
+                    btnSinChaq.textContent = sinChaquetas ? 'Sin chaquetas (Activo)' : 'No requiere chaquetas';
+                }
+
+                ['selectTelaBaseInst', 'selectCierreBaseInst', 'selectGorroBaseInst', 'selectImportarDiseno2D'].forEach(idCampo => {
+                    const el = document.getElementById(idCampo);
+                    if (el) el.disabled = sinChaquetas;
+                });
+
+                if (sinChaquetas) {
+                    selModelo.value = 'No requiere chaquetas';
+                    inpCantAl.min = '0';
+                    inpCantAl.value = '0';
+                    inpCantAl.disabled = true;
+                    asignarMontoInput('inputPrecioInicialInst', 0);
+                } else {
+                    inpCantAl.disabled = false;
+                    inpCantAl.min = '1';
+                    if (parseInt(inpCantAl.value, 10) <= 0) inpCantAl.value = '25';
+                    if (selModelo.value === 'No requiere chaquetas') {
+                        selModelo.value = 'Polerón / Chaqueta Americana (Varsity)';
+                    }
+                    if (document.getElementById('instIdEdicion').value === '0') {
+                        const cant = Math.max(1, parseInt(inpCantAl.value, 10) || 25);
+                        asignarMontoInput('inputPrecioInicialInst', cant * (cant >= 15 ? 22880 : 26000));
+                    }
+                }
+            }
+
+            document.getElementById('btnNoRequiereChaquetasInst').addEventListener('click', function () {
+                const activoActual = document.getElementById('inputNoRequiereChaquetasInst').value === '1';
+                aplicarEstadoNoRequiereChaquetas(!activoActual);
+            });
+
+            document.getElementById('selectModeloChaquetaInst').addEventListener('change', function () {
+                aplicarEstadoNoRequiereChaquetas(this.value === 'No requiere chaquetas');
+            });
+
             document.getElementById('btnAbrirFormNuevaInst').addEventListener('click', function () {
                 document.getElementById('formGuardarInstitucion').reset();
                 document.getElementById('instIdEdicion').value = '0';
                 document.getElementById('tituloFormInstitucion').textContent = 'Registrar Nueva Institución y Curso';
+                aplicarEstadoNoRequiereChaquetas(false);
                 document.getElementById('inputCantidadAlumnosInst').value = '25';
-                document.getElementById('inputPrecioInicialInst').value = String(25 * 22880);
+                asignarMontoInput('inputPrecioInicialInst', 25 * 22880);
+                document.getElementById('inputTelefonoInst').value = '+56 9 ';
                 document.getElementById('inputLogoEspaldaInst').value = EMOJI_GRADUACION_DEFAULT;
-                document.getElementById('inputFechaEntregaInst').value = fechaInstDefault.toISOString().split('T')[0];
+                const minHoy = obtenerHoyLocalISO();
+                document.getElementById('inputFechaEntregaInst').min = minHoy;
+                const fDef = fechaInstDefault.toISOString().split('T')[0];
+                document.getElementById('inputFechaEntregaInst').value = fDef >= minHoy ? fDef : minHoy;
                 cargarDisenos2DParaSelector();
                 panelFormInst.classList.remove('d-none');
                 panelFormInst.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3982,10 +4259,10 @@
             document.getElementById('btnCerrarFormInst').addEventListener('click', () => panelFormInst.classList.add('d-none'));
 
             document.getElementById('inputCantidadAlumnosInst').addEventListener('input', function () {
-                if (document.getElementById('instIdEdicion').value === '0') {
+                if (document.getElementById('instIdEdicion').value === '0' && document.getElementById('inputNoRequiereChaquetasInst').value !== '1') {
                     const cant = Math.max(1, parseInt(this.value, 10) || 1);
                     const unit = cant >= 15 ? 22880 : 26000;
-                    document.getElementById('inputPrecioInicialInst').value = String(cant * unit);
+                    asignarMontoInput('inputPrecioInicialInst', cant * unit);
                 }
             });
 
@@ -3997,15 +4274,21 @@
                 document.getElementById('tituloFormInstitucion').textContent = `Editando Curso: ${inst.nombreInstitucion} (${inst.curso})`;
                 document.getElementById('inputNombreInst').value = inst.nombreInstitucion;
                 document.getElementById('inputCursoInst').value = inst.curso;
-                document.getElementById('inputCantidadAlumnosInst').value = String(inst.cantidadAlumnos);
+                const sinChaq = String(inst.chaquetaModelo || '').toLowerCase().includes('no requiere chaquetas');
+                aplicarEstadoNoRequiereChaquetas(sinChaq);
+                document.getElementById('inputCantidadAlumnosInst').value = String(sinChaq ? 0 : inst.cantidadAlumnos);
                 document.getElementById('inputProfesorInst').value = inst.nombreProfesor || '';
-                document.getElementById('inputTelefonoInst').value = inst.telefono || '569';
-                document.getElementById('inputFechaEntregaInst').value = inst.fechaEntrega;
-                document.getElementById('selectModeloChaquetaInst').value = inst.chaquetaModelo;
+                document.getElementById('inputTelefonoInst').value = formatearTel(inst.telefono || '+56 9 ');
+                const minHoy = obtenerHoyLocalISO();
+                document.getElementById('inputFechaEntregaInst').min = minHoy;
+                document.getElementById('inputFechaEntregaInst').value = (inst.fechaEntrega && inst.fechaEntrega >= minHoy) ? inst.fechaEntrega : minHoy;
+                if (!sinChaq) {
+                    document.getElementById('selectModeloChaquetaInst').value = inst.chaquetaModelo;
+                }
                 document.getElementById('selectTelaBaseInst').value = inst.telaBase;
                 document.getElementById('selectCierreBaseInst').value = inst.varianteCierre;
                 document.getElementById('selectGorroBaseInst').value = inst.varianteGorro;
-                document.getElementById('inputPrecioInicialInst').value = String(inst.precioBaseTotal);
+                asignarMontoInput('inputPrecioInicialInst', inst.precioBaseTotal);
                 document.getElementById('inputLogoEspaldaInst').value = inst.logoEspaldaComun || EMOJI_GRADUACION_DEFAULT;
                 panelFormInst.classList.remove('d-none');
                 panelFormInst.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -4017,30 +4300,40 @@
                 const nombreInst = document.getElementById('inputNombreInst').value.trim();
                 const cursoInst = document.getElementById('inputCursoInst').value.trim();
                 const profInst = document.getElementById('inputProfesorInst').value.trim();
+                const fechaEnt = document.getElementById('inputFechaEntregaInst').value;
+                const minHoy = obtenerHoyLocalISO();
 
                 if (!nombreInst || !cursoInst) {
                     mostrarBannerClientes('Completa el nombre de la institución y el curso (ej. 3ro Medio).', 'error');
                     return;
                 }
 
-                const idDisenoSel = parseInt(document.getElementById('selectImportarDiseno2D').value || '0', 10);
+                if (!fechaEnt || fechaEnt < minHoy) {
+                    mostrarBannerClientes('La fecha de entrega estimada solo es válida desde la fecha actual en adelante.', 'error');
+                    return;
+                }
+
+                const sinChaquetas = document.getElementById('inputNoRequiereChaquetasInst').value === '1'
+                    || document.getElementById('selectModeloChaquetaInst').value === 'No requiere chaquetas';
+                const idDisenoSel = sinChaquetas ? 0 : parseInt(document.getElementById('selectImportarDiseno2D').value || '0', 10);
                 const diseno2DObj = disenos2DDisponibles.find(d => Number(d.id) === idDisenoSel) || null;
                 const instExistente = listaInstituciones.find(i => Number(i.id) === idEd) || null;
 
                 const payload = {
                     accion: 'guardar_institucion',
                     id: idEd,
+                    noRequiereChaquetas: sinChaquetas,
                     nombreInstitucion: nombreInst,
                     curso: cursoInst,
-                    cantidadAlumnos: Math.max(1, parseInt(document.getElementById('inputCantidadAlumnosInst').value, 10) || 1),
+                    cantidadAlumnos: sinChaquetas ? 0 : Math.max(1, parseInt(document.getElementById('inputCantidadAlumnosInst').value, 10) || 1),
                     nombreProfesor: profInst,
-                    telefono: document.getElementById('inputTelefonoInst').value.trim() || '569',
-                    fechaEntrega: document.getElementById('inputFechaEntregaInst').value,
-                    chaquetaModelo: diseno2DObj ? diseno2DObj.modeloNombre : document.getElementById('selectModeloChaquetaInst').value,
+                    telefono: document.getElementById('inputTelefonoInst').value.trim() || '+56 9 ',
+                    fechaEntrega: fechaEnt,
+                    chaquetaModelo: sinChaquetas ? 'No requiere chaquetas' : (diseno2DObj ? diseno2DObj.modeloNombre : document.getElementById('selectModeloChaquetaInst').value),
                     telaBase: diseno2DObj ? diseno2DObj.tela : document.getElementById('selectTelaBaseInst').value,
                     varianteCierre: diseno2DObj ? diseno2DObj.varianteCierre : document.getElementById('selectCierreBaseInst').value,
                     varianteGorro: diseno2DObj ? diseno2DObj.varianteGorro : document.getElementById('selectGorroBaseInst').value,
-                    precioBaseTotal: Math.max(0, parseInt(document.getElementById('inputPrecioInicialInst').value, 10) || 0),
+                    precioBaseTotal: Math.max(0, leerMontoInput('inputPrecioInicialInst')),
                     abonoPagado: instExistente ? instExistente.abonoPagado : 0,
                     logoEspaldaComun: document.getElementById('inputLogoEspaldaInst').value.trim() || EMOJI_GRADUACION_DEFAULT,
                     idDiseno2D: idDisenoSel || null,
@@ -4106,12 +4399,15 @@
                 } catch (_) {}
             });
 
-            // Modificar precio total de todas las chaquetas y abono grupal
-            document.getElementById('btnGuardarPrecioTotalInst').addEventListener('click', async function () {
+            // Bloque: Gestión de Abonos progresivos sobre saldo pendiente, ajuste de monto base original y acciones al 100%
+            document.getElementById('btnToggleEditarBaseOriginalInst').addEventListener('click', function () {
+                document.getElementById('boxEditarPrecioBaseInst').classList.toggle('d-none');
+            });
+
+            document.getElementById('btnConfirmarNuevoBaseOriginalInst').addEventListener('click', async function () {
                 const inst = obtenerInstitucionActiva();
                 if (!inst) return;
-                const nuevoPrecio = Math.max(0, parseInt(document.getElementById('inputPrecioBaseTotalInst').value, 10) || 0);
-                const nuevoAbono = Math.max(0, parseInt(document.getElementById('inputAbonoTotalInst').value, 10) || 0);
+                const nuevoPrecioBase = Math.max(0, leerMontoInput('inputPrecioBaseTotalInst'));
                 try {
                     const r = await fetch(URL_API_INSTITUCIONES, {
                         method: 'POST',
@@ -4119,14 +4415,53 @@
                         body: JSON.stringify({
                             accion: 'actualizar_precio_total',
                             idInstitucion: inst.id,
-                            precioBaseTotal: nuevoPrecio,
-                            abonoPagado: nuevoAbono
+                            precioBaseTotal: nuevoPrecioBase,
+                            abonoPagado: inst.abonoPagado
+                        })
+                    });
+                    const j = await r.json();
+                    if (j && j.exito && j.institucion) {
+                        document.getElementById('boxEditarPrecioBaseInst').classList.add('d-none');
+                        reemplazarInstitucionEnMemoria(j.institucion);
+                        mostrarBannerClientes('Monto base original actualizado correctamente.', 'exito');
+                    }
+                } catch (_) {}
+            });
+
+            document.getElementById('btnGuardarPrecioTotalInst').addEventListener('click', async function () {
+                const inst = obtenerInstitucionActiva();
+                if (!inst) return;
+                const montoAbonarHoy = Math.max(0, leerMontoInput('inputAbonoTotalInst'));
+                if (montoAbonarHoy <= 0) {
+                    mostrarBannerClientes('Ingresa un monto a abonar mayor a $0 para descontarlo del saldo restante.', 'error');
+                    return;
+                }
+                const totalFinal = Number(inst.valorFinalTotal) || Number(inst.precioBaseTotal) || 0;
+                const nuevoAbonoAcumulado = totalFinal > 0
+                    ? Math.min(totalFinal, (Number(inst.abonoPagado) || 0) + montoAbonarHoy)
+                    : ((Number(inst.abonoPagado) || 0) + montoAbonarHoy);
+
+                try {
+                    const r = await fetch(URL_API_INSTITUCIONES, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify({
+                            accion: 'actualizar_precio_total',
+                            idInstitucion: inst.id,
+                            precioBaseTotal: inst.precioBaseTotal,
+                            abonoPagado: nuevoAbonoAcumulado
                         })
                     });
                     const j = await r.json();
                     if (j && j.exito && j.institucion) {
                         reemplazarInstitucionEnMemoria(j.institucion);
-                        mostrarBannerClientes('Precio total de todas las chaquetas y abono actualizados correctamente.', 'exito');
+                        const restanteAhora = Math.max(0, j.institucion.valorFinalTotal - j.institucion.abonoPagado);
+                        mostrarBannerClientes(
+                            restanteAhora === 0
+                                ? 'Abono aplicado: el monto fue completado al 100% ($0 pendiente). Ya puedes marcar como pagado o entregado.'
+                                : `Abono de ${formatearCLP(montoAbonarHoy)} descontado. Nuevo saldo restante: ${formatearCLP(restanteAhora)}.`,
+                            'exito'
+                        );
                     }
                 } catch (_) {}
             });
@@ -4134,10 +4469,64 @@
             document.getElementById('btnLiquidarTotalInst').addEventListener('click', async function () {
                 const inst = obtenerInstitucionActiva();
                 if (!inst) return;
-                const nuevoPrecio = Math.max(0, parseInt(document.getElementById('inputPrecioBaseTotalInst').value, 10) || 0);
-                const totalConRecargos = nuevoPrecio + (Number(inst.recargosCambiosTotal) || 0);
-                document.getElementById('inputAbonoTotalInst').value = String(totalConRecargos);
+                const saldoRestante = Math.max(0, (Number(inst.valorFinalTotal) || 0) - (Number(inst.abonoPagado) || 0));
+                if (saldoRestante <= 0 && Number(inst.valorFinalTotal) > 0) {
+                    mostrarBannerClientes('Esta institución ya tiene el 100% del monto completado.', 'exito');
+                    return;
+                }
+                asignarMontoInput('inputAbonoTotalInst', saldoRestante);
                 document.getElementById('btnGuardarPrecioTotalInst').click();
+            });
+
+            document.getElementById('btnInstMarcarComoPagado').addEventListener('click', async function () {
+                const inst = obtenerInstitucionActiva();
+                if (!inst) return;
+                try {
+                    const r = await fetch(URL_API_INSTITUCIONES, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify({
+                            accion: 'actualizar_precio_total',
+                            idInstitucion: inst.id,
+                            precioBaseTotal: inst.precioBaseTotal,
+                            abonoPagado: inst.valorFinalTotal,
+                            estadoGeneral: 'Pagado'
+                        })
+                    });
+                    const j = await r.json();
+                    if (j && j.exito && j.institucion) {
+                        reemplazarInstitucionEnMemoria(j.institucion);
+                        mostrarBannerClientes(`Institución ${inst.nombreInstitucion} marcada como Pagado (100%).`, 'exito');
+                    }
+                } catch (_) {}
+            });
+
+            document.getElementById('btnInstMarcarComoEntregado').addEventListener('click', async function () {
+                const inst = obtenerInstitucionActiva();
+                if (!inst) return;
+                const tieneAlumnos = Array.isArray(inst.alumnos) && inst.alumnos.length > 0;
+                if (tieneAlumnos) {
+                    document.getElementById('btnMarcarTodasEntregadasInst').click();
+                    return;
+                }
+                try {
+                    const r = await fetch(URL_API_INSTITUCIONES, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify({
+                            accion: 'actualizar_precio_total',
+                            idInstitucion: inst.id,
+                            precioBaseTotal: inst.precioBaseTotal,
+                            abonoPagado: inst.valorFinalTotal,
+                            estadoGeneral: 'Entregado'
+                        })
+                    });
+                    const j = await r.json();
+                    if (j && j.exito && j.institucion) {
+                        reemplazarInstitucionEnMemoria(j.institucion);
+                        mostrarBannerClientes(`Orden de ${inst.nombreInstitucion} marcada como Entregado.`, 'exito');
+                    }
+                } catch (_) {}
             });
 
             // Botón para colocar TODAS las chaquetas del curso como "Entregado"
@@ -4228,7 +4617,7 @@
                 document.getElementById('modMed_cuello').value = m.cuello || '';
 
                 document.getElementById('modalAlumnoProceso').value = PROCESOS_CHAQUETA.includes(al.proceso) ? al.proceso : 'Toma de Medidas';
-                document.getElementById('modalAlumnoRecargo').value = String(Number(al.precioExtraCambio) || 0);
+                asignarMontoInput('modalAlumnoRecargo', Number(al.precioExtraCambio) || 0);
                 document.getElementById('modalAlumnoMotivoCambio').value = al.motivoCambio || '';
 
                 const sec = MAPA_SECCIONES_EMOJI[al.seccionEmoji] ? al.seccionEmoji : 'pecho_izq';
@@ -4380,7 +4769,7 @@
                     const motivo = this.getAttribute('data-motivo-cambio') || '';
                     const inputRec = document.getElementById('modalAlumnoRecargo');
                     const inputMot = document.getElementById('modalAlumnoMotivoCambio');
-                    inputRec.value = String((parseInt(inputRec.value, 10) || 0) + monto);
+                    asignarMontoInput(inputRec, leerMontoInput(inputRec) + monto);
                     inputMot.value = inputMot.value.trim() ? `${inputMot.value.trim()} + ${motivo}` : motivo;
                     if (document.getElementById('modalAlumnoProceso').value === 'Entregado') {
                         document.getElementById('modalAlumnoProceso').value = 'Modificación';
@@ -4389,7 +4778,7 @@
             });
 
             document.getElementById('btnLimpiarRecargoAlumno').addEventListener('click', function () {
-                document.getElementById('modalAlumnoRecargo').value = '0';
+                asignarMontoInput('modalAlumnoRecargo', 0);
                 document.getElementById('modalAlumnoMotivoCambio').value = '';
             });
 
@@ -4422,7 +4811,7 @@
                     usarLogoEspaldaComun: document.getElementById('checkUsarLogoEspaldaComunAlumno').checked,
                     logoEspaldaPersonalizado: document.getElementById('modalAlumnoLogoEspaldaCustom').value.trim(),
                     proceso: document.getElementById('modalAlumnoProceso').value,
-                    precioExtraCambio: Math.max(0, parseInt(document.getElementById('modalAlumnoRecargo').value, 10) || 0),
+                    precioExtraCambio: Math.max(0, leerMontoInput('modalAlumnoRecargo')),
                     motivoCambio: document.getElementById('modalAlumnoMotivoCambio').value.trim()
                 };
 
@@ -4432,12 +4821,43 @@
             });
 
             // =====================================================================
-            // Controlador de Órdenes de Prendas en Stock dentro de Gestión de Instituciones
+            // Bloque: Carrito de Compras Institucional persistente por institución y proceso de venta
             // =====================================================================
+            const CLAVE_CARRITOS_INST_STORAGE = 'marybet_carritos_stock_inst_v1';
+            const CLAVE_HISTORIAL_STOCK_INST = 'marybet_historial_stock_inst_v1';
+
+            function obtenerMapaStorageInst(clave) {
+                try {
+                    const obj = JSON.parse(localStorage.getItem(clave) || '{}');
+                    return (obj && typeof obj === 'object') ? obj : {};
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function guardarCarritoStockDeInstitucionActiva() {
+                const inst = obtenerInstitucionActiva();
+                if (!inst) return;
+                const mapa = obtenerMapaStorageInst(CLAVE_CARRITOS_INST_STORAGE);
+                mapa[String(inst.id)] = carritoStockInstitucion;
+                localStorage.setItem(CLAVE_CARRITOS_INST_STORAGE, JSON.stringify(mapa));
+            }
+
+            function cargarCarritoStockDeInstitucionActiva() {
+                const inst = obtenerInstitucionActiva();
+                if (!inst) {
+                    carritoStockInstitucion = [];
+                } else {
+                    const mapa = obtenerMapaStorageInst(CLAVE_CARRITOS_INST_STORAGE);
+                    carritoStockInstitucion = Array.isArray(mapa[String(inst.id)]) ? mapa[String(inst.id)] : [];
+                }
+                renderizarCarritoStockInstitucion();
+            }
+
             const panelOrdenStockInst = document.getElementById('panelOrdenStockInstitucion');
             document.getElementById('btnToggleOrdenStockInst').addEventListener('click', function () {
                 const oculto = panelOrdenStockInst.classList.toggle('d-none');
-                this.textContent = oculto ? 'Comprar Prendas en Stock' : 'Cerrar panel de Stock';
+                this.textContent = oculto ? 'Comprar Prendas en Stock' : 'Cerrar selector de Stock';
                 if (!oculto) {
                     actualizarWidgetPrendaStock(CFG_WIDGET_STOCK_INST);
                 }
@@ -4448,7 +4868,7 @@
                 const idPr = parseInt(document.getElementById('instSelectPrendaStock').value, 10) || 0;
                 const pr = catalogoPrendasStock.find(p => Number(p.id) === idPr);
                 if (pr) {
-                    document.getElementById('instInputPrecioUnitStock').value = obtenerPrecioUnitarioPrendaStock(pr, this.value);
+                    asignarMontoInput('instInputPrecioUnitStock', obtenerPrecioUnitarioPrendaStock(pr, this.value));
                 }
                 actualizarWidgetPrendaStock(CFG_WIDGET_STOCK_INST, true);
             });
@@ -4460,11 +4880,40 @@
             function renderizarCarritoStockInstitucion() {
                 const listaEl = document.getElementById('instListaCarritoStock');
                 const totalEl = document.getElementById('instTotalOrdenStockCLP');
+                const badgeCarrito = document.getElementById('badgeContadorCarritoInst');
                 const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+
+                const totalPrendasCarrito = carritoStockInstitucion.reduce((acc, it) => acc + (parseInt(it.cantidad, 10) || 0), 0);
+                if (badgeCarrito) {
+                    badgeCarrito.textContent = String(totalPrendasCarrito);
+                }
+
+                // Renderiza también las compras previas de stock de esta institución
+                const inst = obtenerInstitucionActiva();
+                const bloqueHist = document.getElementById('bloqueHistorialVentasStockInst');
+                const listaHist = document.getElementById('listaHistorialVentasStockInst');
+                if (inst && bloqueHist && listaHist) {
+                    const mapaHist = obtenerMapaStorageInst(CLAVE_HISTORIAL_STOCK_INST);
+                    const histInst = Array.isArray(mapaHist[String(inst.id)]) ? mapaHist[String(inst.id)] : [];
+                    bloqueHist.classList.toggle('d-none', histInst.length === 0);
+                    listaHist.innerHTML = histInst.map(h => `
+                        <div class="p-2 rounded-3 border bg-white d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+                            <div>
+                                <span class="badge bg-marybet-cafe text-white me-1">${esc(h.codigo)}</span>
+                                <strong class="text-dark-adaptive">${esc(h.detalle)}</strong>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge ${h.estado === 'Entregado' ? 'bg-success' : 'bg-warning text-dark'}">${esc(h.estado)}</span>
+                                <strong class="text-success">${formatearCLP(h.total)}</strong>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
                 if (!listaEl || !totalEl) return;
 
                 if (carritoStockInstitucion.length === 0) {
-                    listaEl.innerHTML = '<small class="subtitle-adaptive">Aún no has sumado prendas de stock a esta orden.</small>';
+                    listaEl.innerHTML = '<small class="subtitle-adaptive">El carrito de la institución está vacío. Agrega prendas arriba en "Comprar Prendas en Stock".</small>';
                     totalEl.textContent = '$0';
                     return;
                 }
@@ -4491,6 +4940,7 @@
                     `;
                     fila.querySelector('[data-quitar-st-inst]').addEventListener('click', function () {
                         carritoStockInstitucion.splice(idx, 1);
+                        guardarCarritoStockDeInstitucionActiva();
                         renderizarCarritoStockInstitucion();
                     });
                     listaEl.appendChild(fila);
@@ -4516,7 +4966,7 @@
                 }
 
                 const color = document.getElementById('instInputColorStock').value.trim();
-                const precioUnitario = Math.max(0, parseInt(document.getElementById('instInputPrecioUnitStock').value, 10) || 0);
+                const precioUnitario = Math.max(0, leerMontoInput('instInputPrecioUnitStock'));
 
                 const ex = carritoStockInstitucion.find(i => Number(i.idPrendaStock) === Number(prenda.id) && i.talla === talla && i.color === color);
                 if (ex) {
@@ -4533,7 +4983,14 @@
                     });
                 }
                 document.getElementById('instInputCantStock').value = 1;
+                guardarCarritoStockDeInstitucionActiva();
                 renderizarCarritoStockInstitucion();
+
+                const panelCarrito = document.getElementById('panelCarritoComprasInstitucion');
+                if (panelCarrito) {
+                    panelCarrito.classList.remove('d-none');
+                }
+                mostrarBannerClientes(`${cant}x ${prenda.nombre} (Talla ${talla}) sumada(s) al Carrito Institución.`, 'exito');
             });
 
             document.getElementById('btnConfirmarOrdenStockInst').addEventListener('click', async function () {
@@ -4543,7 +5000,7 @@
                     return;
                 }
                 if (carritoStockInstitucion.length === 0) {
-                    mostrarBannerClientes('Agrega al menos una prenda en stock a la orden institucional.', 'error');
+                    mostrarBannerClientes('Agrega al menos una prenda en stock al Carrito Institución.', 'error');
                     return;
                 }
 
@@ -4564,7 +5021,7 @@
                             accion: 'crear_orden',
                             cliente: `${inst.nombreInstitucion} - ${inst.curso}`,
                             perfil: 'Venta Stock Prendas',
-                            telefono: inst.telefono || '569',
+                            telefono: inst.telefono || '+56 9 ',
                             prenda: detalleTxt,
                             cantidad: totalUds,
                             tarifaVolumen: false,
@@ -4578,12 +5035,22 @@
                     });
                     const res = await resp.json();
                     if (res && res.exito) {
+                        const mapaHist = obtenerMapaStorageInst(CLAVE_HISTORIAL_STOCK_INST);
+                        const prevHist = Array.isArray(mapaHist[String(inst.id)]) ? mapaHist[String(inst.id)] : [];
+                        prevHist.unshift({
+                            codigo: res.codigo || 'ORD',
+                            detalle: detalleTxt,
+                            total: totalCLP,
+                            estado: estadoIni
+                        });
+                        mapaHist[String(inst.id)] = prevHist.slice(0, 10);
+                        localStorage.setItem(CLAVE_HISTORIAL_STOCK_INST, JSON.stringify(mapaHist));
+
                         carritoStockInstitucion = [];
+                        guardarCarritoStockDeInstitucionActiva();
                         renderizarCarritoStockInstitucion();
-                        panelOrdenStockInst.classList.add('d-none');
-                        document.getElementById('btnToggleOrdenStockInst').textContent = 'Comprar Prendas en Stock';
                         await cargarInsumosDesdeInventario();
-                        mostrarBannerClientes(`Orden de stock ${res.codigo} registrada para ${inst.nombreInstitucion} (${formatearCLP(totalCLP)}) y descontada en Inventario.`, 'exito');
+                        mostrarBannerClientes(`Venta de Carrito Institución (${res.codigo}) procesada por ${formatearCLP(totalCLP)} y descontada del Stock.`, 'exito');
                     } else {
                         mostrarBannerClientes((res && res.mensaje) || 'No se pudo registrar la orden de stock.', 'error');
                     }

@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Dashboard e Historial de Ventas</title>
     <!-- El siguiente bloque incorpora las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
 </head>
 <body class="bg-previsualizador">
 
@@ -159,8 +159,8 @@
                     </p>
                 </div>
 
-                <!-- El siguiente conjunto de controles permite alternar períodos (Semana, Mes y Año), registrar entregas e imprimir reportes -->
-                <div class="d-flex align-items-center flex-wrap gap-2">
+                <!-- Bloque: Botonera superior del Dashboard con separación uniforme entre controles de período, venta, exportación y tema -->
+                <div class="mb-dashboard-top-actions d-flex align-items-center flex-wrap gap-3">
                     
                     <div class="d-flex align-items-center">
                         <div class="shadcn-tabs-group p-1 rounded-pill d-inline-flex" role="group" aria-label="Filtro de periodo de ventas">
@@ -763,7 +763,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=10"></script>
+    <script src="../assets/js/navbar-rol.js?v=11"></script>
 
     <!-- =================================================================
          MOTOR ANALÍTICO DEL DASHBOARD Y SINCRONIZACIÓN TRANSACCIONAL
@@ -1040,14 +1040,19 @@
                 document.getElementById('kpiPrendasVendidasTotal').textContent =
                     `${datos.unidadesPeriodo} uds. ${etiquetaPer} (${unidadesAcumuladas} total • ${formatearCLP(totalAcumulado)})`;
 
-                // El siguiente bloque dibuja el gráfico de barras comparativo entre ingresos reales del período y el período anterior.
+                // Bloque: Gráfico de barras perfectamente centrado sobre cada etiqueta del eje X (Semana, Mes, Año)
                 const canvasBarras = document.getElementById('canvasGraficoBarras');
+                const contenedorCanvasB = canvasBarras.parentElement;
+                if (contenedorCanvasB && contenedorCanvasB.clientWidth > 260) {
+                    canvasBarras.width = Math.round(contenedorCanvasB.clientWidth);
+                }
                 const ctxB = canvasBarras.getContext('2d');
                 ctxB.clearRect(0, 0, canvasBarras.width, canvasBarras.height);
 
-                const padLeft = 68, padRight = 25, padTop = 32, padBottom = 42;
+                const padLeft = 68, padRight = 28, padTop = 32, padBottom = 44;
                 const anchoUtil = canvasBarras.width - padLeft - padRight;
                 const altoUtil = canvasBarras.height - padTop - padBottom;
+                const baseEjeY = padTop + altoUtil;
                 const maxVal = Math.max(10, ...datos.valoresGanado, ...datos.valoresMeta) * 1.18;
 
                 ctxB.font = 'bold 12px system-ui, sans-serif';
@@ -1055,7 +1060,7 @@
                 ctxB.textBaseline = 'middle';
 
                 for (let i = 0; i <= 4; i++) {
-                    const y = padTop + altoUtil - (i / 4) * altoUtil;
+                    const y = baseEjeY - (i / 4) * altoUtil;
                     const valorEje = Math.round(maxVal * (i / 4));
 
                     ctxB.strokeStyle = colorGrilla;
@@ -1069,37 +1074,49 @@
                     ctxB.fillText(`$${valorEje}k`, padLeft - 10, y);
                 }
 
-                const numGrupos = datos.etiquetasBarras.length;
+                const numGrupos = Math.max(1, datos.etiquetasBarras.length);
                 const pasoGrupo = anchoUtil / numGrupos;
-                const anchoBarra = Math.min(34, pasoGrupo * 0.31);
+                const gapEntrePar = 4;
 
                 datos.etiquetasBarras.forEach((etiqueta, idx) => {
-                    const centroGrupoX = padLeft + idx * pasoGrupo + pasoGrupo / 2;
+                    const centroGrupoX = Math.round(padLeft + idx * pasoGrupo + pasoGrupo / 2);
+                    const vGanado = Number(datos.valoresGanado[idx]) || 0;
+                    const vMeta = Number(datos.valoresMeta[idx]) || 0;
+                    const tieneGanado = vGanado > 0;
+                    const tieneMeta = vMeta > 0;
+                    const ambasActivas = tieneGanado && tieneMeta;
 
-                    // Primera barra: dinero ganado en el período actual (#5B4A30).
-                    const vGanado = datos.valoresGanado[idx];
-                    const hGanado = Math.max(vGanado > 0 ? 4 : 0, (vGanado / maxVal) * altoUtil);
-                    const xGanado = centroGrupoX - anchoBarra - 3;
-                    const yGanado = padTop + altoUtil - hGanado;
+                    const anchoBarra = ambasActivas
+                        ? Math.min(32, Math.max(12, Math.floor((pasoGrupo * 0.62 - gapEntrePar) / 2)))
+                        : Math.min(38, Math.max(16, Math.floor(pasoGrupo * 0.42)));
+
+                    let xGanado = centroGrupoX - anchoBarra / 2;
+                    let xMeta = centroGrupoX - anchoBarra / 2;
+                    if (ambasActivas) {
+                        const anchoTotalPar = anchoBarra * 2 + gapEntrePar;
+                        xGanado = centroGrupoX - anchoTotalPar / 2;
+                        xMeta = xGanado + anchoBarra + gapEntrePar;
+                    }
+
+                    // Primera barra: ingresos reales del período actual (#5B4A30)
+                    const hGanado = tieneGanado ? Math.max(4, (vGanado / maxVal) * altoUtil) : 0;
+                    const yGanado = baseEjeY - hGanado;
 
                     if (hGanado > 0) {
                         ctxB.fillStyle = '#5B4A30';
                         dibujarRectanguloRedondeado(ctxB, xGanado, yGanado, anchoBarra, hGanado, 6);
                         ctxB.fill();
+
+                        ctxB.fillStyle = colorTexto;
+                        ctxB.font = 'bold 11px system-ui, sans-serif';
+                        ctxB.textAlign = 'center';
+                        ctxB.textBaseline = 'bottom';
+                        ctxB.fillText(`$${vGanado}k`, xGanado + anchoBarra / 2, yGanado - 4);
                     }
 
-                    ctxB.fillStyle = colorTexto;
-                    ctxB.font = 'bold 11px system-ui, sans-serif';
-                    ctxB.textAlign = 'center';
-                    if (vGanado > 0) {
-                        ctxB.fillText(`$${vGanado}k`, xGanado + anchoBarra / 2, yGanado - 10);
-                    }
-
-                    // Segunda barra: dinero ganado en el período inmediatamente anterior (#FBE292).
-                    const vMeta = datos.valoresMeta[idx];
-                    const hMeta = Math.max(vMeta > 0 ? 4 : 0, (vMeta / maxVal) * altoUtil);
-                    const xMeta = centroGrupoX + 3;
-                    const yMeta = padTop + altoUtil - hMeta;
+                    // Segunda barra: ingresos del período inmediatamente anterior (#FBE292)
+                    const hMeta = tieneMeta ? Math.max(4, (vMeta / maxVal) * altoUtil) : 0;
+                    const yMeta = baseEjeY - hMeta;
 
                     if (hMeta > 0) {
                         ctxB.fillStyle = '#FBE292';
@@ -1108,17 +1125,27 @@
                         ctxB.strokeStyle = '#060407';
                         ctxB.lineWidth = 1.3;
                         ctxB.stroke();
+
+                        ctxB.fillStyle = colorTexto;
+                        ctxB.font = '11px system-ui, sans-serif';
+                        ctxB.textAlign = 'center';
+                        ctxB.textBaseline = 'bottom';
+                        ctxB.fillText(`$${vMeta}k`, xMeta + anchoBarra / 2, yMeta - 4);
                     }
 
-                    ctxB.fillStyle = colorTexto;
-                    ctxB.font = '11px system-ui, sans-serif';
-                    if (vMeta > 0) {
-                        ctxB.fillText(`$${vMeta}k`, xMeta + anchoBarra / 2, yMeta - 10);
-                    }
+                    // Marca guía vertical y etiqueta del eje X centrada exactamente bajo su barra o par de barras
+                    ctxB.strokeStyle = colorGrilla;
+                    ctxB.lineWidth = 1.2;
+                    ctxB.beginPath();
+                    ctxB.moveTo(centroGrupoX, baseEjeY);
+                    ctxB.lineTo(centroGrupoX, baseEjeY + 5);
+                    ctxB.stroke();
 
                     ctxB.fillStyle = colorTexto;
                     ctxB.font = 'bold 12px system-ui, sans-serif';
-                    ctxB.fillText(etiqueta, centroGrupoX, canvasBarras.height - 16);
+                    ctxB.textAlign = 'center';
+                    ctxB.textBaseline = 'top';
+                    ctxB.fillText(etiqueta, centroGrupoX, baseEjeY + 9);
                 });
 
                 // El siguiente bloque dibuja el gráfico de dona con la distribución porcentual real por categoría.
@@ -1192,6 +1219,13 @@
                 ctx.quadraticCurveTo(x, y, x + r, y);
                 ctx.closePath();
             }
+
+            // Bloque: Redibujado responsivo del gráfico de barras al redimensionar la ventana para mantener alineación exacta
+            let timerResizeDash = null;
+            window.addEventListener('resize', function () {
+                clearTimeout(timerResizeDash);
+                timerResizeDash = setTimeout(() => dibujarGraficos(periodoActual), 140);
+            });
 
             // El siguiente bloque vincula los botones de período (Semana, Mes y Año) con la actualización gráfica e indicadores.
             document.querySelectorAll('.shadcn-tab-btn').forEach(btn => {
@@ -1623,7 +1657,7 @@
                             accion: 'crear_orden',
                             cliente: cliente,
                             perfil: modoVentaPrendaStock ? 'Venta Stock Prendas' : perfil,
-                            telefono: '56999999999',
+                            telefono: '+56 9 9999 9999',
                             prenda: prenda,
                             cantidad: cantidad,
                             tarifaVolumen: checkTarifa.checked,

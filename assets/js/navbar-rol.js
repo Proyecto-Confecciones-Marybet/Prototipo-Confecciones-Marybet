@@ -185,6 +185,214 @@
         return '$' + Number(monto || 0).toLocaleString('es-CL');
     };
 
+    // =========================================================================
+    // Bloque: Formateo automático de moneda con separador de miles en inputs ($)
+    // =========================================================================
+
+    /**
+     * La siguiente función formatea un valor numérico agregando puntos separadores de miles (ej. 15.000, 250.000).
+     */
+    window.marybetFormatearMiles = function (valor) {
+        const soloDigitos = String(valor ?? '').replace(/\D/g, '');
+        if (soloDigitos === '') return '';
+        const numero = parseInt(soloDigitos, 10) || 0;
+        return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    };
+
+    /**
+     * La siguiente función limpia los puntos separadores de miles de un campo o cadena y retorna el entero puro.
+     */
+    window.marybetDesformatearMiles = function (valorOElemento) {
+        let crudo = valorOElemento;
+        if (typeof valorOElemento === 'string' && document.getElementById(valorOElemento)) {
+            crudo = document.getElementById(valorOElemento).value;
+        } else if (valorOElemento && typeof valorOElemento === 'object' && 'value' in valorOElemento) {
+            crudo = valorOElemento.value;
+        }
+        const limpio = String(crudo ?? '').replace(/\D/g, '');
+        return limpio === '' ? 0 : (parseInt(limpio, 10) || 0);
+    };
+
+    /**
+     * La siguiente función asigna un valor entero a un input monetario mostrando sus puntos separadores de miles.
+     */
+    window.marybetAsignarMontoInput = function (elementoOId, monto) {
+        const el = typeof elementoOId === 'string' ? document.getElementById(elementoOId) : elementoOId;
+        if (!el) return;
+        const entero = Math.max(0, Math.round(Number(monto) || 0));
+        if (el.getAttribute('data-mb-moneda') === '1' || el.type === 'text') {
+            el.value = window.marybetFormatearMiles(entero);
+        } else {
+            el.value = String(entero);
+        }
+    };
+
+    /**
+     * La siguiente función vincula el formateo en tiempo real con puntos de miles a todos los inputs marcados con data-mb-moneda="1".
+     */
+    window.marybetVincularInputsMoneda = function (raiz = document) {
+        if (!raiz || !raiz.querySelectorAll) return;
+        raiz.querySelectorAll('input[data-mb-moneda="1"]').forEach(function (inp) {
+            if (inp.dataset.mbMonedaListo === '1') return;
+            inp.dataset.mbMonedaListo = '1';
+            if (inp.type === 'number') {
+                inp.type = 'text';
+            }
+            inp.setAttribute('inputmode', 'numeric');
+            inp.setAttribute('autocomplete', 'off');
+
+            if (inp.value !== '') {
+                inp.value = window.marybetFormatearMiles(inp.value);
+            }
+
+            inp.addEventListener('input', function () {
+                const posCursor = inp.selectionStart ?? inp.value.length;
+                const digitosDerecha = inp.value.slice(posCursor).replace(/\D/g, '').length;
+                const formateado = window.marybetFormatearMiles(inp.value);
+                inp.value = formateado;
+
+                if (document.activeElement === inp && typeof inp.setSelectionRange === 'function') {
+                    let nuevaPos = formateado.length;
+                    if (digitosDerecha > 0) {
+                        let contados = 0;
+                        for (let i = formateado.length - 1; i >= 0; i--) {
+                            if (/\d/.test(formateado[i])) contados++;
+                            if (contados === digitosDerecha) {
+                                nuevaPos = i;
+                                break;
+                            }
+                        }
+                    }
+                    try { inp.setSelectionRange(nuevaPos, nuevaPos); } catch (_) {}
+                }
+            });
+
+            inp.addEventListener('blur', function () {
+                if (inp.value.trim() === '' && inp.hasAttribute('data-mb-moneda-default')) {
+                    inp.value = window.marybetFormatearMiles(inp.getAttribute('data-mb-moneda-default'));
+                } else if (inp.value.trim() !== '') {
+                    inp.value = window.marybetFormatearMiles(inp.value);
+                }
+            });
+        });
+    };
+
+    // =========================================================================
+    // Bloque: Formateo automático global de números telefónicos (+56 9 1234 5678)
+    // =========================================================================
+
+    /**
+     * La siguiente función normaliza números telefónicos aplicando por defecto el prefijo +56 9,
+     * permitiendo editar el prefijo libremente y agrupando hasta 8 dígitos locales en bloques de 4.
+     */
+    window.marybetFormatearTelefono = function (valor, opciones = {}) {
+        const esBorrado = Boolean(opciones && opciones.esBorrado);
+        let limpio = String(valor ?? '')
+            .replace(/[^\d+\s]/g, '')
+            .replace(/(?!^)\+/g, '')
+            .replace(/\s+/g, ' ');
+
+        const recortado = limpio.trim();
+
+        if (!esBorrado && (recortado === '' || recortado === '569' || recortado === '+569' || recortado === '+56 9')) {
+            return '+56 9 ';
+        }
+
+        if (esBorrado && recortado.length <= 5 && /^\+?\d{0,3}(\s\d)?$/.test(recortado)) {
+            return limpio;
+        }
+
+        // Caso 1: Prefijo chileno (+56 9 o +56 X editable) con máximo 8 dígitos locales.
+        const matchChile = recortado.match(/^\+?56\s*([2-9])(.*)$/);
+        if (matchChile) {
+            const prefijo = '+56 ' + matchChile[1];
+            const local = matchChile[2].replace(/\D/g, '').slice(0, 8);
+            if (local.length === 0) return esBorrado ? prefijo : (prefijo + ' ');
+            if (local.length <= 4) return prefijo + ' ' + local;
+            return prefijo + ' ' + local.slice(0, 4) + ' ' + local.slice(4);
+        }
+
+        // Caso 2: Prefijo internacional personalizado iniciado con "+" (ej. +54 9 1234 5678 o +34 1234 5678).
+        if (recortado.startsWith('+')) {
+            const partes = recortado.split(' ').filter(Boolean);
+            if (partes.length === 1) {
+                const digitos = partes[0].replace(/\D/g, '');
+                if (digitos.length <= 3) {
+                    return '+' + digitos + (limpio.endsWith(' ') ? ' ' : '');
+                }
+                const pref = '+' + digitos.slice(0, 2);
+                const loc = digitos.slice(2, 10);
+                return loc.length <= 4 ? `${pref} ${loc}` : `${pref} ${loc.slice(0, 4)} ${loc.slice(4)}`;
+            }
+            let prefijoCustom = partes[0];
+            let inicioLocal = 1;
+            if (partes.length >= 3 && partes[1].length === 1) {
+                prefijoCustom = partes[0] + ' ' + partes[1];
+                inicioLocal = 2;
+            } else if (partes.length === 2 && partes[1].length === 1 && limpio.endsWith(' ')) {
+                return partes[0] + ' ' + partes[1] + ' ';
+            }
+            const localCustom = partes.slice(inicioLocal).join('').replace(/\D/g, '').slice(0, 8);
+            if (localCustom.length === 0) return esBorrado ? prefijoCustom : (prefijoCustom + ' ');
+            if (localCustom.length <= 4) return `${prefijoCustom} ${localCustom}`;
+            return `${prefijoCustom} ${localCustom.slice(0, 4)} ${localCustom.slice(4)}`;
+        }
+
+        // Caso 3: Dígitos locales ingresados directamente sin prefijo -> antepone +56 9 automáticamente.
+        let soloDig = recortado.replace(/\D/g, '');
+        if (soloDig.length === 9 && soloDig.startsWith('9')) {
+            soloDig = soloDig.slice(1);
+        }
+        soloDig = soloDig.slice(0, 8);
+        if (soloDig.length === 0) return esBorrado ? '' : '+56 9 ';
+        if (soloDig.length <= 4) return '+56 9 ' + soloDig;
+        return '+56 9 ' + soloDig.slice(0, 4) + ' ' + soloDig.slice(4);
+    };
+
+    /**
+     * La siguiente función enlaza el formateo telefónico en tiempo real a todos los campos input[type="tel"] del documento.
+     */
+    window.marybetInicializarTelefonos = function (raiz = document) {
+        if (!raiz || !raiz.querySelectorAll) return;
+        raiz.querySelectorAll('input[type="tel"], input[data-mb-telefono="1"]').forEach(function (inp) {
+            inp.setAttribute('placeholder', '+56 9 1234 5678');
+            inp.setAttribute('maxlength', '20');
+            if (!inp.value || inp.value.trim() === '' || inp.value.trim() === '569' || inp.value.trim() === '+569') {
+                inp.value = '+56 9 ';
+            } else {
+                inp.value = window.marybetFormatearTelefono(inp.value);
+            }
+
+            if (inp.dataset.mbTelefonoListo === '1') return;
+            inp.dataset.mbTelefonoListo = '1';
+
+            inp.addEventListener('focus', function () {
+                if (inp.value.trim() === '') {
+                    inp.value = '+56 9 ';
+                }
+            });
+
+            inp.addEventListener('input', function (ev) {
+                const tipoEntrada = (ev && ev.inputType) ? String(ev.inputType) : '';
+                const esBorrado = tipoEntrada.startsWith('delete');
+                inp.value = window.marybetFormatearTelefono(inp.value, { esBorrado });
+            });
+
+            inp.addEventListener('blur', function () {
+                if (inp.value.trim() === '' || inp.value.trim() === '+' || inp.value.trim() === '+56') {
+                    inp.value = '+56 9 ';
+                } else {
+                    inp.value = window.marybetFormatearTelefono(inp.value, { esBorrado: false });
+                }
+            });
+        });
+    };
+
+    document.addEventListener('DOMContentLoaded', function () {
+        window.marybetInicializarTelefonos(document);
+        window.marybetVincularInputsMoneda(document);
+    });
+
     // El siguiente escuchador global impide que los íconos de ayuda contextual (?) activen botones contenedores.
     document.addEventListener('click', function (e) {
         if (e.target && e.target.classList && e.target.classList.contains('help-q-mark')) {

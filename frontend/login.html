@@ -14,7 +14,7 @@
 
     <!-- El siguiente bloque incorpora las hojas de estilo locales de Bootstrap y la arquitectura visual modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
 </head>
 <body>
 
@@ -267,7 +267,7 @@
 
                                 <div class="mb-2 position-relative">
                                     <label for="inputTelefonoReg" class="form-label fw-bold small mb-1">Teléfono / WhatsApp</label>
-                                    <input type="tel" id="inputTelefonoReg" class="form-control login-input" placeholder="+569 9999 9999" required>
+                                    <input type="tel" id="inputTelefonoReg" class="form-control login-input" value="+56 9 " placeholder="+56 9 1234 5678" required>
                                 </div>
 
                                 <!-- El siguiente bloque define el campo de creación de contraseña con control de visualización temporal -->
@@ -374,7 +374,7 @@
 
     <!-- El siguiente bloque importa las dependencias locales de interfaz y el módulo transversal de seguridad e iconografía vectorial -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=10"></script>
+    <script src="../assets/js/navbar-rol.js?v=11"></script>
 
     <!-- El siguiente bloque implementa la lógica interactiva de validación por campo, inicio de sesión, registro y recuperación -->
     <script>
@@ -636,11 +636,8 @@
 
                     guardarSesionEnNavegador(resultado.token, resultado.usuario);
 
-                    if (resultado.usuario.rol === 'admin' || resultado.usuario.rol === 'operario') {
-                        window.location.href = 'dashboard.html';
-                    } else {
-                        window.location.href = 'previsualizador.html';
-                    }
+                    // Bloque: Redirección unificada post-login hacia la portada principal para todos los roles
+                    window.location.href = 'index.html';
                 } catch (error) {
                     mostrarBannerEstado('No se pudo conectar con el servidor local XAMPP. Verifica que Apache y MySQL estén activos.', 'error');
                 }
@@ -701,7 +698,7 @@
                     guardarSesionEnNavegador(resultado.token, resultado.usuario);
                     mostrarBannerEstado('¡Cuenta registrada con éxito! Redirigiendo...', 'exito');
                     setTimeout(() => {
-                        window.location.href = 'previsualizador.html';
+                        window.location.href = 'index.html';
                     }, 1200);
                 } catch (error) {
                     mostrarBannerEstado('No se pudo conectar con el servidor local XAMPP para completar el registro.', 'error');

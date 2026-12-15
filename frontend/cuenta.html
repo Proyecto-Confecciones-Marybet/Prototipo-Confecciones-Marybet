@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Mi Cuenta</title>
     <!-- El siguiente bloque incorpora las hojas de estilo locales del marco visual e identidad modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=10">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
 </head>
 <body class="bg-previsualizador">
 
@@ -224,7 +224,7 @@
 
                                 <div class="col-12 col-sm-6">
                                     <label for="perfilTelefono" class="form-label small fw-bold mb-1">Número de Teléfono / WhatsApp</label>
-                                    <input type="tel" id="perfilTelefono" class="form-control login-input" placeholder="+569 9999 9999">
+                                    <input type="tel" id="perfilTelefono" class="form-control login-input" value="+56 9 " placeholder="+56 9 1234 5678">
                                 </div>
 
                                 <div class="col-12">
@@ -383,7 +383,7 @@
 
     <!-- El siguiente bloque incorpora los controladores locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=10"></script>
+    <script src="../assets/js/navbar-rol.js?v=11"></script>
 
     <!-- =================================================================
          LÓGICA INTERACTIVA DE GESTIÓN DE PERFIL (CONSULTA, EDICIÓN Y BAJA)
@@ -465,11 +465,14 @@
                     ? `${window.marybetIcono('lock', 13, 'me-1')} Administrador Taller`
                     : `${window.marybetIcono('user', 13, 'me-1')} Cliente Registrado`;
                 document.getElementById('resumenCorreoCuenta').textContent = u.correo;
-                document.getElementById('resumenTelefonoCuenta').textContent = u.telefono || 'No registrado';
+                const telFormateado = window.marybetFormatearTelefono
+                    ? window.marybetFormatearTelefono(u.telefono || '+56 9 ')
+                    : (u.telefono || '+56 9 ');
+                document.getElementById('resumenTelefonoCuenta').textContent = telFormateado.trim() !== '+56 9' ? telFormateado : 'No registrado';
 
                 document.getElementById('perfilNombre').value = u.nombre;
                 document.getElementById('perfilCorreo').value = u.correo;
-                document.getElementById('perfilTelefono').value = u.telefono || '';
+                document.getElementById('perfilTelefono').value = telFormateado;
             }
 
             // El siguiente bloque consulta la información actualizada del perfil directamente desde la base de datos MySQL

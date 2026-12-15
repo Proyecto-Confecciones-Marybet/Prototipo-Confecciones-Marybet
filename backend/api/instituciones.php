@@ -398,7 +398,16 @@ function sanitizarRegistroAlumno(array $al, int $indiceFallback, string $chaquet
  * @param string $chaquetaBase    Modelo base de chaqueta del establecimiento.
  * @return array Arreglo indexado de alumnos normalizados y suma de recargos adicionales.
  */
-function normalizarNominaAlumnos(array $alumnosRaw, int $cantidadObjetivo, string $chaquetaBase): array {
+function normalizarNominaAlumnos(array $alumnosRaw, int $cantidadObjetivo, string $chaquetaBase, bool $sinChaquetas = false): array {
+    if ($sinChaquetas || $cantidadObjetivo <= 0) {
+        return [
+            'alumnos'        => [],
+            'cantidad'       => 0,
+            'recargosTotal'  => 0,
+            'entregados'     => 0,
+            'estadoGeneral'  => 'Solo Compra Stock',
+        ];
+    }
     $cantidad = max(1, min(120, $cantidadObjetivo));
     $limpios = [];
     $recargosTotal = 0;
@@ -543,7 +552,8 @@ function formatearInstitucion(array $row): array {
         $boceto = construirBocetoBasePredeterminado($logoComun, (int)$row['cantidad_alumnos']);
     }
 
-    $cantAlumnos = max(1, (int)$row['cantidad_alumnos'], count($alumnos));
+    $esSinChaquetas = (stripos((string)$row['chaqueta_modelo'], 'No requiere chaquetas') !== false);
+    $cantAlumnos = $esSinChaquetas ? count($alumnos) : max(1, (int)$row['cantidad_alumnos'], count($alumnos));
     $entregadosConteo = 0;
     $listosConteo = 0;
     $recargosEntregados = 0;
@@ -556,9 +566,13 @@ function formatearInstitucion(array $row): array {
             $listosConteo++;
         }
     }
-    $montoEntregadoReal = ($entregadosConteo >= $cantAlumnos)
-        ? (int)$row['valor_final_total']
-        : ((int)round(((int)$row['precio_base_total'] / $cantAlumnos) * $entregadosConteo) + $recargosEntregados);
+    if ($cantAlumnos <= 0) {
+        $montoEntregadoReal = ($row['estado_general'] === 'Entregado') ? (int)$row['valor_final_total'] : 0;
+    } else {
+        $montoEntregadoReal = ($entregadosConteo >= $cantAlumnos)
+            ? (int)$row['valor_final_total']
+            : ((int)round(((int)$row['precio_base_total'] / $cantAlumnos) * $entregadosConteo) + $recargosEntregados);
+    }
 
     $fechaTs = !empty($row['fecha_registro']) ? strtotime((string)$row['fecha_registro']) : time();
 
@@ -675,12 +689,20 @@ if ($metodo === 'POST') {
         $idEdicion           = (int)($entrada['id'] ?? 0);
         $nombreInstitucion   = trim((string)($entrada['nombreInstitucion'] ?? ''));
         $curso               = trim((string)($entrada['curso'] ?? ''));
-        $cantidadDeclarada   = max(1, min(120, (int)($entrada['cantidadAlumnos'] ?? 1)));
-        $nombreProfesor      = trim((string)($entrada['nombreProfesor'] ?? ''));
-        $telefono            = trim((string)($entrada['telefono'] ?? '569'));
-        $fechaRaw            = trim((string)($entrada['fechaEntrega'] ?? ''));
-        $fechaEntrega        = preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaRaw) ? $fechaRaw : date('Y-m-d', strtotime('+15 days'));
         $chaquetaModelo      = trim((string)($entrada['chaquetaModelo'] ?? 'Polerón / Chaqueta Americana (Varsity)'));
+        $sinChaquetas        = !empty($entrada['noRequiereChaquetas']) || (stripos($chaquetaModelo, 'No requiere chaquetas') !== false);
+        if ($sinChaquetas) {
+            $chaquetaModelo = 'No requiere chaquetas';
+        }
+        $cantidadDeclarada   = $sinChaquetas ? 0 : max(1, min(120, (int)($entrada['cantidadAlumnos'] ?? 1)));
+        $nombreProfesor      = trim((string)($entrada['nombreProfesor'] ?? ''));
+        $telefono            = trim((string)($entrada['telefono'] ?? '+56 9 '));
+        $fechaRaw            = trim((string)($entrada['fechaEntrega'] ?? ''));
+        $hoyIso              = date('Y-m-d');
+        $fechaEntrega        = preg_match('/^\d{4}-\d{2}-\d{2}$/', $fechaRaw) ? $fechaRaw : date('Y-m-d', strtotime('+15 days'));
+        if ($idEdicion === 0 && $fechaEntrega < $hoyIso) {
+            responderJSON(['exito' => false, 'mensaje' => 'La fecha de entrega estimada debe ser igual o posterior a la fecha actual.'], 400);
+        }
         $telaBase            = trim((string)($entrada['telaBase'] ?? 'Franela Algodón'));
         $varianteCierre      = trim((string)($entrada['varianteCierre'] ?? 'Con cierre'));
         $varianteGorro       = trim((string)($entrada['varianteGorro'] ?? 'Con gorro'));
@@ -718,7 +740,7 @@ if ($metodo === 'POST') {
             $alumnosPrevios = array_slice($alumnosPrevios, 0, $cantidadDeclarada);
         }
 
-        $nomina = normalizarNominaAlumnos($alumnosPrevios, $cantidadDeclarada, $chaquetaResumenBase);
+        $nomina = normalizarNominaAlumnos($alumnosPrevios, $cantidadDeclarada, $chaquetaResumenBase, $sinChaquetas);
 
         $bocetoBase = null;
         if (isset($entrada['bocetoBase']) && is_array($entrada['bocetoBase']) && !empty($entrada['bocetoBase']['colores'])) {
@@ -793,7 +815,7 @@ if ($metodo === 'POST') {
                 $idFinal = $idEdicion;
             } else {
                 $codigoInst = generarCodigoInstitucionUnico($pdo);
-                if ($precioBaseTotal === 0) {
+                if ($precioBaseTotal === 0 && !$sinChaquetas) {
                     $precioUnitRef = ($nomina['cantidad'] >= 15) ? 22880 : 26000;
                     $precioBaseTotal = $nomina['cantidad'] * $precioUnitRef;
                     $valorFinalTotal = $precioBaseTotal + $recargosTotal;
@@ -970,19 +992,24 @@ if ($metodo === 'POST') {
         $nuevoAbono = isset($entrada['abonoPagado']) ? max(0, (int)$entrada['abonoPagado']) : (int)$fila['abono_pagado'];
         $recargos = (int)$fila['recargos_cambios_total'];
         $valorFinal = $nuevoPrecioBase + $recargos;
+        $estadoGeneralReq = trim((string)($entrada['estadoGeneral'] ?? ''));
+        $nuevoEstadoGeneral = in_array($estadoGeneralReq, ['En Desarrollo', 'Pagado', 'Entregado', 'Solo Compra Stock'], true)
+            ? $estadoGeneralReq
+            : (string)$fila['estado_general'];
 
         $pdo->beginTransaction();
         try {
             $upd = $pdo->prepare("
                 UPDATE instituciones_generacionales
-                SET precio_base_total = ?, valor_final_total = ?, abono_pagado = ?
+                SET precio_base_total = ?, valor_final_total = ?, abono_pagado = ?, estado_general = ?
                 WHERE id_institucion = ?
             ");
-            $upd->execute([$nuevoPrecioBase, $valorFinal, $nuevoAbono, $idInst]);
+            $upd->execute([$nuevoPrecioBase, $valorFinal, $nuevoAbono, $nuevoEstadoGeneral, $idInst]);
 
             $fila['precio_base_total'] = $nuevoPrecioBase;
             $fila['valor_final_total'] = $valorFinal;
             $fila['abono_pagado'] = $nuevoAbono;
+            $fila['estado_general'] = $nuevoEstadoGeneral;
 
             sincronizarOrdenInstitucional($pdo, $fila, $idUsuario);
             registrarAuditoria($pdo, $idUsuario, 'ACTUALIZAR_PRECIO_INSTITUCION', 'Gestión de Instituciones', "{$fila['codigo_institucion']}: Precio base \${$nuevoPrecioBase} + Recargos \${$recargos} = \${$valorFinal}");
