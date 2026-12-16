@@ -3985,3 +3985,141 @@ body.dark-mode .mb-collapsible-header-btn:hover {
     padding: 0.4rem 0.25rem !important;
 }
 
+/* Bloque: Casillas desplegables compactas y angostas para fichas de Gestión de Clientes */
+.mb-client-compact-card {
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.mb-client-summary-toggle {
+    cursor: pointer;
+    user-select: none;
+    padding: 0.78rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    min-width: 0;
+    transition: background-color 0.15s ease;
+}
+
+.mb-client-summary-toggle:hover {
+    background-color: rgba(251, 226, 146, 0.18);
+}
+
+body.dark-mode .mb-client-summary-toggle:hover {
+    background-color: rgba(251, 226, 146, 0.08);
+}
+
+.mb-client-avatar-sm {
+    width: 38px;
+    height: 38px;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+.mb-client-summary-info {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.mb-client-summary-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mb-client-summary-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    font-size: 0.8rem;
+    margin-top: 0.18rem;
+    min-width: 0;
+}
+
+.mb-client-pending-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    max-width: 100%;
+    padding: 0.2rem 0.6rem;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mb-client-pending-pill.is-pending {
+    background-color: #fff3cd;
+    color: #5B4A30;
+    border: 1px solid #5B4A30;
+}
+
+.mb-client-pending-pill.is-ready {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border: 1px solid #198754;
+}
+
+.mb-client-pending-pill.is-delivered {
+    background-color: #e9ecef;
+    color: #343a40;
+    border: 1px solid #adb5bd;
+}
+
+body.dark-mode .mb-client-pending-pill.is-pending {
+    background-color: rgba(251, 226, 146, 0.16);
+    color: #FBE292;
+    border-color: rgba(251, 226, 146, 0.55);
+}
+
+body.dark-mode .mb-client-pending-pill.is-ready {
+    background-color: rgba(25, 135, 84, 0.28);
+    color: #a3cfbb;
+    border-color: #198754;
+}
+
+body.dark-mode .mb-client-pending-pill.is-delivered {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #E2C785;
+    border-color: rgba(251, 226, 146, 0.3);
+}
+
+.mb-client-chevron-chip {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(91, 74, 48, 0.35);
+    background-color: rgba(251, 226, 146, 0.25);
+    color: #060407;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+body.dark-mode .mb-client-chevron-chip {
+    background-color: rgba(251, 226, 146, 0.14);
+    border-color: rgba(251, 226, 146, 0.45);
+    color: #FBE292;
+}
+
+.mb-client-expanded-body {
+    padding: 0.9rem 1rem 1rem;
+    border-top: 1.5px solid rgba(91, 74, 48, 0.2);
+}
+
+body.dark-mode .mb-client-expanded-body {
+    border-top-color: rgba(251, 226, 146, 0.2);
+}
+

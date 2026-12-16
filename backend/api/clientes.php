@@ -819,7 +819,8 @@ if ($metodo === 'POST') {
         $abonoPagado  = max(0, (int)($entrada['abono'] ?? 0));
         $medioPagoRaw = trim((string)($entrada['medioPago'] ?? 'Transferencia'));
         $medioPago    = in_array($medioPagoRaw, MEDIOS_PAGO_VALIDOS, true) ? $medioPagoRaw : 'Transferencia';
-        $sincronizar  = !empty($entrada['sincronizarDashboard']);
+        // Bloque: Sincronización obligatoria de todos los pedidos de clientes con el Dashboard de Ventas
+        $sincronizar  = true;
         $tarifaVol    = !empty($entrada['tarifaVolumen']) ? 1 : 0;
 
         if ($nombre === '' || $apellido === '') {
@@ -828,6 +829,20 @@ if ($metodo === 'POST') {
 
         // Esta sección procesa el carrito de prendas y sintetiza la descripción consolidada del trabajo requerido.
         $carritoProcesado = sanitizarCarrito($entrada['carrito'] ?? []);
+        if ($insumo === '' && count($carritoProcesado['items']) > 0) {
+            $etiquetasInsumos = [];
+            foreach ($carritoProcesado['items'] as $itCar) {
+                if (!empty($itCar['esPrendaStock'])) {
+                    $etiquetasInsumos[] = 'Stock de Prendas';
+                } elseif (!empty($itCar['tipoTela'])) {
+                    $etiquetasInsumos[] = trim($itCar['tipoTela'] . (!empty($itCar['colorTela']) ? ' - ' . $itCar['colorTela'] : ''));
+                }
+            }
+            $etiquetasInsumos = array_values(array_unique(array_filter($etiquetasInsumos)));
+            $insumo = mb_substr(implode(' / ', $etiquetasInsumos) ?: 'Confección Taller', 0, 120);
+        } elseif ($insumo === '') {
+            $insumo = 'Confección Taller';
+        }
         $totalUnidades = $carritoProcesado['unidades'] > 0
             ? $carritoProcesado['unidades']
             : max(1, (int)($entrada['totalUnidades'] ?? 1));

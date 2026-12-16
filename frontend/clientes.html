@@ -14,7 +14,7 @@
 
     <!-- El siguiente bloque enlaza la hoja de estilos local de Bootstrap y el sistema de diseño modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=15">
     <!-- Bloque: Guardia temprana pre-renderizado para impedir destello de vista administrativa sin sesión -->
     <script>
         (function () {
@@ -624,34 +624,8 @@
                                 </div>
                             </div>
 
-                            <!-- El siguiente bloque vincula el insumo principal de bodega, la sincronización con el panel de ventas y las especificaciones técnicas -->
+                            <!-- Bloque: Especificaciones técnicas del encargo (todos los pedidos se sincronizan automáticamente con el Dashboard) -->
                             <div class="row g-2 mb-3">
-                                <div class="col-12">
-                                    <label for="selectInsumoAsociado" class="form-label small fw-bold mb-1" style="color: #060407;">
-                                        Insumo Principal en Bodega
-                                        <span class="help-q-mark" tabindex="0" data-help="Indica qué tela, hilo o cierre principal se utilizará en el taller para este encargo.">?</span>
-                                    </label>
-                                    <select id="selectInsumoAsociado" class="form-select form-select-sm">
-                                        <option value="Franela (1.80m Polerón)" selected>Tela Franela (Polerón 1.80m / Pantalón 1.20m)</option>
-                                        <option value="Taslan engomada (1.80m Chaqueta)">Tela Taslan engomada (Chaquetas 1.80m)</option>
-                                        <option value="Piqué (0.80m Polera)">Tela Piqué (Poleras 0.80m)</option>
-                                        <option value="Jersey / Gimnasia (0.80m)">Tela Jersey / Softshell / Fantasía / Panal</option>
-                                        <option value="Antifluido Clínico">Tela Antifluido / Fluido (Trajes Clínicos)</option>
-                                        <option value="Cierre + Hilo">Cierres + Hilos de Costura</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-12">
-                                    <label for="selectSincronizarDashboard" class="form-label small fw-bold mb-1" style="color: #060407;">
-                                        Sincronización con Dashboard
-                                        <span class="help-q-mark" tabindex="0" data-help="Elige si deseas que este pedido también aparezca como Orden de Producción en el Dashboard de Ventas.">?</span>
-                                    </label>
-                                    <select id="selectSincronizarDashboard" class="form-select form-select-sm">
-                                        <option value="si" selected>Subir también a Órdenes del Dashboard</option>
-                                        <option value="no">Guardar solo en Ficha de Clientes</option>
-                                    </select>
-                                </div>
-
                                 <div class="col-12">
                                     <label for="textareaLoQueHayQueHacer" class="form-label small fw-bold mb-1" style="color: #060407;">Especificaciones / ¿Qué hay que hacer? *</label>
                                     <textarea id="textareaLoQueHayQueHacer" class="form-control form-control-sm" rows="2" placeholder="Ej: Chaqueta Taslan engomada con cierre y gorro, bordado en pecho..." required></textarea>
@@ -1680,7 +1654,7 @@
 
     <!-- El siguiente bloque carga las dependencias locales de Bootstrap y el módulo global de iconografía SVG, seguridad XSS y navegación por rol -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=14"></script>
+    <script src="../assets/js/navbar-rol.js?v=15"></script>
 
     <!-- El siguiente script implementa la lógica integral del módulo de gestión de clientes, carrito de confección, control de abonos y sincronización con el servidor -->
     <script>
@@ -1717,7 +1691,7 @@
                 return `${yyyy}-${mm}-${dd}`;
             }
 
-            // Bloque: Control del panel desplegable de Registrar Nuevo Cliente y Pedido y disposición en grilla de izquierda a derecha
+            // Bloque: Control del panel desplegable de Registrar Nuevo Cliente y Pedido y casillas desplegables compactas de clientes
             const btnToggleFormCli = document.getElementById('btnToggleFormularioCliente');
             const cuerpoFormCli = document.getElementById('cuerpoDesplegableFormCliente');
             const lblDespliegueFormCli = document.getElementById('lblEstadoDespliegueFormCli');
@@ -1725,14 +1699,32 @@
             const colIzqFormCli = document.getElementById('columnaIzquierdaFormCliente');
             const colDerListaCli = document.getElementById('columnaDerechaListaClientes');
             let columnasVistaClientes = 2;
+            const clientesDesplegadosIds = new Set();
 
-            function obtenerClaseColumnaClientes() {
+            function obtenerClaseColumnaClientes(estaDesplegada = false) {
                 const formAbierto = cuerpoFormCli && !cuerpoFormCli.classList.contains('d-none');
-                if (columnasVistaClientes === 1) return 'col-12';
-                if (columnasVistaClientes === 3) {
-                    return formAbierto ? 'col-12 col-xl-6' : 'col-12 col-md-6 col-xl-4';
+                if (formAbierto) {
+                    if (estaDesplegada || columnasVistaClientes === 1) return 'col-12';
+                    return 'col-12 col-xl-6';
                 }
-                return formAbierto ? 'col-12 col-xl-6' : 'col-12 col-lg-6';
+                if (columnasVistaClientes === 1) return 'col-12';
+                if (columnasVistaClientes === 3) return 'col-12 col-md-6 col-xl-4';
+                return 'col-12 col-md-6';
+            }
+
+            function obtenerInsumoAutomaticoDesdeCarrito(items) {
+                const lista = Array.isArray(items) ? items : [];
+                const etiquetas = [];
+                lista.forEach(it => {
+                    if (it.esPrendaStock) {
+                        etiquetas.push('Stock de Prendas');
+                    } else if (it.tipoTela) {
+                        const det = it.colorTela ? `${it.tipoTela} - ${it.colorTela}` : it.tipoTela;
+                        etiquetas.push(det);
+                    }
+                });
+                const unicas = [...new Set(etiquetas.filter(Boolean))];
+                return unicas.length > 0 ? unicas.join(' / ') : 'Confección Taller';
             }
 
             function establecerDespliegueFormularioCliente(abierto) {
@@ -2546,20 +2538,6 @@
                     });
                 }
 
-                // Sincroniza automáticamente el selector de Insumo Principal en Bodega con el tejido y color elegidos.
-                if (insumoObj) {
-                    const selInsumoAsoc = document.getElementById('selectInsumoAsociado');
-                    const etiquetaInsumoReal = `${telaElegida} - ${colorElegido} (${codigoInsumoSel})`;
-                    let optMatch = Array.from(selInsumoAsoc.options).find(o => o.value === etiquetaInsumoReal);
-                    if (!optMatch) {
-                        optMatch = document.createElement('option');
-                        optMatch.value = etiquetaInsumoReal;
-                        optMatch.textContent = `${insumoObj.nombre} — Color ${colorElegido} (${codigoInsumoSel})`;
-                        selInsumoAsoc.prepend(optMatch);
-                    }
-                    selInsumoAsoc.value = etiquetaInsumoReal;
-                }
-
                 const totalUnidades = carritoActual.reduce((acc, i) => acc + i.cantidad, 0);
                 if (totalUnidades >= 15) {
                     checkDescuentoVolumen.checked = true;
@@ -2831,63 +2809,99 @@
                         `;
                     }
 
+                    const formAbiertoActual = Boolean(cuerpoFormCli && !cuerpoFormCli.classList.contains('d-none'));
+                    const estaDesplegado = clientesDesplegadosIds.has(Number(c.id));
                     const col = document.createElement('div');
-                    col.className = obtenerClaseColumnaClientes();
-                    const esModoCompacto = columnasVistaClientes >= 2 && (cuerpoFormCli && cuerpoFormCli.classList.contains('d-none'));
-                    const colDetalleCls = esModoCompacto ? 'col-12' : 'col-12 col-md-7';
-                    const colPagoCls = esModoCompacto ? 'col-12' : 'col-12 col-md-5';
+                    col.className = obtenerClaseColumnaClientes(estaDesplegado);
+                    const usarApiladoInterno = formAbiertoActual || columnasVistaClientes >= 2;
+                    const colDetalleCls = usarApiladoInterno ? 'col-12' : 'col-12 col-md-7';
+                    const colPagoCls = usarApiladoInterno ? 'col-12' : 'col-12 col-md-5';
                     const abonosCli = obtenerHistorialAbonosCliente(c);
+
+                    // Bloque: Construcción del resumen compacto de pedido pendiente para la casilla desplegable angosta
+                    const primerItemBase = String((itemsCarrito[0] && itemsCarrito[0].prenda) || c.tipoTrabajo || 'Pedido').split('(')[0].replace(/•.*/, '').trim();
+                    const resumenCortoActual = `${itemsCarrito[0] ? itemsCarrito[0].cantidad + 'x ' : ''}${primerItemBase}${itemsCarrito.length > 1 ? ' (+' + (itemsCarrito.length - 1) + ')' : ''}`;
+                    const histPendiente = historialCuenta.find(hp => hp.estado && hp.estado !== 'Entregado');
+                    let textoPedidoPendiente = '';
+                    let clasePillPendiente = 'is-pending';
+                    if (c.estado !== 'Entregado') {
+                        textoPedidoPendiente = `${resumenCortoActual} • ${c.estado}`;
+                        clasePillPendiente = (c.estado === 'Listo para Entrega') ? 'is-ready' : 'is-pending';
+                    } else if (histPendiente) {
+                        textoPedidoPendiente = `Pendiente: ${histPendiente.tipoTrabajo || histPendiente.codigoOrden} (${histPendiente.estado})`;
+                        clasePillPendiente = (histPendiente.estado === 'Listo para Entrega') ? 'is-ready' : 'is-pending';
+                    } else {
+                        textoPedidoPendiente = `Sin pendientes (Entregado • ${sumaUnidades} uds.)`;
+                        clasePillPendiente = 'is-delivered';
+                    }
+
                     col.innerHTML = `
-                        <div class="shadcn-card client-ticket-card h-100 d-flex flex-column justify-content-between p-3 p-md-4 ${estaListo ? 'border-success' : ''} ${(seEstaEditando || agregandoNuevoPedido) ? 'client-card-editing-active' : ''}">
+                        <div class="shadcn-card client-ticket-card mb-client-compact-card ${estaListo ? 'border-success' : ''} ${(seEstaEditando || agregandoNuevoPedido) ? 'client-card-editing-active' : ''}">
 
-                            ${seEstaEditando ? `
-                                <div class="editing-alert-banner mb-3 py-2 px-3 d-flex justify-content-between align-items-center">
-                                    <strong>${window.marybetIcono('edit', 15, 'me-1')}EDITANDO ESTA FICHA AHORA EN EL PANEL IZQUIERDO</strong>
-                                    <span class="badge bg-dark text-warning">Modo Edición Activo</span>
-                                </div>
-                            ` : ''}
-                            ${agregandoNuevoPedido ? `
-                                <div class="mb-3 py-2 px-3 rounded-3 d-flex justify-content-between align-items-center" style="background: rgba(25, 135, 84, 0.14); border: 1.5px solid #198754;">
-                                    <strong class="text-dark-adaptive">${window.marybetIcono('plus', 15, 'me-1')}AGREGANDO NUEVO PEDIDO A ESTA CUENTA EN EL PANEL IZQUIERDO</strong>
-                                    <span class="badge bg-success text-white">Cuenta ${esc(c.ficha)}</span>
-                                </div>
-                            ` : ''}
-
-                            <!-- El siguiente bloque estructura el encabezado identificatorio de la cuenta del cliente y el estado de su pedido activo -->
-                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 pb-2 mb-3 border-bottom">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="client-avatar-circle flex-shrink-0">
+                            <!-- Bloque: Casilla desplegable angosta con nombre del cliente, teléfono y pedido pendiente -->
+                            <div class="mb-client-summary-toggle" role="button" tabindex="0" aria-expanded="${estaDesplegado ? 'true' : 'false'}" title="Presiona para ver pedidos y opciones de ${esc(c.nombre)} ${esc(c.apellido)}">
+                                <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1">
+                                    <div class="client-avatar-circle mb-client-avatar-sm">
                                         ${esc((c.nombre || 'C').charAt(0).toUpperCase())}${esc((c.apellido || 'M').charAt(0).toUpperCase())}
                                     </div>
-                                    <div>
-                                        <div class="d-flex align-items-center gap-2 flex-wrap">
-                                            <h3 class="h5 fw-bold mb-0 text-dark-adaptive" style="font-family: Georgia, serif;">${esc(c.nombre)} ${esc(c.apellido)}</h3>
-                                            <span class="badge bg-marybet-cafe text-white" title="Código permanente de la cuenta del cliente">Cuenta ${esc(c.ficha)}</span>
-                                            ${codigoOrdenActual !== c.ficha ? `<span class="badge bg-success text-white">Pedido actual: ${esc(codigoOrdenActual)}</span>` : ''}
-                                            <span class="badge bg-dark text-warning">${window.marybetIcono('cart', 13, 'me-1')}${sumaUnidades} uds.</span>
-                                            ${sumaMetros > 0 ? `<span class="badge bg-warning text-dark border border-dark">${window.marybetIcono('scissors', 13, 'me-1')}Tela: ${sumaMetros.toFixed(2)} m</span>` : ''}
-                                            ${totalPedidosCuenta > 1 ? `<span class="badge border border-dark bg-white text-dark">${totalPedidosCuenta} compras registradas</span>` : ''}
+                                    <div class="mb-client-summary-info">
+                                        <div class="d-flex align-items-center gap-2 min-w-0">
+                                            <h3 class="mb-client-summary-name text-dark-adaptive">${esc(c.nombre)} ${esc(c.apellido)}</h3>
+                                            ${seEstaEditando ? '<span class="badge bg-warning text-dark border border-dark flex-shrink-0" style="font-size:0.66rem;">Editando</span>' : ''}
+                                            ${agregandoNuevoPedido ? '<span class="badge bg-success text-white flex-shrink-0" style="font-size:0.66rem;">+ Pedido</span>' : ''}
                                         </div>
-                                        <div class="small mt-1 subtitle-adaptive fw-semibold">
-                                            ${window.marybetIcono('phone', 14, 'me-1')}<strong>${esc(formatearTel(c.telefono))}</strong> • ${window.marybetIcono('calendar', 14, 'me-1')}Entrega pedido actual: <strong>${esc(c.fechaEntrega)}</strong>
+                                        <div class="mb-client-summary-meta subtitle-adaptive">
+                                            <span class="text-nowrap fw-semibold">${window.marybetIcono('phone', 13, 'me-1')}${esc(formatearTel(c.telefono))}</span>
+                                            <span class="mb-client-pending-pill ${clasePillPendiente}" title="${esc(textoPedidoPendiente)}">
+                                                ${esc(textoPedidoPendiente)}
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="d-flex align-items-center gap-1">
-                                    <select class="form-select form-select-sm status-select-pill select-estado-cliente" style="color: #060407; font-weight: 700;">
-                                        <option value="Pendiente" ${c.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
-                                        <option value="Molde Cortado" ${c.estado === 'Molde Cortado' ? 'selected' : ''}>Molde Cortado</option>
-                                        <option value="Bordado / Estampado" ${c.estado === 'Bordado / Estampado' ? 'selected' : ''}>Bordado / Estampado</option>
-                                        <option value="En Costura" ${c.estado === 'En Costura' ? 'selected' : ''}>En Costura</option>
-                                        <option value="Confeccionado" ${c.estado === 'Confeccionado' ? 'selected' : ''}>Confeccionado</option>
-                                        <option value="Listo para Entrega" ${c.estado === 'Listo para Entrega' ? 'selected' : ''}>Listo para Entrega</option>
-                                        <option value="Entregado" ${c.estado === 'Entregado' ? 'selected' : ''}>Entregado</option>
-                                        <option value="Modificación" ${c.estado === 'Modificación' ? 'selected' : ''}>Modificación</option>
-                                    </select>
-                                    <span class="help-q-mark" tabindex="0" data-help="Cambia el proceso del pedido (Molde cortado, Confeccionado, Listo, Entregado o Modificación).">?</span>
-                                </div>
+                                <span class="mb-client-chevron-chip" aria-hidden="true">
+                                    ${window.marybetIcono(estaDesplegado ? 'chevron-up' : 'chevron-down', 15)}
+                                </span>
                             </div>
+
+                            <!-- Bloque: Cuerpo desplegable con los pedidos del cliente, abonos, historial y acciones -->
+                            <div class="mb-client-expanded-body ${estaDesplegado ? '' : 'd-none'}">
+                                ${seEstaEditando ? `
+                                    <div class="editing-alert-banner mb-3 py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-1">
+                                        <strong>${window.marybetIcono('edit', 15, 'me-1')}Editando esta ficha en el panel izquierdo</strong>
+                                        <span class="badge bg-dark text-warning">Modo Edición Activo</span>
+                                    </div>
+                                ` : ''}
+                                ${agregandoNuevoPedido ? `
+                                    <div class="mb-3 py-2 px-3 rounded-3 d-flex flex-wrap justify-content-between align-items-center gap-1" style="background: rgba(25, 135, 84, 0.14); border: 1.5px solid #198754;">
+                                        <strong class="text-dark-adaptive">${window.marybetIcono('plus', 15, 'me-1')}Agregando nuevo pedido a esta cuenta</strong>
+                                        <span class="badge bg-success text-white">Cuenta ${esc(c.ficha)}</span>
+                                    </div>
+                                ` : ''}
+
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pb-2 mb-3 border-bottom">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap small">
+                                        <span class="badge bg-marybet-cafe text-white" title="Código permanente de la cuenta del cliente">Cuenta ${esc(c.ficha)}</span>
+                                        ${codigoOrdenActual !== c.ficha ? `<span class="badge bg-success text-white">Pedido: ${esc(codigoOrdenActual)}</span>` : ''}
+                                        <span class="badge bg-dark text-warning">${window.marybetIcono('cart', 13, 'me-1')}${sumaUnidades} uds.</span>
+                                        ${sumaMetros > 0 ? `<span class="badge bg-warning text-dark border border-dark">${window.marybetIcono('scissors', 13, 'me-1')}Tela: ${sumaMetros.toFixed(2)} m</span>` : ''}
+                                        ${totalPedidosCuenta > 1 ? `<span class="badge border border-dark bg-white text-dark">${totalPedidosCuenta} pedidos</span>` : ''}
+                                        <span class="subtitle-adaptive fw-semibold">${window.marybetIcono('calendar', 13, 'me-1')}Entrega: <strong>${esc(c.fechaEntrega)}</strong></span>
+                                    </div>
+
+                                    <div class="d-flex align-items-center gap-1">
+                                        <select class="form-select form-select-sm status-select-pill select-estado-cliente" style="color: #060407; font-weight: 700;">
+                                            <option value="Pendiente" ${c.estado === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                                            <option value="Molde Cortado" ${c.estado === 'Molde Cortado' ? 'selected' : ''}>Molde Cortado</option>
+                                            <option value="Bordado / Estampado" ${c.estado === 'Bordado / Estampado' ? 'selected' : ''}>Bordado / Estampado</option>
+                                            <option value="En Costura" ${c.estado === 'En Costura' ? 'selected' : ''}>En Costura</option>
+                                            <option value="Confeccionado" ${c.estado === 'Confeccionado' ? 'selected' : ''}>Confeccionado</option>
+                                            <option value="Listo para Entrega" ${c.estado === 'Listo para Entrega' ? 'selected' : ''}>Listo para Entrega</option>
+                                            <option value="Entregado" ${c.estado === 'Entregado' ? 'selected' : ''}>Entregado</option>
+                                            <option value="Modificación" ${c.estado === 'Modificación' ? 'selected' : ''}>Modificación</option>
+                                        </select>
+                                        <span class="help-q-mark" tabindex="0" data-help="Cambia el proceso del pedido (Molde cortado, Confeccionado, Listo, Entregado o Modificación).">?</span>
+                                    </div>
+                                </div>
 
                             <div class="row g-3 align-items-stretch">
                                 <!-- El siguiente bloque detalla las prendas solicitadas, el insumo principal asociado y las medidas registradas -->
@@ -3074,9 +3088,31 @@
                                     `}
                                 </div>
                             </div>
+                            </div>
 
                         </div>
                     `;
+
+                    // Bloque: Alternancia desplegable al presionar la casilla compacta del cliente
+                    const toggleHeaderCli = col.querySelector('.mb-client-summary-toggle');
+                    if (toggleHeaderCli) {
+                        const alternarCasillaCliente = function () {
+                            const idNum = Number(c.id);
+                            if (clientesDesplegadosIds.has(idNum)) {
+                                clientesDesplegadosIds.delete(idNum);
+                            } else {
+                                clientesDesplegadosIds.add(idNum);
+                            }
+                            renderizarClientes();
+                        };
+                        toggleHeaderCli.addEventListener('click', alternarCasillaCliente);
+                        toggleHeaderCli.addEventListener('keydown', function (ev) {
+                            if (ev.key === 'Enter' || ev.key === ' ') {
+                                ev.preventDefault();
+                                alternarCasillaCliente();
+                            }
+                        });
+                    }
 
                     if (window.marybetVincularInputsMoneda) {
                         window.marybetVincularInputsMoneda(col);
@@ -3535,16 +3571,6 @@
                 document.getElementById('inputCorreoCliente').value = c.correo || '';
                 document.getElementById('selectTipoCliente').value = c.perfil;
                 if (selectMedioPagoCliente) selectMedioPagoCliente.value = c.medioPago || 'Transferencia';
-                if (c.insumo) {
-                    const selIns = document.getElementById('selectInsumoAsociado');
-                    if (!Array.from(selIns.options).some(o => o.value === c.insumo)) {
-                        const optDyn = document.createElement('option');
-                        optDyn.value = c.insumo;
-                        optDyn.textContent = c.insumo;
-                        selIns.prepend(optDyn);
-                    }
-                    selIns.value = c.insumo;
-                }
                 document.getElementById('textareaLoQueHayQueHacer').value = c.descripcion;
 
                 document.getElementById('inputFechaEntrega').value = c.fechaEntrega;
@@ -3666,14 +3692,14 @@
                     tipoTrabajo: resumenPrendasTexto,
                     totalUnidades: totalUnidades,
                     carrito: carritoActual,
-                    insumo: document.getElementById('selectInsumoAsociado').value,
+                    insumo: obtenerInsumoAutomaticoDesdeCarrito(carritoActual),
                     descripcion: descripcion,
                     medidas: obtenerObjetoMedidasActual(),
                     fechaEntrega: document.getElementById('inputFechaEntrega').value,
                     total: leerMontoInput(inputPrecioTotal),
                     abono: leerMontoInput(inputAbonoCliente),
                     medioPago: selectMedioPagoCliente ? selectMedioPagoCliente.value : 'Transferencia',
-                    sincronizarDashboard: document.getElementById('selectSincronizarDashboard').value === 'si',
+                    sincronizarDashboard: true,
                     tarifaVolumen: checkDescuentoVolumen.checked
                 };
 
