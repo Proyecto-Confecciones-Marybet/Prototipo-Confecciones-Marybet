@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Catálogo de Prendas</title>
     <!-- El siguiente bloque vincula las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=12">
 </head>
 <body class="bg-previsualizador">
 
@@ -267,7 +267,7 @@
 
             <!-- El siguiente bloque define el cuadro modal de inspección detallada de una prenda y su disponibilidad por talla -->
             <div id="modalDetalleProductoRetail" class="custom-modal-backdrop d-none">
-                <div class="custom-modal-card p-4 rounded-4 shadow-lg" style="max-width: 720px; width: 100%;">
+                <div class="custom-modal-card p-3 p-md-4 rounded-4 shadow-lg" style="max-width: 790px; width: 100%; overflow: hidden;">
                     <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
                         <div>
                             <span class="section-eyebrow" style="font-size: 0.75rem;" id="modalRetailInstitucion">Institución</span>
@@ -276,8 +276,8 @@
                         <button type="button" id="btnCerrarModalRetail" class="btn-close" aria-label="Cerrar detalle"></button>
                     </div>
 
-                    <div class="row g-4 align-items-center">
-                        <div class="col-12 col-md-6">
+                    <div class="row g-3 g-md-4 align-items-center">
+                        <div class="col-12 col-md-5">
                             <div class="retail-img-box rounded-4 border" style="cursor: default;">
                                 <img src="" id="modalRetailImg" alt="Prenda" class="retail-product-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                 <div class="retail-img-placeholder" style="display: none;">
@@ -289,13 +289,13 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-md-6">
+                        <div class="col-12 col-md-7 min-w-0">
                             <span class="badge bg-dark text-warning mb-2 px-3 py-1 rounded-pill" id="modalRetailEstilo">Deportiva</span>
                             <p class="small mb-3" style="color: #060407;" id="modalRetailDescripcion"></p>
 
-                            <div class="p-3 rounded-3 border bg-light-adaptive mb-3">
+                            <div class="p-2 p-sm-3 rounded-3 border bg-light-adaptive mb-3" style="overflow: hidden;">
                                 <span class="small fw-bold d-block mb-2" style="color: #060407;">Disponibilidad por Talla:</span>
-                                <div class="d-flex justify-content-between gap-1 text-center" id="modalRetailTablaTallas"></div>
+                                <div class="mb-retail-tallas-grid text-center" id="modalRetailTablaTallas"></div>
                             </div>
 
                             <a href="#" id="modalRetailBtnWhatsapp" target="_blank" class="btn btn-whatsapp-ready w-100 rounded-pill py-2 fw-bold">
@@ -371,7 +371,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=11"></script>
+    <script src="../assets/js/navbar-rol.js?v=12"></script>
 
     <!-- =================================================================
          CONTROLADOR DEL CATÁLOGO PÚBLICO DE PRENDAS ESCOLARES
@@ -559,7 +559,7 @@
                     const hayStockEnTalla = stockTalla > 0;
 
                     const msgWa = encodeURIComponent(
-                        `Hola Confecciones Marybet, vi en su catálogo online la prenda "${prod.nombre}" (${prod.institucion}) y me gustaría consultar disponibilidad o encargar en Talla ${tallaElegida}.`
+                        `Hola Confecciones Marybet, vi en su catálogo online la prenda ${prod.nombre} (${prod.institucion}) y me gustaría consultar disponibilidad o encargar en Talla ${tallaElegida}.`
                     );
                     const linkWa = `https://wa.me/${TELEFONO_TALLER}?text=${msgWa}`;
 
@@ -600,10 +600,8 @@
                                         </span>
                                     </div>
 
-                                    <div class="d-flex justify-content-between align-items-baseline gap-2 mb-2">
-                                        <h3 class="h5 fw-bold mb-0" style="font-family: Georgia, serif;">${esc(prod.nombre)}</h3>
-                                        ${textoPrecioTalla ? `<span class="badge bg-warning text-dark fw-bold rounded-pill flex-shrink-0">${esc(textoPrecioTalla)}</span>` : ''}
-                                    </div>
+                                    <h3 class="h5 fw-bold mb-1" style="font-family: Georgia, serif;">${esc(prod.nombre)}</h3>
+                                    ${textoPrecioTalla ? `<div class="mb-2"><span class="badge bg-warning text-dark fw-bold rounded-pill mb-retail-price-pill">${esc(textoPrecioTalla)}</span></div>` : ''}
                                     <p class="small subtitle-adaptive mb-3">${esc(prod.descripcion)}</p>
 
                                     <div class="mb-2">
@@ -676,17 +674,17 @@
                         ? (window.marybetFormatearCLP ? window.marybetFormatearCLP(precioT) : ('$' + precioT.toLocaleString('es-CL')))
                         : '';
                     return `
-                        <div class="p-2 rounded-3 border bg-white flex-fill">
+                        <div class="rounded-3 border bg-white mb-retail-talla-cell">
                             <strong class="d-block small" style="color: #060407;">${t}</strong>
-                            ${txtPrecioT ? `<span class="d-block small fw-bold" style="color: #5B4A30;">${esc(txtPrecioT)}</span>` : ''}
-                            <span class="badge ${cant > 0 ? 'bg-success' : 'bg-secondary'} mt-1">${cant > 0 ? cant + ' uds.' : 'A pedido'}</span>
+                            ${txtPrecioT ? `<span class="d-block fw-bold text-nowrap" style="color: #5B4A30; font-size: 0.72rem;">${esc(txtPrecioT)}</span>` : ''}
+                            <span class="badge ${cant > 0 ? 'bg-success' : 'bg-secondary'} mt-1" style="font-size: 0.68rem; white-space: nowrap;">${cant > 0 ? cant + ' uds.' : 'A pedido'}</span>
                         </div>
                     `;
                 }).join('');
 
                 const tallaElegida = prod.tallaSeleccionada || 'M';
                 const msgWa = encodeURIComponent(
-                    `Hola Confecciones Marybet, me interesa la prenda "${prod.nombre}" (${prod.institucion}) en Talla ${tallaElegida}.`
+                    `Hola Confecciones Marybet, me interesa la prenda ${prod.nombre} (${prod.institucion}) en Talla ${tallaElegida}.`
                 );
                 document.getElementById('modalRetailBtnWhatsapp').href = `https://wa.me/${TELEFONO_TALLER}?text=${msgWa}`;
 

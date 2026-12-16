@@ -3896,3 +3896,39 @@ body.dark-mode .mb-color-swatch-btn {
 body.dark-mode .mb-collapsible-header-btn:hover {
     background-color: rgba(251, 226, 146, 0.08);
 }
+
+/* Bloque: Píldora de precio sin salto de línea (5+ dígitos) y grilla contenida de tallas S a XXL en Catálogo */
+.mb-retail-price-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 6.4rem;
+    padding: 0.32rem 0.72rem !important;
+    font-size: 0.9rem !important;
+    white-space: nowrap !important;
+    line-height: 1.15;
+}
+
+.mb-retail-tallas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (min-width: 540px) {
+    .mb-retail-tallas-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+.mb-retail-talla-cell {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: 0.4rem 0.25rem !important;
+}
+

@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Inventario de Taller y Prendas (ERP)</title>
     <!-- El siguiente bloque vincula las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=12">
 </head>
 <body class="bg-previsualizador">
 
@@ -152,7 +152,7 @@
                 <span class="section-eyebrow">Gestión de Bodega en Tiempo Real (Caso de Uso 6)</span>
                 <h1 class="trabajos-main-title mb-1" id="tituloPrincipalInventario">Inventario de Telas, Hilos y Cierres</h1>
                 <p class="subtitle-adaptive mb-0" id="subtituloPrincipalInventario">
-                    Pasa el cursor sobre el ícono <strong>(?)</strong> de cualquier opción para ver su guía. Presiona <strong>"Ver o ajustar"</strong> en una tarjeta para abrir el panel de edición a la derecha.
+                    Pasa el cursor sobre el ícono <strong>(?)</strong> de cualquier opción para ver su guía. Presiona <strong>Ver o ajustar</strong> en una tarjeta para abrir el panel de edición a la derecha.
                 </p>
             </div>
 
@@ -1284,7 +1284,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=11"></script>
+    <script src="../assets/js/navbar-rol.js?v=12"></script>
 
     <!-- =================================================================
          CONTROLADOR DEL SISTEMA ERP DE INVENTARIO, PRENDAS Y KARDEX
@@ -1831,10 +1831,10 @@
 
                 if (cerrarAlGuardar) {
                     cerrarPanelDetallePrenda();
-                    mostrarBannerInventario(`Edición finalizada para "${prenda.nombre}". Ya está actualizada en el catálogo de clientes.`, 'exito');
+                    mostrarBannerInventario(`Edición finalizada para ${prenda.nombre}. Ya está actualizada en el catálogo de clientes.`, 'exito');
                 } else {
                     abrirPanelDetallePrenda(prenda.id);
-                    mostrarBannerInventario(`Cambios guardados en "${prenda.nombre}".`, 'exito');
+                    mostrarBannerInventario(`Cambios guardados en ${prenda.nombre}.`, 'exito');
                 }
             }
 
@@ -1887,13 +1887,13 @@
                 const prenda = catalogoPrendasEscolares.find(p => p.id === prendaSeleccionadaId);
                 if (!prenda) return;
 
-                if (confirm(`¿Eliminar definitivamente "${prenda.nombre} (${prenda.institucion})" del stock de prendas?`)) {
+                if (confirm(`¿Eliminar definitivamente ${prenda.nombre} (${prenda.institucion}) del stock de prendas?`)) {
                     const idBorrar = prenda.id;
                     catalogoPrendasEscolares = catalogoPrendasEscolares.filter(p => p.id !== idBorrar);
                     guardarPrendasEnStorage();
                     cerrarPanelDetallePrenda();
                     await enviarPeticionInventario({ accion: 'eliminar_prenda', id: idBorrar });
-                    mostrarBannerInventario(`Prenda "${prenda.nombre}" eliminada del inventario.`, 'exito');
+                    mostrarBannerInventario(`Prenda ${prenda.nombre} eliminada del inventario.`, 'exito');
                 }
             });
 
@@ -2917,12 +2917,12 @@
             document.getElementById('btnEliminarTelaCatalogo').addEventListener('click', async function () {
                 if (!telaSeleccionadaId) return;
                 const item = catalogoTelas.find(t => t.id === telaSeleccionadaId);
-                if (confirm(`¿Dar de baja "${item.nombre} (${item.color})" del inventario?`)) {
+                if (confirm(`¿Dar de baja ${item.nombre} (${item.color}) del inventario?`)) {
                     const idBorrar = item.id;
                     catalogoTelas = catalogoTelas.filter(t => t.id !== idBorrar);
                     cerrarPanelEdicionInsumo();
                     await enviarPeticionInventario({ accion: 'eliminar_insumo', id: idBorrar });
-                    mostrarBannerInventario(`Insumo "${item.nombre}" dado de baja.`, 'exito');
+                    mostrarBannerInventario(`Insumo ${item.nombre} dado de baja.`, 'exito');
                 }
             });
 
@@ -3090,7 +3090,7 @@
 
                 inpNom.value = '';
                 document.getElementById('boxAgregarColorModal').classList.add('d-none');
-                mostrarBannerInventario(`Color "${nombreNuevo}" agregado a la lista de colores.`, 'exito');
+                mostrarBannerInventario(`Color ${nombreNuevo} agregado a la lista de colores.`, 'exito');
             });
 
             document.getElementById('btnToggleNuevaCalidadModal').addEventListener('click', function () {
@@ -3115,7 +3115,7 @@
 
                 inp.value = '';
                 document.getElementById('boxAgregarCalidadModal').classList.add('d-none');
-                mostrarBannerInventario(`Calidad de tela "${nuevaCal}" agregada correctamente.`, 'exito');
+                mostrarBannerInventario(`Calidad de tela ${nuevaCal} agregada correctamente.`, 'exito');
             });
 
             document.getElementById('btnToggleNuevaCalidadPanel').addEventListener('click', function () {
@@ -3140,7 +3140,7 @@
 
                 inp.value = '';
                 document.getElementById('boxAgregarCalidadPanel').classList.add('d-none');
-                mostrarBannerInventario(`Calidad de tela "${nuevaCal}" disponible y seleccionada.`, 'exito');
+                mostrarBannerInventario(`Calidad de tela ${nuevaCal} disponible y seleccionada.`, 'exito');
             });
 
             selectClaseInsumo.addEventListener('change', function () {
@@ -3225,7 +3225,7 @@
 
                 renderizarInventario();
                 abrirPanelDetalle(nuevoItem.id);
-                mostrarBannerInventario(`Insumo "${nuevoItem.nombre}" agregado correctamente.`, 'exito');
+                mostrarBannerInventario(`Insumo ${nuevoItem.nombre} agregado correctamente.`, 'exito');
             });
 
             /**

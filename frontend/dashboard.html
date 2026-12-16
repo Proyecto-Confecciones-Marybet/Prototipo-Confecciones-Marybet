@@ -12,7 +12,7 @@
     <title>Confecciones Marybet - Dashboard e Historial de Ventas</title>
     <!-- El siguiente bloque incorpora las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=12">
 </head>
 <body class="bg-previsualizador">
 
@@ -388,7 +388,7 @@
                                 </span>
                                 <h2 class="h4 fw-bold mb-0" style="font-family: Georgia, serif;">Historial de Ventas y Ganancias del Taller</h2>
                                 <small class="text-white-50">
-                                    Aquí aparecen automáticamente todos los pedidos marcados como <strong>"Entregado"</strong> en Gestión de Clientes y las ventas directas de stock.
+                                    Aquí aparecen automáticamente todos los pedidos marcados como <strong>Entregado</strong> en Gestión de Clientes y las ventas directas de stock.
                                 </small>
                             </div>
 
@@ -763,7 +763,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=11"></script>
+    <script src="../assets/js/navbar-rol.js?v=12"></script>
 
     <!-- =================================================================
          MOTOR ANALÍTICO DEL DASHBOARD Y SINCRONIZACIÓN TRANSACCIONAL
@@ -1637,7 +1637,7 @@
                     tallaStockEnviar = ventaTallaStock.value || 'M';
                     const disp = Math.max(0, parseInt(prObj.stockPorTalla?.[tallaStockEnviar], 10) || 0);
                     if (cantidad > disp) {
-                        mostrarBannerDashboard(`Stock insuficiente en Talla ${tallaStockEnviar}: quedan ${disp} ud(s) de "${prObj.nombre}".`, 'error');
+                        mostrarBannerDashboard(`Stock insuficiente en Talla ${tallaStockEnviar}: quedan ${disp} ud(s) de ${prObj.nombre}.`, 'error');
                         return;
                     }
                     idPrendaStockEnviar = prObj.id;

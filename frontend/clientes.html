@@ -14,7 +14,7 @@
 
     <!-- El siguiente bloque enlaza la hoja de estilos local de Bootstrap y el sistema de diseño modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=11">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=12">
 </head>
 <body class="bg-previsualizador">
 
@@ -215,8 +215,8 @@
 
             <div class="row g-4 align-items-start clientes-layout-row">
 
-                <!-- La siguiente columna izquierda contiene el formulario integral de registro y edición de clientes, abonos, prendas y medidas antropométricas -->
-                <div class="col-12 col-lg-5 col-xl-5">
+                <!-- Bloque: Panel desplegable de Registrar Nuevo Cliente y Pedido (ancho completo plegado y columna izquierda al desplegarse) -->
+                <div class="col-12" id="columnaIzquierdaFormCliente">
                     <div class="shadcn-card p-3 p-md-4" id="tarjetaFormularioCliente">
 
                         <!-- El siguiente bloque despliega una franja informativa superior cuando una ficha existente se encuentra en proceso de edición -->
@@ -769,14 +769,14 @@
                     </div>
                 </div>
 
-                <!-- La siguiente columna derecha presenta el directorio filtrable de clientes registrados con actualización directa de estados y abonos -->
-                <div class="col-12 col-lg-7 col-xl-7">
+                <!-- Bloque: Directorio de clientes ordenados de izquierda a derecha con selector de vista en grilla -->
+                <div class="col-12" id="columnaDerechaListaClientes">
 
-                    <!-- Bloque: Buscador compacto de clientes por nombre junto a Pedidos a entregar y filtros de estado/perfil -->
+                    <!-- Bloque: Buscador compacto de clientes por nombre junto a Pedidos a entregar, filtros y selector de columnas -->
                     <div class="shadcn-card p-3 mb-3">
                         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                             <div class="d-flex flex-wrap align-items-center gap-2">
-                                <div class="search-pill-box d-flex align-items-center px-3 py-1" style="width: 225px; max-width: 100%;">
+                                <div class="search-pill-box d-flex align-items-center px-3 py-1" style="width: 220px; max-width: 100%;">
                                     <span class="me-2 d-inline-flex align-items-center">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                                     </span>
@@ -790,7 +790,7 @@
                             </div>
 
                             <div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 justify-content-md-end">
-                                <select id="filtroEstadoTrabajo" class="form-select form-select-sm custom-input rounded-pill" style="width: auto; min-width: 155px;">
+                                <select id="filtroEstadoTrabajo" class="form-select form-select-sm custom-input rounded-pill" style="width: auto; min-width: 150px;">
                                     <option value="todos" selected>Todos los procesos</option>
                                     <option value="por_entregar">Pedidos a entregar</option>
                                     <option value="Pendiente">Pendientes</option>
@@ -803,13 +803,19 @@
                                     <option value="Modificación">En Modificación</option>
                                 </select>
 
-                                <select id="filtroCategoriaTrabajo" class="form-select form-select-sm custom-input rounded-pill" style="width: auto; min-width: 150px;">
+                                <select id="filtroCategoriaTrabajo" class="form-select form-select-sm custom-input rounded-pill" style="width: auto; min-width: 145px;">
                                     <option value="todos" selected>Todos los perfiles</option>
                                     <option value="Institución / Colegio">Colegios / Cursos</option>
                                     <option value="Salud / Clínico">Salud / Clínico</option>
                                     <option value="Particular">Particulares</option>
                                     <option value="Escolar Individual">Escolar Individual</option>
                                 </select>
+
+                                <div class="btn-group btn-group-sm" role="group" aria-label="Ajustar vista de clientes">
+                                    <button type="button" class="btn btn-view-grid btn-cols-clientes" data-cols-cli="1">1 en 1</button>
+                                    <button type="button" class="btn btn-view-grid btn-cols-clientes active" data-cols-cli="2">2 en 2</button>
+                                    <button type="button" class="btn btn-view-grid btn-cols-clientes" data-cols-cli="3">3 en 3</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -990,6 +996,12 @@
 
                                     <div class="row g-2 align-items-center mb-3">
                                         <div class="col-5">
+                                            <div class="d-flex justify-content-center mb-1">
+                                                <div class="btn-group btn-group-sm" role="group" aria-label="Vista mini boceto institución">
+                                                    <button type="button" id="btnInstMiniFrente" class="btn btn-marybet-primary py-0 px-2 active" style="font-size: 0.7rem;">Frente</button>
+                                                    <button type="button" id="btnInstMiniEspalda" class="btn btn-marybet-crema py-0 px-2" style="font-size: 0.7rem;">Espalda</button>
+                                                </div>
+                                            </div>
                                             <div class="mb-mini-boceto-box">
                                                 <canvas id="canvasMiniBocetoInstitucion" width="180" height="165"></canvas>
                                             </div>
@@ -1069,20 +1081,32 @@
                                     </div>
 
                                     <div class="row g-2 align-items-end">
-                                        <div class="col-12 col-sm-7">
+                                        <div class="col-12 col-sm-6">
                                             <label for="inputAbonoTotalInst" class="small fw-bold d-block mb-1" style="color: #060407;">
                                                 Monto Abonado Hoy ($) — Se descontará del precio restante:
                                             </label>
                                             <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="inputAbonoTotalInst" class="form-control form-control-sm" value="0" placeholder="Ej: 50.000">
                                         </div>
-                                        <div class="col-12 col-sm-5 d-flex gap-2">
+                                        <div class="col-12 col-sm-6 d-flex flex-wrap gap-1">
                                             <button type="button" id="btnGuardarPrecioTotalInst" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-2 flex-fill fw-bold">
                                                 Aceptar
                                             </button>
-                                            <button type="button" id="btnLiquidarTotalInst" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-2 fw-bold" title="Completar el 100% del monto restante">
+                                            <button type="button" id="btnLiquidarTotalInst" class="btn btn-sm btn-finish-editing-green rounded-pill px-2 py-2 fw-bold" title="Completar el 100% del monto restante">
                                                 100%
                                             </button>
+                                            <button type="button" id="btnDeshacerAbonoInst" class="btn btn-sm btn-outline-dark rounded-pill px-2 py-2 fw-bold" title="Deshacer último abono registrado">
+                                                Deshacer abono
+                                            </button>
                                         </div>
+                                    </div>
+
+                                    <!-- Bloque: Lista desplegable de abonos de la institución con opción de modificar o eliminar -->
+                                    <div class="mt-2 pt-2 border-top">
+                                        <button type="button" id="btnToggleListaAbonosInst" class="btn btn-sm btn-link p-0 text-decoration-none fw-bold d-inline-flex align-items-center gap-1" style="font-size: 0.78rem; color: var(--color-cafe);">
+                                            <span id="lblBotonListaAbonosInst">Lista de abonos (0)</span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                                        </button>
+                                        <div id="panelListaAbonosInst" class="mt-2 d-none"></div>
                                     </div>
 
                                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 pt-2 border-top small" style="color: #060407;">
@@ -1090,18 +1114,18 @@
                                         <span>Total Original + Cambios: <strong id="lblResumenFinalInst">$0</strong></span>
                                     </div>
 
-                                    <!-- Bloque: Acciones habilitadas automáticamente al completar el 100% del monto base -->
+                                    <!-- Bloque: Selección explícita de estado al completar el 100% del saldo restante -->
                                     <div id="bloqueAccionesPagoCompletadoInst" class="mt-2 pt-2 border-top d-none">
                                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                            <span class="small fw-bold text-success">
+                                            <span class="small fw-bold" style="color: #5B4A30;">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mb-icon me-1" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                                                Monto completado al 100%:
+                                                Saldo restante en $0 — Selecciona la opción correspondiente:
                                             </span>
                                             <div class="d-flex flex-wrap gap-2">
                                                 <button type="button" id="btnInstMarcarComoPagado" class="btn btn-sm btn-marybet-primary rounded-pill px-3 py-1 fw-bold">
                                                     Marcar como pagado
                                                 </button>
-                                                <button type="button" id="btnInstMarcarComoEntregado" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-1 fw-bold">
+                                                <button type="button" id="btnInstMarcarComoEntregado" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1 fw-bold">
                                                     Marcar como entregado
                                                 </button>
                                             </div>
@@ -1121,7 +1145,7 @@
                                 <!-- Acciones masivas: colocar todas como Entregado y agregar alumno -->
                                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
                                     <button type="button" id="btnMarcarTodasEntregadasInst" class="btn btn-sm btn-finish-editing-green rounded-pill px-3 py-2 fw-bold">
-                                        Marcar todas las chaquetas como "Entregado"
+                                        Marcar todas las chaquetas como Entregado
                                     </button>
                                     <button type="button" id="btnAgregarAlumnoExtraInst" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-2 fw-bold">
                                         + Agregar Alumno al Curso
@@ -1236,7 +1260,7 @@
                             </div>
 
                             <div id="instListaCarritoStock" class="d-flex flex-column gap-2 mb-3" style="max-height: 220px; overflow-y: auto;">
-                                <small class="subtitle-adaptive">El carrito de la institución está vacío. Usa "Comprar Prendas en Stock" arriba para agregar uniformes.</small>
+                                <small class="subtitle-adaptive">El carrito de la institución está vacío. Usa Comprar Prendas en Stock arriba para agregar uniformes.</small>
                             </div>
 
                             <div class="row g-2 align-items-end pt-2 border-top">
@@ -1377,7 +1401,8 @@
                                         </div>
                                     </div>
 
-                                    <strong class="small d-block mb-1">Sumar Precio al Cliente por Cambio o Modificación ($):</strong>
+                                    <!-- Bloque: Lista individual de modificaciones y saldos restantes del alumno -->
+                                    <strong class="small d-block mb-1">Agregar Modificación a la Lista Individual del Alumno ($):</strong>
                                     <div class="d-flex flex-wrap gap-1 mb-2">
                                         <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-2 py-0" data-sumar-cambio="3500" data-motivo-cambio="Cambio de emoji en la chaqueta">
                                             + Otro Emoji ($3.500)
@@ -1389,19 +1414,32 @@
                                             + Rehacer Chaqueta ($25.000)
                                         </button>
                                         <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-0" id="btnLimpiarRecargoAlumno">
-                                            Dejar en $0
+                                            Vaciar lista
                                         </button>
                                     </div>
 
-                                    <div class="row g-2">
-                                        <div class="col-12 col-sm-4">
-                                            <label for="modalAlumnoRecargo" class="small fw-bold">Recargo acumulado ($)</label>
+                                    <div class="row g-2 align-items-end mb-2">
+                                        <div class="col-12 col-sm-5">
+                                            <label for="modalAlumnoMotivoCambio" class="small fw-bold">Motivo de la modificación</label>
+                                            <input type="text" id="modalAlumnoMotivoCambio" class="form-control form-control-sm" placeholder="Ej: Cambio de emoji o talla">
+                                        </div>
+                                        <div class="col-6 col-sm-3">
+                                            <label for="modalAlumnoRecargo" class="small fw-bold">Costo ($)</label>
                                             <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="modalAlumnoRecargo" class="form-control form-control-sm" value="0">
                                         </div>
-                                        <div class="col-12 col-sm-8">
-                                            <label for="modalAlumnoMotivoCambio" class="small fw-bold">Motivo del cambio</label>
-                                            <input type="text" id="modalAlumnoMotivoCambio" class="form-control form-control-sm" placeholder="Ej: Alumno solicitó cambiar emoji o confeccionar de nuevo">
+                                        <div class="col-6 col-sm-4">
+                                            <button type="button" id="btnAgregarCambioIndividualAlumno" class="btn btn-sm btn-marybet-primary rounded-pill w-100 py-1 fw-bold">
+                                                + Agregar a lista
+                                            </button>
                                         </div>
+                                    </div>
+
+                                    <div class="p-2 rounded-3 border bg-white">
+                                        <div class="d-flex justify-content-between align-items-center mb-1 small" style="color: #060407;">
+                                            <strong style="font-size: 0.75rem;">Modificaciones del alumno y saldos restantes:</strong>
+                                            <span class="badge bg-danger" id="badgeSaldoIndividualAlumnoModal">Saldo alumno: $0</span>
+                                        </div>
+                                        <div id="contenedorListaCambiosAlumnoModal" class="d-flex flex-column gap-1" style="max-height: 145px; overflow-y: auto;"></div>
                                     </div>
                                 </div>
                             </div>
@@ -1510,6 +1548,66 @@
                 </div>
             </div>
 
+            <!-- Bloque: Cuadro modal propio para Desmarcar Entregado / Registrar Cambio o Modificación en Cliente -->
+            <div id="modalCambioPrendaCliente" class="custom-modal-backdrop d-none">
+                <div class="custom-modal-card p-3 p-md-4 rounded-4 shadow-lg" style="max-width: 560px; width: 100%;">
+                    <div class="d-flex justify-content-between align-items-start gap-2 pb-2 mb-3 border-bottom">
+                        <div>
+                            <span class="section-eyebrow" style="font-size: 0.72rem;">Gestión de Postventa y Ajustes</span>
+                            <h3 class="h5 fw-bold mb-0" id="tituloModalCambioCli" style="font-family: Georgia, serif;">Desmarcar Entregado y Registrar Cambio</h3>
+                        </div>
+                        <button type="button" id="btnCerrarModalCambioCli" class="btn-close" aria-label="Cerrar"></button>
+                    </div>
+
+                    <form id="formCambioPrendaCliente" novalidate>
+                        <input type="hidden" id="cambioCliId" value="0">
+                        <p class="small subtitle-adaptive mb-2">
+                            Selecciona el tipo de ajuste solicitado por el cliente o ingresa los detalles para pasar el pedido a modificación:
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-1 mb-3">
+                            <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1 opcion-rapida-cambio-cli" data-monto-cli="0" data-motivo-cli="Revisión o ajuste sin costo adicional">
+                                Ajuste sin costo ($0)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1 opcion-rapida-cambio-cli" data-monto-cli="3500" data-motivo-cli="Cambio de emoji o basta">
+                                + Emoji / Basta ($3.500)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1 opcion-rapida-cambio-cli" data-monto-cli="6000" data-motivo-cli="Entalle o ajuste de talla">
+                                + Ajuste Talla ($6.000)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill px-3 py-1 opcion-rapida-cambio-cli" data-monto-cli="25000" data-motivo-cli="Confeccionar prenda nuevamente">
+                                + Rehacer Prenda ($25.000)
+                            </button>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-12 col-sm-5">
+                                <label for="inputMontoCambioCli" class="form-label small fw-bold mb-1">Costo adicional ($)</label>
+                                <input type="text" inputmode="numeric" data-mb-moneda="1" data-mb-moneda-default="0" id="inputMontoCambioCli" class="form-control form-control-sm" value="0">
+                            </div>
+                            <div class="col-12 col-sm-7">
+                                <label for="selectNuevoEstadoCambioCli" class="form-label small fw-bold mb-1">Etapa a la que regresa</label>
+                                <select id="selectNuevoEstadoCambioCli" class="form-select form-select-sm">
+                                    <option value="Modificación" selected>En Modificación (Cambio solicitado)</option>
+                                    <option value="En Costura">En Costura</option>
+                                    <option value="Bordado / Estampado">Bordado / Estampado</option>
+                                    <option value="Listo para Entrega">Listo para Entrega</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="inputMotivoCambioCli" class="form-label small fw-bold mb-1">Detalle o motivo de la modificación</label>
+                                <input type="text" id="inputMotivoCambioCli" class="form-control form-control-sm" placeholder="Ej: Cliente solicitó ajustar manga o cambiar bordado">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                            <button type="button" id="btnCancelarModalCambioCli" class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-2">Cancelar</button>
+                            <button type="submit" class="btn btn-sm btn-marybet-primary rounded-pill px-4 py-2 fw-bold">Confirmar Cambio</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
         </div>
     </main>
 
@@ -1571,7 +1669,7 @@
 
     <!-- El siguiente bloque carga las dependencias locales de Bootstrap y el módulo global de iconografía SVG, seguridad XSS y navegación por rol -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=11"></script>
+    <script src="../assets/js/navbar-rol.js?v=12"></script>
 
     <!-- El siguiente script implementa la lógica integral del módulo de gestión de clientes, carrito de confección, control de abonos y sincronización con el servidor -->
     <script>
@@ -1608,11 +1706,23 @@
                 return `${yyyy}-${mm}-${dd}`;
             }
 
-            // Bloque: Control del panel desplegable de Registrar Nuevo Cliente y Pedido
+            // Bloque: Control del panel desplegable de Registrar Nuevo Cliente y Pedido y disposición en grilla de izquierda a derecha
             const btnToggleFormCli = document.getElementById('btnToggleFormularioCliente');
             const cuerpoFormCli = document.getElementById('cuerpoDesplegableFormCliente');
             const lblDespliegueFormCli = document.getElementById('lblEstadoDespliegueFormCli');
             const iconoFlechaFormCli = document.getElementById('iconoFlechaFormCli');
+            const colIzqFormCli = document.getElementById('columnaIzquierdaFormCliente');
+            const colDerListaCli = document.getElementById('columnaDerechaListaClientes');
+            let columnasVistaClientes = 2;
+
+            function obtenerClaseColumnaClientes() {
+                const formAbierto = cuerpoFormCli && !cuerpoFormCli.classList.contains('d-none');
+                if (columnasVistaClientes === 1) return 'col-12';
+                if (columnasVistaClientes === 3) {
+                    return formAbierto ? 'col-12 col-xl-6' : 'col-12 col-md-6 col-xl-4';
+                }
+                return formAbierto ? 'col-12 col-xl-6' : 'col-12 col-lg-6';
+            }
 
             function establecerDespliegueFormularioCliente(abierto) {
                 if (!cuerpoFormCli || !btnToggleFormCli) return;
@@ -1620,7 +1730,23 @@
                 btnToggleFormCli.setAttribute('aria-expanded', abierto ? 'true' : 'false');
                 if (lblDespliegueFormCli) lblDespliegueFormCli.textContent = abierto ? 'Ocultar' : 'Desplegar';
                 if (iconoFlechaFormCli) iconoFlechaFormCli.innerHTML = window.marybetIcono(abierto ? 'chevron-up' : 'chevron-down', 14);
+                if (colIzqFormCli && colDerListaCli) {
+                    colIzqFormCli.className = abierto ? 'col-12 col-lg-5 col-xl-5' : 'col-12';
+                    colDerListaCli.className = abierto ? 'col-12 col-lg-7 col-xl-7' : 'col-12';
+                }
+                if (typeof renderizarClientes === 'function' && Array.isArray(listaClientes)) {
+                    renderizarClientes();
+                }
             }
+
+            document.querySelectorAll('.btn-cols-clientes').forEach(btnCol => {
+                btnCol.addEventListener('click', function () {
+                    document.querySelectorAll('.btn-cols-clientes').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    columnasVistaClientes = parseInt(this.getAttribute('data-cols-cli'), 10) || 2;
+                    renderizarClientes();
+                });
+            });
 
             if (btnToggleFormCli) {
                 btnToggleFormCli.addEventListener('click', function () {
@@ -1937,7 +2063,7 @@
                 if (disponibles.length === 0) {
                     const optVacio = document.createElement('option');
                     optVacio.value = '';
-                    optVacio.textContent = `Sin colores de "${tipoActual}" en Inventario`;
+                    optVacio.textContent = `Sin colores de ${tipoActual} en Inventario`;
                     selectColorTelaCarrito.appendChild(optVacio);
                     actualizarIndicadorStockColorActual();
                     return;
@@ -2209,7 +2335,7 @@
                     .reduce((acc, it) => acc + (parseInt(it.cantidad, 10) || 0), 0);
 
                 if (cantidad + enCarritoMismaTalla > disponible) {
-                    mostrarErrorCampo('errCarritoVacio', `Stock insuficiente en Talla ${talla}: quedan ${disponible} ud(s) disponibles de "${prenda.nombre}".`);
+                    mostrarErrorCampo('errCarritoVacio', `Stock insuficiente en Talla ${talla}: quedan ${disponible} ud(s) disponibles de ${prenda.nombre}.`);
                     return;
                 }
 
@@ -2370,7 +2496,7 @@
                 const insumoObj = catalogoInsumosBodega.find(i => Number(i.id) === idInsumoSel) || null;
 
                 if (gastoUnitario > 0 && !insumoObj && catalogoInsumosBodega.length > 0) {
-                    mostrarErrorCampo('errCarritoVacio', `No hay rollos de "${telaElegida}" disponibles en Inventario. Selecciona otra tela o agrégala en Inventario.`);
+                    mostrarErrorCampo('errCarritoVacio', `No hay rollos de ${telaElegida} disponibles en Inventario. Selecciona otra tela o agrégala en Inventario.`);
                     return;
                 }
 
@@ -2695,9 +2821,13 @@
                     }
 
                     const col = document.createElement('div');
-                    col.className = 'col-12';
+                    col.className = obtenerClaseColumnaClientes();
+                    const esModoCompacto = columnasVistaClientes >= 2 && (cuerpoFormCli && cuerpoFormCli.classList.contains('d-none'));
+                    const colDetalleCls = esModoCompacto ? 'col-12' : 'col-12 col-md-7';
+                    const colPagoCls = esModoCompacto ? 'col-12' : 'col-12 col-md-5';
+                    const abonosCli = obtenerHistorialAbonosCliente(c);
                     col.innerHTML = `
-                        <div class="shadcn-card client-ticket-card p-3 p-md-4 ${estaListo ? 'border-success' : ''} ${(seEstaEditando || agregandoNuevoPedido) ? 'client-card-editing-active' : ''}">
+                        <div class="shadcn-card client-ticket-card h-100 d-flex flex-column justify-content-between p-3 p-md-4 ${estaListo ? 'border-success' : ''} ${(seEstaEditando || agregandoNuevoPedido) ? 'client-card-editing-active' : ''}">
 
                             ${seEstaEditando ? `
                                 <div class="editing-alert-banner mb-3 py-2 px-3 d-flex justify-content-between align-items-center">
@@ -2750,7 +2880,7 @@
 
                             <div class="row g-3 align-items-stretch">
                                 <!-- El siguiente bloque detalla las prendas solicitadas, el insumo principal asociado y las medidas registradas -->
-                                <div class="col-12 col-md-7">
+                                <div class="${colDetalleCls}">
                                     <div class="p-3 rounded-3 sirve-para-box h-100">
                                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-2">
                                             <strong class="small text-uppercase" style="color: #060407;">${window.marybetIcono('bag', 15, 'me-1')}Prendas Solicitadas:</strong>
@@ -2776,7 +2906,7 @@
                                 </div>
 
                                 <!-- El siguiente bloque integra el módulo de actualización financiera directa dentro de la propia tarjeta del cliente -->
-                                <div class="col-12 col-md-5">
+                                <div class="${colPagoCls}">
                                     <div class="quick-payment-box h-100 d-flex flex-column justify-content-between">
                                         <div>
                                             <div class="d-flex justify-content-between align-items-center mb-1 gap-1">
@@ -2796,32 +2926,67 @@
                                                 <span class="text-success fw-bold">Pagado: ${formatearCLP(c.abono)}</span>
                                             </div>
 
-                                            <!-- El siguiente indicador muestra si el pedido se encuentra saldado o informa el monto restante por cobrar -->
-                                            <div class="my-2 text-center">
+                                            <!-- Bloque: Estado Pago Listo junto a Contactar a WhatsApp y casillas de entrega -->
+                                            <div class="my-2">
                                                 ${pagoCompletado ? `
-                                                    <span class="badge-pago-listo d-block w-100">${window.marybetIcono('check-circle', 15, 'me-1')}PAGO LISTO</span>
+                                                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                                                        <span class="badge-pago-listo flex-grow-1 text-center">${window.marybetIcono('check-circle', 15, 'me-1')}PAGO LISTO</span>
+                                                        <a href="${linkWa}" target="_blank" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 py-1 fw-bold">
+                                                            ${window.marybetIcono('message-circle', 14, 'me-1')}Contactar a WhatsApp
+                                                        </a>
+                                                    </div>
+                                                    <div class="p-2 rounded-3 border bg-white d-flex flex-wrap justify-content-around align-items-center gap-2 small" style="color: #060407;">
+                                                        <label class="form-check-label d-inline-flex align-items-center gap-1 fw-bold mb-0" style="cursor: pointer;">
+                                                            <input type="checkbox" class="form-check-input mt-0 check-cli-listo-entrega" ${c.estado === 'Listo para Entrega' ? 'checked' : ''}>
+                                                            <span>Listo para entrega</span>
+                                                        </label>
+                                                        <label class="form-check-label d-inline-flex align-items-center gap-1 fw-bold mb-0 text-success" style="cursor: pointer;">
+                                                            <input type="checkbox" class="form-check-input mt-0 check-cli-ya-entregado" ${c.estado === 'Entregado' ? 'checked' : ''}>
+                                                            <span>Pedido ya entregado</span>
+                                                        </label>
+                                                    </div>
                                                 ` : `
-                                                    <span class="badge-pago-pendiente d-block w-100">${window.marybetIcono('clock', 15, 'me-1')}Falta por pagar: ${formatearCLP(saldo)}</span>
+                                                    <span class="badge-pago-pendiente d-block w-100 text-center">${window.marybetIcono('clock', 15, 'me-1')}Falta por pagar: ${formatearCLP(saldo)}</span>
                                                 `}
                                             </div>
                                         </div>
 
-                                        <!-- El siguiente grupo de controles permite registrar abonos porcentuales o montos exactos de forma inmediata -->
+                                        <!-- Bloque: Abonos rápidos, opción deshacer abono y lista desplegable editable de abonos -->
                                         <div class="mt-1 pt-2 border-top">
-                                            <div class="d-flex gap-1 mb-2">
+                                            <div class="d-flex flex-wrap gap-1 mb-2">
                                                 <button type="button" class="btn btn-sm btn-marybet-crema rounded-pill py-1 px-2 flex-fill btn-card-abono50" style="font-size: 0.74rem;">
                                                     Abono 50%
                                                 </button>
                                                 <button type="button" class="btn btn-sm btn-finish-editing-green rounded-pill py-1 px-2 flex-fill btn-card-pagototal" style="font-size: 0.74rem;">
                                                     ${window.marybetIcono('check-circle', 13, 'me-1')}Pago Total
                                                 </button>
+                                                <button type="button" class="btn btn-sm btn-outline-dark rounded-pill py-1 px-2 btn-card-deshacer-abono" style="font-size: 0.74rem;" ${abonosCli.length === 0 ? 'disabled' : ''} title="Deshacer último abono registrado">
+                                                    Deshacer abono
+                                                </button>
                                             </div>
 
-                                            <div class="input-group input-group-sm">
-                                                <input type="text" inputmode="numeric" data-mb-moneda="1" class="form-control quick-pay-input input-monto-directo" placeholder="Monto pagado $" value="${(window.marybetFormatearMiles ? window.marybetFormatearMiles(c.abono) : c.abono)}">
+                                            <div class="input-group input-group-sm mb-2">
+                                                <input type="text" inputmode="numeric" data-mb-moneda="1" class="form-control quick-pay-input input-monto-directo" placeholder="Nuevo abono $" value="">
                                                 <button type="button" class="btn btn-marybet-primary btn-aceptar-pago-directo px-3">
                                                     Aceptar
                                                 </button>
+                                            </div>
+
+                                            <div>
+                                                <button type="button" class="btn btn-sm btn-link p-0 text-decoration-none fw-bold d-inline-flex align-items-center gap-1 btn-toggle-lista-abonos-cli" style="font-size: 0.75rem; color: var(--color-cafe);">
+                                                    <span>Lista de abonos (${abonosCli.length})</span>
+                                                    ${window.marybetIcono('chevron-down', 13)}
+                                                </button>
+                                                <div class="panel-lista-abonos-cli mt-2 d-none">
+                                                    ${abonosCli.length === 0 ? '<small class="d-block subtitle-adaptive">Sin abonos registrados.</small>' : abonosCli.map((ab, idxAb) => `
+                                                        <div class="d-flex align-items-center gap-1 mb-1 p-1 rounded-2 border bg-white">
+                                                            <small class="text-nowrap px-1" style="font-size: 0.7rem; color:#5B4A30;">#${idxAb + 1}</small>
+                                                            <input type="text" inputmode="numeric" data-mb-moneda="1" class="form-control form-control-sm py-0 px-2 input-editar-abono-cli" data-idx-ab="${idxAb}" value="${(window.marybetFormatearMiles ? window.marybetFormatearMiles(ab.monto) : ab.monto)}" style="height: 26px; font-size: 0.75rem;">
+                                                            <button type="button" class="btn btn-sm btn-marybet-primary py-0 px-2 btn-guardar-item-abono-cli" data-idx-ab="${idxAb}" style="height: 26px; font-size: 0.7rem;">Guardar</button>
+                                                            <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btn-borrar-item-abono-cli" data-idx-ab="${idxAb}" style="height: 26px; font-size: 0.7rem;">x</button>
+                                                        </div>
+                                                    `).join('')}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -2888,12 +3053,12 @@
                                 <div>
                                     ${estaListo ? `
                                         <a href="${linkWa}" target="_blank" class="btn btn-sm btn-whatsapp-ready rounded-pill px-3 py-1 fw-bold">
-                                            ${window.marybetIcono('message-circle', 15, 'me-1')}Avisar "Listo" por WhatsApp
+                                            ${window.marybetIcono('message-circle', 15, 'me-1')}Avisar Listo por WhatsApp
                                             <span class="help-q-mark" tabindex="0" data-help="Abre WhatsApp con el mensaje automático indicando las prendas listas y si el pago está listo o queda saldo pendiente.">?</span>
                                         </a>
                                     ` : `
                                         <a href="${linkWa}" target="_blank" class="btn btn-sm btn-marybet-cafe-solid rounded-pill px-3 py-1">
-                                            ${window.marybetIcono('message-circle', 15, 'me-1')}Contactar WhatsApp
+                                            ${window.marybetIcono('message-circle', 15, 'me-1')}Contactar a WhatsApp
                                         </a>
                                     `}
                                 </div>
@@ -2914,13 +3079,56 @@
                                 selectMedioPagoCliente.value = c.medioPago;
                             }
                             await sincronizarClienteIndividualConMySQL(c);
-                            mostrarBannerClientes(`Medio de pago de ${c.nombre} actualizado a "${c.medioPago}".`, 'exito');
+                            mostrarBannerClientes(`Medio de pago de ${c.nombre} actualizado a ${c.medioPago}.`, 'exito');
                         });
                     }
 
-                    // El siguiente escuchador aplica un anticipo automático equivalente al 50% del total directamente desde la tarjeta
+                    // Bloque: Casillas de Listo para entrega y Pedido ya entregado cuando el pago está listo
+                    const chkListoEnt = col.querySelector('.check-cli-listo-entrega');
+                    if (chkListoEnt) {
+                        chkListoEnt.addEventListener('change', async function () {
+                            c.estado = this.checked ? 'Listo para Entrega' : 'Confeccionado';
+                            renderizarClientes();
+                            try {
+                                await fetch(URL_API_CLIENTES, {
+                                    method: 'POST',
+                                    headers: obtenerCabecerasAuth(),
+                                    body: JSON.stringify({ accion: 'actualizar_estado', id: c.id, estado: c.estado })
+                                });
+                            } catch (_) {}
+                            mostrarBannerClientes(`Estado de ${c.nombre} actualizado a ${c.estado}.`, 'exito');
+                        });
+                    }
+
+                    const chkYaEnt = col.querySelector('.check-cli-ya-entregado');
+                    if (chkYaEnt) {
+                        chkYaEnt.addEventListener('change', async function () {
+                            c.estado = this.checked ? 'Entregado' : 'Listo para Entrega';
+                            renderizarClientes();
+                            try {
+                                await fetch(URL_API_CLIENTES, {
+                                    method: 'POST',
+                                    headers: obtenerCabecerasAuth(),
+                                    body: JSON.stringify({ accion: 'actualizar_estado', id: c.id, estado: c.estado })
+                                });
+                            } catch (_) {}
+                            mostrarBannerClientes(`Estado de ${c.nombre} actualizado a ${c.estado}.`, 'exito');
+                        });
+                    }
+
+                    // Bloque: Gestión de abonos de cliente con lista desplegable editable y opción de deshacer abono
+                    const btnToggleAbCli = col.querySelector('.btn-toggle-lista-abonos-cli');
+                    const panelAbCli = col.querySelector('.panel-lista-abonos-cli');
+                    if (btnToggleAbCli && panelAbCli) {
+                        btnToggleAbCli.addEventListener('click', function () {
+                            panelAbCli.classList.toggle('d-none');
+                        });
+                    }
+
                     col.querySelector('.btn-card-abono50').addEventListener('click', async function () {
-                        c.abono = Math.round(c.total * 0.5);
+                        const meta50 = Math.round(c.total * 0.5);
+                        const lista = [{ fecha: new Date().toLocaleDateString('es-CL'), monto: meta50 }];
+                        guardarHistorialAbonosCliente(c, lista);
                         if (clienteEditandoId === c.id) {
                             asignarMontoInput(inputAbonoCliente, c.abono);
                             actualizarEstadoVisualPagoFormulario();
@@ -2930,9 +3138,15 @@
                         mostrarBannerClientes(`Abono del 50% (${formatearCLP(c.abono)}) confirmado para ${c.nombre}. Falta por pagar: ${formatearCLP(c.total - c.abono)}.`, 'exito');
                     });
 
-                    // El siguiente escuchador liquida el 100% del valor total del pedido directamente desde la tarjeta
                     col.querySelector('.btn-card-pagototal').addEventListener('click', async function () {
-                        c.abono = c.total;
+                        const lista = obtenerHistorialAbonosCliente(c);
+                        const faltante = Math.max(0, c.total - c.abono);
+                        if (faltante > 0) {
+                            lista.push({ fecha: new Date().toLocaleDateString('es-CL'), monto: faltante });
+                        } else if (lista.length === 0 && c.total > 0) {
+                            lista.push({ fecha: new Date().toLocaleDateString('es-CL'), monto: c.total });
+                        }
+                        guardarHistorialAbonosCliente(c, lista);
                         if (clienteEditandoId === c.id) {
                             asignarMontoInput(inputAbonoCliente, c.abono);
                             actualizarEstadoVisualPagoFormulario();
@@ -2942,11 +3156,36 @@
                         mostrarBannerClientes(`PAGO LISTO: Se registró el pago total (${formatearCLP(c.total)}) de ${c.nombre} ${c.apellido}.`, 'exito');
                     });
 
-                    // El siguiente escuchador registra el monto personalizado digitado en el campo rápido de la tarjeta
+                    const btnDeshacerAbCli = col.querySelector('.btn-card-deshacer-abono');
+                    if (btnDeshacerAbCli) {
+                        btnDeshacerAbCli.addEventListener('click', async function () {
+                            const lista = obtenerHistorialAbonosCliente(c);
+                            if (lista.length === 0) return;
+                            const deshecho = lista.pop();
+                            guardarHistorialAbonosCliente(c, lista);
+                            if (clienteEditandoId === c.id) {
+                                asignarMontoInput(inputAbonoCliente, c.abono);
+                                actualizarEstadoVisualPagoFormulario();
+                            }
+                            renderizarClientes();
+                            await sincronizarClienteIndividualConMySQL(c);
+                            mostrarBannerClientes(`Último abono (${formatearCLP(deshecho.monto)}) deshecho. Saldo pendiente: ${formatearCLP(Math.max(0, c.total - c.abono))}.`, 'exito');
+                        });
+                    }
+
                     col.querySelector('.btn-aceptar-pago-directo').addEventListener('click', async function () {
                         const inputDirecto = col.querySelector('.input-monto-directo');
                         const montoIngresado = Math.max(0, leerMontoInput(inputDirecto));
-                        c.abono = montoIngresado;
+                        if (montoIngresado <= 0) {
+                            mostrarBannerClientes('Ingresa un monto de abono mayor a $0.', 'error');
+                            return;
+                        }
+                        const lista = obtenerHistorialAbonosCliente(c);
+                        const disponibleAbonar = c.total > 0 ? Math.min(montoIngresado, Math.max(0, c.total - c.abono)) : montoIngresado;
+                        if (disponibleAbonar > 0) {
+                            lista.push({ fecha: new Date().toLocaleDateString('es-CL'), monto: disponibleAbonar });
+                            guardarHistorialAbonosCliente(c, lista);
+                        }
 
                         if (clienteEditandoId === c.id) {
                             asignarMontoInput(inputAbonoCliente, c.abono);
@@ -2959,8 +3198,37 @@
                         if (restante === 0 && c.total > 0) {
                             mostrarBannerClientes(`PAGO LISTO: ${c.nombre} completó el total de ${formatearCLP(c.total)}.`, 'exito');
                         } else {
-                            mostrarBannerClientes(`Pago actualizado a ${formatearCLP(c.abono)} para ${c.nombre}. Falta por pagar: ${formatearCLP(restante)}.`, 'exito');
+                            mostrarBannerClientes(`Abono de ${formatearCLP(disponibleAbonar)} sumado para ${c.nombre}. Falta por pagar: ${formatearCLP(restante)}.`, 'exito');
                         }
+                    });
+
+                    col.querySelectorAll('.btn-guardar-item-abono-cli').forEach(btnG => {
+                        btnG.addEventListener('click', async function () {
+                            const idxAb = parseInt(this.getAttribute('data-idx-ab'), 10);
+                            const inpAb = col.querySelector(`.input-editar-abono-cli[data-idx-ab="${idxAb}"]`);
+                            const nuevoVal = Math.max(0, leerMontoInput(inpAb));
+                            const lista = obtenerHistorialAbonosCliente(c);
+                            if (lista[idxAb]) {
+                                if (nuevoVal <= 0) lista.splice(idxAb, 1);
+                                else lista[idxAb].monto = nuevoVal;
+                                guardarHistorialAbonosCliente(c, lista);
+                                renderizarClientes();
+                                await sincronizarClienteIndividualConMySQL(c);
+                                mostrarBannerClientes(`Lista de abonos de ${c.nombre} actualizada.`, 'exito');
+                            }
+                        });
+                    });
+
+                    col.querySelectorAll('.btn-borrar-item-abono-cli').forEach(btnB => {
+                        btnB.addEventListener('click', async function () {
+                            const idxAb = parseInt(this.getAttribute('data-idx-ab'), 10);
+                            const lista = obtenerHistorialAbonosCliente(c);
+                            lista.splice(idxAb, 1);
+                            guardarHistorialAbonosCliente(c, lista);
+                            renderizarClientes();
+                            await sincronizarClienteIndividualConMySQL(c);
+                            mostrarBannerClientes(`Abono eliminado de la lista de ${c.nombre}.`, 'exito');
+                        });
                     });
 
                     // El siguiente escuchador actualiza el estado de avance productivo del encargo y lo sincroniza con el servidor
@@ -3004,7 +3272,7 @@
                                 }
                             } catch (err) {}
                             renderizarClientes();
-                            mostrarBannerClientes(`Pedido histórico ${codHist} actualizado a "${nuevoEstHist}".`, 'exito');
+                            mostrarBannerClientes(`Pedido histórico ${codHist} actualizado a ${nuevoEstHist}.`, 'exito');
                         });
                     });
 
@@ -3013,30 +3281,11 @@
                         cargarClienteEnFormulario(c);
                     });
 
-                    // El siguiente escuchador permite desmarcar una prenda entregada y sumar un recargo cuando el cliente solicita modificación
+                    // Bloque: Apertura de cuadro modal propio para desmarcar entregado y registrar modificación en cliente
                     const btnDesmarcarCli = col.querySelector('.btn-desmarcar-entregado-cli');
                     if (btnDesmarcarCli) {
-                        btnDesmarcarCli.addEventListener('click', async function () {
-                            const extraStr = prompt(`Se desmarcará "${c.nombre} ${c.apellido}" como Entregado y pasará a Modificación.\nSi el cambio en la prenda tiene costo adicional (ej: otro emoji $3500, entalle $6000, rehacer $25000), ingresa el monto en CLP a sumar al total (o 0 sin recargo):`, '0');
-                            if (extraStr === null) return;
-                            const recargo = Math.max(0, parseInt(String(extraStr).replace(/\D/g, ''), 10) || 0);
-                            c.estado = 'Modificación';
-                            if (recargo > 0) {
-                                c.total = (Number(c.total) || 0) + recargo;
-                                c.descripcion = `${c.descripcion} [Cambio solicitado: +${formatearCLP(recargo)}]`;
-                            }
-                            renderizarClientes();
-                            try {
-                                await fetch(URL_API_CLIENTES, {
-                                    method: 'POST',
-                                    headers: obtenerCabecerasAuth(),
-                                    body: JSON.stringify({ accion: 'actualizar_estado', id: c.id, estado: 'Modificación' })
-                                });
-                                if (recargo > 0) {
-                                    await sincronizarClienteIndividualConMySQL(c);
-                                }
-                            } catch (_) {}
-                            mostrarBannerClientes(`Pedido desmarcado de Entregado y pasado a Modificación${recargo > 0 ? ' (+ ' + formatearCLP(recargo) + ' sumados al total)' : ''}.`, 'exito');
+                        btnDesmarcarCli.addEventListener('click', function () {
+                            abrirModalCambioCliente(c);
                         });
                     }
 
@@ -3063,6 +3312,128 @@
              * El siguiente conjunto de referencias y funciones controla el ciclo de edición de fichas,
              * la limpieza del formulario y la persistencia de pedidos.
              */
+            // Bloque: Persistencia local sincronizada de la lista editable de abonos por cliente y controlador del modal de cambio
+            const CLAVE_ABONOS_CLIENTES = 'marybet_historial_abonos_cli_v1';
+
+            function obtenerMapaAbonosClientes() {
+                try {
+                    const obj = JSON.parse(localStorage.getItem(CLAVE_ABONOS_CLIENTES) || '{}');
+                    return (obj && typeof obj === 'object') ? obj : {};
+                } catch (_) {
+                    return {};
+                }
+            }
+
+            function obtenerHistorialAbonosCliente(c) {
+                const mapa = obtenerMapaAbonosClientes();
+                const clave = String(c.codigoOrdenActiva || c.ficha || c.id);
+                let lista = Array.isArray(mapa[clave]) ? mapa[clave] : null;
+                const abonoNum = Math.max(0, Number(c.abono) || 0);
+                if (!lista) {
+                    lista = abonoNum > 0 ? [{ fecha: c.fechaEntrega || '', monto: abonoNum }] : [];
+                } else {
+                    const suma = lista.reduce((a, it) => a + (Number(it.monto) || 0), 0);
+                    if (suma !== abonoNum) {
+                        lista = abonoNum > 0 ? [{ fecha: c.fechaEntrega || '', monto: abonoNum }] : [];
+                    }
+                }
+                return lista;
+            }
+
+            function guardarHistorialAbonosCliente(c, nuevaLista) {
+                const limpia = (Array.isArray(nuevaLista) ? nuevaLista : [])
+                    .map(it => ({ fecha: it.fecha || new Date().toLocaleDateString('es-CL'), monto: Math.max(0, Math.round(Number(it.monto) || 0)) }))
+                    .filter(it => it.monto > 0);
+                const suma = limpia.reduce((a, it) => a + it.monto, 0);
+                c.abono = c.total > 0 ? Math.min(c.total, suma) : suma;
+                const mapa = obtenerMapaAbonosClientes();
+                const clave = String(c.codigoOrdenActiva || c.ficha || c.id);
+                mapa[clave] = limpia;
+                localStorage.setItem(CLAVE_ABONOS_CLIENTES, JSON.stringify(mapa));
+            }
+
+            const modalCambioCli = document.getElementById('modalCambioPrendaCliente');
+            function abrirModalCambioCliente(c) {
+                if (!modalCambioCli || !c) return;
+                document.getElementById('cambioCliId').value = String(c.id);
+                document.getElementById('tituloModalCambioCli').textContent = `Desmarcar Entregado: ${c.nombre} ${c.apellido}`;
+                asignarMontoInput('inputMontoCambioCli', 0);
+                document.getElementById('inputMotivoCambioCli').value = '';
+                document.getElementById('selectNuevoEstadoCambioCli').value = 'Modificación';
+                modalCambioCli.classList.remove('d-none');
+            }
+
+            const cerrarModalCambioCli = () => { if (modalCambioCli) modalCambioCli.classList.add('d-none'); };
+            document.getElementById('btnCerrarModalCambioCli').addEventListener('click', cerrarModalCambioCli);
+            document.getElementById('btnCancelarModalCambioCli').addEventListener('click', cerrarModalCambioCli);
+            modalCambioCli.addEventListener('click', function (ev) { if (ev.target === modalCambioCli) cerrarModalCambioCli(); });
+
+            document.querySelectorAll('.opcion-rapida-cambio-cli').forEach(btnOp => {
+                btnOp.addEventListener('click', function () {
+                    const montoOp = parseInt(this.getAttribute('data-monto-cli'), 10) || 0;
+                    const motivoOp = this.getAttribute('data-motivo-cli') || '';
+                    if (montoOp === 0) {
+                        asignarMontoInput('inputMontoCambioCli', 0);
+                        document.getElementById('inputMotivoCambioCli').value = motivoOp;
+                    } else {
+                        const actual = leerMontoInput('inputMontoCambioCli');
+                        asignarMontoInput('inputMontoCambioCli', actual + montoOp);
+                        const inpMot = document.getElementById('inputMotivoCambioCli');
+                        inpMot.value = inpMot.value.trim() ? `${inpMot.value.trim()} + ${motivoOp}` : motivoOp;
+                    }
+                });
+            });
+
+            document.getElementById('formCambioPrendaCliente').addEventListener('submit', async function (ev) {
+                ev.preventDefault();
+                const idCli = parseInt(document.getElementById('cambioCliId').value, 10) || 0;
+                const c = listaClientes.find(it => Number(it.id) === idCli);
+                if (!c) {
+                    cerrarModalCambioCli();
+                    return;
+                }
+                const recargo = Math.max(0, leerMontoInput('inputMontoCambioCli'));
+                const motivo = document.getElementById('inputMotivoCambioCli').value.trim() || 'Modificación solicitada por el cliente';
+                const nuevoEstado = document.getElementById('selectNuevoEstadoCambioCli').value || 'Modificación';
+
+                c.estado = nuevoEstado;
+                if (recargo > 0) {
+                    c.total = (Number(c.total) || 0) + recargo;
+                }
+                c.descripcion = `${c.descripcion} [${motivo}${recargo > 0 ? ': +' + formatearCLP(recargo) : ''}]`;
+
+                cerrarModalCambioCli();
+                renderizarClientes();
+                try {
+                    await fetch(URL_API_CLIENTES, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify({
+                            accion: 'guardar_cliente',
+                            id: c.id,
+                            nombre: c.nombre,
+                            apellido: c.apellido,
+                            telefono: c.telefono,
+                            correo: c.correo,
+                            perfil: c.perfil,
+                            tipoTrabajo: c.tipoTrabajo,
+                            totalUnidades: c.totalUnidades || 1,
+                            carrito: c.carrito || [],
+                            insumo: c.insumo,
+                            descripcion: c.descripcion,
+                            medidas: c.medidas || {},
+                            fechaEntrega: c.fechaEntrega,
+                            total: c.total,
+                            abono: c.abono,
+                            medioPago: c.medioPago || 'Transferencia',
+                            estado: nuevoEstado,
+                            sincronizarDashboard: true
+                        })
+                    });
+                } catch (_) {}
+                mostrarBannerClientes(`Pedido pasado a ${nuevoEstado}${recargo > 0 ? ' (+ ' + formatearCLP(recargo) + ' sumados al saldo)' : ''}.`, 'exito');
+            });
+
             const formCliente = document.getElementById('formRegistroCliente');
             const bannerModoEdicionAmarillo = document.getElementById('bannerModoEdicionAmarillo');
             const bannerNuevoPedidoCuenta = document.getElementById('bannerNuevoPedidoCuenta');
@@ -3113,8 +3484,8 @@
                 renderizarCarritoFormulario(false);
 
                 cargarMedidasEnInputs(c.medidas || {});
-                panelMedidas.classList.add('open');
-                flechaMedidas.innerHTML = window.marybetIcono('chevron-up', 16);
+                panelMedidas.classList.remove('open');
+                flechaMedidas.innerHTML = window.marybetIcono('chevron-down', 16);
 
                 renderizarClientes();
                 const tarjetaForm = document.getElementById('tarjetaFormularioCliente');
@@ -3173,8 +3544,8 @@
                 renderizarCarritoFormulario(true);
 
                 cargarMedidasEnInputs(c.medidas || {});
-                panelMedidas.classList.add('open');
-                flechaMedidas.innerHTML = window.marybetIcono('chevron-up', 16);
+                panelMedidas.classList.remove('open');
+                flechaMedidas.innerHTML = window.marybetIcono('chevron-down', 16);
 
                 renderizarClientes();
                 const tarjetaForm = document.getElementById('tarjetaFormularioCliente');
@@ -3259,7 +3630,7 @@
                     return;
                 }
                 if (carritoActual.length === 0) {
-                    mostrarErrorCampo('errCarritoVacio', 'Agrega al menos una prenda al carrito con el botón "+ Agregar".');
+                    mostrarErrorCampo('errCarritoVacio', 'Agrega al menos una prenda al carrito con el botón + Agregar.');
                     return;
                 }
                 if (!descripcion) {
@@ -3462,8 +3833,21 @@
             ];
             let institucionActivaId = 0;
             let filtroProcesoInst = 'todos';
+            let vistaMiniBocetoInst = 'frente';
             let disenos2DDisponibles = [];
             let callbackSeleccionEmojiActual = null;
+            let listaCambiosModalAlumno = [];
+
+            const MAPA_INSIGNIAS_LEGACY_MINI_2D = {
+                estrella: cp(0x2B50),
+                corona: cp(0x1F451),
+                graduacion: cp(0x1F393),
+                balon: cp(0x26BD),
+                fuego: cp(0x1F525),
+                corazon: cp(0x2764),
+                escudo: cp(0x1F6E1),
+                leon: cp(0x1F981)
+            };
 
             // Estado temporal del boceto interactivo dentro del modal de edición de un alumno
             let estadoModalAlumno2D = {
@@ -3721,19 +4105,57 @@
                     const logoEfectivo = (datosAlumno && datosAlumno.usarLogoEspaldaComun === false && datosAlumno.logoEspaldaPersonalizado)
                         ? datosAlumno.logoEspaldaPersonalizado
                         : (logoEspaldaCurso || EMOJI_GRADUACION_DEFAULT);
+                    const elLogoComun = Array.isArray(boceto.elementos)
+                        ? boceto.elementos.find(e => e && e.esLogoEspaldaComun && (e.vista || 'espalda') === 'espalda')
+                        : null;
 
-                    c.fillStyle = (boceto.nombresEspalda && boceto.nombresEspalda.color) || '#FBE292';
-                    c.font = 'bold 13px monospace';
-                    c.textAlign = 'center';
-                    c.textBaseline = 'middle';
-                    for (let i = 0; i < 16; i++) {
-                        const ang = (i / 16) * Math.PI * 2 - Math.PI / 2;
-                        c.fillText('---', 325 + Math.cos(ang) * 78, 312 + Math.sin(ang) * 70);
+                    if (!boceto.nombresEspalda || boceto.nombresEspalda.activo !== false) {
+                        c.fillStyle = (boceto.nombresEspalda && boceto.nombresEspalda.color) || '#FBE292';
+                        c.font = 'bold 13px monospace';
+                        c.textAlign = 'center';
+                        c.textBaseline = 'middle';
+                        for (let i = 0; i < 16; i++) {
+                            const ang = (i / 16) * Math.PI * 2 - Math.PI / 2;
+                            c.fillText('---', 325 + Math.cos(ang) * 78, 312 + Math.sin(ang) * 70);
+                        }
                     }
 
-                    c.font = '66px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif';
-                    c.fillText(logoEfectivo, 325, 312);
+                    const lx = elLogoComun ? (Number(elLogoComun.x) || 325) : 325;
+                    const ly = elLogoComun ? (Number(elLogoComun.y) || 312) : 312;
+                    const ltam = elLogoComun ? (Number(elLogoComun.tamano) || 66) : 66;
+                    c.font = `${ltam}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+                    c.textAlign = 'center';
+                    c.textBaseline = 'middle';
+                    c.fillText(logoEfectivo, lx, ly);
                 }
+
+                // Bloque: Renderizado de emojis, insignias y textos guardados desde el Previsualizador 2D en el mini-boceto
+                const vistaObjetivo = esFrente ? 'frente' : 'espalda';
+                const elementosBoceto = Array.isArray(boceto.elementos) ? boceto.elementos : [];
+                elementosBoceto.forEach(el => {
+                    if (!el || el.esLogoEspaldaComun) return;
+                    const vistaEl = (el.vista === 'espalda') ? 'espalda' : 'frente';
+                    if (vistaEl !== vistaObjetivo) return;
+                    const px = Number(el.x) || 325;
+                    const py = Number(el.y) || 245;
+                    const ptam = Math.max(12, Number(el.tamano) || 42);
+                    c.save();
+                    c.textAlign = 'center';
+                    c.textBaseline = 'middle';
+                    if (el.tipo === 'texto') {
+                        c.fillStyle = el.color || '#FBE292';
+                        c.font = `bold ${Math.min(54, ptam)}px ${el.fuente || 'Georgia, serif'}`;
+                        c.fillText(String(el.contenido || ''), px, py);
+                    } else {
+                        const crudo = String(el.contenido || '').trim();
+                        const simbolo = MAPA_INSIGNIAS_LEGACY_MINI_2D[crudo.toLowerCase()] || crudo;
+                        if (simbolo) {
+                            c.font = `${ptam}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+                            c.fillText(simbolo, px, py);
+                        }
+                    }
+                    c.restore();
+                });
 
                 // Dibuja el emoji individual deseado por el alumno en su coordenada exacta si coincide con la vista activa
                 if (datosAlumno && datosAlumno.emoji) {
@@ -3763,10 +4185,42 @@
                 c.restore();
             }
 
+            // Bloque: Selector Frente / Espalda del mini-boceto institucional
+            const btnInstMiniFrente = document.getElementById('btnInstMiniFrente');
+            const btnInstMiniEspalda = document.getElementById('btnInstMiniEspalda');
+            function actualizarBotonesMiniVistaInst() {
+                if (btnInstMiniFrente) {
+                    btnInstMiniFrente.className = vistaMiniBocetoInst === 'frente'
+                        ? 'btn btn-marybet-primary py-0 px-2 active'
+                        : 'btn btn-marybet-crema py-0 px-2';
+                }
+                if (btnInstMiniEspalda) {
+                    btnInstMiniEspalda.className = vistaMiniBocetoInst === 'espalda'
+                        ? 'btn btn-marybet-primary py-0 px-2 active'
+                        : 'btn btn-marybet-crema py-0 px-2';
+                }
+            }
+            if (btnInstMiniFrente) {
+                btnInstMiniFrente.addEventListener('click', function () {
+                    vistaMiniBocetoInst = 'frente';
+                    actualizarBotonesMiniVistaInst();
+                    const inst = obtenerInstitucionActiva();
+                    if (inst) dibujarMiniBoceto2D(document.getElementById('canvasMiniBocetoInstitucion'), inst.bocetoBase, vistaMiniBocetoInst, null, inst.logoEspaldaComun);
+                });
+            }
+            if (btnInstMiniEspalda) {
+                btnInstMiniEspalda.addEventListener('click', function () {
+                    vistaMiniBocetoInst = 'espalda';
+                    actualizarBotonesMiniVistaInst();
+                    const inst = obtenerInstitucionActiva();
+                    if (inst) dibujarMiniBoceto2D(document.getElementById('canvasMiniBocetoInstitucion'), inst.bocetoBase, vistaMiniBocetoInst, null, inst.logoEspaldaComun);
+                });
+            }
+
             window.addEventListener('marybet:tema-cambiado', function () {
                 const inst = obtenerInstitucionActiva();
                 if (inst) {
-                    dibujarMiniBoceto2D(document.getElementById('canvasMiniBocetoInstitucion'), inst.bocetoBase, 'frente', null, inst.logoEspaldaComun);
+                    dibujarMiniBoceto2D(document.getElementById('canvasMiniBocetoInstitucion'), inst.bocetoBase, vistaMiniBocetoInst, null, inst.logoEspaldaComun);
                     if (!document.getElementById('modalEditarAlumnoInst').classList.contains('d-none')) {
                         repintarMiniBocetoModalAlumno();
                     }
@@ -3832,7 +4286,7 @@
                 if (!cont) return;
 
                 if (listaInstituciones.length === 0) {
-                    cont.innerHTML = '<div class="col-12"><div class="p-3 rounded-3 border text-center small subtitle-adaptive">No hay instituciones registradas aún. Pulsa "Agregar Nueva Institución / Curso".</div></div>';
+                    cont.innerHTML = '<div class="col-12"><div class="p-3 rounded-3 border text-center small subtitle-adaptive">No hay instituciones registradas aún. Pulsa Agregar Nueva Institución / Curso.</div></div>';
                     document.getElementById('panelDetalleInstitucionActiva').classList.add('d-none');
                     return;
                 }
@@ -3894,9 +4348,10 @@
                 const msgProf = encodeURIComponent(`Hola ${inst.nombreProfesor || ''}, le escribimos de Confecciones Marybet sobre ${inst.curso} de ${inst.nombreInstitucion}.`);
                 document.getElementById('btnWhatsappProfesorInst').href = `https://wa.me/${String(inst.telefono || '').replace(/\D/g, '')}?text=${msgProf}`;
 
-                dibujarMiniBoceto2D(document.getElementById('canvasMiniBocetoInstitucion'), inst.bocetoBase, 'frente', null, inst.logoEspaldaComun);
+                actualizarBotonesMiniVistaInst();
+                dibujarMiniBoceto2D(document.getElementById('canvasMiniBocetoInstitucion'), inst.bocetoBase, vistaMiniBocetoInst, null, inst.logoEspaldaComun);
 
-                // Bloque: Actualización financiera con descuento progresivo sobre el precio restante y referencia del monto base original
+                // Bloque: Actualización financiera con lista editable de abonos, opción deshacer y estado explícito al 100%
                 const saldoInst = Math.max(0, (Number(inst.valorFinalTotal) || 0) - (Number(inst.abonoPagado) || 0));
                 asignarMontoInput('inputPrecioBaseTotalInst', inst.precioBaseTotal);
                 asignarMontoInput('inputAbonoTotalInst', 0);
@@ -3909,11 +4364,15 @@
 
                 const pagoCienCompletado = (Number(inst.valorFinalTotal) > 0 && saldoInst === 0);
                 const badgeSaldo = document.getElementById('badgeSaldoPendienteInst');
-                if (pagoCienCompletado) {
+                if (pagoCienCompletado && inst.estadoGeneral === 'Entregado') {
                     badgeSaldo.className = 'badge-pago-listo';
-                    badgeSaldo.textContent = inst.estadoGeneral === 'Pagado'
-                        ? 'PAGADO 100%'
-                        : (inst.estadoGeneral === 'Entregado' ? 'PAGADO Y ENTREGADO' : '100% COMPLETADO ($0)');
+                    badgeSaldo.textContent = 'PAGADO Y ENTREGADO';
+                } else if (pagoCienCompletado && inst.estadoGeneral === 'Pagado') {
+                    badgeSaldo.className = 'badge-pago-listo';
+                    badgeSaldo.textContent = 'PAGADO 100%';
+                } else if (pagoCienCompletado) {
+                    badgeSaldo.className = 'badge-pago-pendiente';
+                    badgeSaldo.textContent = 'Saldo $0 — Elige opción';
                 } else {
                     badgeSaldo.className = 'badge-pago-pendiente';
                     badgeSaldo.textContent = `Falta: ${formatearCLP(saldoInst)}`;
@@ -3923,6 +4382,8 @@
                 if (bloqueAcciones100) {
                     bloqueAcciones100.classList.toggle('d-none', !pagoCienCompletado);
                 }
+
+                renderizarListaAbonosInstitucion(inst);
 
                 // Sincroniza el carrito institucional propio del curso activo
                 cargarCarritoStockDeInstitucionActiva();
@@ -3994,6 +4455,10 @@
                     const logoEspaldaTexto = (al.usarLogoEspaldaComun === false && al.logoEspaldaPersonalizado)
                         ? `Espalda personalizada: ${esc(al.logoEspaldaPersonalizado)}`
                         : `Espalda grupal: ${esc(inst.logoEspaldaComun || EMOJI_GRADUACION_DEFAULT)}`;
+                    const listaCambiosAl = Array.isArray(al.historialCambios) && al.historialCambios.length > 0
+                        ? al.historialCambios
+                        : (Number(al.precioExtraCambio) > 0 ? [{ idCambio: 1, fecha: '', motivo: al.motivoCambio || 'Modificación solicitada', monto: Number(al.precioExtraCambio), abonado: 0, saldoRestante: Number(al.precioExtraCambio) }] : []);
+                    const saldoIndivAlumno = listaCambiosAl.reduce((acc, ch) => acc + Math.max(0, (Number(ch.monto) || 0) - (Number(ch.abonado) || 0)), 0);
 
                     return `
                         <div class="mb-alumno-row-card ${claseEstado}" data-card-alumno="${al.idAlumno}">
@@ -4005,7 +4470,8 @@
                                         <span class="badge bg-marybet-cafe text-white">Talla ${esc(al.talla)}</span>
                                         ${esEntregado ? '<span class="badge bg-success">ENTREGADO</span>' : ''}
                                         ${esModificacion ? '<span class="badge bg-warning text-dark">EN MODIFICACIÓN</span>' : ''}
-                                        ${Number(al.precioExtraCambio) > 0 ? `<span class="badge bg-danger">+${formatearCLP(al.precioExtraCambio)} por cambio</span>` : ''}
+                                        ${Number(al.precioExtraCambio) > 0 ? `<span class="badge bg-danger">+${formatearCLP(al.precioExtraCambio)} cambios (${listaCambiosAl.length})</span>` : ''}
+                                        ${saldoIndivAlumno > 0 ? `<span class="badge bg-warning text-dark border border-dark">Saldo alumno: ${formatearCLP(saldoIndivAlumno)}</span>` : ''}
                                     </div>
                                     <div class="small subtitle-adaptive fw-semibold mt-1">
                                         Chaqueta deseada: <strong>${esc(al.chaquetaDeseada)}</strong>
@@ -4042,8 +4508,29 @@
                                         <span class="mb-emoji-preview-pill">
                                             <span>${logoEspaldaTexto}</span>
                                         </span>
-                                        ${al.motivoCambio ? `<span class="small text-danger fw-bold">Cambio: ${esc(al.motivoCambio)}</span>` : ''}
                                     </div>
+                                    ${listaCambiosAl.length > 0 ? `
+                                        <div class="mt-2 p-2 rounded-3 border bg-white small" style="color: #060407;">
+                                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mb-1">
+                                                <strong>Lista individual de modificaciones (${listaCambiosAl.length}):</strong>
+                                                <span class="fw-bold ${saldoIndivAlumno > 0 ? 'text-danger' : 'text-success'}">${saldoIndivAlumno > 0 ? 'Saldo restante alumno: ' + formatearCLP(saldoIndivAlumno) : 'Modificaciones saldadas ($0)'}</span>
+                                            </div>
+                                            <div class="d-flex flex-column gap-1">
+                                                ${listaCambiosAl.map((ch, idxCh) => {
+                                                    const restCh = Math.max(0, (Number(ch.monto) || 0) - (Number(ch.abonado) || 0));
+                                                    return `
+                                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 border-top pt-1">
+                                                            <span>#${idxCh + 1} ${esc(ch.motivo || 'Modificación')} (${formatearCLP(ch.monto || 0)})</span>
+                                                            <div class="d-flex align-items-center gap-2">
+                                                                <strong class="${restCh > 0 ? 'text-danger' : 'text-success'}">${restCh > 0 ? 'Resta: ' + formatearCLP(restCh) : 'Saldado'}</strong>
+                                                                ${restCh > 0 ? `<button type="button" class="btn btn-sm btn-finish-editing-green py-0 px-2 rounded-pill btn-saldar-cambio-alumno-row" data-id-al="${al.idAlumno}" data-idx-ch="${idxCh}" style="font-size: 0.7rem;">Saldar</button>` : ''}
+                                                            </div>
+                                                        </div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        </div>
+                                    ` : ''}
                                 </div>
 
                                 <div class="col-12 col-lg-5 d-flex flex-wrap justify-content-lg-end gap-2">
@@ -4105,6 +4592,25 @@
                         const idAl = parseInt(this.getAttribute('data-id-al'), 10);
                         const alObj = (inst.alumnos || []).find(a => Number(a.idAlumno) === idAl);
                         if (alObj) abrirModalEdicionAlumno(alObj, true);
+                    });
+                });
+
+                cont.querySelectorAll('.btn-saldar-cambio-alumno-row').forEach(btn => {
+                    btn.addEventListener('click', async function () {
+                        const idAl = parseInt(this.getAttribute('data-id-al'), 10);
+                        const idxCh = parseInt(this.getAttribute('data-idx-ch'), 10);
+                        const alObj = (inst.alumnos || []).find(a => Number(a.idAlumno) === idAl);
+                        if (!alObj) return;
+                        const copiaLista = (Array.isArray(alObj.historialCambios) && alObj.historialCambios.length > 0
+                            ? JSON.parse(JSON.stringify(alObj.historialCambios))
+                            : [{ idCambio: 1, fecha: new Date().toLocaleDateString('es-CL'), motivo: alObj.motivoCambio || 'Modificación', monto: Number(alObj.precioExtraCambio) || 0, abonado: 0 }]);
+                        if (copiaLista[idxCh]) {
+                            copiaLista[idxCh].abonado = Number(copiaLista[idxCh].monto) || 0;
+                            copiaLista[idxCh].saldoRestante = 0;
+                            copiaLista[idxCh].pagado = true;
+                            await actualizarAlumnoServidor(inst.id, { idAlumno: idAl, historialCambios: copiaLista });
+                            mostrarBannerClientes(`Modificación #${idxCh + 1} de ${alObj.nombreAlumno} marcada como saldada.`, 'exito');
+                        }
                     });
                 });
 
@@ -4399,7 +4905,111 @@
                 } catch (_) {}
             });
 
-            // Bloque: Gestión de Abonos progresivos sobre saldo pendiente, ajuste de monto base original y acciones al 100%
+            // Bloque: Gestión de Abonos con lista desplegable editable, opción de deshacer abono y selección explícita al 100%
+            function obtenerListaAbonosInstitucion(inst) {
+                if (!inst) return [];
+                if (Array.isArray(inst.historialAbonos) && inst.historialAbonos.length > 0) {
+                    return inst.historialAbonos.map((it, idx) => ({
+                        idAbono: it.idAbono || (idx + 1),
+                        fecha: it.fecha || '',
+                        monto: Math.max(0, Math.round(Number(it.monto) || 0)),
+                        nota: it.nota || ''
+                    })).filter(it => it.monto > 0);
+                }
+                const ab = Math.max(0, Math.round(Number(inst.abonoPagado) || 0));
+                return ab > 0 ? [{ idAbono: 1, fecha: inst.fechaEntrega || '', monto: ab, nota: 'Abono registrado' }] : [];
+            }
+
+            async function guardarListaAbonosInstServidor(inst, nuevaLista, mensajeExito) {
+                if (!inst) return;
+                try {
+                    const r = await fetch(URL_API_INSTITUCIONES, {
+                        method: 'POST',
+                        headers: obtenerCabecerasAuth(),
+                        body: JSON.stringify({
+                            accion: 'actualizar_precio_total',
+                            idInstitucion: inst.id,
+                            precioBaseTotal: inst.precioBaseTotal,
+                            historialAbonos: nuevaLista,
+                            estadoGeneral: 'En Desarrollo'
+                        })
+                    });
+                    const j = await r.json();
+                    if (j && j.exito && j.institucion) {
+                        reemplazarInstitucionEnMemoria(j.institucion);
+                        if (mensajeExito) mostrarBannerClientes(mensajeExito, 'exito');
+                        return j.institucion;
+                    }
+                } catch (_) {}
+                return null;
+            }
+
+            function renderizarListaAbonosInstitucion(inst) {
+                const panel = document.getElementById('panelListaAbonosInst');
+                const lblBtn = document.getElementById('lblBotonListaAbonosInst');
+                const btnDeshacer = document.getElementById('btnDeshacerAbonoInst');
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                const lista = obtenerListaAbonosInstitucion(inst);
+
+                if (lblBtn) lblBtn.textContent = `Lista de abonos (${lista.length})`;
+                if (btnDeshacer) btnDeshacer.disabled = (lista.length === 0);
+                if (!panel) return;
+
+                if (lista.length === 0) {
+                    panel.innerHTML = '<small class="subtitle-adaptive d-block">No hay abonos registrados aún en esta institución.</small>';
+                    return;
+                }
+
+                panel.innerHTML = lista.map((ab, idxAb) => `
+                    <div class="d-flex align-items-center gap-1 mb-1 p-1 px-2 rounded-2 border bg-white">
+                        <small class="text-nowrap fw-bold" style="font-size: 0.72rem; color: #5B4A30;">#${idxAb + 1}${ab.fecha ? ' (' + esc(ab.fecha) + ')' : ''}</small>
+                        <input type="text" inputmode="numeric" data-mb-moneda="1" class="form-control form-control-sm py-0 px-2 ms-auto input-editar-abono-inst" data-idx-ab-inst="${idxAb}" value="${(window.marybetFormatearMiles ? window.marybetFormatearMiles(ab.monto) : ab.monto)}" style="max-width: 120px; height: 27px; font-size: 0.76rem;">
+                        <button type="button" class="btn btn-sm btn-marybet-primary py-0 px-2 btn-guardar-abono-inst" data-idx-ab-inst="${idxAb}" style="height: 27px; font-size: 0.72rem;">Guardar</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btn-eliminar-abono-inst" data-idx-ab-inst="${idxAb}" style="height: 27px; font-size: 0.72rem;">x</button>
+                    </div>
+                `).join('');
+
+                if (window.marybetVincularInputsMoneda) {
+                    window.marybetVincularInputsMoneda(panel);
+                }
+
+                panel.querySelectorAll('.btn-guardar-abono-inst').forEach(btnG => {
+                    btnG.addEventListener('click', async function () {
+                        const idx = parseInt(this.getAttribute('data-idx-ab-inst'), 10);
+                        const inp = panel.querySelector(`.input-editar-abono-inst[data-idx-ab-inst="${idx}"]`);
+                        const nuevoMonto = Math.max(0, leerMontoInput(inp));
+                        const copia = obtenerListaAbonosInstitucion(inst);
+                        if (copia[idx]) {
+                            if (nuevoMonto <= 0) copia.splice(idx, 1);
+                            else copia[idx].monto = nuevoMonto;
+                            await guardarListaAbonosInstServidor(inst, copia, 'Lista de abonos de la institución actualizada.');
+                        }
+                    });
+                });
+
+                panel.querySelectorAll('.btn-eliminar-abono-inst').forEach(btnB => {
+                    btnB.addEventListener('click', async function () {
+                        const idx = parseInt(this.getAttribute('data-idx-ab-inst'), 10);
+                        const copia = obtenerListaAbonosInstitucion(inst);
+                        copia.splice(idx, 1);
+                        await guardarListaAbonosInstServidor(inst, copia, 'Abono eliminado de la lista de la institución.');
+                    });
+                });
+            }
+
+            document.getElementById('btnToggleListaAbonosInst').addEventListener('click', function () {
+                document.getElementById('panelListaAbonosInst').classList.toggle('d-none');
+            });
+
+            document.getElementById('btnDeshacerAbonoInst').addEventListener('click', async function () {
+                const inst = obtenerInstitucionActiva();
+                if (!inst) return;
+                const copia = obtenerListaAbonosInstitucion(inst);
+                if (copia.length === 0) return;
+                const quitado = copia.pop();
+                await guardarListaAbonosInstServidor(inst, copia, `Último abono (${formatearCLP(quitado.monto)}) deshecho correctamente.`);
+            });
+
             document.getElementById('btnToggleEditarBaseOriginalInst').addEventListener('click', function () {
                 document.getElementById('boxEditarPrecioBaseInst').classList.toggle('d-none');
             });
@@ -4437,33 +5047,31 @@
                     return;
                 }
                 const totalFinal = Number(inst.valorFinalTotal) || Number(inst.precioBaseTotal) || 0;
-                const nuevoAbonoAcumulado = totalFinal > 0
-                    ? Math.min(totalFinal, (Number(inst.abonoPagado) || 0) + montoAbonarHoy)
-                    : ((Number(inst.abonoPagado) || 0) + montoAbonarHoy);
+                const saldoDisp = totalFinal > 0 ? Math.max(0, totalFinal - (Number(inst.abonoPagado) || 0)) : montoAbonarHoy;
+                const montoEfectivo = totalFinal > 0 ? Math.min(saldoDisp, montoAbonarHoy) : montoAbonarHoy;
+                if (montoEfectivo <= 0) {
+                    mostrarBannerClientes('El saldo restante ya se encuentra en $0. Selecciona Marcar como pagado o Marcar como entregado.', 'exito');
+                    return;
+                }
 
-                try {
-                    const r = await fetch(URL_API_INSTITUCIONES, {
-                        method: 'POST',
-                        headers: obtenerCabecerasAuth(),
-                        body: JSON.stringify({
-                            accion: 'actualizar_precio_total',
-                            idInstitucion: inst.id,
-                            precioBaseTotal: inst.precioBaseTotal,
-                            abonoPagado: nuevoAbonoAcumulado
-                        })
-                    });
-                    const j = await r.json();
-                    if (j && j.exito && j.institucion) {
-                        reemplazarInstitucionEnMemoria(j.institucion);
-                        const restanteAhora = Math.max(0, j.institucion.valorFinalTotal - j.institucion.abonoPagado);
-                        mostrarBannerClientes(
-                            restanteAhora === 0
-                                ? 'Abono aplicado: el monto fue completado al 100% ($0 pendiente). Ya puedes marcar como pagado o entregado.'
-                                : `Abono de ${formatearCLP(montoAbonarHoy)} descontado. Nuevo saldo restante: ${formatearCLP(restanteAhora)}.`,
-                            'exito'
-                        );
-                    }
-                } catch (_) {}
+                const lista = obtenerListaAbonosInstitucion(inst);
+                lista.push({
+                    idAbono: Date.now(),
+                    fecha: new Date().toLocaleDateString('es-CL'),
+                    monto: montoEfectivo,
+                    nota: 'Abono registrado'
+                });
+
+                const instAct = await guardarListaAbonosInstServidor(inst, lista, '');
+                if (instAct) {
+                    const restanteAhora = Math.max(0, instAct.valorFinalTotal - instAct.abonoPagado);
+                    mostrarBannerClientes(
+                        restanteAhora === 0
+                            ? 'Saldo restante completado en $0. Selecciona abajo Marcar como pagado o Marcar como entregado.'
+                            : `Abono de ${formatearCLP(montoEfectivo)} descontado. Nuevo saldo restante: ${formatearCLP(restanteAhora)}.`,
+                        'exito'
+                    );
+                }
             });
 
             document.getElementById('btnLiquidarTotalInst').addEventListener('click', async function () {
@@ -4617,8 +5225,25 @@
                 document.getElementById('modMed_cuello').value = m.cuello || '';
 
                 document.getElementById('modalAlumnoProceso').value = PROCESOS_CHAQUETA.includes(al.proceso) ? al.proceso : 'Toma de Medidas';
-                asignarMontoInput('modalAlumnoRecargo', Number(al.precioExtraCambio) || 0);
-                document.getElementById('modalAlumnoMotivoCambio').value = al.motivoCambio || '';
+                asignarMontoInput('modalAlumnoRecargo', 0);
+                document.getElementById('modalAlumnoMotivoCambio').value = '';
+
+                if (Array.isArray(al.historialCambios) && al.historialCambios.length > 0) {
+                    listaCambiosModalAlumno = JSON.parse(JSON.stringify(al.historialCambios));
+                } else if (Number(al.precioExtraCambio) > 0) {
+                    listaCambiosModalAlumno = [{
+                        idCambio: 1,
+                        fecha: new Date().toLocaleDateString('es-CL'),
+                        motivo: al.motivoCambio || 'Modificación solicitada',
+                        monto: Number(al.precioExtraCambio),
+                        abonado: 0,
+                        saldoRestante: Number(al.precioExtraCambio),
+                        pagado: false
+                    }];
+                } else {
+                    listaCambiosModalAlumno = [];
+                }
+                renderizarListaCambiosModalAlumno();
 
                 const sec = MAPA_SECCIONES_EMOJI[al.seccionEmoji] ? al.seccionEmoji : 'pecho_izq';
                 const vistaEm = al.vistaEmoji === 'espalda' ? 'espalda' : MAPA_SECCIONES_EMOJI[sec].vista;
@@ -4758,7 +5383,98 @@
             }, { passive: false });
             canvasMiniAl.addEventListener('touchend', () => { estadoModalAlumno2D.arrastrando = false; });
 
-            // Desmarcar como entregado y botones rápidos para sumar precio al alumno por cambio en la ropa
+            // Bloque: Gestión de múltiples modificaciones individuales y saldos restantes por alumno dentro del modal
+            function renderizarListaCambiosModalAlumno() {
+                const cont = document.getElementById('contenedorListaCambiosAlumnoModal');
+                const badge = document.getElementById('badgeSaldoIndividualAlumnoModal');
+                const esc = window.marybetEscaparHTML || (s => String(s ?? ''));
+                if (!cont) return;
+
+                let saldoTotalAlumno = 0;
+                listaCambiosModalAlumno.forEach(ch => {
+                    ch.monto = Math.max(0, Math.round(Number(ch.monto) || 0));
+                    ch.abonado = Math.min(ch.monto, Math.max(0, Math.round(Number(ch.abonado) || 0)));
+                    ch.saldoRestante = Math.max(0, ch.monto - ch.abonado);
+                    ch.pagado = (ch.saldoRestante === 0 && ch.monto > 0);
+                    saldoTotalAlumno += ch.saldoRestante;
+                });
+
+                if (badge) {
+                    badge.className = saldoTotalAlumno > 0 ? 'badge bg-danger' : 'badge bg-success';
+                    badge.textContent = `Saldo alumno: ${formatearCLP(saldoTotalAlumno)}`;
+                }
+
+                if (listaCambiosModalAlumno.length === 0) {
+                    cont.innerHTML = '<small class="subtitle-adaptive">Sin modificaciones adicionales registradas para este alumno.</small>';
+                    return;
+                }
+
+                cont.innerHTML = listaCambiosModalAlumno.map((ch, idx) => `
+                    <div class="p-1 px-2 rounded-2 border bg-light-adaptive d-flex flex-wrap align-items-center justify-content-between gap-1 small">
+                        <div class="min-w-0 flex-grow-1">
+                            <strong class="d-block text-truncate" style="font-size: 0.75rem;">#${idx + 1} ${esc(ch.motivo || 'Modificación')}</strong>
+                            <span style="font-size: 0.72rem;">Costo: <strong>${formatearCLP(ch.monto)}</strong> • <span class="${ch.saldoRestante > 0 ? 'text-danger fw-bold' : 'text-success fw-bold'}">${ch.saldoRestante > 0 ? 'Resta: ' + formatearCLP(ch.saldoRestante) : 'Saldado ($0)'}</span></span>
+                        </div>
+                        <div class="d-flex align-items-center gap-1">
+                            <input type="text" inputmode="numeric" data-mb-moneda="1" class="form-control form-control-sm py-0 px-1 input-abono-cambio-al" data-idx-ch="${idx}" value="${(window.marybetFormatearMiles ? window.marybetFormatearMiles(ch.abonado) : ch.abonado)}" title="Monto abonado a esta modificación" placeholder="Abono $" style="width: 78px; height: 25px; font-size: 0.72rem;">
+                            ${ch.saldoRestante > 0 ? `<button type="button" class="btn btn-sm btn-finish-editing-green py-0 px-2 btn-saldar-cambio-modal" data-idx-ch="${idx}" style="height: 25px; font-size: 0.7rem;">Saldar</button>` : ''}
+                            <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 btn-quitar-cambio-modal" data-idx-ch="${idx}" style="height: 25px; font-size: 0.7rem;">x</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                if (window.marybetVincularInputsMoneda) {
+                    window.marybetVincularInputsMoneda(cont);
+                }
+
+                cont.querySelectorAll('.input-abono-cambio-al').forEach(inp => {
+                    inp.addEventListener('change', function () {
+                        const idx = parseInt(this.getAttribute('data-idx-ch'), 10);
+                        if (listaCambiosModalAlumno[idx]) {
+                            listaCambiosModalAlumno[idx].abonado = Math.max(0, leerMontoInput(this));
+                            renderizarListaCambiosModalAlumno();
+                        }
+                    });
+                });
+
+                cont.querySelectorAll('.btn-saldar-cambio-modal').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        const idx = parseInt(this.getAttribute('data-idx-ch'), 10);
+                        if (listaCambiosModalAlumno[idx]) {
+                            listaCambiosModalAlumno[idx].abonado = listaCambiosModalAlumno[idx].monto;
+                            renderizarListaCambiosModalAlumno();
+                        }
+                    });
+                });
+
+                cont.querySelectorAll('.btn-quitar-cambio-modal').forEach(btn => {
+                    btn.addEventListener('click', function () {
+                        const idx = parseInt(this.getAttribute('data-idx-ch'), 10);
+                        listaCambiosModalAlumno.splice(idx, 1);
+                        renderizarListaCambiosModalAlumno();
+                    });
+                });
+            }
+
+            function agregarCambioAListaModalAlumno(motivoTexto, montoValor) {
+                const montoLimpio = Math.max(0, Math.round(Number(montoValor) || 0));
+                if (montoLimpio <= 0) return false;
+                listaCambiosModalAlumno.push({
+                    idCambio: Date.now() + Math.floor(Math.random() * 100),
+                    fecha: new Date().toLocaleDateString('es-CL'),
+                    motivo: (motivoTexto || '').trim() || `Modificación #${listaCambiosModalAlumno.length + 1}`,
+                    monto: montoLimpio,
+                    abonado: 0,
+                    saldoRestante: montoLimpio,
+                    pagado: false
+                });
+                if (document.getElementById('modalAlumnoProceso').value === 'Entregado') {
+                    document.getElementById('modalAlumnoProceso').value = 'Modificación';
+                }
+                renderizarListaCambiosModalAlumno();
+                return true;
+            }
+
             document.getElementById('btnDesmarcarEntregadoModal').addEventListener('click', function () {
                 document.getElementById('modalAlumnoProceso').value = 'Modificación';
             });
@@ -4767,19 +5483,26 @@
                 btn.addEventListener('click', function () {
                     const monto = parseInt(this.getAttribute('data-sumar-cambio'), 10) || 0;
                     const motivo = this.getAttribute('data-motivo-cambio') || '';
-                    const inputRec = document.getElementById('modalAlumnoRecargo');
-                    const inputMot = document.getElementById('modalAlumnoMotivoCambio');
-                    asignarMontoInput(inputRec, leerMontoInput(inputRec) + monto);
-                    inputMot.value = inputMot.value.trim() ? `${inputMot.value.trim()} + ${motivo}` : motivo;
-                    if (document.getElementById('modalAlumnoProceso').value === 'Entregado') {
-                        document.getElementById('modalAlumnoProceso').value = 'Modificación';
-                    }
+                    agregarCambioAListaModalAlumno(motivo, monto);
                 });
             });
 
-            document.getElementById('btnLimpiarRecargoAlumno').addEventListener('click', function () {
+            document.getElementById('btnAgregarCambioIndividualAlumno').addEventListener('click', function () {
+                const monto = leerMontoInput('modalAlumnoRecargo');
+                const motivo = document.getElementById('modalAlumnoMotivoCambio').value;
+                if (!agregarCambioAListaModalAlumno(motivo, monto)) {
+                    mostrarBannerClientes('Ingresa un costo mayor a $0 para agregar la modificación a la lista del alumno.', 'error');
+                    return;
+                }
                 asignarMontoInput('modalAlumnoRecargo', 0);
                 document.getElementById('modalAlumnoMotivoCambio').value = '';
+            });
+
+            document.getElementById('btnLimpiarRecargoAlumno').addEventListener('click', function () {
+                listaCambiosModalAlumno = [];
+                asignarMontoInput('modalAlumnoRecargo', 0);
+                document.getElementById('modalAlumnoMotivoCambio').value = '';
+                renderizarListaCambiosModalAlumno();
             });
 
             document.getElementById('formEditarAlumnoModal').addEventListener('submit', async function (e) {
@@ -4787,6 +5510,17 @@
                 const inst = obtenerInstitucionActiva();
                 if (!inst) return;
                 const idAl = parseInt(document.getElementById('modalAlumnoId').value, 10);
+
+                // Si el usuario escribió un costo en los campos sin presionar + Agregar a lista, lo incorpora automáticamente
+                const montoPendienteInput = leerMontoInput('modalAlumnoRecargo');
+                if (montoPendienteInput > 0) {
+                    agregarCambioAListaModalAlumno(document.getElementById('modalAlumnoMotivoCambio').value, montoPendienteInput);
+                    asignarMontoInput('modalAlumnoRecargo', 0);
+                    document.getElementById('modalAlumnoMotivoCambio').value = '';
+                }
+
+                const sumaCambios = listaCambiosModalAlumno.reduce((acc, ch) => acc + (Number(ch.monto) || 0), 0);
+                const resumenMotivos = listaCambiosModalAlumno.map(ch => ch.motivo).filter(Boolean).join(' + ');
 
                 const alumnoPayload = {
                     idAlumno: idAl,
@@ -4811,8 +5545,9 @@
                     usarLogoEspaldaComun: document.getElementById('checkUsarLogoEspaldaComunAlumno').checked,
                     logoEspaldaPersonalizado: document.getElementById('modalAlumnoLogoEspaldaCustom').value.trim(),
                     proceso: document.getElementById('modalAlumnoProceso').value,
-                    precioExtraCambio: Math.max(0, leerMontoInput('modalAlumnoRecargo')),
-                    motivoCambio: document.getElementById('modalAlumnoMotivoCambio').value.trim()
+                    precioExtraCambio: sumaCambios,
+                    motivoCambio: resumenMotivos,
+                    historialCambios: listaCambiosModalAlumno
                 };
 
                 await actualizarAlumnoServidor(inst.id, alumnoPayload);
@@ -4913,7 +5648,7 @@
                 if (!listaEl || !totalEl) return;
 
                 if (carritoStockInstitucion.length === 0) {
-                    listaEl.innerHTML = '<small class="subtitle-adaptive">El carrito de la institución está vacío. Agrega prendas arriba en "Comprar Prendas en Stock".</small>';
+                    listaEl.innerHTML = '<small class="subtitle-adaptive">El carrito de la institución está vacío. Agrega prendas arriba en Comprar Prendas en Stock.</small>';
                     totalEl.textContent = '$0';
                     return;
                 }
@@ -4961,7 +5696,7 @@
                     .reduce((a, i) => a + i.cantidad, 0);
 
                 if (cant + acum > disp) {
-                    mostrarBannerClientes(`Stock insuficiente en Talla ${talla}: quedan ${disp} ud(s) de "${prenda.nombre}".`, 'error');
+                    mostrarBannerClientes(`Stock insuficiente en Talla ${talla}: quedan ${disp} ud(s) de ${prenda.nombre}.`, 'error');
                     return;
                 }
 

@@ -140,11 +140,18 @@ function inicializarTablaInstituciones(PDO $pdo): void {
             recargos_cambios_total INT NOT NULL DEFAULT 0,
             valor_final_total INT NOT NULL DEFAULT 0,
             abono_pagado INT NOT NULL DEFAULT 0,
+            historial_abonos_json JSON DEFAULT NULL,
             alumnos_json JSON NOT NULL,
             estado_general VARCHAR(40) NOT NULL DEFAULT 'En Desarrollo',
             fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
+
+    // Bloque: Migración automática en caliente para historial editable de abonos institucionales
+    $colHistAb = $pdo->query("SHOW COLUMNS FROM instituciones_generacionales LIKE 'historial_abonos_json'")->fetch();
+    if (!$colHistAb) {
+        $pdo->exec("ALTER TABLE instituciones_generacionales ADD COLUMN historial_abonos_json JSON DEFAULT NULL AFTER abono_pagado");
+    }
 
     // El siguiente bloque inserta un registro institucional inicial de ejemplo cuando no existen cursos previos.
     $conteo = (int)$pdo->query("SELECT COUNT(*) FROM instituciones_generacionales")->fetchColumn();
@@ -362,8 +369,63 @@ function sanitizarRegistroAlumno(array $al, int $indiceFallback, string $chaquet
     $proceso = in_array($procesoRaw, PROCESOS_CHAQUETA_VALIDOS, true) ? $procesoRaw : 'Toma de Medidas';
     $entregado = ($proceso === 'Entregado');
 
-    $precioExtra = max(0, (int)($al['precioExtraCambio'] ?? 0));
-    $motivoCambio = mb_substr(trim((string)($al['motivoCambio'] ?? '')), 0, 220);
+    // Bloque: Normalización de la lista individual de modificaciones y saldos restantes del alumno
+    $historialCambiosRaw = is_array($al['historialCambios'] ?? null) ? $al['historialCambios'] : [];
+    $historialCambios = [];
+    $sumaCambios = 0;
+    $saldoCambiosPendiente = 0;
+    $motivosAcumulados = [];
+
+    foreach ($historialCambiosRaw as $idxCh => $ch) {
+        if (!is_array($ch)) {
+            continue;
+        }
+        $montoCh = max(0, (int)($ch['monto'] ?? 0));
+        if ($montoCh <= 0) {
+            continue;
+        }
+        $abonadoCh = min($montoCh, max(0, (int)($ch['abonado'] ?? 0)));
+        if (!empty($ch['pagado'])) {
+            $abonadoCh = $montoCh;
+        }
+        $restanteCh = max(0, $montoCh - $abonadoCh);
+        $motivoCh = mb_substr(trim((string)($ch['motivo'] ?? '')), 0, 160);
+        if ($motivoCh === '') {
+            $motivoCh = 'Modificación #' . (count($historialCambios) + 1);
+        }
+        $historialCambios[] = [
+            'idCambio'      => max(1, (int)($ch['idCambio'] ?? ($idxCh + 1))),
+            'fecha'         => mb_substr(trim((string)($ch['fecha'] ?? date('d/m/Y'))), 0, 24),
+            'motivo'        => $motivoCh,
+            'monto'         => $montoCh,
+            'abonado'       => $abonadoCh,
+            'saldoRestante' => $restanteCh,
+            'pagado'        => ($restanteCh === 0),
+        ];
+        $sumaCambios += $montoCh;
+        $saldoCambiosPendiente += $restanteCh;
+        $motivosAcumulados[] = $motivoCh;
+    }
+
+    if (count($historialCambios) > 0) {
+        $precioExtra = $sumaCambios;
+        $motivoCambio = mb_substr(implode(' + ', $motivosAcumulados), 0, 220);
+    } else {
+        $precioExtra = max(0, (int)($al['precioExtraCambio'] ?? 0));
+        $motivoCambio = mb_substr(trim((string)($al['motivoCambio'] ?? '')), 0, 220);
+        if ($precioExtra > 0) {
+            $historialCambios[] = [
+                'idCambio'      => 1,
+                'fecha'         => date('d/m/Y'),
+                'motivo'        => $motivoCambio !== '' ? $motivoCambio : 'Modificación solicitada',
+                'monto'         => $precioExtra,
+                'abonado'       => 0,
+                'saldoRestante' => $precioExtra,
+                'pagado'        => false,
+            ];
+            $saldoCambiosPendiente = $precioExtra;
+        }
+    }
 
     $bocetoPersonalizado = is_array($al['bocetoPersonalizado'] ?? null) ? $al['bocetoPersonalizado'] : null;
 
@@ -386,6 +448,8 @@ function sanitizarRegistroAlumno(array $al, int $indiceFallback, string $chaquet
         'entregado'                => $entregado,
         'precioExtraCambio'        => $precioExtra,
         'motivoCambio'             => $motivoCambio,
+        'historialCambios'         => $historialCambios,
+        'saldoCambiosPendiente'    => $saldoCambiosPendiente,
     ];
 }
 
@@ -574,6 +638,43 @@ function formatearInstitucion(array $row): array {
             : ((int)round(((int)$row['precio_base_total'] / $cantAlumnos) * $entregadosConteo) + $recargosEntregados);
     }
 
+    $chaquetaBaseFmt = "{$row['chaqueta_modelo']} • {$row['variante_cierre']} • {$row['variante_gorro']} ({$row['tela_base']})";
+    $alumnosNormalizados = [];
+    foreach ($alumnos as $idxAl => $alItem) {
+        if (is_array($alItem)) {
+            $alumnosNormalizados[] = sanitizarRegistroAlumno($alItem, $idxAl + 1, $chaquetaBaseFmt);
+        }
+    }
+    $alumnos = $alumnosNormalizados;
+
+    $abonoEntero = max(0, (int)$row['abono_pagado']);
+    $histAbonosDec = json_decode($row['historial_abonos_json'] ?? 'null', true);
+    $historialAbonos = [];
+    if (is_array($histAbonosDec)) {
+        foreach ($histAbonosDec as $idxAb => $abItem) {
+            if (!is_array($abItem)) {
+                continue;
+            }
+            $mAb = max(0, (int)($abItem['monto'] ?? 0));
+            if ($mAb <= 0) {
+                continue;
+            }
+            $historialAbonos[] = [
+                'idAbono' => max(1, (int)($abItem['idAbono'] ?? ($idxAb + 1))),
+                'fecha'   => mb_substr(trim((string)($abItem['fecha'] ?? '')), 0, 24),
+                'monto'   => $mAb,
+                'nota'    => mb_substr(trim((string)($abItem['nota'] ?? '')), 0, 120),
+            ];
+        }
+    } elseif ($abonoEntero > 0) {
+        $historialAbonos[] = [
+            'idAbono' => 1,
+            'fecha'   => date('d/m/Y', !empty($row['fecha_registro']) ? strtotime((string)$row['fecha_registro']) : time()),
+            'monto'   => $abonoEntero,
+            'nota'    => 'Abono inicial',
+        ];
+    }
+
     $fechaTs = !empty($row['fecha_registro']) ? strtotime((string)$row['fecha_registro']) : time();
 
     return [
@@ -598,7 +699,8 @@ function formatearInstitucion(array $row): array {
         'precioBaseTotal'     => (int)$row['precio_base_total'],
         'recargosCambiosTotal'=> (int)$row['recargos_cambios_total'],
         'valorFinalTotal'     => (int)$row['valor_final_total'],
-        'abonoPagado'         => (int)$row['abono_pagado'],
+        'abonoPagado'         => $abonoEntero,
+        'historialAbonos'     => $historialAbonos,
         'estadoGeneral'       => $row['estado_general'] ?: 'En Desarrollo',
         'entregadosCount'     => $entregadosConteo,
         'listosCount'         => $listosConteo,
@@ -989,26 +1091,56 @@ if ($metodo === 'POST') {
         }
 
         $nuevoPrecioBase = isset($entrada['precioBaseTotal']) ? max(0, (int)$entrada['precioBaseTotal']) : (int)$fila['precio_base_total'];
-        $nuevoAbono = isset($entrada['abonoPagado']) ? max(0, (int)$entrada['abonoPagado']) : (int)$fila['abono_pagado'];
         $recargos = (int)$fila['recargos_cambios_total'];
         $valorFinal = $nuevoPrecioBase + $recargos;
+
+        $historialAbonosGuardar = null;
+        if (isset($entrada['historialAbonos']) && is_array($entrada['historialAbonos'])) {
+            $historialAbonosGuardar = [];
+            $sumaListaAbonos = 0;
+            foreach ($entrada['historialAbonos'] as $idxAb => $abItem) {
+                if (!is_array($abItem)) {
+                    continue;
+                }
+                $mAb = max(0, (int)($abItem['monto'] ?? 0));
+                if ($mAb <= 0) {
+                    continue;
+                }
+                $historialAbonosGuardar[] = [
+                    'idAbono' => max(1, (int)($abItem['idAbono'] ?? ($idxAb + 1))),
+                    'fecha'   => mb_substr(trim((string)($abItem['fecha'] ?? date('d/m/Y'))), 0, 24),
+                    'monto'   => $mAb,
+                    'nota'    => mb_substr(trim((string)($abItem['nota'] ?? '')), 0, 120),
+                ];
+                $sumaListaAbonos += $mAb;
+            }
+            $nuevoAbono = $valorFinal > 0 ? min($valorFinal, $sumaListaAbonos) : $sumaListaAbonos;
+        } else {
+            $nuevoAbono = isset($entrada['abonoPagado']) ? max(0, (int)$entrada['abonoPagado']) : (int)$fila['abono_pagado'];
+        }
+
         $estadoGeneralReq = trim((string)($entrada['estadoGeneral'] ?? ''));
-        $nuevoEstadoGeneral = in_array($estadoGeneralReq, ['En Desarrollo', 'Pagado', 'Entregado', 'Solo Compra Stock'], true)
+        $nuevoEstadoGeneral = in_array($estadoGeneralReq, ['En Desarrollo', 'Saldo Completado', 'Pagado', 'Entregado', 'Solo Compra Stock'], true)
             ? $estadoGeneralReq
             : (string)$fila['estado_general'];
+
+        $jsonHistorialGuardar = ($historialAbonosGuardar !== null)
+            ? json_encode($historialAbonosGuardar, JSON_UNESCAPED_UNICODE)
+            : ($fila['historial_abonos_json'] ?? null);
 
         $pdo->beginTransaction();
         try {
             $upd = $pdo->prepare("
                 UPDATE instituciones_generacionales
-                SET precio_base_total = ?, valor_final_total = ?, abono_pagado = ?, estado_general = ?
+                SET precio_base_total = ?, valor_final_total = ?, abono_pagado = ?, historial_abonos_json = ?, estado_general = ?
                 WHERE id_institucion = ?
             ");
-            $upd->execute([$nuevoPrecioBase, $valorFinal, $nuevoAbono, $nuevoEstadoGeneral, $idInst]);
+            $upd->execute([$nuevoPrecioBase, $valorFinal, $nuevoAbono, $jsonHistorialGuardar, $nuevoEstadoGeneral, $idInst]);
 
             $fila['precio_base_total'] = $nuevoPrecioBase;
             $fila['valor_final_total'] = $valorFinal;
             $fila['abono_pagado'] = $nuevoAbono;
+            $fila['historial_abonos_json'] = $jsonHistorialGuardar;
             $fila['estado_general'] = $nuevoEstadoGeneral;
 
             sincronizarOrdenInstitucional($pdo, $fila, $idUsuario);
