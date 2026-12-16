@@ -4123,3 +4123,50 @@ body.dark-mode .mb-client-expanded-body {
     border-top-color: rgba(251, 226, 146, 0.2);
 }
 
+/* Bloque: Mini-previsualizador 2D interactivo dentro de pedidos de clientes */
+.mb-mini-2d-order-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.55rem 0.3rem 0.3rem;
+    border-radius: 12px;
+    border: 1.5px solid var(--color-cafe);
+    background-color: #ffffff;
+    color: #060407;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    max-width: 100%;
+}
+
+.mb-mini-2d-order-btn:hover {
+    transform: translateY(-1px);
+    border-color: #060407;
+    box-shadow: 0 4px 12px rgba(6, 4, 7, 0.15);
+}
+
+body.dark-mode .mb-mini-2d-order-btn {
+    background-color: #211d29;
+    color: #F6EFE0;
+    border-color: rgba(251, 226, 146, 0.45);
+}
+
+body.dark-mode .mb-mini-2d-order-btn:hover {
+    border-color: #FBE292;
+}
+
+.mb-mini-2d-thumb-canvas {
+    width: 58px;
+    height: 54px;
+    border-radius: 8px;
+    border: 1px solid rgba(91, 74, 48, 0.3);
+    background-color: #fdfbf7;
+    flex-shrink: 0;
+    display: block;
+}
+
+body.dark-mode .mb-mini-2d-thumb-canvas {
+    background-color: #191622;
+    border-color: rgba(251, 226, 146, 0.3);
+}
+

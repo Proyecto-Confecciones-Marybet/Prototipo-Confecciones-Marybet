@@ -200,6 +200,65 @@ function sanitizarCarrito($carritoRaw): array {
             $gastoTela = 0.0;
         }
 
+        // Bloque: Preservación de configuración gráfica cuando la prenda proviene del Previsualizador 2D
+        $esDiseno2D = !$esPrendaStock && (!empty($item['esDiseno2D']) || !empty($item['boceto2D']));
+        $boceto2DLimpio = null;
+        if ($esDiseno2D && is_array($item['boceto2D'] ?? null)) {
+            $rawB = $item['boceto2D'];
+            $colRaw = is_array($rawB['colores'] ?? null) ? $rawB['colores'] : [];
+            $pzsRaw = is_array($rawB['piezas'] ?? null) ? $rawB['piezas'] : [];
+            $elemLimpios = [];
+            if (is_array($rawB['elementos'] ?? null)) {
+                foreach (array_slice($rawB['elementos'], 0, 30) as $el) {
+                    if (!is_array($el)) {
+                        continue;
+                    }
+                    $elemLimpios[] = [
+                        'id'                => (int)($el['id'] ?? 0),
+                        'tipo'              => mb_substr(trim((string)($el['tipo'] ?? 'emoji')), 0, 24),
+                        'vista'             => (($el['vista'] ?? 'frente') === 'espalda') ? 'espalda' : 'frente',
+                        'contenido'         => mb_substr(trim((string)($el['contenido'] ?? '')), 0, 120),
+                        'x'                 => max(40, min(610, (int)($el['x'] ?? 325))),
+                        'y'                 => max(40, min(550, (int)($el['y'] ?? 240))),
+                        'tamano'            => max(10, min(180, (int)($el['tamano'] ?? 40))),
+                        'color'             => mb_substr(trim((string)($el['color'] ?? '#FBE292')), 0, 20),
+                        'fuente'            => mb_substr(trim((string)($el['fuente'] ?? 'Georgia, serif')), 0, 60),
+                        'esLogoEspaldaComun'=> !empty($el['esLogoEspaldaComun']),
+                    ];
+                }
+            }
+            $boceto2DLimpio = [
+                'categoria'      => mb_substr(trim((string)($rawB['categoria'] ?? 'poleron')), 0, 30),
+                'modeloNombre'   => mb_substr(trim((string)($rawB['modeloNombre'] ?? $prenda)), 0, 140),
+                'tela'           => mb_substr(trim((string)($rawB['tela'] ?? ($item['tipoTela'] ?? 'Franela'))), 0, 100),
+                'varianteCierre' => mb_substr(trim((string)($rawB['varianteCierre'] ?? '')), 0, 40),
+                'varianteGorro'  => mb_substr(trim((string)($rawB['varianteGorro'] ?? '')), 0, 40),
+                'colores'        => [
+                    'torso'    => mb_substr(trim((string)($colRaw['torso'] ?? '#1b2a4a')), 0, 20),
+                    'mangas'   => mb_substr(trim((string)($colRaw['mangas'] ?? '#f4efe6')), 0, 20),
+                    'gorro'    => mb_substr(trim((string)($colRaw['gorro'] ?? '#1b2a4a')), 0, 20),
+                    'punos'    => mb_substr(trim((string)($colRaw['punos'] ?? '#1b2a4a')), 0, 20),
+                    'bolsillo' => mb_substr(trim((string)($colRaw['bolsillo'] ?? '#f4efe6')), 0, 20),
+                    'botones'  => mb_substr(trim((string)($colRaw['botones'] ?? '#FBE292')), 0, 20),
+                    'corte1'   => mb_substr(trim((string)($colRaw['corte1'] ?? '#FBE292')), 0, 20),
+                ],
+                'piezas'         => [
+                    'cuello'        => mb_substr(trim((string)($pzsRaw['cuello'] ?? 'capucha')), 0, 30),
+                    'frente'        => mb_substr(trim((string)($pzsRaw['frente'] ?? 'botones_full')), 0, 30),
+                    'bolsillo'      => mb_substr(trim((string)($pzsRaw['bolsillo'] ?? 'laterales')), 0, 30),
+                    'punos'         => mb_substr(trim((string)($pzsRaw['punos'] ?? 'dos_franjas')), 0, 30),
+                    'cortePecho'    => mb_substr(trim((string)($pzsRaw['cortePecho'] ?? 'ninguno')), 0, 30),
+                    'franjasMangas' => !empty($pzsRaw['franjasMangas']),
+                ],
+                'nombresEspalda' => is_array($rawB['nombresEspalda'] ?? null) ? [
+                    'activo'   => !empty($rawB['nombresEspalda']['activo']),
+                    'cantidad' => max(0, min(60, (int)($rawB['nombresEspalda']['cantidad'] ?? 0))),
+                    'color'    => mb_substr(trim((string)($rawB['nombresEspalda']['color'] ?? '#FBE292')), 0, 20),
+                ] : ['activo' => false],
+                'elementos'      => $elemLimpios,
+            ];
+        }
+
         $items[] = [
             'prenda'            => $prenda,
             'talla'             => $talla,
@@ -209,6 +268,10 @@ function sanitizarCarrito($carritoRaw): array {
             'esPrendaStock'     => $esPrendaStock,
             'idPrendaStock'     => $esPrendaStock ? (int)$item['idPrendaStock'] : 0,
             'imagenMiniatura'   => $esPrendaStock ? mb_substr(trim((string)($item['imagenMiniatura'] ?? '')), 0, 260) : '',
+            'esDiseno2D'        => ($esDiseno2D && $boceto2DLimpio !== null),
+            'idDiseno2D'        => max(0, (int)($item['idDiseno2D'] ?? 0)),
+            'codigoDiseno2D'    => mb_substr(trim((string)($item['codigoDiseno2D'] ?? '')), 0, 40),
+            'boceto2D'          => $boceto2DLimpio,
             'idInsumo'          => max(0, (int)($item['idInsumo'] ?? 0)),
             'codigoInsumo'      => trim((string)($item['codigoInsumo'] ?? '')),
             'tipoTela'          => trim((string)($item['tipoTela'] ?? '')),

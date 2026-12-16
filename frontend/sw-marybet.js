@@ -8,7 +8,7 @@
  * Ruta: Prototipo/frontend/sw-marybet.js
  */
 
-const NOMBRE_CACHE_ESTATICO = 'marybet-shell-v9';
+const NOMBRE_CACHE_ESTATICO = 'marybet-shell-v10';
 const RECURSOS_BASE = [
     './index.html',
     '../assets/css/bootstrap.min.css',

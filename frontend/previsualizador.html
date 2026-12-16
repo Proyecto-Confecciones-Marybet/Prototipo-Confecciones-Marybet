@@ -13,14 +13,14 @@
     <!-- El siguiente enlace incorpora la hoja de estilos base de Bootstrap desde almacenamiento local -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
     <!-- El siguiente enlace carga el sistema de diseño modular, modo oscuro e iconografía institucional -->
-    <link rel="stylesheet" href="../assets/css/styles.css?v=15">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=16">
 </head>
 <body class="bg-previsualizador">
 
     <!-- ==========================================
          ENCABEZADO DE NAVEGACIÓN DUAL POR ROL
          Esta sección estructura la barra pública para clientes y la barra
-         administrativa para el personal del taller, gestionadas por navbar-rol.js?v=15.
+         administrativa para el personal del taller, gestionadas por navbar-rol.js?v=16.
     =========================================== -->
     <header>
         <!-- El siguiente bloque renderiza la barra de navegación pública orientada al cliente -->
@@ -731,7 +731,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=15"></script>
+    <script src="../assets/js/navbar-rol.js?v=16"></script>
 
     <!-- =================================================================
          MOTOR GRÁFICO 2D MODULAR Y CONEXIÓN CON API REST
@@ -3004,7 +3004,83 @@
                 });
             });
 
+            // Bloque: Conexión directa cuando se diseña una prenda 2D para el carrito de un Cliente Particular
+            let modoRetornoCarritoCliente = false;
+            function inicializarVinculoClienteParticularDesdeURL() {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('origen') !== 'cliente') return;
+                modoRetornoCarritoCliente = true;
+
+                const bannerVinc = document.getElementById('bannerConexionInstitucion2D');
+                const tituloVinc = document.getElementById('tituloConexionInstitucion2D');
+                const subVinc = document.getElementById('subtituloConexionInstitucion2D');
+                const btnGuardarVinc = document.getElementById('btnGuardarVinculoInstitucion2D');
+                const btnVolverVinc = document.getElementById('btnVolverInstitucionSinGuardar');
+
+                document.getElementById('badgeModoInstitucion2D').textContent = 'CONECTADO A GESTIÓN DE CLIENTES PARTICULARES';
+                let nombreCliRef = 'Cliente Particular';
+                try {
+                    const borrador = JSON.parse(sessionStorage.getItem('marybet_borrador_cliente_2d') || 'null');
+                    if (borrador && (borrador.nombre || borrador.apellido)) {
+                        nombreCliRef = `${borrador.nombre || ''} ${borrador.apellido || ''}`.trim();
+                    }
+                    const bocetoPrevio = JSON.parse(sessionStorage.getItem('marybet_boceto_cliente_editar') || 'null');
+                    if (bocetoPrevio && typeof bocetoPrevio === 'object') {
+                        sessionStorage.removeItem('marybet_boceto_cliente_editar');
+                        estado.categoria = bocetoPrevio.categoria || 'poleron';
+                        document.getElementById('selectCategoria').value = estado.categoria;
+                        if (bocetoPrevio.tela) {
+                            estado.tela = bocetoPrevio.tela;
+                            const selT = document.getElementById('selectTela');
+                            if (Array.from(selT.options).some(o => o.value === bocetoPrevio.tela)) selT.value = bocetoPrevio.tela;
+                        }
+                        if (bocetoPrevio.piezas) estado.piezas = { ...estado.piezas, ...bocetoPrevio.piezas };
+                        if (bocetoPrevio.colores) estado.colores = { ...estado.colores, ...bocetoPrevio.colores };
+                        if (bocetoPrevio.nombresEspalda) estado.nombresEspalda = { ...estado.nombresEspalda, ...bocetoPrevio.nombresEspalda };
+                        if (Array.isArray(bocetoPrevio.elementos)) estado.elementos = JSON.parse(JSON.stringify(bocetoPrevio.elementos));
+                        actualizarUIValoresColor();
+                        sincronizarTexturaActiva(estado.tela);
+                        marcarCapaBaseSucia();
+                    }
+                } catch (_) {}
+
+                tituloVinc.textContent = `Diseñando Prenda 2D para: ${nombreCliRef}`;
+                subVinc.textContent = 'Configura colores, tela, variantes, textos o emojis y pulsa Enviar Prenda al Carrito del Cliente para fijar el precio final.';
+                btnGuardarVinc.textContent = 'Enviar Prenda al Carrito del Cliente';
+                btnVolverVinc.href = 'clientes.html?retorno_2d=cancelado';
+                btnVolverVinc.textContent = 'Volver a Clientes';
+                bannerVinc.classList.remove('d-none');
+            }
+
             document.getElementById('btnGuardarVinculoInstitucion2D').addEventListener('click', async function () {
+                if (modoRetornoCarritoCliente) {
+                    const gastoRef = estado.categoria === 'polera' ? 0.80 : (estado.categoria === 'pantalon' ? 1.20 : 1.80);
+                    const bocetoCliente = {
+                        categoria: estado.categoria,
+                        modeloNombre: obtenerNombreModeloActual(),
+                        tela: estado.tela,
+                        varianteCierre: selectRapidoCierre.value,
+                        varianteGorro: selectRapidoGorro.value,
+                        gastoUnitario: gastoRef,
+                        piezas: JSON.parse(JSON.stringify(estado.piezas)),
+                        colores: JSON.parse(JSON.stringify(estado.colores)),
+                        nombresEspalda: JSON.parse(JSON.stringify(estado.nombresEspalda)),
+                        elementos: estado.elementos.map(el => ({
+                            id: el.id,
+                            tipo: el.tipo,
+                            vista: el.vista,
+                            contenido: el.contenido || el.nombreArchivo || 'Logo',
+                            x: Math.round(el.x),
+                            y: Math.round(el.y),
+                            tamano: el.tamano,
+                            color: el.color || '#FBE292',
+                            fuente: el.fuente || 'Georgia, serif'
+                        }))
+                    };
+                    sessionStorage.setItem('marybet_prenda_2d_retorno_cliente', JSON.stringify(bocetoCliente));
+                    window.location.href = 'clientes.html?retorno_2d=1';
+                    return;
+                }
                 if (!contextoInstitucionActiva) return;
                 this.disabled = true;
 
@@ -3087,6 +3163,7 @@
             renderizarLienzoSincrono(false);
             cargarDisenosDesdeMySQL();
             inicializarVinculoInstitucionDesdeURL();
+            inicializarVinculoClienteParticularDesdeURL();
 
             // El siguiente bloque precarga en segundo plano el resto de micro-tramas cuando el procesador se encuentra inactivo
             const precargarEnReposo = window.requestIdleCallback || (fn => setTimeout(fn, 600));
