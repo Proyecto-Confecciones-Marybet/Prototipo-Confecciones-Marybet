@@ -417,6 +417,13 @@
         ];
         claves.forEach(k => localStorage.removeItem(k));
         sessionStorage.removeItem('marybet_token');
+        return fetch('../backend/api/auth.php', {
+            method: 'POST',
+            credentials: 'same-origin',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ accion: 'logout' })
+        }).catch(function () {});
     };
 
     // =========================================================================
@@ -2029,9 +2036,9 @@ document.addEventListener('DOMContentLoaded', async function () {
      * La siguiente función gestiona el cierre global de la sesión activa y redirige
      * al usuario hacia la página de inicio.
      */
-    function cerrarSesionGlobal(e) {
+    async function cerrarSesionGlobal(e) {
         if (e) e.preventDefault();
-        window.marybetLimpiarSesion();
+        await window.marybetLimpiarSesion();
         window.location.href = 'index.html';
     }
 

@@ -11,6 +11,10 @@
  */
 
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/../config/jwt_helper.php';
+
+// Bloque: Restricción de diagnóstico de red interna exclusivamente a personal administrativo autenticado
+requerirRol(['admin', 'operario']);
 
 /**
  * La siguiente función evalúa si una cadena representa una dirección IPv4 perteneciente a los

@@ -1,0 +1,21 @@
+# =========================================================================
+# Bloque: Seguridad global Apache para Confecciones Marybet en red local (LAN)
+# Desactiva el listado de directorios y bloquea archivos sensibles o de sistema.
+# =========================================================================
+Options -Indexes
+
+# Bloque: Bloqueo de carpetas ocultas (.git) y archivos internos (.sql, .md, .bat, .env, .log, .ok)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.git - [F,L]
+</IfModule>
+
+<FilesMatch "(^\.|\.(sql|md|bat|cmd|sh|env|ini|log|ok|bak)$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

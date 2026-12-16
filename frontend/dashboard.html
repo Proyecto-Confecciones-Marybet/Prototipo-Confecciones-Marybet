@@ -12,7 +12,18 @@
     <title>Confecciones Marybet - Dashboard e Historial de Ventas</title>
     <!-- El siguiente bloque incorpora las hojas de estilo locales del sistema visual modular -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=13">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+    <!-- Bloque: Guardia temprana pre-renderizado para impedir destello de vista administrativa sin sesión -->
+    <script>
+        (function () {
+            var tk = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token');
+            var rol = localStorage.getItem('marybet_rol');
+            if (!tk || rol !== 'admin') {
+                document.documentElement.style.display = 'none';
+                window.location.replace(tk ? 'index.html' : 'login.html');
+            }
+        })();
+    </script>
 </head>
 <body class="bg-previsualizador">
 
@@ -763,7 +774,7 @@
 
     <!-- El siguiente bloque incorpora las dependencias locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=13"></script>
+    <script src="../assets/js/navbar-rol.js?v=14"></script>
 
     <!-- =================================================================
          MOTOR ANALÍTICO DEL DASHBOARD Y SINCRONIZACIÓN TRANSACCIONAL

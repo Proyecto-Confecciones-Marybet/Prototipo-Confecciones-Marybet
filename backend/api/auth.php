@@ -83,6 +83,7 @@ $metodo = $_SERVER['REQUEST_METHOD'];
 if ($metodo === 'GET') {
     $payload = verificarTokenJWT();
     if (!$payload) {
+        limpiarCookieSesionJWT();
         responderJSON(['exito' => false, 'mensaje' => 'Sesión no válida o expirada.'], 401);
     }
 
@@ -97,7 +98,16 @@ if ($metodo === 'GET') {
     $usr = $stmt->fetch();
 
     if (!$usr || (int)$usr['activo'] !== 1) {
+        limpiarCookieSesionJWT();
         responderJSON(['exito' => false, 'mensaje' => 'Cuenta inactiva o inexistente.'], 401);
+    }
+
+    // Bloque: Sincronización automática de cookie HttpOnly cuando la sesión activa proviene de cabecera Bearer
+    if (empty($_COOKIE[JWT_COOKIE_NAME])) {
+        $cabeceraAuth = obtenerHeaderAuthorization();
+        if (preg_match('/^Bearer\s+(\S+)$/i', $cabeceraAuth, $coincidenciaToken)) {
+            establecerCookieSesionJWT($coincidenciaToken[1]);
+        }
     }
 
     responderJSON([
@@ -124,6 +134,15 @@ if ($metodo === 'POST') {
     }
 
     $accion = $entrada['accion'];
+
+    // Bloque: Cierre de sesión en servidor mediante invalidación de la cookie HttpOnly
+    if ($accion === 'logout') {
+        limpiarCookieSesionJWT();
+        responderJSON([
+            'exito'   => true,
+            'mensaje' => 'Sesión cerrada correctamente.'
+        ]);
+    }
 
     /**
      * Esta subsección ejecuta el proceso de autenticación de usuarios mediante correo electrónico o nombre,
@@ -161,8 +180,9 @@ if ($metodo === 'POST') {
             responderJSON(['exito' => false, 'campo' => 'password', 'mensaje' => 'Contraseña incorrecta. Verifica e intenta nuevamente.'], 401);
         }
 
-        // Esta sección genera el token de sesión JWT y documenta el acceso exitoso en la bitácora de auditoría.
+        // Esta sección genera el token de sesión JWT, emite la cookie HttpOnly y documenta el acceso exitoso.
         $token = generarTokenJWT($usuario);
+        establecerCookieSesionJWT($token);
         registrarAuditoria($pdo, (int)$usuario['id_usuario'], 'LOGIN_EXITOSO', 'Autenticación', 'Ingreso con rol: ' . $usuario['rol']);
 
         responderJSON([
@@ -229,6 +249,7 @@ if ($metodo === 'POST') {
         ];
 
         $token = generarTokenJWT($nuevoUsuario);
+        establecerCookieSesionJWT($token);
         registrarAuditoria($pdo, $nuevoId, 'REGISTRO_CLIENTE', 'Autenticación', 'Nuevo cliente registrado: ' . $correo);
 
         responderJSON([
@@ -341,10 +362,13 @@ if ($metodo === 'POST') {
             'rol'        => $usr['rol']
         ];
 
+        $tokenRenovado = generarTokenJWT($usuarioActualizado);
+        establecerCookieSesionJWT($tokenRenovado);
+
         responderJSON([
             'exito'   => true,
             'mensaje' => 'Perfil actualizado correctamente.',
-            'token'   => generarTokenJWT($usuarioActualizado),
+            'token'   => $tokenRenovado,
             'usuario' => $usuarioActualizado
         ]);
     }
@@ -373,6 +397,7 @@ if ($metodo === 'POST') {
         registrarAuditoria($pdo, $idUsuario, 'ELIMINACION_CUENTA', 'Usuarios', 'Cuenta eliminada: ' . $usr['correo']);
         $del = $pdo->prepare("DELETE FROM usuarios WHERE id_usuario = ?");
         $del->execute([$idUsuario]);
+        limpiarCookieSesionJWT();
 
         responderJSON(['exito' => true, 'mensaje' => 'Tu cuenta ha sido eliminada del sistema.']);
     }

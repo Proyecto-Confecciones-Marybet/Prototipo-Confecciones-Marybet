@@ -12,7 +12,17 @@
     <title>Confecciones Marybet - Mi Cuenta</title>
     <!-- El siguiente bloque incorpora las hojas de estilo locales del marco visual e identidad modular institucional -->
     <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.css?v=13">
+    <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+    <!-- Bloque: Guardia temprana pre-renderizado para impedir destello de perfil sin sesión activa -->
+    <script>
+        (function () {
+            var tk = localStorage.getItem('marybet_token') || sessionStorage.getItem('marybet_token');
+            if (!tk) {
+                document.documentElement.style.display = 'none';
+                window.location.replace('login.html');
+            }
+        })();
+    </script>
 </head>
 <body class="bg-previsualizador">
 
@@ -383,7 +393,7 @@
 
     <!-- El siguiente bloque incorpora los controladores locales de interfaz, iconografía y seguridad -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-    <script src="../assets/js/navbar-rol.js?v=13"></script>
+    <script src="../assets/js/navbar-rol.js?v=14"></script>
 
     <!-- =================================================================
          LÓGICA INTERACTIVA DE GESTIÓN DE PERFIL (CONSULTA, EDICIÓN Y BAJA)
@@ -567,8 +577,8 @@
             });
 
             // El siguiente escuchador ejecuta el cierre de sesión desde la tarjeta lateral de identidad
-            document.getElementById('btnCerrarSesionTarjeta').addEventListener('click', function () {
-                window.marybetLimpiarSesion();
+            document.getElementById('btnCerrarSesionTarjeta').addEventListener('click', async function () {
+                await window.marybetLimpiarSesion();
                 window.location.href = 'login.html';
             });
 

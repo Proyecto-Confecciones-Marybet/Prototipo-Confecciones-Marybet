@@ -1,0 +1,12 @@
+# =========================================================================
+# Bloque: Control de acceso en servidor Apache para las vistas del frontend
+# Desactiva el listado de archivos y redirige internamente las vistas privadas
+# hacia el controlador PHP que valida la sesión JWT antes de entregarlas.
+# =========================================================================
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^(dashboard|inventario|clientes|cuenta)\.html$ ../backend/api/vista_protegida.php?vista=$1.html [L,QSA,NC]
+</IfModule>

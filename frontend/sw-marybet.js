@@ -8,7 +8,7 @@
  * Ruta: Prototipo/frontend/sw-marybet.js
  */
 
-const NOMBRE_CACHE_ESTATICO = 'marybet-shell-v7';
+const NOMBRE_CACHE_ESTATICO = 'marybet-shell-v8';
 const RECURSOS_BASE = [
     './index.html',
     '../assets/css/bootstrap.min.css',
@@ -57,7 +57,8 @@ self.addEventListener('activate', function (evento) {
  */
 self.addEventListener('fetch', function (evento) {
     if (evento.request.method !== 'GET') return;
-    if (evento.request.url.indexOf('/backend/api/') !== -1) return;
+    if (evento.request.url.indexOf('/backend/') !== -1) return;
+    if (/\/(dashboard|inventario|clientes|cuenta)\.html(\?|$)/i.test(evento.request.url)) return;
 
     evento.respondWith(
         fetch(evento.request)

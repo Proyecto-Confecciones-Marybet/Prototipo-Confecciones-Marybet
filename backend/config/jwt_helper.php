@@ -16,6 +16,48 @@
 define('JWT_SECRET_KEY', getenv('MARYBET_JWT_SECRET') ?: 'Marybet_Taller_LaCalera_ClaveSecreta_2026!');
 
 /**
+ * La siguiente constante define el nombre de la cookie HttpOnly empleada para validar el acceso
+ * directo del navegador a las vistas administrativas protegidas en el servidor Apache/PHP.
+ */
+define('JWT_COOKIE_NAME', 'marybet_jwt');
+
+/**
+ * La siguiente función emite una cookie de sesión HttpOnly firmada con el token JWT vigente,
+ * impidiendo su lectura mediante scripts maliciosos (XSS) y habilitando la verificación en servidor.
+ *
+ * @param string $token Token JWT firmado con HMAC-SHA256.
+ * @return void
+ */
+function establecerCookieSesionJWT(string $token): void {
+    $esHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443);
+    setcookie(JWT_COOKIE_NAME, $token, [
+        'expires'  => time() + (60 * 60 * 12),
+        'path'     => '/',
+        'secure'   => $esHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+}
+
+/**
+ * La siguiente función invalida inmediatamente la cookie HttpOnly de sesión en el navegador cliente.
+ *
+ * @return void
+ */
+function limpiarCookieSesionJWT(): void {
+    $esHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || ((int)($_SERVER['SERVER_PORT'] ?? 80) === 443);
+    setcookie(JWT_COOKIE_NAME, '', [
+        'expires'  => time() - 3600,
+        'path'     => '/',
+        'secure'   => $esHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+}
+
+/**
  * La siguiente función codifica una secuencia de bytes al formato Base64URL conforme al estándar RFC 7515,
  * reemplazando los caracteres reservados de transporte y suprimiendo los signos de relleno finales.
  *
@@ -102,14 +144,21 @@ function obtenerHeaderAuthorization(): string {
  * @return array|null Arreglo asociativo con la carga útil del token válido, o null ante cualquier inconsistencia.
  */
 function verificarTokenJWT(): ?array {
-    // El siguiente bloque extrae el esquema Bearer desde la cabecera de autorización HTTP.
+    // Bloque: Extracción del token JWT desde cabecera Authorization Bearer o cookie HttpOnly de respaldo
+    $tokenCrudo = '';
     $authHeader = obtenerHeaderAuthorization();
-    if (!preg_match('/^Bearer\s+(\S+)$/i', $authHeader, $matches)) {
+    if (preg_match('/^Bearer\s+(\S+)$/i', $authHeader, $matches)) {
+        $tokenCrudo = $matches[1];
+    } elseif (!empty($_COOKIE[JWT_COOKIE_NAME]) && is_string($_COOKIE[JWT_COOKIE_NAME])) {
+        $tokenCrudo = trim($_COOKIE[JWT_COOKIE_NAME]);
+    }
+
+    if ($tokenCrudo === '') {
         return null;
     }
 
     // Esta sección comprueba que la estructura del token contenga exactamente tres segmentos.
-    $partes = explode('.', $matches[1]);
+    $partes = explode('.', $tokenCrudo);
     if (count($partes) !== 3) {
         return null;
     }
