@@ -1107,7 +1107,7 @@ body.dark-mode .canvas-container-box {
    9. ESTILOS DEL MÓDULO DE INVENTARIO (inventario.html)
 ========================================================= */
 
-/* Insignia y enlaces del Navbar exclusivo de Administradores */
+/* Bloque: Insignia de rol y enlaces de la barra superior de Administradores sin salto vertical de línea */
 .badge-admin-role {
     background-color: rgba(251, 226, 146, 0.18);
     color: var(--color-crema);
@@ -1116,6 +1116,59 @@ body.dark-mode .canvas-container-box {
     font-size: 0.78rem;
     padding: 0.35rem 0.75rem;
     border-radius: 50rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    flex-shrink: 0 !important;
+    line-height: 1.2 !important;
+}
+
+@media (min-width: 992px) and (max-width: 1479.98px) {
+    #navVistaAdmin {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+    }
+
+    #navVistaAdmin .badge-admin-role {
+        font-size: 0.72rem;
+        padding: 0.28rem 0.58rem;
+    }
+
+    #navVistaAdmin #menuAdmin .navbar-nav {
+        width: auto !important;
+        margin-left: 0.5rem !important;
+        margin-right: 0.5rem !important;
+    }
+
+    #navVistaAdmin .admin-nav-pill {
+        padding: 0.4rem 0.65rem !important;
+        font-size: 0.84rem;
+    }
+
+    #navVistaAdmin .mb-nav-actions {
+        gap: 0.4rem !important;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1219.98px) {
+    #navVistaAdmin > .container-fluid {
+        flex-wrap: wrap !important;
+        row-gap: 0.45rem;
+    }
+
+    #navVistaAdmin #menuAdmin {
+        flex-wrap: wrap !important;
+        row-gap: 0.45rem;
+    }
+}
+
+@media (max-width: 639.98px) {
+    #navVistaAdmin .badge-admin-role {
+        display: none !important;
+    }
 }
 
 .admin-nav-pill {
@@ -2462,7 +2515,7 @@ main .btn:not(.btn-size-step):not(.btn-accesibilidad),
     text-align: center;
 }
 
-.badge:not(.notification-counter-badge):not(.mb-nav-stock-badge):not(.badge-disponible-topleft) {
+.badge:not(.notification-counter-badge):not(.mb-nav-stock-badge):not(.badge-disponible-topleft):not(.badge-admin-role):not(.mb-retail-price-pill) {
     white-space: normal !important;
     overflow-wrap: anywhere;
     word-break: break-word;
